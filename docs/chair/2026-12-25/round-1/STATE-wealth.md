@@ -117,6 +117,10 @@ Two that lost words: "A few finished spearheads lie on a workshop bench." and "H
 All seventeen classes are cured; the lane is at its end. On the joined tree the sweeps, tests/domain/coherence, the spies' fence, the types, the strict
 types, the linter, the build and the boot smoke pass.
 
+Round 2: its seven classes are cured, and lane/join-7-2026-12-25 is merged in once more. The sweeps of both rounds run over births and over settlements that
+were changed once, by every kind of change of the maker's kit. The figure of the kept grain in class 14 of round 1 stands as the chair's word laid it: a
+place whose stores last half a year is still marked short of grain, and not stopped.
+
 ## What moves in the record, and the proof
 - The pages of settlements born from the same seeds, start commit with the join lane against this lane, over births of every size, calm and under each
   crisis: prosperity, its ordinary standing, the breadth of the economy, the powers and their figures stand still; the income shares sum to a hundred, the
@@ -129,6 +133,11 @@ types, the linter, the build and the boot smoke pass.
   the driven hash of espionageDormancyFence, safetyReaderBytes). All of these were red before this lane.
 - tests/property/espionageRiderDormancyFence.test.js: green, its number as it was.
 
+- Round 2, against round 1's end, at births and after changes: prosperity, its ordinary standing, the breadth of the economy, the powers, the incomes and
+  their shares, prices, marks and the lists of trade stand still. What moves is words: the brewery's description, an income line that said a good is sold
+  away, a line of the way in, and the goals of people whose good now stands on the list of wants (with whom or what such a goal is about).
+- The settlements of src/data/samples were forged before; their files are not touched.
+
 ## Closed lists this lane moves (for the chair to close)
 - presumedThings: one more literal, impairedListShown.js "The siege has stopped or slowed ".
 - presumptionClasses: one more, settlementQuickGuide.js ", living on endowments and the caravan road" (words that are taken out, not said).
@@ -137,6 +146,10 @@ types, the linter, the build and the boot smoke pass.
 - The counts of the corpus (one line more in DS-ECO-1 and one in DS-ECO-8) and its bytes: proseCorpusBytes, proseComposed, proseEntryContradiction,
   composeStateProse, stateProseKernel, the shift register of dossierStateProseProjection.
 - Closed here, since their own tests ask for it: undeclaredLines.register.json (a count that fell) and the pins of proseWiringCensus that were green.
+
+- Round 2: presumedThings, three lines of the brewery and two of the income lines, which now stand in display/incomeSoldAway.js; presumptionClasses, the
+  same income lines there (their old rows under generators/economy/incomeLineSiblings.js are idle now). proseWiringCensus: two pins closed here.
+- src/data/dossierStateProse and docs/content/wiring-census.json are made anew.
 
 ## What is red, and why
 Every red among the near tests stands on the start commit with the join lane merged in, under the same test name. The lane has none of its own. The files (under tests/):
@@ -162,9 +175,12 @@ Tests set to the new truth carry the words "ROUND 1, wealth" or a date line besi
 
 ## Left, with a reason
 - An older settlement keeps its stored table of incomes, so an income nothing bears out can still stand on it: it is a figure, and a stored one.
+- Round 2, class 4: the forge still names the source a famine failed from the first word of its list; only the words say how much it gave.
+- Round 2, class 7: a service sold outward is not named among what is produced here. To name it there too is one word in tradeListDisplay.js.
 - Class 12: where the list is cut to its length, a lesser good that is brought in is not on it. By the chair's word that is no fault.
 - The word for the breadth of the economy stays as it was made, though an income may have left after it: the capacities are reckoned from it.
 
 ## How to run the proof again
 npx vitest run tests/domain/coherence/round1Wealth.test.js tests/domain/coherence/round1WealthIncomes.test.js tests/domain/coherence/round1WealthWords.test.js
-The checks themselves are in tests/helpers/round1Wealth.js (CHECKS, one a class). On the start commit every sweep of round1Wealth.test.js is red.
+npx vitest run tests/domain/coherence/round2Wealth.test.js tests/domain/coherence/round2WealthChanges.test.js
+The checks themselves are in tests/helpers/round1Wealth.js and tests/helpers/round2Wealth.js (CHECKS, one a class; CHANGES, one a kind of change). On the start commit every sweep of round1Wealth.test.js is red.

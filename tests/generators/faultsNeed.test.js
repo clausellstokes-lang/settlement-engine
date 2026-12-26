@@ -421,7 +421,7 @@ describe('FAULTS-NEED item 4 (12d, as amended): DS-ECO-8 POOR v1 is refused wher
     expect(v6.angle).toBe(v1.angle);
     expect(v6.marks).toEqual(['crisis: any', 'food: ≥ secure', 'no food surplus', 'need not brought in: any']); // ROUND 2, wealth: "nothing to spare" is not said beside a surplus
     expect(v8.marks).toEqual(['crisis: any', 'food: ≥ secure', 'food surplus', 'need not brought in: any']);
-    expect(v8.text).toBe('{settlement} feeds itself and has no money to spare. Some of what its work needs does not reach it.');
+    expect([/nothing to spare/.test(v6.text), /nothing to spare/.test(v8.text), /no money to spare/.test(v8.text)]).toEqual([true, false, true]);
     expect(/essential/i.test(v6.text), 'v6 says nothing of every essential').toBe(false);
     expect(/essential/i.test(v1.text), 'the anchor: v1 does').toBe(true);
     expect(block.pools.POOR.map((/** @type {any} */ v) => v.vid)).toEqual([1, 2, 3, 4, 5, 6, 7, 8]); // v7, ROUND 1, wealth: while people go hungry

@@ -311,9 +311,9 @@ export function houseWantsOf(record, arriving) {
   const chains = /** @type {Array<{ status?: unknown, outputs?: unknown, entrepot?: unknown }>} */ (arr(eco.activeChains).filter((c) => c && typeof c === 'object'));
   const had = [...(inForce(record, 'under_siege') ? [] : arriving), ...strings(eco.primaryExports).filter((x) => !/\(transit\)/i.test(x)),
     ...chains.filter((c) => WORKING_CHAIN_STATUSES_COPY.includes(String(c.status)) && !c.entrepot).flatMap((c) => strings(c.outputs))];
-  // the staple stands on the page's imports where a part of the food comes from outside, whatever the record's list says (`tradeListDisplay.js`)
+  // the staple stands on the page's imports where a twentieth of the food comes from outside, whatever the record's list says (`tradeListDisplay.js`)
   const food = /** @type {{ importCoverage?: unknown, dailyNeed?: unknown } | undefined} */ (eco.foodSecurity);
-  if (!inForce(record, 'under_siege') && ![...arriving, ...takenOffImports(record)].some((x) => /\b(?:grain|flour|rice|maize)\b/i.test(x)) && Number(food?.importCoverage) >= 0.05 * Number(food?.dailyNeed) && Number(food?.dailyNeed) > 0) had.push('grain');
+  if (!inForce(record, 'under_siege') && ![...arriving, ...takenOffImports(record)].some((x) => /\b(?:grain|flour|rice|maize)\b/i.test(x)) && 20 * Number(food?.importCoverage) >= Number(food?.dailyNeed) && Number(food?.dailyNeed) > 0) had.push('grain');
   const names = (/** @type {string} */ label, /** @type {string} */ noun) => { const words = wordsOf(label); return wordsOf(noun).every((w) => words.includes(w)) && (!words.includes('ore') || wordsOf(noun).includes('ore')); };
   return [...by].sort((a, b) => b[1] - a[1]).map(([noun]) => noun).filter((noun) => !had.some((label) => names(label, noun)));
 }
