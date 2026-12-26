@@ -1,5 +1,29 @@
 # R1 POWER: the state of the lane, with the classes of round 2 that are this lane's
 
+## STOPPED 2026-12-26 08:32 UTC, by the order that all work on contradictions pauses until the site is open
+For somebody who knows nothing of the work so far. The lane is `lane/slips-power-2026-12-25`; the last commit with code in it is 0e745ab9, and bf309465 behind it brings join 7 at a77b31ce,
+whose page alone changed. There is NO end line: the lane was stopped before its closing proof, so no reader has it, and nothing of it goes into the release.
+
+Done and proved: the eight points of the reads, asked first on the head of the day, all of them still standing there, all cured (the next part says how and where); the one line on
+"run by its estates"; the two items not yet checked, looked at and written down. Every new rule (3.1 to 3.8) is red on the lane before the cures and green after, for births and for
+changed settlements. At 0e745ab9 these are green: strict types, `round1Power`, `round2Power`, `round1Defence`, `tieGround`, `ownLineHolds`, `whyThisGovernment`, `whoRulesLines`,
+`seatHead`, `powerSupport`, `linesSaidAnew`, `typedLinesStand`, `settlementQuickGuide`, `cardPlaceShown`, `governmentInPrint`, `engineChunkLazy` and the riders' fence, whose number has not moved.
+The push's own gates (types, strict types, lint) passed at c6f24b49 and are asked again by each later push.
+
+Half done: nothing in the code. No merge is open.
+
+Not run, and owed before an end line: the whole folder `tests/domain/coherence`, the whole folder `tests/domain/townEdit`, `npm run build` and
+`node scripts/boot-smoke.mjs --dist dist` (both begun and stopped), and the wide run of the near tests, which was stopped part of the way.
+
+Red in the part of the wide run that was made:
+- `ruinFilterRoster` (two cases) and `powerKindNameReads` (two cases): red on the join tip in the same words. So is the case "ruling LB2" of `bar5SafetyLawBand`.
+- `generatorGoldenMaster` and `presumptionClasses` (a line not declared, a row too many): closed at the joining, as the order says. They were not compared with the join tip after this round.
+- `engineChunkLazy` was red by this round's own hand, for the ties brought the defence's whole reader to the first paint; cured in 0e745ab9 (`src/domain/facts/smallDealing.js`).
+
+What comes next, in order: the runs that are owed; a fetch of the join and of `lane/reads-2-2026-12-26` (its BOARD.md may hold new points for this lane); then the last commit, "POWER END:".
+For the join: the one line for `written` stands ready in the next part. `whyThisGovernment.js` was tried against `lane/r3-crises-2026-12-26` and merges by itself. `linesSaidAnew.js` meets
+the people's lane and the copies' lane in its table: both sides' rows are kept, but the row "the hall's offices have taken most of" is this lane's in its new place, among the lines that hold a name.
+
 Lane `lane/slips-power-2026-12-25`. The lists are `power.md` beside this file (nine classes) and `docs/chair/2026-12-25/round-2/again-power.md` on `lane/r2-after-2026-12-25` (six classes).
 What the lane did before stands in `docs/chair/2026-12-25/slips/STATE-power.md`; the numbers of the new sentences go on from there.
 
