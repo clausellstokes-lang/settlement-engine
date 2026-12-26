@@ -86,21 +86,21 @@ function durationBand(ms) {
 }
 
 // ── Worker lifecycle ─────────────────────────────────────────────────────────
-// A keep-alive singleton: the worker bundle (the whole PDF stack) is fetched
-// once on first export, and @react-pdf's FontStore inside the worker caches
-// the fetched TTFs — so repeat exports (draft → export → tweak → export) skip
-// both costs. `workerBroken` latches construction/script-level failure so we
-// don't re-pay a doomed construction attempt on every subsequent export.
-let pdfWorker = null;
+// ONE WORKER, ONE DOCUMENT (2026-12-26). The worker used to live on between two exports to save the second one its start. But the
+// renderer's fonts remember what the first document drew: after a short document the next one lost full stops from its text and broke
+// lines inside a word. So each export takes a worker that has drawn nothing, and ends it when its file, its failure or its deadline
+// has come. The bundle and the font files come from the browser's own cache the second time.
+// While the panel "Export dossier" is open one worker may stand ready, started and idle, so that a press does not wait for the start
+// (`readyPdfWorker`, `dropIdlePdfWorker`); there is never more than that one.
+// `workerBroken` latches construction/script-level failure so we don't re-pay a doomed construction attempt on every export.
+let idleWorker = null;
 let workerBroken = false;
-let nextRenderId = 1;
-const pending = new Map(); // renderId → { resolve, reject, timer }
 
 /**
  * The worker's DEADLINE. Every way the worker can FAIL is already handled — a
  * rejected message, a construction failure, a script-level `onerror` — but the one
- * thing it could not fail at was SILENCE: a worker that never answers left its
- * `pending` entry alive forever and the caller's await never settled, so the export
+ * thing it could not fail at was SILENCE: a worker that never answers left
+ * the caller's await unsettled forever, so the export
  * kept its spinner with no error and no fallback.
  *
  * Sized against a MEASURED render, not a guess: tests/pdf/fullDocByteRender.test.js
@@ -116,17 +116,11 @@ export const PDF_WORKER_TIMEOUT_MS = 120_000;
 // (which propagates to the user).
 const workerUnavailable = (err) => Object.assign(err, { pdfWorkerUnavailable: true });
 
-function failAllPending(err) {
-  for (const { reject, timer } of pending.values()) {
-    if (timer !== undefined) clearTimeout(timer);
-    reject(err);
-  }
-  pending.clear();
-}
+const endWorker = (worker) => { try { worker.terminate(); } catch { /* already gone */ } };
 
-function getPdfWorker() {
+/** A worker that has drawn nothing, or null where none can be had. */
+function startPdfWorker() {
   if (workerBroken) return null;
-  if (pdfWorker) return pdfWorker;
   if (typeof Worker !== 'function') {
     workerBroken = true;
     return null;
@@ -135,7 +129,7 @@ function getPdfWorker() {
     // Vite worker syntax — the URL is statically analyzable, so the worker
     // (and the PDF stack inside it) is emitted as its own lazily-fetched
     // asset, never part of the first-paint graph.
-    pdfWorker = new Worker(
+    return new Worker(
       new URL('./pdfRender.worker.js', import.meta.url),
       { type: 'module' },
     );
@@ -144,72 +138,77 @@ function getPdfWorker() {
     workerBroken = true;
     return null;
   }
-  pdfWorker.onmessage = (event) => {
-    const { id, ok, blob, error, name, stack } = event.data || {};
-    const entry = pending.get(id);
-    if (!entry) return;
-    pending.delete(id);
-    if (entry.timer !== undefined) clearTimeout(entry.timer);
-    if (ok) entry.resolve(blob);
-    else entry.reject(Object.assign(new Error(error || 'PDF render failed in worker'), name && { name }, stack && { stack }));
-  };
-  // 'error' fires for SCRIPT-LEVEL failures — the worker module failed to
-  // load or evaluate (CSP, a bundling regression, a global-scope crash the
-  // shim didn't cover). That is "construction failed" in spirit: tear the
-  // worker down, latch broken, and let in-flight renders fall back.
-  pdfWorker.onerror = (event) => {
-    console.warn('[PDF export] worker script failure; falling back to main thread:', event?.message);
-    const dead = pdfWorker;
-    pdfWorker = null;
-    workerBroken = true;
-    try { dead.terminate(); } catch { /* already gone */ }
-    failAllPending(workerUnavailable(new Error(event?.message || 'PDF worker script failed')));
-  };
-  return pdfWorker;
+}
+
+// 'error' fires for SCRIPT-LEVEL failures — the worker module failed to
+// load or evaluate (CSP, a bundling regression, a global-scope crash the
+// shim didn't cover). That is "construction failed" in spirit: tear the
+// worker down and latch broken; a render it held falls back.
+function workerScriptFailed(worker, event) {
+  console.warn('[PDF export] worker script failure; falling back to main thread:', event?.message);
+  workerBroken = true;
+  endWorker(worker);
+}
+
+/** The panel is open: a worker stands ready for the press. Nothing where one stands already or none can be had. */
+export function readyPdfWorker() {
+  if (idleWorker) return;
+  const worker = startPdfWorker();
+  if (!worker) return;
+  idleWorker = worker;
+  worker.onerror = (event) => { idleWorker = null; workerScriptFailed(worker, event); };
+}
+
+/** The panel is gone: the worker nobody asked anything of is ended. One that draws is not idle and draws on. */
+export function dropIdlePdfWorker() {
+  if (idleWorker) endWorker(idleWorker);
+  idleWorker = null;
 }
 
 /**
- * Render in the worker. Resolves to the PDF Blob, or rejects:
+ * Render in a worker of its own. Resolves to the PDF Blob, or rejects:
  *   - with `err.pdfWorkerUnavailable` set → caller should use the fallback
  *   - otherwise → a real render failure; propagate to the user.
  * Returns null (without a Promise) when the worker path is already known to
  * be unusable, so the caller goes straight to the fallback.
  */
 function renderPdfBlobInWorker(props) {
-  const worker = getPdfWorker();
+  const worker = idleWorker || startPdfWorker();
+  idleWorker = null;
   if (!worker) return null;
-  const id = nextRenderId++;
   return new Promise((resolve, reject) => {
-    pending.set(id, { resolve, reject });
+    // The render's clock. A silent worker is treated EXACTLY as `onerror`
+    // treats a script-level failure — tear it down, latch it broken — so the
+    // caller takes the SAME main-thread fallback it already takes and the user
+    // gets their dossier instead of a spinner. Latching matters: a wedged
+    // worker costs the deadline ONCE, not once per export for the session.
+    const timer = setTimeout(() => {
+      console.warn(`[PDF export] worker exceeded ${PDF_WORKER_TIMEOUT_MS}ms; falling back to main thread`);
+      workerBroken = true;
+      endWorker(worker);
+      reject(workerUnavailable(new Error(`PDF render exceeded ${PDF_WORKER_TIMEOUT_MS}ms in the worker`)));
+    }, PDF_WORKER_TIMEOUT_MS);
+    worker.onmessage = (event) => {
+      const { ok, blob, error, name, stack } = event.data || {};
+      clearTimeout(timer);
+      endWorker(worker); // it has drawn: it draws nothing more
+      if (ok) resolve(blob);
+      else reject(Object.assign(new Error(error || 'PDF render failed in worker'), name && { name }, stack && { stack }));
+    };
+    worker.onerror = (event) => {
+      clearTimeout(timer);
+      workerScriptFailed(worker, event);
+      reject(workerUnavailable(new Error(event?.message || 'PDF worker script failed')));
+    };
     try {
-      worker.postMessage({ id, props });
+      worker.postMessage({ props });
     } catch (err) {
       // DataCloneError — a caller smuggled something non-serializable into
       // the options. The main-thread path can still render it (no clone
       // boundary there), so treat as worker-unavailable for this export.
-      pending.delete(id);
+      clearTimeout(timer);
+      endWorker(worker);
       reject(workerUnavailable(err));
-      return;
-    }
-    // The render is in flight, so start its clock. A silent worker is treated
-    // EXACTLY as `onerror` treats a script-level failure — tear it down, latch it
-    // broken, fail every in-flight render as worker-unavailable — so the caller
-    // takes the SAME main-thread fallback it already takes and the user gets their
-    // dossier instead of a spinner. Latching matters: a wedged worker costs the
-    // deadline ONCE, not once per export for the rest of the session.
-    const entry = pending.get(id);
-    if (entry) {
-      entry.timer = setTimeout(() => {
-        if (!pending.has(id)) return;
-        console.warn(`[PDF export] worker exceeded ${PDF_WORKER_TIMEOUT_MS}ms; falling back to main thread`);
-        const dead = pdfWorker;
-        pdfWorker = null;
-        workerBroken = true;
-        try { dead?.terminate(); } catch { /* already gone */ }
-        // failAllPending rejects and disarms EVERY in-flight render, this one
-        // included, so there is no second rejection to make here.
-        failAllPending(workerUnavailable(new Error(`PDF render exceeded ${PDF_WORKER_TIMEOUT_MS}ms in the worker`)));
-      }, PDF_WORKER_TIMEOUT_MS);
     }
   });
 }
