@@ -21,7 +21,7 @@ All seventeen classes are cured. Each has a sweep that is red on the start commi
 13. One ware twice on a list. Cured: tradeListDisplay.js.
 14. A market said to be open and not. Cured: one line of the annex.
 15. A stopped house that speaks as an open one, and its keeper. Cured: saidLines.js, cardWords.js, cardsOf.js, titleSecretsPresentations.js, linesThatFit.js, and the fact, trade at a stand (tradeAtWork.js).
-16. A want for goods that are brought in already. Cured: needNotBroughtIn.js, asked by goals.js.
+16. A want that names a bundle of goods, one of them made at home. Cured: needNotBroughtIn.js, goodsOfNeedBroughtIn, asked by goals.js. Only what the imports bring is named, a good inside a longer line too. Where nothing of the label comes in, the want is no candidate.
 17. Imports of which too little comes. Cured: tradeToday.js. One word is said beside the good.
 
 ## What is more than words
@@ -29,6 +29,7 @@ All seventeen classes are cured. Each has a sweep that is red on the start commi
 - A trade that is only short keeps half, the part an institution without its trade works at already; in a famine it keeps what the food record says is left.
 - Costly goods are wanted only where somebody can pay for them.
 - Prices of rooms to let follow a crisis that empties the road, as the inn's do. Food still counts in the price of a room, and is no longer told as its reason: such a price stands with no reason beside it.
+- A person whose want named only goods that nobody brings in wants something else.
 - Four pools are closed and nothing takes their place: the contradicted story, one kind of service missing, the complete catalogue, the complete catalogue of a metropolis.
 - Under a siege Market Taxes and Spellcasting Services bear the word curtailed. An older test held that a market inside the walls bears no mark.
 
@@ -60,7 +61,7 @@ All seventeen classes are cured. Each has a sweep that is red on the start commi
 - The reading of the faith (faithReading.js) and the choice of a ruler (seatCircumstances.js) weigh the stored shares, by the chair's word that nothing but the share moves.
 
 ## Recorded files and registers that moved
-Not recorded again, by the order. Settlements forged on the start commit and here differ in these places alone: the goods a power wants and the imports named for them (class 11), the prices and reasons of rooms to let (class 12), the words of the settlement's reason (class 10), the goods named in a want (class 16), a way of dealing beside a stopped forge (class 15), the reckoned marks of the record itself.
+Not recorded again, by the order. Settlements forged on the start commit and here differ in these places alone: the goods a power wants and the imports named for them (class 11), the prices and reasons of rooms to let (class 12), the words of the settlement's reason (class 10), the goods named in a want, and another want where none of them comes in, which the closing look at the wants deals (class 16; no draw moves), a way of dealing beside a stopped forge (class 15), the reckoned marks of the record itself.
 - Red before and still red, with other values: tests/property/generatorGoldenMaster.test.js, tests/property/espionageDormancyFence.test.js (the driven corpus), tests/generators/rosterFinalUnderHeldRoster.test.js, tests/domain/worldFactRederive.test.js.
 - tests/property/espionageRiderDormancyFence.test.js: its number stands.
 - Undeclared lines: incomeLineOfPlace.js, "Duties on goods sold at the market", "tolls on river traffic", "Offerings from pilgrims, and what they spend here on relics and other goods." Each is printed only after the roster was asked.
@@ -72,10 +73,10 @@ Not recorded again, by the order. Settlements forged on the start commit and her
 Nothing is red by this lane. Each file below was run on its own, here and on the start commit with the same three lanes merged in and without this lane's commits; it is red in both, by the same names.
 - The recorded values and the bytes of a page, which the chair closes at the end: generatorGoldenMaster, espionageDormancyFence, rosterFinalUnderHeldRoster, worldFactRederive, generationForkCensus, dossierWordsHold, safetyReaderBytes, dossierPhoneFloorAllViews, aboutTown, pageClashCensus.
 - The registers and counts: presumedThings, presumptionClasses, tuningRegister, factLayers, defenceFactReaders, samenessCensus, samenessHideable, proseDrawnAnchors, proseWaveGate, proseWiringCensus (three counts), dossierStateProseProjection (the shift register), stateProseKernel, powerKindNameReads, titleKeyDoor127, cultureTrueGrid.
-- Tests of a fixed settlement that other lanes moved: economicsFoodSentenceTrue, economicsImpactOnce, economicsNeedSentence, economicsLedgerProves, pdfCureIncomeMixServed, storedHookShown, finalRecordCensus, wantsThatFit, powerSuccessionUnrest, tailCrisisBatch2, safetyDescSpread, troubleHooksPools, bar5SafetyLawBand, searchResultsAsPage.
+- Tests of a fixed settlement that other lanes moved: economicsFoodSentenceTrue, economicsImpactOnce, economicsNeedSentence, economicsLedgerProves, wantsThatFit, powerSuccessionUnrest, tailCrisisBatch2, safetyDescSpread, troubleHooksPools, bar5SafetyLawBand.
 
 ## The proof as it was run
-On the merged tree: the five files of this lane's sweeps, tests/domain/coherence and tests/domain/townEdit, the riders' fence, every older test that names a touched file and was ever red here, and the tests the merges brought, each on its own. The other older tests that name a touched file were run once before the last merges. The build and the boot check pass. The types, the strict types and the lint run in the hook of the push.
+On the merged tree: the five files of this lane's sweeps, tests/domain/coherence and tests/domain/townEdit, the riders' fence, every older test that names a touched file and was ever red here, and the tests the merges brought, each on its own. The other older tests that name a touched file were run once before the last merges, and so were generatorGoldenMaster, espionageDormancyFence and bar5SafetyLawBand, in both trees. After the last two commits of join-7 the sweeps, the riders' fence and the tests those commits touch were run again. The build and the boot check pass. The types, the strict types and the lint run in the hook of the push.
 
 ## How to run the proof
 npx vitest run tests/domain/coherence tests/domain/townEdit

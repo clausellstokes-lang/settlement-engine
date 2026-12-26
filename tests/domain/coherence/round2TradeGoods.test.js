@@ -1,11 +1,12 @@
 /**
  * tests/domain/coherence/round2TradeGoods.test.js: WHAT IS SOLD COMES OUT OF A SOURCE THAT STILL GIVES IT, AND A TRADE LIST SAYS WHAT IS SO TODAY
- * (docs/chair/2026-12-25/round-2/trade.md, 2, 3 and 17).
+ * (docs/chair/2026-12-25/round-2/trade.md, 2, 3, 16 and 17).
  */
 import { beforeAll, describe, expect, test } from 'vitest';
 import { birthConfig, loadGenerationLawPayloads } from '../../../src/domain/density/densityCreateBoundary.js';
 import { exportsAsPrinted } from '../../../src/domain/display/tradeListDisplay.js';
 import { exportTail, exportToday, importsTooFew } from '../../../src/domain/display/tradeToday.js';
+import { goodsOfNeedBroughtIn } from '../../../src/domain/facts/needNotBroughtIn.js';
 import { sourceGoneOf } from '../../../src/domain/supply/sourceGone.js';
 import { generateSettlementPipeline } from '../../../src/generators/generateSettlementPipeline.js';
 import { button } from '../../helpers/round2Trade.js';
@@ -32,6 +33,16 @@ describe('a source that gives nothing', () => {
     const spent = place(['grazing_land'], ['grazing_land']);
     expect(gone(spent, 'Cloth', { arriving: ['Wool'] })).toBe(false);
   });
+});
+
+test('a want names only the goods of its label that are brought in, each inside a longer line too (trade 16)', () => {
+  const brought = (/** @type {string} */ label, /** @type {string[]} */ primaryImports, /** @type {string[]} */ localProduction = []) => goodsOfNeedBroughtIn({ economicState: { primaryImports, localProduction } }, label);
+  expect(brought('Stone + iron + grain', ['Iron (weapons)', 'Cut stone and masonry'])).toEqual(['Stone', 'iron']);
+  expect(brought('Livestock + game', ['Game and hides (local hunting grounds exhausted)', 'Wool'])).toEqual(['game']);
+  expect(brought('Livestock + game', ['Wool, dairy, and livestock (local alpine pasture depleted)'])).toEqual(['Livestock']);
+  expect(brought('Wool + flax', ['Grain', 'Quality iron tools'])).toEqual([]);
+  expect(brought('Iron', ['Salt'])).toEqual(['Iron']);
+  expect(brought('Iron', ['Salt'], ['iron'])).toEqual([]);
 });
 
 describe('the lists as they stand today', () => {

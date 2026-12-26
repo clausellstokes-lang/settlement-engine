@@ -343,7 +343,10 @@ export function goodsOfNeedBroughtIn(record, label) {
   const goods = String(label ?? '').replace(/\s*\([^)]*\)\s*/g, ' ').split(/\s*[+/]\s*/).map((good) => good.trim()).filter(Boolean);
   const eco = /** @type {{ economicState?: { primaryImports?: unknown, localProduction?: unknown } | null } | null | undefined} */ (record)?.economicState;
   const lines = (/** @type {unknown} */ v) => (Array.isArray(v) ? v.filter((x) => typeof x === 'string').map((x) => x.replace(/_/g, ' ')) : []);
-  const named = (/** @type {string} */ good, /** @type {string[]} */ list) => list.some((line) => fold(line) === fold(good) || meets(good, line));
+  // a line that lists several goods brings each of them: "Game and hides", "Wool, dairy, and livestock (local alpine pasture depleted)"
+  const each = (/** @type {string} */ line) => line.replace(/\([^)]*\)/g, '').split(/,|\band\b/).map((part) => fold(part.trim())).filter(Boolean);
+  const same = (/** @type {string} */ part, /** @type {string} */ good) => part === good || part === `${good.replace(/s$/, '')}stones`;
+  const named = (/** @type {string} */ good, /** @type {string[]} */ list) => list.some((line) => fold(line) === fold(good) || meets(good, line) || each(line).some((part) => same(part, fold(good))));
   const imports = lines(eco?.primaryImports);
   const brought = goods.filter((good) => named(good, imports));
   return brought.length > 0 || goods.length !== 1 || named(goods[0], lines(eco?.localProduction)) ? brought : goods;
