@@ -1,5 +1,53 @@
 # Round 2, force: STATE
 
+## STOPPED 2026-12-26 07:24 UTC
+
+The work was stopped by order, between the fifth pass and its proof. The tree is whole: nothing lies outside this branch, no merge is open and no patch is needed. Read this section first, then "The fifth pass" below.
+
+FINISHED AND PROVED. The four passes before the fifth: 2ab0435d5f. The join's head 9211ccf979 merged: 6313f4b292.
+
+WRITTEN AND PUSHED, PROVED IN PART. The fifth pass, all ten points of its list and what its sweep found besides: 96c1c6c6cc to a0b554bb46.
+- Green on 234a683134: some two hundred and seventy test files of tests/domain, generators, components, pdf and ui that name a touched file, but for the reds below. The two sweeps of this lane and
+  tests/components/round2ForceLines.test.jsx passed as the code grew; round2ForceChanged.test.js ran inside that list. Types and strict types passed at 234a683134, and the push hook's three gates at every push.
+- Cured after that run, and run by name alone: tailCrisisBatch2 (settlementQuickGuide.js), whatChangesFollows (followsTold.js), dailyLifeNewLines (one pinned line set to the new truth).
+- Births made at the merge and at 37b11eb86b were the same to the letter but for the card of the town watch under an occupation. The commits after it touch no generator, but this was not run again.
+
+NOT RUN ON THE LAST COMMIT a0b554bb46: tests/domain/coherence as a whole, tests/domain/townEdit, tests/property/espionageRiderDormancyFence.test.js (its number was unmoved at the fourth pass), the wider list of the earlier
+passes, npm run build, node scripts/boot-smoke.mjs --dist dist.
+
+THE SWEEP IS NOT CLOSED. Its three scripts stand in force-sweep beside this file: lib.mjs lays the mixes, wide.mjs reads the texts through their functions, walk.jsx reads every tab and the book. Copy walk.jsx (as walk.test.jsx) and
+lib.mjs into a folder of their own under tests, never committed, and call them with the variables at their head. What is left of it:
+- Thorps and hamlets were walked before the later cures and without the book; metropolises without the book; not every mix was walked at every size, for the walk took every eighth to every fortieth.
+- The lines of Rumours and of the ties between people were read in the first walks only.
+- The last code has not been swept as a whole. A last sweep on fresh seeds was to follow the tests.
+
+WHAT WAS NEXT, IN ORDER
+1. Run what is named above as not run, on the last commit, and compare every red by name with 6313f4b292 and with 72c291af.
+2. Run the sweep once more on fresh seeds, over all six sizes, with the book; read what is flagged; cure what is left and bring the list of true sentences up to date.
+3. Merge the join if it has moved, and run the two sweeps again.
+4. The commit "R2 FORCE END A FIFTH TIME:", for the join to take.
+
+WHAT IS RED, AND WHY
+- Red at the merge 6313f4b292 too, seen there by name: titleKeyDoor127, storedTitleHonorific127, governmentNameClassifiers127, bar3CorpusGuards (one line on the food trades), ownLineHolds (one line on small groups). They
+  came with the join; this lane adds nothing to them.
+- Named below as red at the start commit, and not compared again at the merge: bar5SafetyLawBand (b), composeStateProse (two counts), stateProseKernel (two), finalRecordCensus, powerKindNameReads (two).
+- threatRowsTrueUnderBand ran out of time while four runs shared the machine; it passed with a longer limit.
+- The lists and recorded pages named under "What is red and why" stay for whoever holds the join; new marks on the pools move them further.
+
+OPEN QUESTIONS, EACH WITH ADVICE
+- Some pools say nothing under an occupation now, for each of their lines named the place's own people. Advice: leave it; the box on the crisis speaks.
+- "The siege turns on the village watch, run by" its head, beside an occupation: it was left as true, for it says whose side the house may be won to. Advice: leave it, or strike the hook where an occupation stands beside.
+- Rumours name a watch sergeant at the gates even where no watch is kept. That is older than this lane and is not of this class alone. Advice: the lane that holds the rumours.
+- factLayers.walker, POOLS: three pools ask a fact of a later layer (below). Advice: list them in the register, for they are asked at the print.
+
+THE CHAIR'S WORD FOR THE FIFTH PASS, which stood on no page. The class is one sentence: under an occupation no line says that the place's own people hold its walls, gates, watch, lookout, order or sea approaches. The points:
+1 the clause on the gates in the guard's line; 2 the summary of the box told by the occupation when a siege stands beside it; 3 the note on the warships; 4 the town watch's three lines about the gates, with proof that the
+count of draws stays; 5 the work on the walls by its printed name; 6 the row on a lone citadel reads the creatures' row again; 7 the line that people keep a lookout; 8 no watch and nobody in charge of order, in every size;
+9 the militia alone and the hired company alone; 10 the four lines of a small place with no watch. Beside them: the defenders paid late, the quarantine kept by the watch, and whether a birth can hold "There are people on the walls"
+together with an occupation. To close: one sweep of real births over sizes, cultures and seeds, by the door every mix of force, work and crisis, every printed text read against the one sentence by its verbs and its holders,
+each flagged sentence read once, and the true ones listed here with the reason. The rules: words and printed marks alone, no figure and no draw moves, no new row, heading or feature, a maker's own words are never changed,
+an older saved settlement is said right at the print, no test is weakened, the closed files stay closed.
+
 Lane lane/r2-force-2026-12-25, cut at 72c291af. Merged in: the last commits of lane/slips-defence-2026-12-25 (0b3d1abc) and lane/slips-power-2026-12-25 (fd6e05d8), both at their END, and through them the join as they had it. The join has gone on since; it meets this lane in npcData.js, linesSaidAnew.js, npcInteriorityRead.js and linesThatFit.js. Keep the meaning of both sides there. The list is force.md beside this file.
 
 ## What stands
@@ -89,7 +137,7 @@ THE SWEEP. Real births as the button sends them, of all six sizes, several seeds
 hired company or a navy, with no work, a palisade, walls with gates or a lone citadel, under an occupation alone and beside a siege, a famine or a sickness. Read: every tab of the page as its owner sees it, each
 fold opened, and every chapter of the book; the guard, public order, the box with its summary and drawn line, the head, the rows, the notes, the weaknesses, the cards, the powers; the journal; tonight's sheet; and
 what a maker is offered for the guard and for public order. A navy stands in no catalogue: it was laid in the record as a maker's own house, with its port.
-Every sentence that names a holder beside a verb of holding, keeping, manning, guarding, watching, defending, commanding or deciding was read once by eye. These stay, because they are true:
+The sweep was stopped before its last run (see the head of this file). Every sentence that names a holder beside a verb of holding, keeping, manning, guarding, watching, defending, commanding or deciding was read once by eye. These stay, because they are true:
 - What a house is, or a trade does: housing for the guards; gates with keepers, who watch all who come and go (whose keepers, nobody says); arrows for the guard by contract; guard hire and night watch as goods; a toll at
   the gates; "Defence: Palisade, Village watch" on the crisis page, which only sorts the houses.
 - What the force still does under the occupiers' eye: it walks the rounds they allow, enforces their curfew, catches offenders for the court, takes bribes, is thinly kept or short of pay; "The watch is small for the ground
