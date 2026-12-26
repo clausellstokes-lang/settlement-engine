@@ -104,6 +104,8 @@ No draw moves: births made with this lane's lines in the generators and without 
 
 What was run where: after each later reading ran the tests that name a file it touched (those of tests/domain, generators, components, pdf and ui), the coherence and townEdit tests, the fence of the spies (its
 number has not moved), every test of the first list that had been red, types, strict types, lint, the build and the smoke. The wider list of the first turn ran before the last merges.
+At the fourth pass the townEdit tests and the wider list ran before the last three edits (the line of a place with no organized force, one mark taken back, the census anew); after them ran the coherence tests, the
+fence, the walkers, every test of tests/domain, generators, components, pdf and ui that names a file of those edits, types, strict types, lint, the build and the smoke.
 Births made with the cures of the later readings and without them are the same to the letter.
 
 ## Lines changed in files that another lane holds
