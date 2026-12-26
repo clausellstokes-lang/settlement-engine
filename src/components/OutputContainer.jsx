@@ -64,7 +64,7 @@ const TableView = lazy(() => import('./TableView.jsx'));
 // §807(b) — the READ-ONLY shared dossier KEEPS "How this was simulated"
 // (§777's survivor). The band is a sibling leaf; the drawer stays lazy inside.
 const DossierSearchBar = lazy(() => import('./dossier/DossierSearchBar.jsx')); // X-19b: the dossier search (bar + results), both lazy
-const DossierSearchResults = lazy(() => import('./dossier/DossierSearchResults.jsx')); const EditingPage = lazy(() => import('./editKit/EditingPage.jsx')); const TownAddingPage = lazy(() => import('./townPages/TownAddingPage.jsx')); // THE EDITING PAGE (EDIT KIT 2, K5), its chunk loaded only when opened // TOWN PAGES 1: an adding page, its chunk loaded only when opened
+const DossierSearchResults = lazy(() => import('./dossier/DossierSearchResults.jsx')); const EditingPage = lazy(() => import('./editKit/EditingPage.jsx').then((m) => m.withSayings(m))); const TownAddingPage = lazy(() => import('./townPages/TownAddingPage.jsx').then((m) => m.withSayings(m))); // THE EDITING PAGE (EDIT KIT 2, K5), its chunk loaded only when opened // TOWN PAGES 1: an adding page, its chunk loaded only when opened
 // STRIP-1 (owner ruling, ODQ §725): the legacy settlement-map tab is GONE from the
 // product. The dossier's tab set is Summary / Systems / World / Notes — there is no
 // fifth Map tab, no MapTabShell specifier, and no map body to keep off first paint.

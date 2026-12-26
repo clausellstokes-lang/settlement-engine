@@ -9,11 +9,18 @@ The eleven classes are closed. One test is red by this lane's merges and is left
   - One table says where each part of the record is printed, and each field that is printed elsewhere (`src/copy/townPages.js`: PART_PAGE, WORDS_PAGE, FIELD_PAGES,
     read through `pagesThatSay`): every hook stands on Plot hooks, a conflict and a tension on Overview too, the state of order on Defence, the notable connection on
     Overview. `src/domain/townEdit/namesStanding.js` tells a field from its part where it is asked to (`apart`).
-  - Economics, Outlook and Resources print little of what their parts store (a price, a want, a check of the forge names a good no page says). Their words are read
-    by the functions their own pages read: `src/components/townPages/saidOnPages.js`.
+  - The record is read as the pages are handed it, through their one door (`printRecordOf`), and a page that composes its words is read by the functions it reads itself:
+    Economics, Outlook, Resources, Institutions, Services, Defence, Daily life and Rumours, the mark on a person's card, the troubles of today, the Crisis page, what the powers say and the sayings on
+    every card (`src/components/townPages/saidOnPages.js`). So a page that says a name for a mark alone ("Stopped for lack of iron.") is named like any other. What a page
+    composes and no part stores has its page in the same table (`said.*`).
+    The sayings and what the powers say stay in files of their own that load late: the two pages that change a settlement wait for them as they open (`withSayings`), and open
+    without them where they do not come.
   - The pages of a new name ("Also renamed on", and an event's new name) read the same table: the door's line of a followed name says its field.
   - The names that still stand have the heading "Still named"; the lines that name nothing keep "What is left" (`WhatChanges.jsx`: `named` beside `left`).
-  - Proof: `tests/ui/stillNamedPages.test.jsx`: sixty settlements, each with one thing taken out, every page that is named read as it is printed.
+  - Proof, both ways: a page that is named says the name, and a page that says it is named (`tests/helpers/stillNamedBothWays.js`). `tests/ui/stillNamedPages.test.jsx` asks it of
+    sixty settlements, each with one thing taken out, over every page; the sweep of an import taken off (class 10) asks it of sixty more, where houses stop for want of the good.
+    One line is set aside there, the heading "Disasters and famine" on Defence, which stands in every settlement.
+    A line that supposes a siege ("under siege the outlying fields would be lost") does say "under siege", so Defence is named where a siege is taken out.
 
 - CLASS 1, cured. A person's place in the order and limit are asked again at every step's end, by the birth's own rows (`src/generators/npcStructure.js`:
   cardLinesOf, cardLinesDealt). Only the line the settlement gives no more is dealt again; who comes to hold the seat takes its line. The birth asks the same on its
@@ -42,7 +49,7 @@ The eleven classes are closed. One test is red by this lane's merges and is left
   `tests/helpers/importTakenOffSweep.jsx`. Sixty settlements, one import that houses live on taken off each, with no substitute, and every page printed. Held: a stopped
   house says so first and marks its services, the card of whoever keeps it says so, a stopped income brings in nothing, no trade "keeps everyone in work", the good
   itself is neither dear nor late, Economics names it among what is needed and not brought in, a watch short of arms is not "well equipped" and the defences are not
-  "in good order", nobody has a line that the settlement refuses, and the past and the ties stand. With the good put back everybody says again what they said.
+  "in good order", nobody has a line that the settlement refuses, the past stands, and so does every tie, by its two people and its kind. With the good put back everybody says again what they said.
   Before the lanes of round 2 were merged, this sweep was red on the pairs of r1-wealth, slips-economy and r1-crisis; it is green with them, and nothing waits.
 
 ## Merged in
@@ -55,7 +62,8 @@ join-7, r2-trade, slips-economy, r1-wealth, r2-persons (slips-people and r1-ties
 - `src/domain/display/economicsCrisisMarks.js`: incomeDescShown asks the five readers of an income's line one after the other. The four lines on wool and on the catch stood
   in two files; they have one home, `incomeOrdinaryLines.js`.
 - `src/domain/summary/settlementQuickGuide.js`: r2-trade's question (a siege stops the passing trade), so that the first page loads no more.
-- `src/data/people/linesSaidBefore.js`: newlyDeclared is no longer asked by the secrets: every secret is asked of its own row, those among them.
+- Two readers are gone, since nothing asked them any more: `newlyDeclared` (`src/data/people/linesSaidBefore.js`; every secret is asked of its own row) and `dealTroubleHooks` (the
+  door asks the hooks through linesToday.js; a birth asks them as before).
 - r2-persons asks `blocOfTheSplitStands` at every print, so the end of a change writes nothing for it. The tie grounds of r2-road are read by `factsOf`; nothing to add here.
 
 ## More than words (for the owner to strike)
@@ -87,6 +95,7 @@ join-7, r2-trade, slips-economy, r1-wealth, r2-persons (slips-people and r1-ties
 - Set to the new truth, each with the reason in its line: `houseAdd`, `houseCrisis`, `houseGoods`, `importCures` (a want to buy iron goes with the iron), `removePerson`, `personAttribute`, `personAttributeConstraint`,
   `personAttributeGoal`, `personAttributePresentation`, `personAttributeSecret`, `personTyped`, `townPlacePage`, `tailTies3Batch1` (two settlements re-keyed), `bar3PlacesRows` (the river line),
   `storedHookShown` (a birth stores no refused hook any more, so one is laid as an older settlement keeps it), `slipsEconomyWords` (one line, by r2-trade's class 12).
+- `houseDescReader.walker` and `finalLinesPrintGate.walker` name `saidOnPages.js` with the maker as its audience.
 - Lists that name every reader with its reason have a row for the lane's new files: `economyReadModelCoverage.walker`, `houseDescReader.walker`, `ruinFilterRoster.walker`,
   `goodNamesPrinted`, and `domainGeneratorsBoundary`: src/domain/townEdit/linesToday.js asks four writers of the forge, so that list and its count have grown by them.
   This is for the chair to see: it is the way of every row in that folder, and it is a list that would sooner shrink.
@@ -101,6 +110,8 @@ join-7, r2-trade, slips-economy, r1-wealth, r2-persons (slips-people and r1-ties
 - New against the start commit and red with the lanes merged in, not by this one:
   - r1-crisis, red on that lane by the same names: `pageFramesRanked`, `siegeLinesCure` (one case), `factLayers.walker` (the register of the pools), `proseEntryContradiction.walker`,
     `proseWaveGate.walker` and `samenessHideable.walker` (one count each), `ruinFilterRoster.walker` (one reader more).
+  - r1-crisis too, and for its holder to read: `houseChosenClausesOnPlayersPage`, one case, where a player's page of a settlement with a hidden house should print the line that a
+    settlement without one prints.
   - The joined copy, red there by the same names: `oneSpelling.walker` (three), `seedNeverRendered.walker`, `tuningRegister.walker` (two rows whose numbers live elsewhere now).
   - `whatChangesFollows`: its largest settlement runs past the time limit of the test on the start commit too; under load the city does as well.
 - Every other red in the files that were run is red on the start commit too, by the same name; so is the size of the worker's bundle (`generationWorkerLazy`), which is only

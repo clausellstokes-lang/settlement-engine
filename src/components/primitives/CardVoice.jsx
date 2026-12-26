@@ -39,6 +39,8 @@ export function VoicesAudience({ value, children }) {
 /** @type {VoicesModule | null} */ let loaded = null;
 export const loadVoices = loadOnce(() => import('../../domain/voices/voicePlan.js').then((m) => { loaded = m; return m; }));
 
+/** The plan module if it is here already, for whoever reads the sayings outside a card (townPages/saidOnPages.js). @returns {VoicesModule | null} */
+export const voicesReady = () => loaded;
 /** The plan module, once loaded (null before; loading begins when `active`). @param {boolean} active */
 export function useVoicesModule(active) {
   const [mod, setMod] = useState(/** @type {VoicesModule | null} */ (loaded));

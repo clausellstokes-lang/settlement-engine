@@ -535,3 +535,4 @@ export default function EditingPage({ address, saveId = null }) {
     </Surface>
   );
 }
+export { withSayings } from '../townPages/saidOnPages.js'; // what the cards and the powers say, which this page waits for as it opens

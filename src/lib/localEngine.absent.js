@@ -57,5 +57,4 @@ export {
   refuse as 'refreshRosterProse',
   refuse as 'regenNPCsPipeline',
   refuse as 'regenHistoryPipeline',
-  refuse as 'dealTroubleHooks',
 };

@@ -123,7 +123,7 @@ function goneNames(before, after, altogether = false) {
 export function namesOnPages(before, after, altogether = false) {
   if (!before || !after) return [];
   const names = goneNames(before, after, altogether);
-  const printed = names.length ? asPagesSay(after) : null;
+  const printed = names.length ? asPagesSay(after, { publicDossier: false }) : null;
   return names.map((gone) => {
     const found = (/** @type {any} */ town) => gone.words.map((w) => namesStanding(town, w, { anyCase: gone.anyCase, apart: FIELDS_APART }));
     return { ...gone, said: pagesSaying(found(printed).flatMap((f) => f.parts)), own: pagesSaying(found(after).flatMap((f) => f.own)) };

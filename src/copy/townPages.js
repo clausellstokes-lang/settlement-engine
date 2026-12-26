@@ -244,6 +244,7 @@ const FIELD_PAGES = Object.freeze({
   'powerStructure.conflicts': Object.freeze(['Overview', 'Power']),
   'powerStructure.conflicts.plotHooks': HOOKS,
   'powerStructure.conflicts.desc': NOWHERE,
+  'history.historicalCharacter': Object.freeze(['History', 'Overview']),
   'history.currentTensions': Object.freeze(['History', 'Overview']),
   'history.currentTensions.plotHooks': HOOKS,
   'history.historicalEvents.plotHooks': HOOKS,
@@ -252,6 +253,15 @@ const FIELD_PAGES = Object.freeze({
   'economicState.safetyProfile.economicDragDesc': NOWHERE, // Economics says it by its own reader (townPages/saidOnPages.js)
   'economicState.safetyProfile.plotHooks': HOOKS,
   'economicViability.plotHooks': HOOKS,
+  // what a page composes and no part stores (townPages/saidOnPages.js)
+  'said.institutions': Object.freeze(['Institutions']),
+  'said.people': Object.freeze(['NPCs']),
+  'said.powers': Object.freeze(['Power']),
+  'said.crises': Object.freeze(['Crisis']),
+  'said.traditions': Object.freeze(['Traditions']),
+  'said.history': Object.freeze(['History']),
+  'said.days': Object.freeze(['Daily life']),
+  'said.rumours': Object.freeze(['Rumours']),
 });
 /** The fields a reader of the names tells apart from their part (townEdit/namesStanding.js). */
 export const FIELDS_APART = Object.freeze(Object.keys(FIELD_PAGES));

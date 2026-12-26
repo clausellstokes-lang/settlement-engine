@@ -812,7 +812,6 @@ import { personShownOf } from '../domain/seat/rulerTitleShown.js'; import { titl
 import { settleCastToFinalShares } from '../domain/crisis/castAtFinalShares.js'; import { settleCastsToRecord } from './people/crisisCastToday.js'; // the cast's words on a power's weight, and under the grid's law the cast read once more on the finished record; at the end, so no cited line moves
 import { settleWantsToRecord } from './people/wantsStand.js'; import { layCrisisWants } from './people/crisisWants.js'; // what a crisis's people want because of it
 import { settlePriceLines } from './settlePriceLines.js'; // the sentences that state a price; at the end, so no cited line moves
-export const dealTroubleHooks = settleTroubleHooksToRecord; // a changed place deals a trouble's hooks again (domain/townEdit/houseWorking.js)
 import { peopleLinesThatFit } from '../domain/people/linesThatFit.js'; // at the end of the file, so no cited line moves
 import { layUnity, withoutUnity } from './people/unity.js'; // a power's figure by the unity of its people, laid again where the people are
 import { settleStreetToExports } from './narrative/streetAtFinalExports.js'; import { settleIncomesToRecord } from './economy/settleIncomesToRecord.js'; // the incomes beside the finished lists; at the end, so no cited line moves
