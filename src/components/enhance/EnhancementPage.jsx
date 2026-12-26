@@ -12,10 +12,10 @@ import { formatCount } from '../../domain/formatNumber.js';
 import { enhanceChoiceOf } from '../../config/enhanceChoices.js';
 import { waitingOrder, dropOrder } from '../../lib/enhanceReturn.js';
 import { CREDITS_UNREAD } from '../../store/creditsSlice.js';
-import { printedDay } from '../../domain/display/printedDay.js';
+import { formatTs } from '../settlement/versionsView.js';
 import { tierNounFor } from '../../domain/display/stateProse/weaveBlock.js';
 import { thorpePrinted } from '../../domain/display/thorpePrinted.js';
-import ScribeChoices, { Price, ScribeRows } from './ScribeChoices.jsx';
+import ScribeChoices, { Price } from './ScribeChoices.jsx';
 import { PdfLink, rowsAsDrawn } from './ExportsPage.jsx';
 import BrassPlate from './BrassPlate.jsx';
 import CreditsSheet from './CreditsSheet.jsx';
@@ -31,7 +31,8 @@ const NO_ROWS = Object.freeze([]);
  * or the run; and last what the model should know or change, which saves itself. The press stands in the bookmark alone and opens the order (OrderSheet.jsx, store/enhanceDesk.js ::
  * pressEnhance): nothing is sent or charged here. The page's name stands right above it, so its heading is a screen reader's alone.
  *
- * ON A PHONE the page is to read, as the whole dossier is there: the credits, the three scribes with their prices, what stands, and the words as written.
+ * ON A PHONE the page is to read, as the whole dossier is there: the credits, what stands, and the words as written. Nobody
+ * can choose a scribe there, so none is drawn.
  *
  * A settlement that is not saved offers no purchase: Stripe's page is another page, and leaving to it would lose the settlement.
  *
@@ -116,10 +117,10 @@ export default function EnhancementPage({ note, max }) {
     <p role="status">{progress || ENHANCE.starts}</p>
   ) : (
     <>
-      {stands && price?.status === 'failed' && <p role="alert" className="enh-row__error">{ENHANCE.priceFailed} <Verb onAction={again}>{ENHANCE.again}</Verb></p>}
+      {stands && !phone && price?.status === 'failed' && <p role="alert" className="enh-row__error">{ENHANCE.priceFailed} <Verb onAction={again}>{ENHANCE.again}</Verb></p>}
       {stands && finished && !loose ? <p role="status">{ENHANCE.done} <Verb onAction={openExportsPage}>{ENHANCE.exports}</Verb>.</p>
         : stands && last && <p>{ENHANCE.last(last.when)}</p>}
-      {stands && loose && <p>{ENHANCE.notKept} <PdfLink id="enh-loose" words={ENHANCE.full} of={printedDay(new Date(loose.madeAt))} make={() => import('../../utils/enhancementPdf.js').then((pdf) => pdf.saveFullPdf(loose.copy, loose.madeAt))} /></p>}
+      {stands && loose && <p>{ENHANCE.notKept} <PdfLink id="enh-loose" words={ENHANCE.full} of={formatTs(loose.madeAt)} make={() => import('../../utils/enhancementPdf.js').then((pdf) => pdf.saveFullPdf(loose.copy, loose.madeAt))} /></p>}
       {stands && error && <p role="alert" className="enh-row__error">{error}</p>}
       {signedIn && !saveId && <p>{ENHANCE.saveFirst}</p>}
       {!signedIn && <p>{ENHANCE.signedOut} <Verb main onAction={() => useStore.getState().setAuthModalOpen?.(true)}>{ENHANCE.signIn}</Verb></p>}
@@ -133,11 +134,10 @@ export default function EnhancementPage({ note, max }) {
       <h2 id="notes-ai" className="lk-visually-hidden">{ENHANCE.page}</h2>
       {signedIn && (
         <BrassPlate label={ENHANCE.credits} figure={unlimited ? ENHANCE.unlimited : unread ? CREDITS_UNREAD : balance == null ? '…' : formatCount(balance)}
-          press={saveId ? ENHANCE.purchaseMore : null} onPress={openCredits} />
+          press={saveId ? ENHANCE.purchaseMore : null} onPress={openCredits} phone={phone} />
       )}
 
       {phone && <div className="enh-state">{state}</div>}
-      {stands && phone && <ScribeRows costOf={(key) => costOf(price, key)} working={working} />}
       {stands && !phone && (
         <>
           <ScribeChoices chosen={choice} onChoose={chooseCare} costOf={(key) => costOf(price, key)} working={working} disabled={running} />

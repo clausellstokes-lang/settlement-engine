@@ -53,10 +53,6 @@ export default function AccountPreferencesSection() {
         Defaults for new settlements, campaigns, and exports. These do not change anything you have already made.
       </p>
 
-      {/* AI polish default */}
-      <SettingRow title="Enhance new settlements by default" name="Enhance new settlements by default (uses credits)"
-        on={prefs.aiPolishDefault === true} onChange={next => setProductPref('aiPolishDefault', next)} />
-
       {/* PDF / export style */}
       <FieldRow
         label="Default PDF / export style"

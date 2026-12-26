@@ -7,7 +7,7 @@ import { useCreditsOpen, useEnhanceDesk } from '../../store/enhanceDesk.js';
 import { keepOrder, dropOrder } from '../../lib/enhanceReturn.js';
 import { viewToPath } from '../../lib/routes.js';
 import { t } from '../../copy/index.js';
-import { SheetAlert, SheetButton, SheetPlainButton } from '../auth/sheetControls.jsx';
+import { SheetAlert, SheetButton } from '../auth/sheetControls.jsx';
 
 /** The packs on sale, the smallest first. */
 export const packsOnSale = () => Object.values(getActivePacks()).sort((a, b) => a.credits - b.credits);
@@ -21,10 +21,10 @@ export const firstPack = (packs, /** @type {number | null} */ short) => (short =
  * ordered is kept in this browser for the way back (lib/enhanceReturn.js). The pop-up closed while the way there is being prepared, nobody is taken there.
  *
  * @param {{ saveId: string | null, name: string, choice: string, credits: number | null, had: number | null, order?: boolean, short?: number | null,
- *   beforeLeaving?: () => void, onClose: () => void }} props
+ *   beforeLeaving?: () => void }} props
  *   `name`: the settlement's; `credits`: what the scribe chosen on the page costs for it
  */
-export default function CreditPacks({ saveId, name, choice, credits, had, order = false, short = null, beforeLeaving, onClose }) {
+export default function CreditPacks({ saveId, name, choice, credits, had, order = false, short = null, beforeLeaving }) {
   const packs = packsOnSale();
   const scribe = enhanceChoiceOf(choice)?.name;
   const [picked, setPicked] = useState(() => firstPack(packs, short)?.key ?? null);
@@ -81,7 +81,6 @@ export default function CreditPacks({ saveId, name, choice, credits, had, order 
       </div>
       {failed && <SheetAlert type="error">{failed}</SheetAlert>}
       <SheetButton onClick={checkout} disabled={!open || opening || !pack}>{opening ? ENHANCE.opening : pack ? ENHANCE.checkout(pack.price) : ENHANCE.checkoutFirst}</SheetButton>
-      <SheetPlainButton full onClick={onClose}>{ENHANCE.notNow}</SheetPlainButton>
       <p className="sg-help-line">{ENHANCE.foot}</p>
     </>
   );

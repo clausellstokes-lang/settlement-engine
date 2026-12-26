@@ -56,21 +56,3 @@ export default function ScribeChoices({ chosen, onChoose, costOf, working, disab
     </div>
   );
 }
-
-/**
- * THE SAME THREE ON A PHONE, to look at: there a settlement is read, not changed (docs/BRAND_AND_STYLE.md). Nothing is chosen and nothing is pressed.
- * @param {{ costOf: (key: string) => number | null, working: boolean }} props
- */
-export function ScribeRows({ costOf, working }) {
-  return (
-    <ul className="enh-choices enh-choices--read">
-      {ENHANCE_CHOICES.map((c) => (
-        <li key={c.key} className="enh-choice">
-          <span className="enh-choice__name">{c.name}</span>
-          <span className="enh-choice__by">{c.by}</span>
-          <span className="enh-choice__cost"><Cost credits={costOf(c.key)} working={working} /></span>
-        </li>
-      ))}
-    </ul>
-  );
-}

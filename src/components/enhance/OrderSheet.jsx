@@ -3,7 +3,7 @@ import SheetDialog from './SheetDialog.jsx';
 import CreditPacks from './CreditPacks.jsx';
 import { useCreditsOpen } from '../../store/enhanceDesk.js';
 import { Price } from './ScribeChoices.jsx';
-import { SheetAlert, SheetButton, SheetPlainButton } from '../auth/sheetControls.jsx';
+import { SheetAlert, SheetButton } from '../auth/sheetControls.jsx';
 import { ENHANCE, creditsWords } from '../../copy/enhance.js';
 
 /** How long a payment is waited for before the order says that it is not here yet: the site's own wait (lib/checkoutReconcile.js) and a little. */
@@ -56,21 +56,17 @@ export default function OrderSheet({ place, choice, words, continues, credits, b
       {risen && credits != null && <SheetAlert type="error">{ENHANCE.priceNow(creditsWords(price))}</SheetAlert>}
       {refusal && <SheetAlert type="error">{refusal}</SheetAlert>}
       {waits ? (
-        <>
-          <SheetAlert type="info">{late ? ENHANCE.notConfirmed : ENHANCE.confirming}</SheetAlert>
-          <SheetPlainButton full onClick={onClose}>{ENHANCE.notNow}</SheetPlainButton>
-        </>
+        <SheetAlert type="info">{late ? ENHANCE.notConfirmed : ENHANCE.confirming}</SheetAlert>
       ) : short > 0 ? (
         <>
           <p className="sg-signin-prose enh-short">{ENHANCE.needMore(short)}</p>
-          <CreditPacks key={short} {...packs} order short={short} onClose={onClose} />
+          <CreditPacks key={short} {...packs} order short={short} />
         </>
       ) : (
         <>
           <SheetButton onClick={onPress} disabled={!open || !known || pressing}>
             {pressing ? ENHANCE.starting : credits == null ? ENHANCE.working : ENHANCE.confirm(creditsWords(price))}
           </SheetButton>
-          <SheetPlainButton full onClick={onClose} disabled={pressing}>{ENHANCE.notNow}</SheetPlainButton>
           <p className="sg-help-line">{ENHANCE.taken}</p>
         </>
       )}

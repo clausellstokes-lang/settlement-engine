@@ -23,11 +23,6 @@
 .enh-quiet { font-weight: 400; font-size: max(var(--lk-t5), 0.875rem); color: var(--_ink-secondary); }
 /* the blot stays off the line under its name */
 .enh-choices .sf-blot, .enh-sheet-row .sf-blot { --blot-ry: 1px; }
-/* on a phone, to read */
-.enh-choices--read { margin-top: 0; border-bottom: 1px solid var(--_hairline); }
-.enh-choices--read .enh-choice { cursor: auto; }
-.enh-choices--read .enh-choice:first-child { border-top: 0; }
-.enh-choices--read .enh-choice__name { margin-left: 0; font-family: var(--_sans); font-size: max(var(--lk-t4), 0.875rem); font-weight: 700; color: var(--_ink-strong); }
 
 /* the sum, under the drawn double rule */
 .lk-page .enh-sum__line { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; font-family: var(--_sans); font-size: var(--lk-t3); font-weight: 700; color: var(--_ink-strong); }

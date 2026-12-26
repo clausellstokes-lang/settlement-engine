@@ -973,14 +973,14 @@ Library or the Gallery, an empty page.
 | `ai`, `aiSolid` | Slate blot, paper words. | An action on a passage written by AI. |
 | `success`, `warning`, `info` | Green, brown, blue. | Rare. Ask first whether sepia would do. |
 | `launch` | Violet. | Kept for something under development. |
-| The brass plate | The plate of the arrow, stretched between its two ends; its words are letters, dark by day and gold by night. | The maker’s credits and “Purchase more credits” on the page Enhancement, and nowhere else. |
+| The brass plate | The plate of the arrow, stretched between its two ends. On it the maker’s credits, dark by day and gold by night, and the blot “Purchase more credits”: dark with gold words by day, gold with dark words by night. On a phone the blot stands under the plate, in gold. | The page Enhancement, and nowhere else. |
 
 | What | Value | Rule | File |
 |---|---|---|---|
 | Small | 32 px high | `sm: { fontSize: PRESSED_FLOOR, padding:` `icon: 12, minHeight: 32 }` | `src/components/primitives/Button.jsx` |
 | Middle | 40 px high | `md: { fontSize: PRESSED_FLOOR, padding:` `icon: 14, minHeight: 40 }` | `src/components/primitives/Button.jsx` |
 | Large | 44 px high | `lg: { fontSize: PRESSED_FLOOR, padding:` `icon: 16, minHeight: 44 }` | `src/components/primitives/Button.jsx` |
-| The brass plate | 56 px high | `.sf-brass` `min-height: 56px` | `src/styles/brassPlate.css` |
+| The brass plate | 60 px high | `.sf-brass` `min-height: 60px` | `src/styles/brassPlate.css` |
 | Every size on a phone | 44 px high | `isMobile ? Math.max(s.minHeight, 44) : s.minHeight` | `src/components/primitives/Button.jsx` |
 | Weight of the words | 800 | `fontWeight: 800` | `src/components/primitives/Button.jsx` |
 | On a sheet | 44 px high, sides 16 px | `.sg .sg-btn` `min-height: 44px; padding: var(--space-3) var(--space-4)` | `src/styles/siteGrammar.css` |

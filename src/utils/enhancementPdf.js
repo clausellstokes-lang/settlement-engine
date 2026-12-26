@@ -6,12 +6,13 @@ import { printedDay } from '../domain/display/printedDay.js';
 import { heldStore } from '../store/heldStore.js';
 import { shownCustomTraditions } from '../lib/customContentDraw.js';
 
-/** "2026-12-26", by the reader's own day, as the cover prints it. @param {Date} day */
-const dayInName = (day) => [day.getFullYear(), String(day.getMonth() + 1).padStart(2, '0'), String(day.getDate()).padStart(2, '0')].join('-');
+const two = (/** @type {number} */ n) => String(n).padStart(2, '0');
+/** "2026-12-26 0903", by the reader's own clock, so that two of one day never take each other's place. @param {Date} day */
+const dayInName = (day) => `${day.getFullYear()}-${two(day.getMonth() + 1)}-${two(day.getDate())} ${two(day.getHours())}${two(day.getMinutes())}`;
 /** What no file system takes in a name is left out. @param {string} name */
 const fileWords = (name) => name.replace(/[\\/:*?"<>|]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 80);
 
-/** "Saarbrook, full, 2026-12-26.pdf" or "Saarbrook, for players, 2026-12-26.pdf" @param {string} name @param {'full' | 'players'} kind @param {Date} day */
+/** "Saarbrook, full, 2026-12-26 0903.pdf" or "Saarbrook, for players, 2026-12-26 0903.pdf" @param {string} name @param {'full' | 'players'} kind @param {Date} day */
 export const enhancementFileName = (name, kind, day) => `${fileWords(String(name || '')) || 'Settlement'}, ${kind === 'players' ? 'for players' : 'full'}, ${dayInName(day)}.pdf`;
 
 /**

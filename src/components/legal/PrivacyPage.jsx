@@ -177,9 +177,12 @@ export default function PrivacyPage() {
 
       <LegalSection heading="What goes to an AI" short="AI" id="privacy-ai">
         <LegalP>
-          When you enhance a settlement, the settlement and what you write on its page “Enhancement”, under “GM’s
-          Tab”, go to Anthropic, whose AI, Claude, writes the text. They go to no other AI. Your GM notes are never
-          sent.
+          When you use an AI feature, such as enhancement, the content it works on goes to Anthropic, whose AI
+          writes the result.
+        </LegalP>
+        <LegalP>
+          What you write under “Enhancement”, in a settlement’s “GM’s Tab”, goes with every enhancement of it. Your GM
+          notes are never sent.
         </LegalP>
         <LegalP>
           Each enhancement keeps a copy of the settlement as it was sent and as it came back, for its two PDFs,

@@ -80,12 +80,9 @@ describe('Tier 8.5 — renderTemplate()', () => {
     const r = renderTemplate('credit_low', {
       displayName:    'Stoke',
       balance:        '4',
-      narrativeCost:  '3',
-      dailyLifeCost:  '4',
     });
     expect(r.text).toContain('You have 4 credits left.');
-    expect(r.text).toContain('costs 3 credits');
-    expect(r.text).toContain('costs 4');
+    expect(r.text).not.toMatch(/[{}]/);
   });
 
   it('leaves missing placeholders visible (loud, not silent)', () => {
@@ -128,9 +125,9 @@ describe('Tier 8.5 — Voice contract (anti-AI positioning lives in emails too)'
 
   it('credit_low email reminds the user that settlements are credit-free', () => {
     const text = TEMPLATES.credit_low.text;
-    // Should reinforce that credits pay for narration alone, not let the user
+    // Should reinforce that credits pay for enhancements alone, not let the user
     // think their settlements stop working. MOVED (STRICT L 1, rows 19 and 22).
-    expect(text).toContain('Narrating a settlement costs');
+    expect(text).toContain('The price of an enhancement depends on the settlement’s length.');
     expect(text).toContain('Forging a settlement never costs credits.');
   });
 

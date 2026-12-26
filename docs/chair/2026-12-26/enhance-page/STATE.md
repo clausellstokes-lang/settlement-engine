@@ -61,9 +61,8 @@ Privacy page
 - P2 OLD: When you use an AI feature, such as narration, the content it works on goes to the AI provider that writes the result: Anthropic or OpenAI. If
      the first of them does not answer, the other is asked, so both may receive it. What you write under "Campaign context", in a settlement's
      "Notes", goes with every narration of it.
-     NEW: When you enhance a settlement, the settlement and what you write on its page "Enhancement", under "GM's Tab", go to Anthropic, whose AI,
-     Claude, writes the text. They go to no other AI. Your GM notes are never sent.
-     FOR THE CHAIR: the Surveyor is the other AI feature. It is closed. Before it opens the page needs a sentence on it again.
+     NEW: When you use an AI feature, such as enhancement, the content it works on goes to Anthropic, whose AI writes the result. (the chair's sentence)
+     What you write under "Enhancement", in a settlement's "GM's Tab", goes with every enhancement of it. Your GM notes are never sent.
 - P3 NEW FACT: Each enhancement keeps a copy of the settlement as it was sent and as it came back, for its two PDFs, until the settlement or the
      account is deleted. It also keeps two versions of the settlement, from before and from after, for 30 days like every other version.
 - P4 OLD: ... and one each time you take a snapshot.  NEW: ... one each time you take a snapshot, and two with each enhancement, from before and from

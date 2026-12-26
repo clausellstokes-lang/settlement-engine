@@ -146,12 +146,10 @@ export function notifyExported({ displayName, settlementName, tier }) {
 }
 
 /** Credit-low warning — call only when balance crosses below threshold. */
-export function notifyCreditLow({ displayName, balance, narrativeCost = 3, dailyLifeCost = 4 }) {
+export function notifyCreditLow({ displayName, balance }) {
   return send('credit_low', {
     displayName: displayName || 'there',
     balance:     String(balance ?? 0),
-    narrativeCost: String(narrativeCost),
-    dailyLifeCost: String(dailyLifeCost),
   });
 }
 

@@ -22,8 +22,6 @@ export const ENHANCE = Object.freeze({
   atMost: (dollars) => `${dollars} at most`,
   continueFrom: 'Continue from',
   nothing: 'Nothing',
-  /** @param {string} day @param {string} scribe */
-  dayAndScribe: (day, scribe) => (scribe ? `${day}, ${scribe}` : day),
   carriesOn: 'The new text carries on from there.',
   sum: 'This enhancement',
   included: 'Two PDFs included.',
@@ -35,14 +33,14 @@ export const ENHANCE = Object.freeze({
   signedOut: 'Sign in to enhance this settlement.',
   signIn: 'Sign in',
   starts: 'Reading the settlement…',
-  /** @param {string} when "12 December 2026, Scribe" */
+  /** @param {string} when "12 Dec 2026, 09:03, Scribe" */
   last: (when) => `Last enhanced: ${when}`,
   done: 'Enhanced. The PDFs are under',
   notKept: 'The PDFs of this enhancement were not kept. Save the full one now.',
 
   // the page "Exports"
   exports: 'Exports',
-  keeps: 'Every enhancement keeps two PDFs here: a full one for you, and one for your players with everything secret or hidden left out.',
+  keeps: 'Each enhancement keeps two PDFs here: one for you, and one without the secrets for your players.',
   noPdfs: 'No PDFs yet. Each enhancement puts two here.',
   unread: 'Your PDFs did not load.',
   full: 'Full PDF',
@@ -69,14 +67,13 @@ export const ENHANCE = Object.freeze({
   /** @param {string} price */
   checkout: (price) => `Go to checkout: ${price}`,
   opening: 'Opening the checkout…',
-  notNow: 'Not now',
-  foot: 'Credits never expire and add up. One payment, no subscription. You pay on Stripe’s page and come back here.',
+  foot: 'Credits never expire. You pay once, on Stripe’s page, and come back here. An unspent pack can be returned within 14 days.',
   checkoutFailed: 'The checkout did not open. Try again.',
 
   // the pop-up "Your order"
   orderTitle: 'Your order',
   rows: Object.freeze({
-    settlement: 'Settlement', scribe: 'Scribe', continues: 'Continues from', instructions: 'Your instructions', pdfs: 'PDFs', price: 'Price',
+    settlement: 'Settlement', scribe: 'Scribed by', continues: 'Continues from', instructions: 'Your instructions', pdfs: 'PDFs', price: 'Price',
     have: 'You have', left: 'Left afterwards',
   }),
   /** @param {string} name @param {string} noun @param {number | null} people */

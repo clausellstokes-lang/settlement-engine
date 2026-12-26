@@ -9,19 +9,12 @@ import { printSheetNow } from '../../lib/printSheet.js';
 import { useEnhanceDesk, readKept } from '../../store/enhanceDesk.js';
 import { ENHANCE } from '../../copy/enhance.js';
 import { enhanceChoiceOf } from '../../config/enhanceChoices.js';
-import { printedDay } from '../../domain/display/printedDay.js';
+import { formatTs } from '../settlement/versionsView.js';
 import { track, EVENTS } from '../../lib/analytics.js';
 import { endedAction } from '../../lib/usage.js';
 
-/** "26 December 2026, Scribe"; where two were made on one day, each says its hour too. @template {{ madeAt: string, choice: string }} T @param {T[]} rows */
-export function rowsAsDrawn(rows) {
-  const days = rows.map((r) => printedDay(new Date(r.madeAt)));
-  return rows.map((r, i) => {
-    const at = new Date(r.madeAt);
-    const hour = days.filter((d) => d === days[i]).length > 1 ? `, ${String(at.getHours()).padStart(2, '0')}:${String(at.getMinutes()).padStart(2, '0')}` : '';
-    return { ...r, when: ENHANCE.dayAndScribe(`${days[i]}${hour}`, enhanceChoiceOf(r.choice)?.name ?? '') };
-  });
-}
+/** The enhancements as every page names them: "12 Dec 2026, 09:03, Scribe". @template {{ madeAt: string, choice: string }} T @param {T[]} rows */
+export const rowsAsDrawn = (rows) => rows.map((r) => ({ ...r, when: [formatTs(r.madeAt), enhanceChoiceOf(r.choice)?.name].filter(Boolean).join(', ') }));
 
 /**
  * One PDF of an enhancement, a press that makes it; while it is made, and where it was not, the press's own place says so.
