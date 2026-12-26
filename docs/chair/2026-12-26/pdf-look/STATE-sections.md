@@ -1,6 +1,43 @@
 # STATE of SECTIONS (lane/pdf-sections-2026-12-26)
 
-Merged so far: FRAME to a8f104c9, CHOICES to ceaa9ca9.
+## STOPPED 07:25 UTC, 2026-12-26
+
+Stopped on the chair's word, before THE END. No half-done file and no patch: the tree is whole, and all of it is on this lane.
+
+### Done
+Every file of `src/pdf/sections/` that is this lane's stands in the new look, at a8527f17 and unchanged since: CrisisSections, TonightAtTheTable, Overview,
+Institutions, Services, EconomicsTrade, SupplyChainFlow, ResourcesProduction, PowerStructure, WhoRunsThisTown, DefenseSecurity, ViabilityAssessment,
+NotableNPCs, NPCQuickRef, Relationships, IdentityDailyLife, HistoryFounding, FaithWar, Timeline, AIAppendix, and the shared `Register.jsx`.
+Printed and looked at on the three lanes together: a thorpe, a metropolis, three crises, the record with every state (A4 narrated, US Letter plain).
+Proved only in part on the merged tree; see "Red, or not proved".
+
+### Not done, in the order it was to be done
+1. Merge FRAME's 5bd45818. It conflicts in `tests/domain/tonightSheetCast.test.js`, `textsOf`: both lanes cured the same red the same way. Take FRAME's.
+2. Run the named tests of tests.md on the merged tree. Of 288 files 63 were run at 46a3fefc when the stop came: one red (below). On 5c344e83, before
+   the last merges, all but the files of `tests/lint` had been run; those files as a whole list never ended.
+3. Types, strict types, lint, `npm run build`, `node scripts/boot-smoke.mjs --dist dist` on the end state. The push hook ran the first three; build and
+   boot were never run on this lane.
+4. The last commit, "SECTIONS END: ...".
+
+### Red, or not proved
+- `tests/ui/safetyReaderBytes.test.jsx`, "each town's every reader surface hashes as pinned": red at 46a3fefc. The pinned hashes of the chapters printed
+  here (`pdf.overview`, `pdf.defense`; the cover is FRAME's) changed on purpose and are not recorded anew. Not looked into: whether any surface outside the
+  print moved. Advice: list the surfaces that differ first, and record anew only if they are the print's own.
+- `tests/lint/presumedThings.walker.test.js`: 5 red, the same names on the start commit. The rows behind them were not compared, so the four new rows the chair
+  names are open. Advice: compare the lists of both commits, take each new strip through a door or give it its row.
+- `tests/architecture/layerBoundaries.test.js`, the positive anchor: cured (EconomicsTrade, goodsMarksShown.js), green at 46a3fefc.
+- `tests/lint/proseNumerics.test.js`: 3 red as on the start commit, from rows outside `src/pdf`. The rows of PowerStructure, SupplyChainFlow, Relationships
+  and Tonight may have moved by a line since they were recorded at 57971175. Advice: record the rows of `src/pdf` again at the end.
+- One run of 21 files ended with exit 1 and no red test in its report. Seen in an earlier run of the kind: a page script outlives its test page
+  (`requestAnimationFrame is not defined`, `src/lib/blotReach.js`). Not looked into, not compared with the start commit.
+- The other old reds stand under "The tests" below.
+- One early commit of this lane, 566a0038, has no attribution lines; its hooks ran.
+
+### Open questions, with advice
+- Under 117 points left on Tonight, the notes take a sheet of their own. Advice: leave it; the field to type in must not be cut.
+- The primitives nobody calls (below, "Asked of FRAME"). Advice: take them out after the release, with the four tests that read them.
+
+Merged so far: FRAME to 2cd450b8, CHOICES to its end, 005847b6.
 
 ## What stands
 - In the new look, no box, coloured bullet, bar or typed capital left: the crisis blocks, Tonight, Faith and war, Timeline, Guidance, Outlook,
