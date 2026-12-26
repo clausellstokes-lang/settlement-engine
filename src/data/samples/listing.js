@@ -37,4 +37,12 @@ export const SAMPLE_LISTING = Object.freeze({
     picture: '',
     pictureAlt: '',
   },
+  // THE FILM'S VILLAGE (2026-12-26). FOR THE CHAIR TO LOOK AT: it has no card, so these words are its own, first set down when it was chosen.
+  falkenbrook: {
+    summary: 'A forest village with a toll bridge, where the alehouse keeper rules. Someone here has sold the place out, and every family wonders who it was.',
+    description: '<p>A forest village with a toll bridge, where the alehouse keeper rules. Someone here has sold the place out, and every family wonders who it was.</p>',
+    tags: ['toll bridge', 'alehouse keeper', 'recent betrayal'],
+    picture: '',
+    pictureAlt: '',
+  },
 });

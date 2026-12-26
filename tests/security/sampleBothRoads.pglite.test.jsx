@@ -23,7 +23,8 @@ import { readRecord, slugOf } from '../../scripts/sample-records.mjs';
 import { loadVoices } from '../../src/components/primitives/CardVoice.jsx';
 import { loadPowerSays } from '../../src/lib/powerSays.js';
 
-const OWNER = '27000000-0000-4000-8000-000000000001';
+/** Every sample has an owner of its own: a free account holds three settlements, and there are four samples. @param {number} i */
+const ownerOf = (i) => `27000000-0000-4000-8000-${String(i + 1).padStart(12, '0')}`;
 /** @type {any} */ let db;
 const q = async (/** @type {string} */ sql, /** @type {any[]} */ args = []) => (await db.query(sql, args)).rows;
 const as = async (/** @type {string} */ role, /** @type {string} */ uid, /** @type {string} */ sql, /** @type {any[]} */ args) => {
@@ -38,8 +39,9 @@ beforeAll(async () => {
   await loadVoices(); // the lines of the people, and of the powers, are fetched by the first page drawn: here, so that both roads print them
   await loadPowerSays();
   ({ db } = await bootHostedChain());
-  await q('insert into auth.users (id, email) values ($1, $2)', [OWNER, 'owner@example.test']);
   for (const [i, sample] of EVERY_SAMPLE.entries()) {
+    const OWNER = ownerOf(i);
+    await q('insert into auth.users (id, email) values ($1, $2)', [OWNER, `owner${i + 1}@example.test`]);
     const record = readRecord(sample);
     const { summary, description, tags } = SAMPLE_LISTING[slugOf(sample)];
     const id = `27000000-0000-4000-8000-${String(i + 10).padStart(12, '0')}`;

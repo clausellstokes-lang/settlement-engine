@@ -7,4 +7,5 @@ export const SAMPLE_NAMES = Object.freeze([
   { id: 'sample-cnocby', name: 'Cnocby', tier: 'village', slug: 'cnocby' },
   { id: 'sample-mossgate', name: 'Mossgate', tier: 'town', slug: 'mossgate' },
   { id: 'sample-blackcrag', name: 'Black Crag', tier: 'city', slug: 'black-crag' },
+  { id: 'sample-falkenbrook', name: 'Falkenbrook', tier: 'village', slug: 'falkenbrook' },
 ]);

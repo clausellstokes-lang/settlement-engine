@@ -6,7 +6,7 @@
  * within that moment, in three, which begins at nought; then chance. The oldest have no count. Each has a digit; a word has none.
  * The page holds itself to the same (src/lib/errorReporter.js); tests/functions/plainSeed.test.js holds the two to each other.
  */
-const SAMPLES = ['cnocby-033a', 'lf-033', 'mossgate-004', 'blackcrag-045'];
+const SAMPLES = ['cnocby-033a', 'lf-033', 'mossgate-004', 'blackcrag-045', 'my3pwy7y00j85hbo9xucxmqzs9apqytw6f0xd'];
 const MINTED = /^(?=.*\d)[0-9a-z]{8}(?:[0-9a-z]{6}|00[0-9a-z](?:[0-9a-z]{6}|[0-9a-z]{13}|[0-9a-z]{26}))$/;
 /** 2026-03-27, the first day of the site. */
 const FIRST_DAY = Date.UTC(2026, 2, 27);

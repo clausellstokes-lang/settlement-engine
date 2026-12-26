@@ -22,7 +22,7 @@ describe('the panel', () => {
   it('says where each example stands, before any press', async () => {
     press.there.mockResolvedValue(new Set(['cnocby']));
     render(<AdminExamplesPanel />);
-    await waitFor(() => expect(lines()).toEqual(['Cnocby: in the Gallery', 'Mossgate: not in the Gallery yet', 'Black Crag: not in the Gallery yet']));
+    await waitFor(() => expect(lines()).toEqual(['Cnocby: in the Gallery', 'Mossgate: not in the Gallery yet', 'Black Crag: not in the Gallery yet', 'Falkenbrook: not in the Gallery yet']));
     expect(screen.getAllByRole('button')).toHaveLength(1);
     expect(press.put).not.toHaveBeenCalled();
   });
@@ -40,15 +40,15 @@ describe('the panel', () => {
     /** @type {((v: any) => void)[]} */ const out = [];
     press.put.mockImplementation(() => new Promise((r) => { out.push(r); }));
     render(<AdminExamplesPanel />);
-    await waitFor(() => expect(lines()).toHaveLength(3));
+    await waitFor(() => expect(lines()).toHaveLength(4));
     fireEvent.click(button());
     fireEvent.click(button());
-    await waitFor(() => expect(lines()).toEqual(['Cnocby: being put in the Gallery', 'Mossgate: not in the Gallery yet', 'Black Crag: not in the Gallery yet']));
+    await waitFor(() => expect(lines()).toEqual(['Cnocby: being put in the Gallery', 'Mossgate: not in the Gallery yet', 'Black Crag: not in the Gallery yet', 'Falkenbrook: not in the Gallery yet']));
     expect(press.put.mock.calls).toEqual([['cnocby', 'staff-1']]);
-    for (const n of [0, 1, 2]) { await waitFor(() => expect(out).toHaveLength(n + 1)); out[n]({ ok: true, id: `row-${n}` }); }
-    await waitFor(() => expect(lines()).toEqual(['Cnocby: in the Gallery', 'Mossgate: in the Gallery', 'Black Crag: in the Gallery']));
-    expect(press.put.mock.calls.map(([slug]) => slug)).toEqual(['cnocby', 'mossgate', 'black-crag']);
-    await waitFor(() => expect(press.list).toHaveBeenCalledWith('row-2'));
+    for (const n of [0, 1, 2, 3]) { await waitFor(() => expect(out).toHaveLength(n + 1)); out[n]({ ok: true, id: `row-${n}` }); }
+    await waitFor(() => expect(lines()).toEqual(['Cnocby: in the Gallery', 'Mossgate: in the Gallery', 'Black Crag: in the Gallery', 'Falkenbrook: in the Gallery']));
+    expect(press.put.mock.calls.map(([slug]) => slug)).toEqual(['cnocby', 'mossgate', 'black-crag', 'falkenbrook']);
+    await waitFor(() => expect(press.list).toHaveBeenCalledWith('row-3'));
     expect(button().disabled).toBe(false);
   });
 
@@ -58,12 +58,12 @@ describe('the panel', () => {
   ])('a press that fails at "%s" ends there and says so, and the next one goes on', async (step, words) => {
     press.put.mockResolvedValueOnce({ ok: true, id: 'row-1' }).mockResolvedValueOnce({ ok: false, step });
     render(<AdminExamplesPanel />);
-    await waitFor(() => expect(lines()).toHaveLength(3));
+    await waitFor(() => expect(lines()).toHaveLength(4));
     fireEvent.click(button());
-    await waitFor(() => expect(lines()).toEqual(['Cnocby: in the Gallery', `Mossgate: ${words}`, 'Black Crag: not in the Gallery yet']));
+    await waitFor(() => expect(lines()).toEqual(['Cnocby: in the Gallery', `Mossgate: ${words}`, 'Black Crag: not in the Gallery yet', 'Falkenbrook: not in the Gallery yet']));
     expect(press.put).toHaveBeenCalledTimes(2);
     fireEvent.click(button());
-    await waitFor(() => expect(lines()).toEqual(['Cnocby: in the Gallery', 'Mossgate: in the Gallery', 'Black Crag: in the Gallery']));
+    await waitFor(() => expect(lines()).toEqual(['Cnocby: in the Gallery', 'Mossgate: in the Gallery', 'Black Crag: in the Gallery', 'Falkenbrook: in the Gallery']));
   });
 
   it.each([
@@ -71,8 +71,8 @@ describe('the panel', () => {
   ])('one that another account %s is passed by', async (_, answer) => {
     press.put.mockResolvedValueOnce(answer);
     render(<AdminExamplesPanel />);
-    await waitFor(() => expect(lines()).toHaveLength(3));
+    await waitFor(() => expect(lines()).toHaveLength(4));
     fireEvent.click(button());
-    await waitFor(() => expect(lines()).toEqual(['Cnocby: another account holds its address', 'Mossgate: in the Gallery', 'Black Crag: in the Gallery']));
+    await waitFor(() => expect(lines()).toEqual(['Cnocby: another account holds its address', 'Mossgate: in the Gallery', 'Black Crag: in the Gallery', 'Falkenbrook: in the Gallery']));
   });
 });
