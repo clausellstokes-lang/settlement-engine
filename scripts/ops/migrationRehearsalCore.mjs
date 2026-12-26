@@ -1373,19 +1373,26 @@ export const MIGRATION_WAVES = Object.freeze([
     id: 'enhancements',
     from: 271,
     to: 271,
-    purpose: '271: an enhancement is charged at its own price (spend_credits_at, the twin of 245\'s spend_credits for a price from 1 to 60) and is '
-      + 'kept, dated, with the settlement as it was sent (settlement_enhancements, read by its maker alone). Before generate-narrative and the page. '
+    purpose: '271: an enhancement is charged at its own price (spend_credits_at, the twin of 245\'s spend_credits for a price from 1 to 60), runs to its '
+      + 'end or is given back whole (settlement_enhancement_runs, and a pg_cron job every minute for one that died), and is kept, dated, with the settlement '
+      + 'as it was sent (settlement_enhancements, read by its maker alone) and two versions of 266\'s. The readers\' doors know which words are the '
+      + 'enhanced ones; no enhancement is free and a sign-up gives no credit. Before generate-narrative and the page. '
       + 'DEPLOYMENT remains the owner\'s manual act (`supabase db push` plus the applied-head bump).',
     rollback: Object.freeze({
       mode: 'forward-only',
       reason: [
         FORWARD_ONLY_REASON,
-        'The file carries its own @rollback annotation: the function and the table go, and 266\'s purge is run again; every enhancement kept there goes with them.',
+        'The file carries its own @rollback annotation: its functions and its two tables go, and the functions of 259, 260, 266 and 075 it restates are run again; every enhancement kept there goes with them.',
       ].join(' '),
     }),
     expectedObjects: Object.freeze([
       Object.freeze({ kind: 'table', name: 'public.settlement_enhancements' }),
+      Object.freeze({ kind: 'table', name: 'public.settlement_enhancement_runs' }),
       Object.freeze({ kind: 'function', name: 'spend_credits_at' }),
+      Object.freeze({ kind: 'function', name: 'begin_enhancement' }),
+      Object.freeze({ kind: 'function', name: 'finish_enhancement' }),
+      Object.freeze({ kind: 'function', name: 'give_back_enhancement' }),
+      Object.freeze({ kind: 'function', name: 'enhancement_players_copy' }),
     ]),
   }),
 ]);
