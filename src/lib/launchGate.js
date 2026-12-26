@@ -34,6 +34,17 @@ export function purchasesOpen(env = import.meta.env) {
 }
 
 /**
+ * Whether credits are sold and spent in this build: the packs, "Purchase credits", the pages Enhancement and Exports, the order, the line "Enhance".
+ * OPEN UNLESS EXPLICITLY CLOSED (the owner, 2026-12-26: "open the credits though"), whatever stands of the plan: VITE_CREDITS_OPEN=false closes them.
+ * The server holds a switch of its own (functions/_shared/purchases.ts :: creditsOpen).
+ * @param {unknown} [env] the build env, import.meta.env by default (a seam for tests)
+ * @returns {boolean}
+ */
+export function creditsOpen(env = import.meta.env) {
+  return /** @type {{ VITE_CREDITS_OPEN?: unknown } | null | undefined} */ (env)?.VITE_CREDITS_OPEN !== 'false';
+}
+
+/**
  * Whether the launch-locked controls are drawn in this build. THE OWNER (2026-12-18): "For now we
  * can hide the purple buttons because that's for launch". So while purchases are closed a control
  * that only launch opens is not drawn, and the launch skin is drawn nowhere, unless the build

@@ -34,17 +34,17 @@ const rail = () => document.querySelector('.lk-dr');
 /** What a person reads, each text run its own word run. */
 const words = (el) => { const out = []; const w = el.ownerDocument.createTreeWalker(el, 4); for (let n = w.nextNode(); n; n = w.nextNode()) out.push(n.nodeValue); return out.join(' ').replace(/\s+/g, ' ').trim(); };
 
-describe('the bookmark\'s "Regenerate the narrative?" (organic/DossierRail.jsx) is asked in the line\'s place', () => {
+describe('the bookmark\'s "Remove the enhancement?" (organic/DossierRail.jsx) is asked in the line\'s place', () => {
   const TOWN = { name: 'Dunham', tier: 'town', population: 2400, config: {} };
   const SAVE = { id: 'q-save', name: 'Dunham', aiData: {} };
-  const handlers = () => ({ onRegenerateAi: vi.fn(), onPolishAi: vi.fn(), onExport: vi.fn(), onShare: vi.fn() });
+  const handlers = () => ({ onRemove: vi.fn(), onRegenerateAi: vi.fn(), onPolishAi: vi.fn(), onExport: vi.fn(), onShare: vi.fn() });
   async function open() {
     useStore.setState({ phase: 'draft', eventLog: [], aiSettlement: { narrated: true }, aiDailyLife: null, aiLoading: false,
       aiRegenerating: false, isElevated: () => false, canExport: () => true, dossierEntitlements: {} });
     const h = handlers();
-    await mount(<DossierRail name="Hand" settlement={TOWN} save={SAVE} handlers={h} canEdit><div className="lk-page" /></DossierRail>);
-    const line = within(rail()).getAllByRole('button').find((b) => /^Narrate again/.test(b.textContent));
-    expect(line, 'the Regenerate line').toBeTruthy();
+    await mount(<DossierRail name="Hand" settlement={TOWN} save={SAVE} handlers={h} canEdit onRemoveNarration={h.onRemove}><div className="lk-page" /></DossierRail>);
+    const line = within(rail()).getAllByRole('button').find((b) => /^Remove enhancement/.test(b.textContent));
+    expect(line, 'the line that asks').toBeTruthy();
     const li = line.closest('li');
     line.focus();
     await act(async () => { fireEvent.click(line); });
@@ -55,29 +55,29 @@ describe('the bookmark\'s "Regenerate the narrative?" (organic/DossierRail.jsx) 
     noLayer();
     const q = li.querySelector('[data-question]');
     expect(q, 'the question in the line\'s place').toBeTruthy();
-    expect(words(q)).toBe('Narrate again? The narration is replaced, and this spends 5 credits. This cannot be undone. Cancel Narrate again'); // RE-AIMED (WORDS 2, group A rows 85, 88)
+    expect(words(q)).toBe('Remove the enhancement? The enhanced text and the Guidance page are deleted; the simulated text stays. This cannot be undone. Cancel Remove enhancement'); // RE-AIMED (2026-12-26, the owner's order): "Enhance again" asks nothing here any more, it opens the page "Enhancement"
     // RE-AIMED (WORDS 2, group A row 88): the answer now shares the line's words, so the line is sought outside the question
-    expect(within(li).queryAllByRole('button', { name: /^Narrate again/ }).filter((x) => !x.closest('[data-question]')), 'the line gives its place').toEqual([]);
+    expect(within(li).queryAllByRole('button', { name: /^Remove enhancement/ }).filter((x) => !x.closest('[data-question]')), 'the line gives its place').toEqual([]);
   });
-  test('"Regenerate" regenerates; "Cancel" does not, and the line returns', async () => {
+  test('"Remove enhancement" removes it; "Cancel" does not, and the line returns', async () => {
     let { h, li } = await open();
-    await act(async () => { fireEvent.click(within(li).getByRole('button', { name: 'Narrate again' })); });
-    expect(h.onRegenerateAi).toHaveBeenCalledTimes(1);
+    await act(async () => { fireEvent.click(within(li).getByRole('button', { name: 'Remove enhancement' })); });
+    expect(h.onRemove).toHaveBeenCalledTimes(1);
     expect(rail().querySelector('[data-question]')).toBeNull();
     cleanup();
     ({ h, li } = await open());
     await act(async () => { fireEvent.click(within(li).getByRole('button', { name: 'Cancel' })); });
-    expect(h.onRegenerateAi).not.toHaveBeenCalled();
+    expect(h.onRemove).not.toHaveBeenCalled();
     expect(rail().querySelector('[data-question]')).toBeNull();
-    expect(within(rail()).getAllByRole('button').some((b) => /^Narrate again/.test(b.textContent))).toBe(true);
+    expect(within(rail()).getAllByRole('button').some((b) => /^Remove enhancement/.test(b.textContent))).toBe(true);
   });
   test('the keyboard: the mark on the first answer; Escape cancels; the mark back on the line', async () => {
     const { h, li } = await open();
     expect(document.activeElement).toBe(within(li).getByRole('button', { name: 'Cancel' }));
     await act(async () => { fireEvent.keyDown(document.activeElement, { key: 'Escape' }); });
-    expect(h.onRegenerateAi).not.toHaveBeenCalled();
+    expect(h.onRemove).not.toHaveBeenCalled();
     expect(rail().querySelector('[data-question]')).toBeNull();
-    expect(/^Narrate again/.test(document.activeElement?.textContent || '')).toBe(true);
+    expect(/^Remove enhancement/.test(document.activeElement?.textContent || '')).toBe(true);
   });
 });
 
@@ -116,7 +116,7 @@ describe('a page\'s handed line asks in its place (useHandRailActions with `ask`
  *            again, though the question was already standing (the part folded between, the mark moved away);
  *   M:       a save in flight closes the page only if the page still stands on its own part; while it is in flight the leave
  *            question cannot be answered "Discard and go back";
- *   C:       a "Regenerate the narrative?" raised on one town is gone when the bookmark is handed another town.
+ *   C:       a "Remove the enhancement?" raised on one town is gone when the bookmark is handed another town.
  */
 describe('the cures of the chair\'s second read (1 to 4)', () => {
   const FLOOD = 'card:event:event.the-long-flood';
@@ -199,19 +199,19 @@ describe('the cures of the chair\'s second read (1 to 4)', () => {
     expect(hold.kit.openAddress, 'the save of the first part leaves the second part\'s page standing').toBe(QUARREL);
   });
 
-  test('C: "Regenerate the narrative?" raised on one town is gone when the bookmark is handed another', async () => {
+  test('C: "Remove the enhancement?" raised on one town is gone when the bookmark is handed another', async () => {
     useStore.setState({ phase: 'draft', eventLog: [], aiSettlement: { narrated: true }, aiDailyLife: null, aiLoading: false,
       aiRegenerating: false, isElevated: () => false, canExport: () => true, dossierEntitlements: {} });
-    const h = { onRegenerateAi: vi.fn(), onPolishAi: vi.fn(), onExport: vi.fn(), onShare: vi.fn() };
+    const h = { onRemove: vi.fn(), onRegenerateAi: vi.fn(), onPolishAi: vi.fn(), onExport: vi.fn(), onShare: vi.fn() };
     const TOWN = { name: 'Dunham', tier: 'town', population: 2400, config: {} };
-    const draw = (save) => <DossierRail name="Hand" settlement={TOWN} save={save} handlers={h} canEdit><div className="lk-page" /></DossierRail>;
+    const draw = (save) => <DossierRail name="Hand" settlement={TOWN} save={save} handlers={h} canEdit onRemoveNarration={h.onRemove}><div className="lk-page" /></DossierRail>;
     const { rerender } = await mount(draw({ id: 'town-a', name: 'Dunham', aiData: {} }));
-    const line = within(rail()).getAllByRole('button').find((b) => /^Narrate again/.test(b.textContent));
+    const line = within(rail()).getAllByRole('button').find((b) => /^Remove enhancement/.test(b.textContent));
     await act(async () => { fireEvent.click(line); });
     expect(question(), 'asked on the first town').toBeTruthy();
     await act(async () => { rerender(draw({ id: 'town-b', name: 'Ashford', aiData: {} })); });
     expect(question(), 'not asked on the second town').toBeNull();
-    expect(h.onRegenerateAi).not.toHaveBeenCalled();
+    expect(h.onRemove).not.toHaveBeenCalled();
   });
 });
 
@@ -360,7 +360,7 @@ describe('the question\'s title and type (cures 6 and 15)', () => {
   });
 });
 
-/** THE CHAIR'S CURES 9 AND 10 (money): "Regenerate the narrative?" does not come back unasked when a page that handed its own
+/** THE CHAIR'S CURES 9 AND 10 (money): "Remove the enhancement?" does not come back unasked when a page that handed its own
  *  actions closes, and is put away when the narration turns busy (its progress words show; no press into a no-op). */
 describe('the question with one answer (the owner\'s order of 2026-12-25, a town left without saving)', () => {
   const open = async (over = {}) => {
@@ -426,33 +426,33 @@ describe('the regenerate question is put away (cures 9 and 10)', () => {
     useHandRailActions(acts);
     return <div className="lk-page" />;
   }
-  const draw = (h, on, busy = false) => <DossierRail name="Hand" settlement={TOWN} save={SAVE} handlers={h} canEdit aiLoading={busy} aiRegenerating={busy}><Handing on={on} /></DossierRail>;
+  const draw = (h, on, busy = false) => <DossierRail name="Hand" settlement={TOWN} save={SAVE} handlers={h} canEdit onRemoveNarration={h.onRemove} aiLoading={busy} aiRegenerating={busy}><Handing on={on} /></DossierRail>;
   const ask = async () => {
-    const line = within(rail()).getAllByRole('button').find((b) => /^Narrate again/.test(b.textContent));
+    const line = within(rail()).getAllByRole('button').find((b) => /^Remove enhancement/.test(b.textContent));
     await act(async () => { fireEvent.click(line); });
     expect(rail().querySelector('[data-question]'), 'asked').toBeTruthy();
   };
   test('9: a page hands its actions and closes: the question does not come back', async () => {
     settle();
-    const h = { onRegenerateAi: vi.fn(), onPolishAi: vi.fn(), onExport: vi.fn(), onShare: vi.fn() };
+    const h = { onRemove: vi.fn(), onRegenerateAi: vi.fn(), onPolishAi: vi.fn(), onExport: vi.fn(), onShare: vi.fn() };
     const { rerender } = await mount(draw(h, false));
     await ask();
     await act(async () => { rerender(draw(h, true)); });
     expect(within(rail()).getByRole('button', { name: 'Save' }), 'the handed actions stand').toBeTruthy();
     await act(async () => { rerender(draw(h, false)); });
     expect(rail().querySelector('[data-question]'), 'not asked again unasked').toBeNull();
-    expect(h.onRegenerateAi).not.toHaveBeenCalled();
+    expect(h.onRemove).not.toHaveBeenCalled();
   });
   test('10: the narration turns busy: the question is put away', async () => {
     settle();
-    const h = { onRegenerateAi: vi.fn(), onPolishAi: vi.fn(), onExport: vi.fn(), onShare: vi.fn() };
+    const h = { onRemove: vi.fn(), onRegenerateAi: vi.fn(), onPolishAi: vi.fn(), onExport: vi.fn(), onShare: vi.fn() };
     const { rerender } = await mount(draw(h, false));
     await ask();
     await act(async () => { rerender(draw(h, false, true)); });
     expect(rail().querySelector('[data-question]'), 'put away while busy').toBeNull();
     await act(async () => { rerender(draw(h, false, false)); });
     expect(rail().querySelector('[data-question]'), 'not back after').toBeNull();
-    expect(h.onRegenerateAi).not.toHaveBeenCalled();
+    expect(h.onRemove).not.toHaveBeenCalled();
   });
 });
 

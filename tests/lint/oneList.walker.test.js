@@ -45,7 +45,7 @@ export const RULES = Object.freeze([
   { id: 'refresh', re: /\bRefresh\b/g, plant: 'Refresh and try again.', cured: 'Reload and try again.' },
   { id: 'retry', re: /\bRetry\b/g, plant: 'Retry sync', cured: 'Try again' },
   { id: 'customer-support', re: /\bCustomer Support\b/gi, plant: 'write to Customer Support', cured: 'write to Support' },
-  { id: 'narrative-layer', re: /\bNarrative Layer\b|\bnarrative credits?\b/gi, plant: 'Try the Narrative Layer once', cured: 'Narrate it' },
+  { id: 'narrative-layer', re: /\bNarrative Layer\b|\bnarrative credits?\b/gi, plant: 'Try the Narrative Layer once', cured: 'Enhance it' },
   { id: 'founder-charter', re: /\bFounder Charter\b/gi, plant: 'The Founder Charter', cured: 'A Founder’s chair' },
   { id: 'mark-canon', re: /\bMark Canon\b/gi, plant: 'Mark Canon', cured: 'Canonize' },
   { id: 'fork', re: /\bfork(?:s|ed|ing)?\b|\bgallery import\b/gi, plant: 'Three samples you can fork', cured: 'Three samples you can copy' },

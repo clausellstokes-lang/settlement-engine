@@ -66,7 +66,7 @@ describe('generateNarrative — 2xx with a null body', () => {
     vi.stubGlobal('fetch', vi.fn(() => Promise.resolve({ ok: true, status: 200, body: null, text: async () => '' })));
 
     const p = generateNarrative('narrative', settlement, 's1', {});
-    const assertion = expect(p).rejects.toThrow('The narration did not arrive whole. Try again.'); // RE-AIMED (sheet 10, row 1193)
+    const assertion = expect(p).rejects.toThrow('The enhancement did not arrive whole. Try again.'); // RE-AIMED (sheet 10, row 1193)
     await vi.advanceTimersByTimeAsync(10);
     await assertion;
     // Both watchdogs must have been cleared. Before the fix the TypeError off
@@ -85,7 +85,7 @@ describe('generateNarrative — malformed `done` (no valid result)', () => {
     ]))));
 
     await expect(generateNarrative('narrative', settlement, 's1', {}))
-      .rejects.toThrow('The narration did not arrive whole. Try again.'); // RE-AIMED (sheet 10, row 1193)
+      .rejects.toThrow('The enhancement did not arrive whole. Try again.'); // RE-AIMED (sheet 10, row 1193)
   });
 
   test('a done with a non-object result (e.g. a string) is also fatal', async () => {
@@ -97,7 +97,7 @@ describe('generateNarrative — malformed `done` (no valid result)', () => {
     // The accumulated streamed `result` must NOT pass as a clean success; the
     // malformed completion surfaces so the caller retries.
     await expect(generateNarrative('narrative', settlement, 's1', {}))
-      .rejects.toThrow('The narration did not arrive whole. Try again.'); // RE-AIMED (sheet 10, row 1193)
+      .rejects.toThrow('The enhancement did not arrive whole. Try again.'); // RE-AIMED (sheet 10, row 1193)
   });
 
   test('a well-formed done still returns the authoritative result (no false positive)', async () => {

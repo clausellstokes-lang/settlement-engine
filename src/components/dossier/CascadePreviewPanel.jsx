@@ -271,11 +271,11 @@ export default function CascadePreviewPanel({ onClose, onCommit }) {
             <>
               <ImpactRow
                 accent={APPARATUS}
-                title="Expected narrative effect"
+                title="Expected effect on the enhancement"
                 body={
                   preview.narrativeImpact === 'regenerate-needed'
-                    ? 'A fresh Narrative Layer pass is expected to be needed after these changes.'
-                    : 'A narrative pass is expected to carry the prose forward over the renames.'
+                    ? 'A fresh enhancement is expected to be needed after these changes.'
+                    : 'An enhancement is expected to carry the prose forward over the renames.'
                 }
               />
               <div style={{ height: SP.sm }} />

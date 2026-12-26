@@ -5,7 +5,7 @@
  * that stood on that draft stand on the saved page, and a draft there wears none of it.
  *
  *   1. nothing written reaches the store, a save, an export, a version, a shared page, the players' view, a count or a message to a server;
- *   2. the pair in the black bar: "Narrated" at first, a press changes the text and nothing else, and it is the page's own state;
+ *   2. the pair in the black bar: "Enhanced" at first, a press changes the text and nothing else, and it is the page's own state;
  *   3. the thesis, the notes, the hours and Guidance are read as a narrated settlement's are, and "Simulated" shows none of them;
  *   4. "Available at launch" stands on the label line of the narrated passage while purchases are closed;
  *   5. the maker's own words stand over both texts;
@@ -114,7 +114,7 @@ describe('1. nothing written leaves the page', () => {
     expect(text()).toContain('Smoke comes first');
     nothingWrittenIn(useStore.getState(), 'the store');
     await press('Simulated');
-    await press('Narrated');
+    await press('Enhanced');
     await group('World');
     await drawn('npcs');
     expect(deep(useStore.getState()).length).toBeGreaterThan(before.length * 0.9);
@@ -167,7 +167,7 @@ describe('1. nothing written leaves the page', () => {
 });
 
 describe('2. the pair', () => {
-  it('stands in a saved page\'s bar, "Narrated" at first, and changes the text alone; a draft on Create has none, and the forge\'s own text', async () => {
+  it('stands in a saved page\'s bar, "Enhanced" at first, and changes the text alone; a draft on Create has none, and the forge\'s own text', async () => {
     const draft = await draftPage();
     expect(pair()).toBeNull();
     expect(draft.container.textContent).toContain(TOWN.arrivalScene.slice(0, 40));
@@ -178,18 +178,18 @@ describe('2. the pair', () => {
       const bar = /** @type {HTMLElement} */ (container.querySelector('[data-dark-bar]'));
       expect(within(bar).getByRole('group', { name: 'Text shown' })).toBeTruthy();
       const on = (/** @type {string} */ name) => within(bar).getByRole('button', { name }).getAttribute('aria-pressed');
-      expect([on('Narrated'), on('Simulated')]).toEqual(['true', 'false']);
+      expect([on('Enhanced'), on('Simulated')]).toEqual(['true', 'false']);
       await group('World');
       await drawn('npcs');
       expect(text()).toContain('Nothing else will do.');
       const [entries, address, mode] = [history.length, location.href, useStore.getState().showNarrative];
       const prefs = JSON.stringify(useStore.getState().userPrefs);
       await press('Simulated');
-      expect([on('Narrated'), on('Simulated')]).toEqual(['false', 'true']);
+      expect([on('Enhanced'), on('Simulated')]).toEqual(['false', 'true']);
       expect(panel().id).toBe('sf-panel-npcs');
       nothingWrittenIn(String(container.textContent), 'Simulated');
       expect([history.length, location.href, useStore.getState().showNarrative, JSON.stringify(useStore.getState().userPrefs)]).toEqual([entries, address, mode, prefs]);
-      await press('Narrated');
+      await press('Enhanced');
       expect(text()).toContain('Nothing else will do.');
       cleanup();
       history.replaceState(null, '');
@@ -201,11 +201,11 @@ describe('2. the pair', () => {
     await press('Simulated');
     cleanup();
     await savedPage();
-    expect(within(/** @type {HTMLElement} */ (pair())).getByRole('button', { name: 'Narrated' }).getAttribute('aria-pressed')).toBe('true');
+    expect(within(/** @type {HTMLElement} */ (pair())).getByRole('button', { name: 'Enhanced' }).getAttribute('aria-pressed')).toBe('true');
   }, 30_000);
 
   it('brings no act of narration with it, and takes none away', async () => {
-    const acts = () => screen.queryAllByRole('button', { hidden: true }).map((b) => String(b.textContent)).filter((w) => /narrat/i.test(w) && w !== 'Narrated');
+    const acts = () => screen.queryAllByRole('button', { hidden: true }).map((b) => String(b.textContent)).filter((w) => /narrat/i.test(w) && w !== 'Enhanced');
     held.words = null;
     await savedPage();
     const without = acts();
@@ -241,7 +241,7 @@ describe('3. every part where a narrated settlement shows it', () => {
     await drawn('overview');
     expect(document.getElementById('sf-tab-dm_compass')).toBeNull();
     nothingWrittenIn(String(container.textContent), 'the Overview');
-    await press('Narrated');
+    await press('Enhanced');
     await drawn('dm_compass');
     await group('Systems');
     await tab('economics');
@@ -260,20 +260,20 @@ describe('3. every part where a narrated settlement shows it', () => {
 
 describe('4. "Available at launch"', () => {
   const label = (/** @type {HTMLElement} */ container) => /** @type {HTMLElement} */ (container.querySelector('blockquote.lk-quote')?.previousElementSibling);
-  it('stands once, beside the passage\'s "Narrated", while purchases are closed, and goes the day they open', async () => {
+  it('stands once, beside the passage\'s "Enhanced", while purchases are closed, and goes the day they open', async () => {
     const { container } = await savedPage();
-    expect(label(container).textContent).toBe('NarratedAvailable at launch');
+    expect(label(container).textContent).toBe('EnhancedAvailable at launch');
     await press('Simulated');
     expect(screen.queryByText('Available at launch')).toBeNull();
     cleanup();
     held.open = true;
-    expect(label((await savedPage()).container).textContent).toBe('Narrated');
+    expect(label((await savedPage()).container).textContent).toBe('Enhanced');
   }, 30_000);
 
   it('does not stand over a passage the reader had narrated themselves', async () => {
     useStore.setState({ aiSettlement: { ...TOWN, thesis: 'Mine.' }, showNarrative: true });
     const { container } = await savedPage();
-    expect(label(container).textContent).toBe('Narrated');
+    expect(label(container).textContent).toBe('Enhanced');
     expect(container.textContent).toContain('Mine.');
   }, 30_000);
 });
@@ -308,7 +308,7 @@ describe('6. what reads the page, and what reads the record', () => {
     expect(document.querySelector('.ek-field__words')?.textContent).toBe(ARRIVAL_PRINTED);
   }, 30_000);
 
-  it('and the dossier hands it them: narrated while "Narrated" is chosen, the forge\'s own while "Simulated" is', async () => {
+  it('and the dossier hands it them: narrated while "Enhanced" is chosen, the forge\'s own while "Simulated" is', async () => {
     const kit = (/** @type {string | null} */ open) => /** @type {any} */ ({ ...keptKitOf(TOWN, []), owner: true, record: TOWN, openAddress: open });
     const page = (/** @type {string | null} */ open) => <EditKitContext.Provider value={kit(open)}><OutputContainer settlement={TOWN} readOnly saveId="x" suppressNarrativeCta /></EditKitContext.Provider>;
     useStore.setState({ savedSettlements: [savedRow()], activeSaveId: 'x' });

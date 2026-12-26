@@ -109,7 +109,7 @@ describe("the narrator's inline card (AIInlineCard.jsx) in the new look", () => 
 
   test('the polish calls its handler; the dismiss says its name in words and hides the card', async () => {
     const { view, onPolish } = await mount();
-    fireEvent.click(view.getByRole('button', { name: 'Narrate with AI' })); // re-aimed: FRAME WORDS 1 (W-words, ruled) renamed the verb
+    fireEvent.click(view.getByRole('button', { name: 'Enhance' })); // re-aimed: FRAME WORDS 1 (W-words, ruled) renamed the verb
     expect(onPolish).toHaveBeenCalled();
     const dismiss = view.getByRole('button', { name: 'Dismiss this suggestion for the session' });
     expect(dismiss.textContent.trim(), 'the shortest plain word its spoken name begins with (T-42 point 4 (c))').toBe('Dismiss');

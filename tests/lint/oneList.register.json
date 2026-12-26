@@ -162,22 +162,6 @@
       "keeps": "the strict pass, unit G (the Account and the sign-in’s family), cures it (auth.recovery)"
     },
     {
-      "rule": "narrative-layer",
-      "file": "src/copy/en.js",
-      "text": "30 narrative credits every month, then pay-per-use packs",
-      "count": 1,
-      "unit": "B",
-      "keeps": "the strict pass, unit B (the plans’ page and the page after a purchase), cures it (pricing.tiers)"
-    },
-    {
-      "rule": "narrative-layer",
-      "file": "src/copy/en.js",
-      "text": "Narrative Credit Packs",
-      "count": 1,
-      "unit": "B",
-      "keeps": "the strict pass, unit B (the plans’ page and the page after a purchase), cures it (pricing.creditPacks)"
-    },
-    {
       "rule": "tier",
       "file": "src/copy/en.js",
       "text": "Accounts and tiers",
@@ -218,14 +202,6 @@
       "keeps": "out of the pass (START-STRICT-PASS A 2): export.imageTitle: a settlement’s page, the Realm or the map prints it"
     },
     {
-      "rule": "narrative-layer",
-      "file": "src/copy/en.js",
-      "text": "Raw simulation output. No narrative layer.",
-      "count": 1,
-      "unit": "OUT",
-      "keeps": "out of the pass (START-STRICT-PASS A 2): state.tooltips: a settlement’s page, the Realm or the map prints it"
-    },
-    {
       "rule": "mark-canon",
       "file": "src/copy/en.js",
       "text": "Mark Canon",
@@ -248,14 +224,6 @@
       "count": 1,
       "unit": "J",
       "keeps": "HELD: moments.first_save, the pricing moments’ card (unit J’s table, rows 122 to 134), for the chair’s ruling"
-    },
-    {
-      "rule": "narrative-layer",
-      "file": "src/copy/en.js",
-      "text": "Try the Narrative Layer once, on us.",
-      "count": 1,
-      "unit": "J",
-      "keeps": "HELD: moments.welcome_credit, the pricing moments’ card (unit J’s table, rows 122 to 134), for the chair’s ruling"
     },
     {
       "rule": "slot",

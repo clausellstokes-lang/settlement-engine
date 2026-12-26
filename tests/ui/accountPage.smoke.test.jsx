@@ -99,9 +99,9 @@ describe('AccountPage — decomposition smoke', () => {
   });
 
   // CURES LOOK 3, unit (49) (the chair's order of 07:07 UTC on 2026-12-16): Profile has no "Save profile" (it saved only the AI
-  // model choice, which stands on Data since unit (31)); Data's model field keeps its own Save.
-  // The field is drawn once purchases open (2026-12-25), so it is read with them open.
-  test('Profile has no "Save profile"; Data\'s model field keeps its Save', async () => {
+  // model choice, which stood on Data since unit (31)). RE-AIMED (the owner's order of 2026-12-26): that choice is made on a settlement's own page
+  // "Enhancement", so Data has neither the field nor a Save of it, read with purchases open, when it was drawn.
+  test('Profile has no "Save profile"; Data has no model field and no Save of one', async () => {
     vi.stubEnv('VITE_PURCHASES_OPEN', 'true');
     const AccountPage = (await import('../../src/components/AccountPage.jsx')).default;
     const { unmount } = render(<AccountPage routeSection="profile" onNavigateAdmin={() => {}} />);
@@ -111,10 +111,9 @@ describe('AccountPage — decomposition smoke', () => {
     expect(screen.queryByText(/save profile/i)).toBeNull();
     unmount();
     render(<AccountPage routeSection="data" onNavigateAdmin={() => {}} />);
-    const field = document.getElementById('account-model-preference');
-    expect(field).toBeTruthy();
-    const save = screen.getByRole('button', { name: /^Save$/ });
-    expect(save.compareDocumentPosition(field) & Node.DOCUMENT_POSITION_PRECEDING).toBeTruthy();
+    expect(screen.getByRole('heading', { name: 'Data and privacy' })).toBeTruthy();
+    expect(document.getElementById('account-model-preference')).toBeNull();
+    expect(screen.queryByRole('button', { name: /^Save$/ })).toBeNull(); // anchored: the part itself is drawn, above
   });
 
   test('mounts the durable email-category controls; the product defaults block is withheld (RULED-8 PP1 to PP6)', async () => {

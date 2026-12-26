@@ -19,7 +19,7 @@ import { setViewStateTitle } from '../lib/seo.js';
 import { flag } from '../lib/flags.js'; import { SESSION_VIEW_SHOWN } from '../config/sessionView.js';
 // The shared export seam (campaign assembly + faith premium gate) — one
 // resolver for BOTH export formats so PDF and Foundry can never drift.
-import { resolveExportSeam } from './settlementDetail/resolveExportSeam.js'; import { shareAskedOnArrival, forgetShareAsk } from './settlementDetail/shareOnArrival.js'; import { usePreviewPage } from './settlementDetail/usePreviewPage.js'; import ReaderPreview from './gallery/ReaderPreview.jsx'; import { useVersionPage } from './settlementDetail/useVersionPage.js'; import { VERSIONS } from '../copy/versions.js';
+import { resolveExportSeam } from './settlementDetail/resolveExportSeam.js'; import { shareAskedOnArrival, forgetShareAsk } from './settlementDetail/shareOnArrival.js'; import { usePreviewPage } from './settlementDetail/usePreviewPage.js'; import ReaderPreview from './gallery/ReaderPreview.jsx'; import { useVersionPage } from './settlementDetail/useVersionPage.js'; import { waitingOrder } from '../lib/enhanceReturn.js'; import { VERSIONS } from '../copy/versions.js';
 import { viewerCanAuthor } from '../lib/viewerAuthority.js';
 import { useStore } from '../store/index.js'; import { marksHiddenOf } from '../store/displayPrefsSlice.js'; import { shownCustomTraditions } from '../lib/customContentDraw.js';
 
@@ -172,6 +172,7 @@ export default function SettlementDetail({
   const [sessionOpen, setSessionOpen] = useState(false); // W-Session run-of-play takeover
   const sessionModeShown = SESSION_VIEW_SHOWN && flag('sessionMode'); // CURES AFTER 1 (A): held off while config/sessionView.js is false
   const [shareOnArrival] = useState(shareAskedOnArrival); // asked by the address (a made draft's "Share"): the Community tab's Sharing opens once (EDIT PAGE 1, U2): settlementDetail/shareOnArrival.js
+  const [orderWaits] = useState(() => !!waitingOrder(detail?.saveData?.id)); // back from the checkout: the page Enhancement opens, and its order with it
   useEffect(() => { if (shareOnArrival) forgetShareAsk(); }, [shareOnArrival]); // the ask leaves the address once the page stands (L40, EDIT PAGE 2)
   const [pdfError, setPdfError] = useState(null);
   const [imageExporting, setImageExporting] = useState(false); // share-image (PNG) export spinner
@@ -546,7 +547,7 @@ export default function SettlementDetail({
         // Owner order (2026-07-22): the relocated header verbs feed the Actions rail.
         openSessionMode={sessionModeShown ? () => setSessionOpen(true) : undefined}
         exportImage={handleExportImage}
-        arriveAt={saveId && (shareOnArrival || previewPage.toSharing) ? 'community_sharing' : null} opensOn={versionPage.toVersions ? 'versions' : null}
+        arriveAt={saveId && (shareOnArrival || previewPage.toSharing) ? 'community_sharing' : null} opensOn={versionPage.toVersions ? 'versions' : orderWaits ? 'ai_notes' : null}
         galleryPublished={!!liveSaveEntry?.is_public} listing={liveSaveEntry}
         exportAllowed={exportAccess.allowed}
         onRemoveNarration={removeNarration}

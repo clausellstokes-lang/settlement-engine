@@ -330,7 +330,7 @@ describe('a shared page: no "Notes" and no "Chronicle"', () => {
       await findByRole('searchbox', { name: 'Search this dossier' }, { timeout: 15000 });
       const groups = groupsOf(container);
       expect(groups.slice(0, 3)).toEqual(['Summary', 'Systems', 'World']);
-      expect(groups).not.toContain('Notes'); // anchored: the strip's first three are asserted on the line above
+      expect(groups).not.toContain('GM’s Tab'); // anchored: the strip's first three are asserted on the line above
       expect(groups).not.toContain('Chronicle'); // anchored: the strip's first three are asserted above
       cleanup();
     }
@@ -349,7 +349,7 @@ describe('a shared page: no "Notes" and no "Chronicle"', () => {
     const { default: OutputContainer } = await import('../../src/components/OutputContainer.jsx');
     const { container, findByRole } = render(<OutputContainer settlement={TOWN} readOnly saveId="save-1" />);
     await findByRole('searchbox', { name: 'Search this dossier' }, { timeout: 15000 });
-    expect(groupsOf(container)).toContain('Notes');
+    expect(groupsOf(container)).toContain('GM’s Tab');
     expect(groupsOf(container)).not.toContain('Chronicle'); // anchored: "Notes" is asserted present on the line above
   });
 });

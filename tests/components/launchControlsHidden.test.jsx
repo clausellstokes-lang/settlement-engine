@@ -140,41 +140,41 @@ describe('(B) row 39: the launch dialog keeps its button, in the primary kind wh
 });
 
 const NARRATIVE = {
-  narrativeEnabled: true, isConfigured: true, getCost: () => 5, aiLoading: false, aiRegenerating: false, displayProgress: '',
+  narrativeEnabled: true, aiLoading: false, aiRegenerating: false, displayProgress: '',
   storeShowNarrative: false, setShowNarrative: () => {}, runNarrativeLayer: vi.fn(),
 };
 
 describe('(B) rows 21 and 22: the AI pass works, so it stays, in the AI kind while the switch is off', () => {
-  test('off: "Generate Narrative" is drawn with no skin, and a press runs it', () => {
+  test('off: "Enhance" is drawn with no skin, and a press runs it', () => {
     const run = vi.fn();
     render(<DossierNarrativeButtons {...NARRATIVE} runNarrativeLayer={run} aiSettlement={null} />);
-    const generate = screen.getByRole('button', { name: /Generate Narrative \(5 credits\)/ });
+    const generate = screen.getByRole('button', { name: 'Enhance' });
     expect(generate.getAttribute('data-skin')).toBeNull();
     fireEvent.click(generate);
     expect(run).toHaveBeenCalledTimes(1);
   });
-  test('off: "Regenerate" is drawn with no skin beside the free toggle', () => {
+  test('off: "Enhance again" is drawn with no skin beside the free toggle', () => {
     render(<DossierNarrativeButtons {...NARRATIVE} aiSettlement={{}} />);
-    expect(screen.getByRole('button', { name: 'View Narrative' })).toBeTruthy();
-    expect(screen.getByRole('button', { name: /Regenerate \(5 credits\)/ }).getAttribute('data-skin')).toBeNull();
+    expect(screen.getByRole('button', { name: 'View enhanced' })).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'Enhance again' }).getAttribute('data-skin')).toBeNull();
   });
   test('on: both wear the launch skin, as before', () => {
     switchOn();
     const { unmount } = render(<DossierNarrativeButtons {...NARRATIVE} aiSettlement={null} />);
-    expect(screen.getByRole('button', { name: /Generate Narrative/ }).getAttribute('data-skin')).toBe('launch');
+    expect(screen.getByRole('button', { name: 'Enhance' }).getAttribute('data-skin')).toBe('launch');
     unmount();
     render(<DossierNarrativeButtons {...NARRATIVE} aiSettlement={{}} />);
-    expect(screen.getByRole('button', { name: /Regenerate/ }).getAttribute('data-skin')).toBe('launch');
+    expect(screen.getByRole('button', { name: 'Enhance again' }).getAttribute('data-skin')).toBe('launch');
   });
 
   const WELCOME = () => {
     store.state = { auth: { tier: 'free', user: { id: 'u1' } }, savedSettlements: [{}], requestNarrative: vi.fn(), settlement: { tier: 'town' } };
   };
-  test('row 22, off: the welcome card stands whole and its "Narrate this town" has no skin', async () => {
+  test('row 22, off: the welcome card stands whole and its "Enhance this town" has no skin', async () => {
     WELCOME();
     render(<WelcomeCreditCard saveId="s1" />);
-    const narrate = await screen.findByRole('button', { name: /^Narrate this / });
-    expect(screen.getByText('One free narrative')).toBeTruthy();
+    const narrate = await screen.findByRole('button', { name: /^Enhance this / });
+    expect(screen.getByText('One free enhancement')).toBeTruthy();
     expect(screen.getByRole('button', { name: 'Maybe later' })).toBeTruthy();
     expect(narrate.getAttribute('data-skin')).toBeNull();
   });
@@ -182,6 +182,6 @@ describe('(B) rows 21 and 22: the AI pass works, so it stays, in the AI kind whi
     switchOn();
     WELCOME();
     render(<WelcomeCreditCard saveId="s1" />);
-    await waitFor(() => expect(screen.getByRole('button', { name: /^Narrate this / }).getAttribute('data-skin')).toBe('launch'));
+    await waitFor(() => expect(screen.getByRole('button', { name: /^Enhance this / }).getAttribute('data-skin')).toBe('launch'));
   });
 });

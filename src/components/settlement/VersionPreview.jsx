@@ -1,7 +1,7 @@
 /**
  * settlement/VersionPreview.jsx: A VERSION OF THE SETTLEMENT, READ AS IT WAS (VERSIONS, 2026-12-24): the maker's own dossier drawn from the version's
  * state (dossier/PastDossier.jsx), to read only. The bar says "Preview" and which one; the bookmark holds "Exit preview" and "Restore", and at a
- * phone's width "Exit preview" alone. "Restore" acts at once and asks nothing: "Undo" takes it back.
+ * phone's width "Exit preview" alone, but for an enhancement's two versions: each is the way back from the other, and a phone has no "Undo". "Restore" acts at once and asks nothing: "Undo" takes it back.
  */
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useStore } from '../../store/index.js';
@@ -11,7 +11,7 @@ import { usedTool } from '../../lib/usage.js';
 import { rememberChange } from '../../store/lastChange.js';
 import PastDossier from '../dossier/PastDossier.jsx';
 import WholeDossier from '../dossier/WholeDossier.jsx';
-import { wordsOf } from './versionsView.js';
+import { tagOf, wordsOf } from './versionsView.js';
 import { tellBroken } from '../../lib/brokenDossier.js';
 
 const set = (/** @type {(draft: any) => void} */ fn) => useStore.setState(fn);
@@ -49,7 +49,7 @@ export default function VersionPreview({ shown, hookNames, onExit }) {
       setRefusal(done.told === 'waiting' ? VERSION_REFUSALS.waiting : VERSION_REFUSALS.not_restored);
     };
     const leave = { id: 'version-exit', words: W.exit, onAction: () => { usedTool('versions', 'preview_end'); onExit(); }, disabled: busy };
-    return phone ? [leave] : [leave, { id: 'version-restore', words: busy ? W.restoring : W.restore, onAction: restore, disabled: busy, reason: refusal, answersHere: true }];
+    return phone && !tagOf(version) ? [leave] : [leave, { id: 'version-restore', words: busy ? W.restoring : W.restore, onAction: restore, disabled: busy, reason: refusal, answersHere: true }];
   }, [phone, busy, refusal, onExit, saveId, copy, version, past]);
 
   return (

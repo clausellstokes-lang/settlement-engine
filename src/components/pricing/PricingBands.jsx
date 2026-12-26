@@ -14,13 +14,13 @@
  * pricing.* keys where the old cards already own them. Numbers: config only.
  */
 
-import { getActivePacks, getTierDisplayName, TIERS } from '../../config/pricing.js';
+import { getActivePacks, getTierDisplayName, SINGLE_DOSSIER_ON_SALE, TIERS } from '../../config/pricing.js';
 import {
   approxDollarsForCredits, SURVEYOR_SURFACE, } from '../../config/pricingDisplay.js';
 import { ENTITLEMENT_LADDER, RETENTION_MONTHS } from '../../config/entitlementLadder.js';
 import { FREE_SAVE_LIMIT } from '../../config/tierFacts.js';
 import { FOUNDER_SEAT_CAP } from '../../lib/founderSeats.js';
-import { purchasesOpen, surveyorButtonShown } from '../../lib/launchGate.js';
+import { creditsOpen, purchasesOpen, surveyorButtonShown } from '../../lib/launchGate.js';
 import { tp } from '../../copy/pricingPage.js';
 import { t, tierPriceSlot } from '../../copy/index.js';
 import { GOLD_SOFT, SP } from '../theme.js';
@@ -65,8 +65,11 @@ const faqAnswerShown = (answer) => Object.entries(CLOSED_FAQ_SENTENCES).reduce(
   answer,
 );
 
-/** The ladder rows the plan table does not print (the sample's ruling 5: "The full deterministic engine"). */
-export const LADDER_ROWS_NOT_PRINTED = Object.freeze(['same-engine']);
+/** The ladder rows the plan table does not print (the sample's ruling 5: "The full deterministic engine"; one settlement's PDF while none is sold). */
+export const LADDER_ROWS_NOT_PRINTED = Object.freeze(['same-engine', ...(SINGLE_DOSSIER_ON_SALE ? [] : ['export-bundle'])]);
+
+/** Whether the plan table prints a row now: no word of enhancements while credits are closed. @param {{ id: string }} row */
+const rowPrinted = (row) => !LADDER_ROWS_NOT_PRINTED.includes(row.id) && (row.id !== 'narration' || creditsOpen());
 
 /** The one tick and its spoken word (the grammar's device 5: one tick, the key in words). */
 function Tick() {
@@ -193,7 +196,7 @@ export function ComparisonTable({ plans = [], simulationVariant = false }) {
             ))}
           </tr>
         </tbody>
-        {orderByName(ENTITLEMENT_LADDER, (group) => areas[group.area] || group.area).map((group) => (
+        {orderByName(ENTITLEMENT_LADDER.filter((group) => group.rows.some(rowPrinted)), (group) => areas[group.area] || group.area).map((group) => (
           <tbody key={group.area}>
             <tr className="sg-group">
               <th scope="rowgroup" colSpan={3}>
@@ -215,11 +218,10 @@ export function ComparisonTable({ plans = [], simulationVariant = false }) {
                 <td colSpan={3}>{tp('band2.serviceLine')}</td>
               </tr>
             )}
-            {orderByName(group.rows.filter((row) => !LADDER_ROWS_NOT_PRINTED.includes(row.id)), (row) => rowLabels[row.id] || row.id).map((row) => (
+            {orderByName(group.rows.filter(rowPrinted), (row) => rowLabels[row.id] || row.id).map((row) => (
               <tr key={row.id}>
                 <th scope="row">
                   {rowLabels[row.id] || row.id}
-                  {row.id === 'narration' && !purchasesOpen() && <AvailableAtLaunchMark />}
                   {row.id === 'surveyor-stages' && <UnderDevelopmentMark closed={!surveyorButtonShown()} />}
                   {row.id === 'campaigns' && <UnderDevelopmentMark closed={!NEW_CAMPAIGN_SHOWN} />}
                   {CLOSED_LADDER_ROWS[row.id] && <UnderDevelopmentMark doors={CLOSED_LADDER_ROWS[row.id]} />}

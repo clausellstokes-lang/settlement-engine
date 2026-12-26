@@ -39,10 +39,10 @@ beforeEach(async () => {
 });
 
 describe('AccountPreferencesSection — persistence', () => {
-  it('narrate-by-default persists via setProductPref', () => {
+  it('enhance-by-default persists via setProductPref', () => {
     render(<AccountPreferencesSection />);
     // Label moved to the house voice ("Narrate ...", never "AI"); the pref key is unchanged.
-    flip('Narrate new settlements by default');
+    flip('Enhance new settlements by default');
     expect(setProductPref).toHaveBeenCalledWith('aiPolishDefault', true);
   });
 

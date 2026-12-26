@@ -18,15 +18,16 @@ export default function NotesLeaveGuard({ saveId = null, away = false, open }) {
     : s.savedSettlements?.find(e => String(e.id) === String(s.activeSaveId) && identityOf(e.settlement) === identityOf(s.settlement))?.id ?? null));
   const rowId = saveId ?? forged;
   const key = rowId == null ? null : saveKeyOf(rowId);
-  const armed = useNotesDraft(s => Boolean(key && s.drafts[key])) && !away;
+  // the words for an enhancement save themselves (enhance/EnhancementPage.jsx): the GM's own notes alone are asked about
+  const armed = useNotesDraft(s => Boolean(key && s.drafts[key]?.dmNotes !== undefined)) && !away;
   const openRef = useRef(open);
   useEffect(() => { openRef.current = open; });
   useEffect(() => {
     if (!armed) return undefined;
     const ask = (go) => {
       const words = useNotesDraft.getState().drafts[key];
-      if (!words) return true;
-      openRef.current(words.dmNotes !== undefined ? 'dm_notes' : 'ai_notes', 'leave_question');
+      if (words?.dmNotes === undefined) return true;
+      openRef.current('dm_notes', 'leave_question');
       askToLeave(key, go);
       return false;
     };
@@ -43,7 +44,7 @@ export default function NotesLeaveGuard({ saveId = null, away = false, open }) {
     const onPop = () => {
       if (walkingBack()) return;
       if (marked()) { held = true; return; }
-      if (!useNotesDraft.getState().drafts[key] || tabsBehind()) return;
+      if (useNotesDraft.getState().drafts[key]?.dmNotes === undefined || tabsBehind()) return;
       if (!held) { mark(); return; }
       mark();
       ask(() => { leaving = true; window.removeEventListener('popstate', onPop); window.history.go(-2); });
@@ -55,7 +56,7 @@ export default function NotesLeaveGuard({ saveId = null, away = false, open }) {
       clear();
       putQuestionAway();
       window.removeEventListener('popstate', onPop);
-      if (leaving || !marked() || useNotesDraft.getState().drafts[key]) return;
+      if (leaving || !marked() || useNotesDraft.getState().drafts[key]?.dmNotes !== undefined) return;
       // nothing unsaved now: the entry goes, or stays as a tab of its own where another tab stands on it
       if (screenHere('dossier')?.at === under) window.history.back();
       else window.history.replaceState(nextEntry(), '');

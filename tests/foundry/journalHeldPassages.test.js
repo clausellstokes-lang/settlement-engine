@@ -24,14 +24,14 @@ beforeAll(async () => {
 describe('1458: the narrated passage', () => {
   test('opens each of the eight pages', () => {
     const pages = pagesOf(town, ai);
-    for (const [tab, name] of Object.entries(PAGES)) expect(pages.get(name), name).toMatch(new RegExp(`^## Narrated\\n> The ${tab} passage\\.\\n>\\n> The hidden hand is the miller\\.`));
-    expect([...pagesOf(town).values()].join('\n')).not.toContain('## Narrated'); // anchored: the eight above
+    for (const [tab, name] of Object.entries(PAGES)) expect(pages.get(name), name).toMatch(new RegExp(`^## Enhanced\\n> The ${tab} passage\\.\\n>\\n> The hidden hand is the miller\\.`));
+    expect([...pagesOf(town).values()].join('\n')).not.toContain('## Enhanced'); // anchored: the eight above
   });
   test('a copy made for others holds none, so the hidden thing it told does not print', () => {
     const shared = projectShareVeil(toPublicSafe(ai), null);
     const all = [...pagesOf(shared, shared).values()].join('\n');
     expect(all).toContain('## Arrival scene');
-    for (const gone of ['Narrated', 'hidden hand']) expect(all.includes(gone), gone).toBe(false);
+    for (const gone of ['Enhanced', 'hidden hand']) expect(all.includes(gone), gone).toBe(false);
   });
 });
 

@@ -108,7 +108,7 @@ for (const viewport of [DESK, { width: 820, height: 1180 }, PHONE]) {
     await visit(page);
     await expect(arrival(page)).toContainText(TOLD);
     await expect.poll(() => arrivals(page), 'the forge\'s own text was never seen first').toEqual([TOLD.slice(0, 30)]);
-    await expect(word(page, 'Narrated')).toHaveAttribute('aria-pressed', 'true');
+    await expect(word(page, 'Enhanced')).toHaveAttribute('aria-pressed', 'true');
     await expect(page.getByText('Available at launch').filter({ visible: true })).toHaveCount(1);
     await expect(page.getByText('Cnocby keeps its own counsel.')).toBeVisible();
     await picture(page, 'visited-narrated');
@@ -125,7 +125,7 @@ for (const viewport of [DESK, { width: 820, height: 1180 }, PHONE]) {
     // another page, on the same choice; Back; and the choice again
     await openTab(page, 'World', 'npcs');
     await expect(page.locator('#sf-panel-npcs')).not.toContainText('Nothing else will do.');
-    await word(page, 'Narrated').click();
+    await word(page, 'Enhanced').click();
     await expect(page.locator('#sf-panel-npcs')).toContainText('Nothing else will do.');
     // what the powers say, on the page Power and in the search
     await openTab(page, 'Systems', 'power');
@@ -135,7 +135,7 @@ for (const viewport of [DESK, { width: 820, height: 1180 }, PHONE]) {
     await word(page, 'Simulated').click();
     await expect(page.locator('#sf-panel-power')).toContainText(FIRST_ROW.was.replaceAll("'", '\u2019'));
     await expect(page.locator('#sf-panel-power')).not.toContainText(SAID);
-    await word(page, 'Narrated').click();
+    await word(page, 'Enhanced').click();
     await expect(page.locator('#sf-panel-power')).toContainText(SAID);
     await openTab(page, 'World', 'daily_life');
     await expect(page.locator('#sf-panel-daily_life')).toContainText('One lamp burns longer than the rest.');
@@ -146,7 +146,7 @@ for (const viewport of [DESK, { width: 820, height: 1180 }, PHONE]) {
     await expect(page.locator('#sf-tab-overview')).toHaveAttribute('aria-selected', 'true');
     await page.goBack();
     await expect(page.locator('#sf-tab-daily_life')).toHaveAttribute('aria-selected', 'true');
-    await expect(word(page, 'Narrated')).toHaveAttribute('aria-pressed', 'true');
+    await expect(word(page, 'Enhanced')).toHaveAttribute('aria-pressed', 'true');
   });
 }
 
@@ -162,7 +162,7 @@ test('saved, an institution removed, opened from the Library: what speaks of it 
   await expect(arrival(page)).toContainText(TOLD, { timeout: 40_000 });
   await word(page, 'Simulated').click();
   await expect(arrival(page)).toContainText(FORGED);
-  await word(page, 'Narrated').click();
+  await word(page, 'Enhanced').click();
   await expect(arrival(page)).toContainText(TOLD);
   await picture(page, 'saved');
   expect(JSON.stringify(await saves(page))).not.toMatch(/Smoke comes first|keeps its own counsel|Nothing else will do/);
@@ -183,7 +183,7 @@ test('saved, an institution removed, opened from the Library: what speaks of it 
   await expect(page.getByText('Coin moves slowly here, and never unseen.'), 'what speaks of other things stands').toBeVisible();
   await expect.poll(async () => (await saves(page))[0]?.settlement?.institutions?.some((/** @type {any} */ i) => i.name === 'Mill')).toBe(false);
 
-  // the Library: a new opening, "Narrated" at first, and no forged text before it
+  // the Library: a new opening, "Enhanced" at first, and no forged text before it
   await page.locator('nav[aria-label="Primary"]').getByRole('button', { name: 'Library', exact: true }).filter({ visible: true }).first().click();
   await expect(page).toHaveURL(/\/settlements$/);
   await page.evaluate(() => { /** @type {any} */ (window).__arrivals.length = 0; });
@@ -194,7 +194,7 @@ test('saved, an institution removed, opened from the Library: what speaks of it 
   expect(new Set(await arrivals(page))).toEqual(new Set([TOLD.slice(0, 30)]));
   for (const size of [DESK, { width: 820, height: 1180 }, PHONE]) {
     await page.setViewportSize(size);
-    await expect(word(page, 'Narrated')).toBeVisible();
+    await expect(word(page, 'Enhanced')).toBeVisible();
     await crowdsNothing(page);
     await picture(page, 'library');
   }
@@ -253,7 +253,7 @@ for (const viewport of [DESK, { width: 820, height: 1180 }, PHONE]) {
     expect((comments?.x ?? 0) + (comments?.width ?? 0), 'the count of comments stands inside the bar').toBeLessThanOrEqual((end?.x ?? 0) + (end?.width ?? 0) - 16);
     await word(page, 'Simulated').click();
     await expect(arrival(page)).toContainText(FORGED);
-    await word(page, 'Narrated').click();
+    await word(page, 'Enhanced').click();
     await openTab(page, 'Summary', 'dm_compass');
     await expect(page.locator('#sf-panel-dm_compass')).toContainText('A door that is never locked is locked tonight.');
     await page.close();

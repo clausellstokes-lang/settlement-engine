@@ -53,8 +53,9 @@ export const RULES = Object.freeze([
   { id: 'old-verb', re: /\bgenerat(?:e|es|ed|ing)\s+(?:a\s+|an\s+|any\s+|the\s+|your\s+|another\s+|new\s+|this\s+)?(?:settlement|town|size|draft|city|village|hamlet|thorp|metropolis|world)s?\b|\bgeneration\s+settings\b/gi,
     plant: 'Generate any size, from hamlet to metropolis, and save your work.' },
   // (v) ONE WORD FOR ONE THING, a closed list of the second words the lanes retired: "reroll" for regenerate; "GM"
-  // for the DM (N-105 point 6 (c), (f)) (6 rows).
-  { id: 'retired-word', re: /\bre-?roll(?:s|ed|ing)?\b|\bGM\b/g,
+  // for the DM (N-105 point 6 (c), (f)) (6 rows). The owner's order of 2026-12-26 gives "GM" back to two names and no more:
+  // the bookmark "GM’s Tab" and its page "GM notes".
+  { id: 'retired-word', re: /\bre-?roll(?:s|ed|ing)?\b|\bGM\b(?!’s Tab\b| notes\b)/g,
     plant: 'Edit dossier prose. Edited NPCs survive a reroll.' },
 ]);
 

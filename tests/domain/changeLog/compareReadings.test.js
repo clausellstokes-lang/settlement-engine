@@ -221,9 +221,9 @@ describe('every letter of a line counts', () => {
     expect(linesMoved([L('Massive walls and fortifications, Citadel, Garrisons', 'Defence')], [L('Massive walls and fortifications, Garrisons', 'Defence')])).toEqual([{ label: 'Defence', was: 'Citadel' }]);
   });
   it('of the maker\'s notes no line is taken apart, and one that went from the one to the other is told in both', () => {
-    const notes = (/** @type {string[]} */ dm, /** @type {string[]} */ campaign) => ({ notes: [{ head: 'DM notes', lines: dm.map((w) => L(w)) }, { head: 'Campaign context', lines: campaign.map((w) => L(w)) }] });
+    const notes = (/** @type {string[]} */ dm, /** @type {string[]} */ campaign) => ({ notes: [{ head: 'GM notes', lines: dm.map((w) => L(w)) }, { head: 'Enhancement', lines: campaign.map((w) => L(w)) }] });
     expect(moved(notes(['The mill burns.', 'wolves, bears and goblins'], []), notes(['wolves and goblins'], ['The mill burns.'])).map((t) => [t.head, t.lines]))
-      .toEqual([['DM notes', [{ was: 'The mill burns.' }, { was: 'wolves, bears and goblins', now: 'wolves and goblins' }]], ['Campaign context', [{ now: 'The mill burns.' }]]]);
+      .toEqual([['GM notes', [{ was: 'The mill burns.' }, { was: 'wolves, bears and goblins', now: 'wolves and goblins' }]], ['Enhancement', [{ now: 'The mill burns.' }]]]);
   });
 });
 

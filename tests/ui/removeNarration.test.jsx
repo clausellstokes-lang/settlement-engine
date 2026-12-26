@@ -1,7 +1,7 @@
 /** @vitest-environment jsdom */
 /**
- * removeNarration.test.jsx: "REMOVE NARRATION" (row 463). The home page and About say of a narration "You can remove it.": the
- * bookmark of a narrated settlement has the line, after "Narrate again", on a desk; its question stands in the line's place; and
+ * removeNarration.test.jsx: "REMOVE ENHANCEMENT" (row 463). The home page and About say of an enhancement "You can remove it.": the
+ * bookmark of an enhanced settlement has the line, after "Enhance", on a desk; its question stands in the line's place; and
  * the act deletes what the question's sentence says and nothing else.
  */
 import React, { act } from 'react';
@@ -23,7 +23,7 @@ beforeAll(() => {
   window.HTMLElement.prototype.scrollIntoView = function () {};
 });
 beforeEach(() => { W.phone = false; W.update.mockClear(); });
-afterEach(cleanup);
+afterEach(() => { cleanup(); vi.unstubAllEnvs(); });
 
 const TOWN = { name: 'Dunham', tier: 'town', population: 2400, config: {} };
 const NARRATED = { id: 'q-save', name: 'Dunham', aiData: { aiSettlement: { thesis: 'x' } } };
@@ -39,31 +39,32 @@ async function rail({ save = NARRATED, loading = false } = {}) {
 }
 
 describe('the line and its question', () => {
-  test('it stands after "Narrate again" on a narrated settlement, and on no other', async () => {
+  test('it stands after "Enhance" on an enhanced settlement, and on no other', async () => {
+    vi.stubEnv('VITE_PURCHASES_OPEN', 'true'); // RE-AIMED (2026-12-26): "Enhance" is hidden while purchases are closed, on an enhanced settlement too; the line itself stands either way (below)
     const { lines } = await rail();
-    const at = lines().indexOf('Narrate again');
+    const at = lines().indexOf('Enhance');
     expect(at).toBeGreaterThanOrEqual(0);
-    expect(lines()[at + 1]).toBe('Remove narration');
+    expect(lines()[at + 1]).toBe('Remove enhancement');
     cleanup();
-    expect((await rail({ save: { ...NARRATED, aiData: {} } })).lines()).not.toContain('Remove narration'); // anchored: the same rail holds it above
+    expect((await rail({ save: { ...NARRATED, aiData: {} } })).lines()).not.toContain('Remove enhancement'); // anchored: the same rail holds it above
   });
   test('not at a phone\'s width, and not while a narration is being written', async () => {
     W.phone = true;
-    expect((await rail()).lines()).not.toContain('Remove narration'); // anchored: a desk's rail holds it, above
+    expect((await rail()).lines()).not.toContain('Remove enhancement'); // anchored: a desk's rail holds it, above
     cleanup(); W.phone = false;
-    expect((await rail({ loading: true })).lines()).not.toContain('Remove narration'); // anchored: a desk's rail holds it, above
+    expect((await rail({ loading: true })).lines()).not.toContain('Remove enhancement'); // anchored: a desk's rail holds it, above
   });
   test('pressed, its question stands in its place, in its words; "Cancel" keeps the narration, the other answer removes it', async () => {
     const { onRemove, lines, press } = await rail();
-    await press('Remove narration');
+    await press('Remove enhancement');
     const q = document.querySelector('.lk-dr [data-question]');
     expect(document.querySelector('[role="dialog"], [aria-modal]')).toBeNull();
-    for (const w of ['Remove the narration?', 'The narrated text and the Guidance page are deleted; the simulated text stays. This cannot be undone.']) expect(q.textContent).toContain(w);
-    expect([...q.querySelectorAll('button')].map((b) => b.textContent)).toEqual(['Cancel', 'Remove narration']);
+    for (const w of ['Remove the enhancement?', 'The enhanced text and the Guidance page are deleted; the simulated text stays. This cannot be undone.']) expect(q.textContent).toContain(w);
+    expect([...q.querySelectorAll('button')].map((b) => b.textContent)).toEqual(['Cancel', 'Remove enhancement']);
     await act(async () => { fireEvent.click(q.querySelector('button')); });
     expect(onRemove).not.toHaveBeenCalled();
-    expect(lines()).toContain('Remove narration');
-    await press('Remove narration');
+    expect(lines()).toContain('Remove enhancement');
+    await press('Remove enhancement');
     await act(async () => { fireEvent.click([...document.querySelectorAll('.lk-dr [data-question] button')][1]); });
     expect(onRemove).toHaveBeenCalledTimes(1);
   });

@@ -36,7 +36,7 @@ describe('a narrated copy prints the narration', () => {
     for (const k of PAGES) expect(on.split(`The ${k} passage of the page.`).length - 1, k).toBe(1);
     // Row 1577 prints the same word at the head of every page of a narrated copy, so each passage's own head is read above it.
     const printed = on.split('\n');
-    for (const k of PAGES) expect(printed[printed.indexOf(`The ${k} passage of the page.`) - 1], k).toBe('Narrated');
+    for (const k of PAGES) expect(printed[printed.indexOf(`The ${k} passage of the page.`) - 1], k).toBe('Enhanced');
     expect(on).not.toContain('⟦'); // anchored: the same text is found to hold each chapter's passage above
   });
   test('the crisis prints the paragraph written for it', () => {

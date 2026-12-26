@@ -36,7 +36,7 @@ export const alsoOn = (pages) => `also on ${pages.length > 1 ? `${pages.slice(0,
 /** A page that could not be read. @param {string} page */
 export const missedLine = (page) => `${page} could not be read.`;
 
-const NOTES = Object.freeze({ dmNotes: 'the DM notes', aiGuidance: 'the campaign context' });
+const NOTES = Object.freeze({ dmNotes: 'the GM notes', aiGuidance: 'the enhancement instructions' });
 /** The parts of a changed place, and the states of a resource, as a sentence says them. */
 const PLACE_WORDS = Object.freeze({ size: 'the size', population: 'the population', terrain: 'the terrain', route: 'the trade route', threat: 'the regional threat' });
 const RESOURCE_WORDS = Object.freeze({ there: 'available', depleted: 'depleted', abundant: 'abundant' });
@@ -45,7 +45,7 @@ const FIELDS = Object.freeze({ title: 'the title', summary: 'the summary', descr
 /** The switches of the sharing page that have a sentence of their own, on and off. @type {Readonly<Record<string, readonly [string, string]>>} */
 const SWITCHES = Object.freeze({
   import: ['turned on \u201cLet others import a copy\u201d', 'turned off \u201cLet others import a copy\u201d'],
-  narration: ['shared the narration with readers', 'stopped sharing the narration with readers'],
+  narration: ['shared the enhancement with readers', 'stopped sharing the enhancement with readers'],
   secrets: ['turned on \u201cHide all secrets\u201d', 'turned off \u201cHide all secrets\u201d'],
 });
 const MONTHS = Object.freeze(['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']);
@@ -131,11 +131,11 @@ function clause(acts) {
     case 'link': return acts.length > 1 ? ['removed the neighbour links to ', ...run(acts.map((a) => String(a.name))), ', which were deleted'] : [`removed the neighbour link to ${act.name}, which was deleted`];
     case 'reactivated': return ['reactivated the settlement'];
     case 'destroyed': return ['destroyed the settlement'];
-    case 'narration': return [act.act === 'remove' ? 'removed the narration' : act.act === 'again' ? 'narrated the settlement again' : 'narrated the settlement'];
+    case 'narration': return [act.act === 'remove' ? 'removed the enhancement' : act.act === 'again' ? 'enhanced the settlement again' : 'enhanced the settlement'];
     case 'snapshot':
       if (act.act === 'rename') return [act.name ? `named the snapshot of ${momentWords(act.taken)} \u201c${act.name}\u201d` : `took the name off the snapshot of ${momentWords(act.taken)}`];
       return [act.name ? `took the snapshot \u201c${act.name}\u201d` : 'took a snapshot'];
-    default: return [`restored the ${act.name ? 'snapshot' : 'version of'} ${versionWords(act)}`];
+    default: return act.how === 'before' || act.how === 'enhanced' ? [`restored the version of ${momentWords(act.taken)}, ${act.how === 'before' ? 'before enhancing' : 'enhanced'}`] : [`restored the ${act.name ? 'snapshot' : 'version of'} ${versionWords(act)}`];
   }
 }
 

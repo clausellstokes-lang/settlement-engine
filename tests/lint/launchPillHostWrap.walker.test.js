@@ -106,6 +106,8 @@ const OTHER_HOSTS = Object.freeze({
   // maxWidth 100% so it wraps inside the tile instead of clipping (measured in the iPhone 13 screenshot).
   'src/components/compendium/CompendiumDashboard.jsx': 1, // the launch tile's <a> (pill wraps on a phone)
   'src/components/dossier/DossierLadderModal.jsx': 1, // block <span>
+  // LOOKED AT (2026-12-26): the two pop-ups of the enhancement draw the mark in a <p> of its own under the button it closes, the sheet's whole width
+  'src/components/enhance/CreditPacks.jsx': 1, // block <p>
   'src/components/dossier/ExportUnlockDialog.jsx': 1, // inline-flex <span> that already wraps
   // ⭐ A NEW KIND OF HOST, LOOKED AT RATHER THAN ADDED SILENTLY (FIX-P5, ODQ §934.63 F16).
   // The entitlement ladder's two value cells: the pill now joins any cell that quotes a

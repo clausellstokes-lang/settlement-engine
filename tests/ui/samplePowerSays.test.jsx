@@ -49,14 +49,14 @@ const mine = (record, props = {}) => {
 const shared = (/** @type {any} */ dossier, /** @type {any} */ props = {}) => render(<PublicDossierView dossier={dossier} showHeader={false} rail={{ arrive: 'power', visit: { acts: [] } }} {...props} />);
 
 describe('the page Power', () => {
-  it('the maker\'s page prints it, "Simulated" the row\'s own, and "Narrated" the text again', async () => {
+  it('the maker\'s page prints it, "Simulated" the row\'s own, and "Enhanced" the text again', async () => {
     mine(TOWN);
     expect(await says()).toContain(written);
     expect(await says()).not.toContain(own());
     fireEvent.click(screen.getByRole('button', { name: 'Simulated' }));
     await waitFor(async () => expect(await says()).toContain(own()));
     expect(await says()).not.toContain(written);
-    fireEvent.click(screen.getByRole('button', { name: 'Narrated' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Enhanced' }));
     await waitFor(async () => expect(await says()).toContain(written));
   }, 60_000);
 

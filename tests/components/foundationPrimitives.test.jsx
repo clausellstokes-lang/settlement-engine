@@ -51,11 +51,11 @@ describe('foundation primitives', () => {
         ariaLabel="View"
         value="raw"
         onChange={onChange}
-        options={[{ id: 'raw', label: 'Raw' }, { id: 'narrated', label: 'Narrated' }]}
+        options={[{ id: 'raw', label: 'Raw' }, { id: 'narrated', label: 'Enhanced' }]}
       />,
     );
     expect(screen.getByRole('button', { name: 'Raw' }).getAttribute('aria-pressed')).toBe('true');
-    fireEvent.click(screen.getByRole('button', { name: 'Narrated' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Enhanced' }));
     expect(onChange).toHaveBeenCalledWith('narrated');
   });
 

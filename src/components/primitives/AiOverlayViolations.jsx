@@ -17,10 +17,10 @@ export function AiOverlayViolations({ violations, settlement = null, onDismiss }
   if (!lines.length) return null;
 
   return (
-    <div role="region" aria-label="The narration differs from the settlement" style={NOTICE_FRAME}>
+    <div role="region" aria-label="The enhancement differs from the settlement" style={NOTICE_FRAME}>
       <NoticeHead onDismiss={onDismiss}>
         <span style={{ ...NOTICE_TEXT, color: COLORS.body, flex: 1 }}>
-          The narration differs from the settlement. The settlement itself has not changed; check these lines before you use the narration.
+          The enhancement differs from the settlement. The settlement itself has not changed; check these lines before you use the enhancement.
         </span>
       </NoticeHead>
       <div id="ai-violations-body" style={{ padding: '4px 0 6px' }}>

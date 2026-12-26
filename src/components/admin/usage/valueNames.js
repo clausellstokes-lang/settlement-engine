@@ -40,7 +40,7 @@ export const BALANCE_NAMES = Object.freeze({
   strongest: 'Strongest power', lead: 'Its lead over the second', unity: 'Its people’s unity', conflicts: 'Conflicts between powers',
 });
 /** @type {Readonly<Record<string, string>>} */
-const TASKS = Object.freeze({ narrative: 'Narration', dailyLife: 'Daily life', progression: 'Account of progress' });
+const TASKS = Object.freeze({ narrative: 'Enhancement', dailyLife: 'Daily life', progression: 'Account of progress' });
 /** @type {Readonly<Record<string, string>>} */
 const JOBS = Object.freeze({
   'account-deletions-daily': 'Accounts due for deletion', 'account-deletion-cleanup-hourly': 'What is left of deleted accounts', 'analytics-prune-monthly': 'Old usage records deleted (monthly)',

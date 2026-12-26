@@ -18,7 +18,7 @@ import { BODY, MUTED, serif_, SP, swatch, AMBER } from '../theme.js'; import { F
 import Section from './AccountSection.jsx';
 import Button from '../primitives/Button.jsx';
 import AvailableAtLaunchPill from '../primitives/AvailableAtLaunchPill.jsx';
-import { purchasesOpen } from '../../lib/launchGate.js';
+import { creditsOpen, purchasesOpen } from '../../lib/launchGate.js';
 import { useStore } from '../../store/index.js';
 import { useEnsureSavedSettlementsLoaded } from '../../hooks/useOwnerScopedSaves.js';
 import { useFounderTileEligible } from '../../hooks/useFounderTileEligible.js';
@@ -108,7 +108,7 @@ export default function AccountSubscriptionSection({
           </div>
         </div>
 
-        {/* The credits' row. The free first narration is promised in the Terms alone (row 962). */}
+        {/* The credits' row. */}
         <div className="acct-list__row">
           <div className="acct-list__head">
             <div className="acct-list__label">{t('account.cardCredits')}</div>
@@ -119,8 +119,8 @@ export default function AccountSubscriptionSection({
           {!isElevated && creditBalance == null && creditReadFailed && (
             <div role="alert" className="acct-list__note" style={{ color: swatch['#3A2F18'] }}>{CREDITS_UNREAD}</div>
           )}
-          {/* Packs are sold on the Pricing page and nowhere else: one press leads there, once purchases open (row 968). */}
-          {!isElevated && purchasesAreOpen && (
+          {/* One press leads to the packs on the Pricing page, while credits are open (row 968). */}
+          {!isElevated && creditsOpen() && (
             <div className="acct-list__note">
               <Button variant="secondary" size="md" onClick={onNavigatePricing}>{t('account.seeCreditPacks')}</Button>
             </div>

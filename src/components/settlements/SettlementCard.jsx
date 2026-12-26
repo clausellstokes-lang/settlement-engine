@@ -32,7 +32,7 @@ import { purchasesOpen } from '../../lib/launchGate.js';
 import useIsMobile from '../../hooks/useIsMobile.js';
 import { chromeFontSize } from '../../design/proseScale.js';
 import { FREE_SAVE_LIMIT } from '../../config/tierFacts.js';
-import { CANONIZE_LINE_SHOWN } from '../../config/bookmarkLines.js';
+import { CANONIZE_LINE_SHOWN, EXPORT_LINE_SHOWN } from '../../config/bookmarkLines.js';
 import { DOOR, doorClosed } from '../../lib/underDevelopment.js';
 // THE ONE READER OF A SIZE'S WORD: a saved settlement's size prints as its word ("Thorpe"),
 // never by casing its stored id (the chair's N-136 point 2 (i); tests/copy/smallestSizeOneWord.test.jsx).
@@ -328,11 +328,11 @@ export function SettlementCard({ s, allModifiers, onView, deleteId, setDeleteId,
             {/* AUDIT-2.2 — read-only extraction, always available on a frozen save even without an active plan; it never
                 resumes the simulation. Before launch it is the launch teaser for every non-staff account (X-53,
                 LaunchGatedExport). */}
-            <LaunchGatedExport>
+            {EXPORT_LINE_SHOWN && <LaunchGatedExport>
               <Button variant="secondary" size="sm" onClick={handleExportFrozen} disabled={exportBusy} busy={exportBusy}>
                 {exportBusy ? 'Making the PDF…' : 'Export PDF'}
               </Button>
-            </LaunchGatedExport>
+            </LaunchGatedExport>}
             {deletePress}
           </div>
         </>

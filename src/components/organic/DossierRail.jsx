@@ -3,10 +3,10 @@ import { createPortal } from 'react-dom';
 import { useStore } from '../../store/index.js';
 import { bookmarksSideOf, marksHiddenOf } from '../../store/displayPrefsSlice.js';
 import { computeItems } from '../settlement/NextActionRail.jsx';
-import useFreeNarration from '../../hooks/useFreeNarration.js';
+import { useEnhanceDesk } from '../../store/enhanceDesk.js';
 import { resolveExportAccess } from '../BuyThisDossier.jsx';
-import { purchasesOpen } from '../../lib/launchGate.js';
-import { t } from '../../copy/index.js';
+import { creditsOpen, purchasesOpen } from '../../lib/launchGate.js';
+import { t } from '../../copy/index.js'; import { ENHANCE } from '../../copy/enhance.js';
 import InPlaceQuestion from '../primitives/InPlaceQuestion.jsx';
 import LaunchGatedExport from '../primitives/LaunchGatedExport.jsx';
 import { exportsOpenFor, selectExportStaff } from '../primitives/exportLaunchGate.js';
@@ -16,9 +16,8 @@ import { useEditKit } from '../editKit/EditKitContext.jsx';
 import { MARKS_LINE } from '../editKit/markedPages.js';
 import DraftActions from './DraftActions.jsx';
 import { editModeActs } from './editModeVerbs.jsx';
-import { FULL_EDITOR_LINE_SHOWN, exportLineShown } from '../../config/bookmarkLines.js';
+import { FULL_EDITOR_LINE_SHOWN, EXPORT_LINE_SHOWN } from '../../config/bookmarkLines.js';
 import useIsMobile from '../../hooks/useIsMobile.js';
-import { getAiCostForModel } from '../../config/pricing.js';
 import { useUndoLine } from '../lastChange/useUndoLine.js';
 import useRowActions from './useRowActions.js';
 import { useStandsOnCreate } from '../settlementDetail/savedPlace.js';
@@ -43,16 +42,14 @@ import './dossierRail.css';
  *
  * THE ACTIONS ARE THE LIVE RUNGS: the live panel's own `computeItems` (settlement/NextActionRail.jsx) over the props the hero
  * hands that panel and over THE SAME FOUR STORE READS BY THE SAME EXPRESSIONS (the phase, the count of events, whether the town
- * is narrated, whether export is a purchase; E-84 point 3); every rung drawn, nothing folds (E-81 point 4 (iv)); the export
- * the live launch teaser (LaunchGatedExport), its state said by the kit's note; Regenerate through THE SAME CONFIRM IN THE SAME
- * WORDS. ON A VISITOR'S PAGE (no save, where the live hero mounts no panel) there is no action and no "Actions": the rail is the
+ * is enhanced, whether export is a purchase; E-84 point 3); every rung drawn, nothing folds (E-81 point 4 (iv)); the export
+ * the live launch teaser (LaunchGatedExport), its state said by the kit's note; an enhancement asked for
+ * on its own page and by its own order (2026-12-26), never here. ON A VISITOR'S PAGE (no save, where the live hero mounts no panel) there is no action and no "Actions": the rail is the
  * list alone. THE PROGRESS (E-81 point 4 (ii)): the running verb busy, its hint line the live progress words, no glyph.
  * A MADE DRAFT'S PAGE (Create; DRAFT ACTIONS 1, T-35 point 2 (c)): Create hands its draft (`draft`), and the actions are the
  * draft's three controls, the save first (organic/DraftActions.jsx), mounted ONCE: in the box where it stands, else in the docked
  * row's "Actions"; nothing of the rungs above changes.
- * EDIT MODE (E-81 point 4 (v)): the list and, under "Actions", edit mode's two paid verbs alone, in edit mode's own words and
- * with the cost edit mode computes (dossier/DossierNarrativeButtons.jsx); they act by the same two handlers the read mode's
- * rungs call.
+ * EDIT MODE (E-81 point 4 (v)): the list and, under "Actions", edit mode's verbs; "Enhance" leads to its page there too.
  *
  * THE FOLDS (BOX FOLDS 1, the twenty-first chair's seating message of 2026-12-15, F1 to F7; the owner's words of that day, "make top
  * and action collapsable with and upside down triangle on the right side of the bookmark"; in place of unit R2's shut form and its
@@ -107,20 +104,12 @@ export const useRailAsRow = () => useContext(RailAsRow);
 const RowLinesPlace = createContext(/** @type {null | ((el: HTMLElement | null) => void)} */ (null));
 export const useRowLinesPlace = () => useContext(RowLinesPlace);
 
-/** "Regenerate the narrative?", its words and its two answers as the shared dialog printed them (POP-UPS 1, unit (2)). */
-const REGEN_ASK = (price, onConfirm, onCancel) => ({
-  tone: 'warning', title: 'Narrate again?',
-  // Where the page prints that this narration is free (`price` null), the question names no price.
-  body: price === null ? 'The narration is replaced. This cannot be undone.' : `The narration is replaced, and this spends ${price} credits. This cannot be undone.`,
-  cancelLabel: 'Cancel', confirmLabel: 'Narrate again', onConfirm, onCancel,
-});
-
-/** "Remove narration" and its question (row 463); what it deletes is what its sentence says (store/aiSlice.js :: revertCurrentToRaw). */
-const REMOVE_NARRATION = 'Remove narration';
+/** "Remove enhancement" and its question (row 463); what it deletes is what its sentence says (store/aiSlice.js :: revertCurrentToRaw). */
+const REMOVE_NARRATION = 'Remove enhancement';
 const REMOVE_IDS = new Set(['remove-narration', 'edit-revert']);
 const REMOVE_ASK = (onConfirm, onCancel) => ({
-  tone: 'danger', title: 'Remove the narration?',
-  body: 'The narrated text and the Guidance page are deleted; the simulated text stays. This cannot be undone.',
+  tone: 'danger', title: 'Remove the enhancement?',
+  body: 'The enhanced text and the Guidance page are deleted; the simulated text stays. This cannot be undone.',
   cancelLabel: 'Cancel', confirmLabel: REMOVE_NARRATION, onConfirm, onCancel,
 });
 
@@ -393,37 +382,33 @@ function GatedLine({ launch = false, 'aria-haspopup': haspopup, 'data-launch-gat
 /** A rung the live panel locks for launch (NextActionRail.jsx `lockForLaunch`): inert, its explanation a node carrying the pill. */
 const lockedForLaunch = (a) => !!a.disabled && !!a.hint && typeof a.hint === 'object';
 
-/** The narration's first verb, on the read page's list (`polish`) and in edit mode (`edit-generate`). */
-const NARRATE_IDS = new Set(['polish', 'edit-generate']);
-/** Every line that asks for a narration: the first, and the narration again. */
-const NARRATION_IDS = new Set([...NARRATE_IDS, 'regenerate', 'edit-regenerate']);
-/** What leaving costs, under the running narration's own line in the quiet ink (MEND 2 (Q); refundPolicy.ts, rule 2). */
-const NARRATION_RUNS = 'If you leave this page, or your connection is lost, before it is done, its credits are spent.';
+/** The line "Enhance", by its ids: a first enhancement and another one, on the read page's list and in edit mode. */
+const ENHANCE_IDS = new Set(['polish', 'regenerate', 'edit-generate', 'edit-regenerate']);
 
 /**
  * WHAT CANNOT BE USED YET IS HIDDEN, NOT SHOWN WITH A HINT (CURES LOOK 4, unit (k); the owner's word of about 17:43 UTC on
  * 2026-12-16, "in the actions of the bookmark, hide narrate with AI (5 Credits) and Export Dossier (at launch) right now its just
  * busy noise"): on a maker's page, a line that would say "At launch" ("Edit dossier" or "Export dossier": locked for launch, a
- * launch mark, or the export's launch teaser while exports are not open to this viewer), and "Narrate with AI" while purchases are
- * not switched on. Each returns by itself, unchanged, when the switch that gates it turns on: `purchasesOpen()`
- * (lib/launchGate.js), which `exportsOpenFor` reads too. No switch of its own; no word changed.
+ * launch mark, or the export's launch teaser while exports are not open to this viewer), and "Enhance" while credits are
+ * not on sale, on an enhanced settlement too (2026-12-26). Each returns by itself, unchanged, when the switch that gates it turns on: `purchasesOpen()`
+ * (lib/launchGate.js), which `exportsOpenFor` reads too, and `creditsOpen()` for "Enhance". No switch of its own; no word changed.
  * @param {object[]} acts
- * @param {{ purchasesAreOpen: boolean, exportsOpen: boolean }} open
+ * @param {{ creditsAreOpen: boolean, exportsOpen: boolean }} open
  */
-export function hideNotYetUsable(acts, { purchasesAreOpen, exportsOpen }) {
+export function hideNotYetUsable(acts, { creditsAreOpen, exportsOpen }) {
   return acts.filter((a) => {
     if (a.node) return true;
     if (lockedForLaunch(a) || a.launch) return false;
     if (a.gate && !exportsOpen) return false;
-    if (NARRATE_IDS.has(a.id) && !purchasesAreOpen) return false;
+    if (ENHANCE_IDS.has(a.id) && !creditsAreOpen) return false;
     return true;
   });
 }
 
 /** THE ROW'S LIST SHUTS WHEN ONE OF ITS LINES IS PRESSED (NEW WORDS 4, row 231), so that what the press answers is not under it. A
- *  line that answers in its own place leaves it open: a word or a count on the line, a narration's progress, the export's gate.
+ *  line that answers in its own place leaves it open: a word or a count on the line, the export's gate.
  *  @param {any} a */
-const staysOpen = (a) => !!a.answersHere || !!a.gate || NARRATE_IDS.has(a.id);
+const staysOpen = (a) => !!a.answersHere || !!a.gate;
 
 /**
  * The actions, one line each (organic/ActionLine.jsx, S3): `place` names the copy (the rail's, or the one under the row), so that each
@@ -438,7 +423,7 @@ function Verbs({ acts, place, asks = true, onPressed = null }) {
           id: place === 'rail' ? a.id : `${a.id}-${place}`, onClick: counted(a, onPressed && !staysOpen(a) ? () => { onPressed(); a.onAction?.(); } : a.onAction), words: a.words,
           hint: launch || a.busy ? null : a.hint, state: a.busy ? a.hint : (a.state ?? null), running: !!a.busy, launch,
           disabled: !!a.disabled || !!a.busy, 'aria-pressed': a.pressed, quiet: !!a.quiet, 'aria-label': a.label,
-          reason: a.busy && NARRATION_IDS.has(a.id) ? NARRATION_RUNS : (a.reason ?? null),
+          reason: a.reason ?? null,
           'data-town-add': a.townAdd, // an adding action's hook (TOWN SECOND 2, R1 (c)); absent on every other line
           ...(a.title ? { title: a.title } : null), ...(a.reason ? { reason: a.reason } : null), ...(a.onMouseDown ? { onMouseDown: a.onMouseDown } : null), // "Undo" (UNDO 1)
         };
@@ -456,14 +441,14 @@ function Verbs({ acts, place, asks = true, onPressed = null }) {
  * The rail round a tab's page.
  * Props: the list's own three (`name`, `names`, `children`); what the hero hands the live panel (`settlement`, `save`,
  * `handlers`, `simulated`, `canEdit`, `galleryPublished`); `editMode`; the narration's three the hero holds (`aiLoading`,
- * `aiRegenerating`, `displayProgress`); in edit mode, what edit mode's paid verbs are handed (`narrativeEnabled`,
- * `isConfigured`, `getCost`) and what the host handed the head strip's verbs (`editVerbs`, organic/editModeVerbs.jsx); the act
+ * `aiRegenerating`, `displayProgress`); in edit mode, what edit mode's paid verbs are handed (`narrativeEnabled`)
+ * and what the host handed the head strip's verbs (`editVerbs`, organic/editModeVerbs.jsx); the act
  * that removes a narration (`onRemoveNarration`, row 463); on a made
  * draft's page, what Create hands its draft's controls (`draft`); on the maker's own saved town, the page's adding action
  * (`adding`, TOWN SECOND 2, R1), drawn last; `own`, that a page of the town's editor stands in the tab's place; `marks`, that the
  * page holds eyes or quills, so that the line that hides and shows them stands.
  */
-export default function DossierRail({ name, names = null, children, settlement, save = null, handlers = null, simulated = false, canEdit = false, galleryPublished = false, editMode = false, onPages = null, aiLoading = false, aiRegenerating = false, displayProgress = null, narrativeEnabled = false, isConfigured = false, getCost = null, editVerbs = null, onRemoveNarration = null, draft = null, visit = null, adding = null, own = false, marks = false }) {
+export default function DossierRail({ name, names = null, children, settlement, save = null, handlers = null, simulated = false, canEdit = false, galleryPublished = false, editMode = false, onPages = null, aiLoading = false, aiRegenerating = false, displayProgress = null, narrativeEnabled = false, editVerbs = null, onRemoveNarration = null, draft = null, visit = null, adding = null, own = false, marks = false }) {
   // no rows of pages are drawn while a part is edited or a page of the town's editor stands (`own`), so "Jump to" then holds that page's
   // sections without the line "Pages" (NEW WORDS 16, row 1208); `adding` is a page's own line in the Actions, never that a page of the editor stands
   const kit = useEditKit();
@@ -478,6 +463,8 @@ export default function DossierRail({ name, names = null, children, settlement, 
     || save?.aiData?.aiSettlement || save?.aiData?.aiDailyLife
   );
   const purchasesAreOpen = purchasesOpen();
+  const openToMe = useEnhanceDesk((s) => s.openToMe);
+  const creditsAreOpen = openToMe || creditsOpen();
   const phone = useIsMobile(601);
   // THE SAVE'S SENTENCE (SAVED ON CREATE): on Create the saved page stands where the save's line stood, and prints what the store says of that save
   const onCreate = useStandsOnCreate();
@@ -493,42 +480,32 @@ export default function DossierRail({ name, names = null, children, settlement, 
     tier: authTier, canExportFreely, saveId, entitled: cachedEntitlement === true,
   }).allowed;
 
-  // THE CONFIRM, as the live panel holds it.
-  const [confirmRegen, setConfirmRegen] = useState(false);
-  const [askRemove, setAskRemove] = useState(false); // row 463's question, put away as the money's is
-  // THE MONEY'S QUESTION BELONGS TO ITS TOWN (the chair's cure 3 of 21:17 UTC on 2026-12-20): handed another town, it is put away
-  const [regenFor, setRegenFor] = useState(save?.id ?? null);
-  if ((save?.id ?? null) !== regenFor) { setRegenFor(save?.id ?? null); if (confirmRegen) setConfirmRegen(false); if (askRemove) setAskRemove(false); }
+  // "REMOVE ENHANCEMENT" ASKS IN ITS LINE'S PLACE (row 463). The question belongs to its town (the chair's cure 3 of 21:17 UTC on
+  // 2026-12-20): handed another town, it is put away. What an enhancement costs is asked by its order alone (enhance/OrderSheet.jsx).
+  const [askRemove, setAskRemove] = useState(false);
+  const [askFor, setAskFor] = useState(save?.id ?? null);
+  if ((save?.id ?? null) !== askFor) { setAskFor(save?.id ?? null); if (askRemove) setAskRemove(false); }
   const owner = !!save && !!handlers;
-  const railHandlers = owner && handlers.onRegenerateAi
-    ? { ...handlers, onRegenerateAi: () => setConfirmRegen(true) }
-    : handlers;
 
-  // THE FREE FIRST NARRATION (MEND 2 (D)): asked only where the press is drawn; its line then stands in the price's place.
-  const modelPreference = useStore(s => s.auth?.modelPreference); // the price shown is the price charged (MEND 2 (E))
-  const narrationFree = useFreeNarration({ asked: owner && !editMode && !phone && purchasesAreOpen, running: aiLoading });
+  // "ENHANCE" (the owner's order of 2026-12-26): on every page the line leads to the page "Enhancement" (the handlers' own press). While that
+  // page stands, it says the chosen price beside the word and opens the order, the same press as the page's verb.
+  const deskLine = useEnhanceDesk((s) => (owner && s.line && s.line.saveId === String(saveId) ? s.line : null));
+  const enhanceLine = (/** @type {any} */ act) => (deskLine && !act.busy ? { ...act, hint: null, state: deskLine.price, onAction: deskLine.press, disabled: !deskLine.ready } : act);
 
   /** @type {{ id: string, words?: string, hint?: any, onAction?: () => void, main?: boolean, disabled?: boolean, busy?: boolean, gate?: boolean, pressed?: boolean, launch?: boolean, node?: any }[]} */
   let acts = [];
   if (owner && editMode) {
-    // EDIT MODE's two paid verbs, by its own states (DossierNarrativeButtons.jsx): no narrative and none running, the first
-    // narration; a first narration running, the same verb busy with the progress words; else the narration again. THE AI'S ACT
-    // HAS ONE NAME (FRAME WORDS 1, W6): their words are the read mode's two rungs' own keys, with edit mode's cost.
-    // THE PRICE ON THE LINE (S3 form, DRAFT ACTIONS 7 unit (c)): edit mode's cost, "N credits", stands after the words in the quiet ink.
+    // EDIT MODE's line "Enhance", busy with the progress words while an enhancement runs; it leads to the page as the read mode's does.
     if (narrativeEnabled) {
-      const price = isConfigured ? `${getCost('narrative')} credits` : null;
-      const weaving = aiLoading && !aiRegenerating;
-      const regenerating = aiLoading && aiRegenerating;
-      acts = [(!aiSettlement && !aiLoading) || weaving
-        ? { id: 'edit-generate', words: t('ai.polishCta'), onAction: handlers.onPolishAi, busy: weaving, hint: weaving ? (displayProgress || 'Narrating…') : price }
-        : { id: 'edit-regenerate', words: t('ai.regenerateCta'), onAction: railHandlers.onRegenerateAi, busy: regenerating, hint: regenerating ? (displayProgress || 'Narrating…') : price }];
+      acts = [{ id: aiSettlement || aiRegenerating ? 'edit-regenerate' : 'edit-generate', words: t('ai.polishCta'), onAction: aiSettlement ? handlers.onRegenerateAi : handlers.onPolishAi,
+        busy: aiLoading, hint: aiLoading ? (displayProgress || 'Enhancing…') : null }];
     }
     // THE HEAD STRIP'S VERBS (T-51 point 1 (i)): Stop Editing first, then the narrative's verb above, then the rest in the ruled order.
     if (editVerbs) acts = editModeActs({ ...editVerbs, removeWords: REMOVE_NARRATION, onRemoveNarration: onRemoveNarration && (() => setAskRemove(true)), purchasesAreOpen }, acts);
   } else if (owner) {
     const items = computeItems({
-      phase, eventCount, narrated, simulated, settlement, save, handlers: railHandlers, canEdit, galleryPublished,
-      purchasesAreOpen, exportIsPurchase, narrationFree, modelPreference,
+      phase, eventCount, narrated, simulated, settlement, save, handlers, canEdit, galleryPublished,
+      purchasesAreOpen, exportIsPurchase,
     });
     const first = items.findIndex((it) => it.primary);
     const running = aiLoading ? (aiRegenerating ? 'regenerate' : 'polish') : null;
@@ -536,8 +513,7 @@ export default function DossierRail({ name, names = null, children, settlement, 
       const busy = it.id === running;
       // "Full editor" WITHOUT THE RIGHT TO EDIT (the chair's ruling of 2026-12-21): its one word, the plan's name, is the line's
       // quiet word, letter for letter; a line locked for launch (its hint a node) keeps its at-launch word alone.
-      // The free narration's sentence is such a quiet word too, in the price's place (MEND 2 (D)).
-      const plan = ((it.id === 'edit' && !canEdit) || (narrationFree && !busy && (it.id === 'polish' || it.id === 'regenerate'))) && typeof it.hint === 'string' ? it.hint : null;
+      const plan = it.id === 'edit' && !canEdit && typeof it.hint === 'string' ? it.hint : null;
       return { id: it.id, words: it.label, onAction: it.onClick, main: i === first, disabled: !!it.disabled, busy,
         hint: plan ? null : busy && displayProgress ? displayProgress : (it.hint ?? null), ...(plan ? { state: plan } : null), gate: !!it.exportGate };
     });
@@ -546,7 +522,7 @@ export default function DossierRail({ name, names = null, children, settlement, 
     // THE PAID EDITOR'S LINE, "Full editor", HIDDEN WHILE ITS SWITCH IS CLOSED (config/bookmarkLines.js; EDIT PAGE 6, (A2)): taken
     // out after "Edit" took its place, so that nothing else moves.
     if (!FULL_EDITOR_LINE_SHOWN) acts = acts.filter((a) => a.id !== 'edit');
-    // "Remove narration" (row 463): on a narrated settlement, after "Narrate again", on a desk
+    // "Remove enhancement" (row 463): on an enhanced settlement, after "Enhance", on a desk
     if (narrated && onRemoveNarration && !phone) {
       const at = acts.findIndex((a) => a.id === 'regenerate') + 1 || acts.length;
       acts = [...acts.slice(0, at), { id: 'remove-narration', words: REMOVE_NARRATION, onAction: () => setAskRemove(true), hint: null }, ...acts.slice(at)];
@@ -554,13 +530,12 @@ export default function DossierRail({ name, names = null, children, settlement, 
   } else if (visit?.acts) {
     acts = visit.acts;
   }
-  // AT A PHONE'S WIDTH NO NARRATION IS ASKED FOR (MEND 2 (F)): a phone reads and does not change; what is drawn alone.
-  if (phone) acts = acts.filter((a) => !NARRATION_IDS.has(a.id));
+  // On a phone a settlement is read (MEND 2 (F); the owner again, 2026-12-26: "the phone is for viewing, not editing"): no "Enhance" there
+  acts = phone ? acts.filter((a) => !ENHANCE_IDS.has(a.id)) : acts.map((a) => (ENHANCE_IDS.has(a.id) ? enhanceLine(a) : a));
   // The maker's own lines alone (a visitor's page is not touched): what cannot be used yet is hidden (unit (k), above).
-  if (owner) acts = hideNotYetUsable(acts, { purchasesAreOpen, exportsOpen });
-  // NO "Export dossier" BEFORE LAUNCH, for any reader (the owner's order of 2026-12-25; config/bookmarkLines.js), and none at a phone's
-  // width (the owner's order of 2026-12-21; PHONE VIEW 1's own check): what is drawn alone
-  if (phone || !exportLineShown()) acts = acts.filter((a) => a.id !== 'export' && a.id !== 'edit-export');
+  if (owner) acts = hideNotYetUsable(acts, { creditsAreOpen, exportsOpen });
+  // NO "Export dossier", for any reader (the owner's order of 2026-12-26; config/bookmarkLines.js): what is drawn alone
+  if (!EXPORT_LINE_SHOWN) acts = acts.filter((a) => a.id !== 'export' && a.id !== 'edit-export');
   // THE PAGE'S ADDING ACTION (TOWN SECOND 2, R1; townPages/AddMark.jsx `addingActOf`): one more line, last and a little apart, added
   // to the actions that stand (the rungs; in Edit mode its verbs), never in their place; a page's handed actions still replace all.
   if (adding) acts = [...acts, adding];
@@ -569,9 +544,7 @@ export default function DossierRail({ name, names = null, children, settlement, 
   const marksHidden = useStore(s => marksHiddenOf(s.displayPrefs));
   const setMarks = useStore(s => s.setDossierMarks);
   if (marks && owner && kit.owner && !editMode) acts = [...acts, { id: 'marks', words: marksHidden ? MARKS_LINE.show : MARKS_LINE.hide, onAction: () => { usedTool('marks', marksHidden ? 'show' : 'hide'); setMarks(marksHidden ? 'shown' : 'hidden'); } }];
-  // THE QUESTION IN THE LINE'S PLACE (POP-UPS 1, unit (2)): "Regenerate the narrative?" stands where its line stood, in its words.
-  if (confirmRegen) acts = acts.map((a) => (a.id === 'regenerate' || a.id === 'edit-regenerate' ? { ...a, ask: REGEN_ASK(narrationFree ? null : getAiCostForModel('narrative', modelPreference), () => { setConfirmRegen(false); handlers.onRegenerateAi?.(); }, () => setConfirmRegen(false)) } : a));
-  // no narration is removed while one is being written: what arrives would stand again
+  // nothing is removed while an enhancement is being written: what arrives would stand again
   if (aiLoading || aiRegenerating) acts = acts.filter((a) => !REMOVE_IDS.has(a.id));
   if (askRemove) acts = acts.map((a) => (REMOVE_IDS.has(a.id) ? { ...a, ask: REMOVE_ASK(() => { setAskRemove(false); onRemoveNarration?.(); }, () => setAskRemove(false)) } : a));
   // A PAGE'S OWN ACTIONS (above): while a page has handed its actions, they are the actions, alone.
@@ -584,9 +557,8 @@ export default function DossierRail({ name, names = null, children, settlement, 
   // page's own last press where the page hands one; on a tab the last saved change; on a page that has handed its actions no other, unless it keeps the line.
   const undoLine = useUndoLine({ saveId: owner && !phone ? saveId : null, page: name, open: !!handed && !undoStays, handed: handedUndo });
   if (undoLine) acts = [...acts, undoLine];
-  // THE MONEY'S QUESTION IS PUT AWAY (the chair's cures 9 and 10 of 21:17 UTC on 2026-12-20): when a page's handed actions replace
-  // the rail's own (it must not come back unasked when that page closes), and when the narration turns busy (its progress words show)
-  if (confirmRegen && (handed || aiLoading || aiRegenerating)) setConfirmRegen(false);
+  // THE QUESTION IS PUT AWAY (the chair's cures 9 and 10 of 21:17 UTC on 2026-12-20): when a page's handed actions replace the rail's
+  // own (it must not come back unasked when that page closes), and when an enhancement runs
   if (askRemove && (handed || aiLoading || aiRegenerating || !narrated)) setAskRemove(false);
 
   // A MADE DRAFT'S PAGE: the draft's own three controls are the actions.

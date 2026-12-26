@@ -14,6 +14,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import Section from './AccountSection.jsx';
 import Button from '../primitives/Button.jsx';
+import { keepTicketStart, mayBeReturned, returnTicket } from '../../lib/packReturn.js';
 import { INK, BODY, MUTED, SECOND, BORDER, SP, swatch } from '../theme.js'; import { FS } from './accountTheme.js';
 
 // The word beside an item that was paid back or is in dispute, in the date's quiet ink (NEW WORDS 13, row 1009).
@@ -23,7 +24,7 @@ const COL_DATE = '0 0 92px';
 const COL_AMOUNT = '0 0 84px';
 const COL_RECEIPT = '0 0 68px';
 
-export default function AccountPurchaseHistoryPanel({ auth }) {
+export default function AccountPurchaseHistoryPanel({ auth, onSupport }) {
   const signedIn = Boolean(auth?.user?.id);
   const [rows, setRows] = useState(null);      // null = loading; [] = loaded/empty
   const [hasMore, setHasMore] = useState(false);
@@ -114,6 +115,12 @@ export default function AccountPurchaseHistoryPanel({ auth }) {
                   {r.status !== 'paid' && (
                     <span style={{ marginLeft: SP.sm, fontSize: FS['14'], color: BODY }}>
                       {STATUS_WORDS[r.status] || r.status}
+                    </span>
+                  )}
+                  {onSupport && mayBeReturned(r) && (
+                    <span style={{ display: 'block' }}>
+                      <Button variant="ghost" size="sm" onClick={() => { keepTicketStart(returnTicket(r)); onSupport(); }} style={{ padding: 0, textDecoration: 'underline' }}
+                        aria-label={`Return this pack, ${r.amountLabel}, ${r.dateLabel}`}>Return this pack</Button>
                     </span>
                   )}
                 </span>

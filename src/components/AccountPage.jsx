@@ -26,7 +26,6 @@ import { setViewStateTitle } from '../lib/seo.js';
 import { saves as savesService } from '../lib/saves.js';
 import { startCustomerPortal } from '../lib/stripe.js';
 import usePageShownAgain from '../hooks/usePageShownAgain.js';
-import { DEFAULT_MODEL_PREFERENCE } from '../config/pricing.js';
 import { activeSaveCount, inactiveRetentionCount } from '../lib/saveAccess.js';
 import { MUTED, sans, FS } from './theme.js';
 import { space } from '../design/tokens.js';
@@ -170,40 +169,10 @@ export default function AccountPage({ onNavigateAdmin, routeSection, routeMessag
   const [nameInput, setNameInput] = useState(auth.displayName || '');
   const [nameSaving, setNameSaving] = useState(false);
   const [nameError, setNameError] = useState(null);
-  // The resync key covers exactly the fields THIS draft owns. auth.avatarUrl is
-  // deliberately no longer among them: the profile image is written by
-  // AccountIdentitySection, so leaving it in the key meant that uploading an
-  // image would resync this draft and silently discard an unsaved AI-model-
-  // preference edit sitting beside it.
-  const profileSourceKey = [
-    auth.emailNotifications !== false ? 'email:on' : 'email:off',
-    auth.modelPreference || DEFAULT_MODEL_PREFERENCE,
-  ].join('|');
-  const [profileDraft, setProfileDraft] = useState(() => ({
-    sourceKey: profileSourceKey,
-    emailNotifications: auth.emailNotifications !== false,
-    modelPreference: auth.modelPreference || DEFAULT_MODEL_PREFERENCE,
-  }));
-  const [profileSaving, setProfileSaving] = useState(false);
-  const [profileSaved, setProfileSaved] = useState(false);
-  const [profileError, setProfileError] = useState(null);
-
   // The billing page
   const [billingError, setBillingError] = useState(null);
   const [portalBusy, setPortalBusy] = useState(false);
   usePageShownAgain(useCallback(() => setPortalBusy(false), []));
-
-  if (!profileSaving && profileDraft.sourceKey !== profileSourceKey) {
-    setProfileDraft({
-      sourceKey: profileSourceKey,
-      emailNotifications: auth.emailNotifications !== false,
-      modelPreference: auth.modelPreference || DEFAULT_MODEL_PREFERENCE,
-    });
-  }
-
-  const emailNotifications = profileDraft.emailNotifications;
-  const modelPreference = profileDraft.modelPreference;
-  const setModelPreference = (modelPreference) => setProfileDraft(draft => ({ ...draft, modelPreference }));
 
   const handleSaveName = async () => {
     if (!nameInput.trim()) return;
@@ -252,44 +221,6 @@ export default function AccountPage({ onNavigateAdmin, routeSection, routeMessag
       setNameError(t(/can[’']t be used/.test(e?.message || '') ? 'errors.civilityName' : 'errors.namingFail'));
     } finally {
       setNameSaving(false);
-    }
-  };
-
-  const handleSaveProfilePreferences = async () => {
-    setProfileSaving(true);
-    setProfileSaved(false);
-    setProfileError(null);
-    try {
-      // NOTE: avatarUrl is deliberately ABSENT from this payload.
-      // AccountIdentitySection is the SINGLE WRITER of profiles.avatar_url
-      // (DESIGN_PROFILE_IMAGE.md §3/§4). Sending a draft string from here too
-      // would let a stale value clobber a freshly uploaded image on the next
-      // Save — the classic second-writer bug, and it would have been silent.
-      const profile = await authService.updateProfilePreferences({
-        emailNotifications,
-        modelPreference,
-      });
-      const result = await authService.getSession();
-      const next = result || { ...auth, ...profile };
-      useStore.getState().setAuth(
-        next.user || auth.user,
-        next.session || auth.session,
-        next.tier || auth.tier,
-        next.role || auth.role,
-        next.displayName || auth.displayName,
-        next.isFounder ?? auth.isFounder,
-        profile?.avatarUrl ?? next.avatarUrl ?? auth.avatarUrl,
-        profile?.emailNotifications ?? next.emailNotifications ?? emailNotifications,
-        profile?.modelPreference ?? next.modelPreference ?? modelPreference,
-        next.planUnread,
-      );
-      setProfileSaved(true);
-      setTimeout(() => setProfileSaved(false), 1800);
-    } catch (e) {
-      console.error('The AI model was not saved:', e);
-      setProfileError(t('errors.aiModelSaveFail'));
-    } finally {
-      setProfileSaving(false);
     }
   };
 
@@ -470,7 +401,7 @@ export default function AccountPage({ onNavigateAdmin, routeSection, routeMessag
             billingError={billingError}
             onNavigatePricing={() => navigate('pricing')}
           />
-          <AccountPurchaseHistoryPanel auth={auth} />
+          <AccountPurchaseHistoryPanel auth={auth} onSupport={() => navigate('account', { search: '?section=support', scroll: false })} />
           <AccountAutoReloadPanel auth={auth} />
           <AccountSeatTransferPanel auth={auth} />
           <div>
@@ -509,9 +440,6 @@ export default function AccountPage({ onNavigateAdmin, routeSection, routeMessag
           onDeleteAllSettlements={handleDeleteAllSettlements}
           onDeleteAllCampaigns={handleDeleteAllCampaigns}
           onSignOut={handleSignOut}
-          modelPreference={modelPreference} setModelPreference={setModelPreference}
-          profileError={profileError} profileSaving={profileSaving} profileSaved={profileSaved}
-          handleSaveProfilePreferences={handleSaveProfilePreferences}
         />
       )}
 

@@ -29,7 +29,6 @@ import { saves as savesService } from '../../lib/saves.js';
 import { useStore } from '../../store/index.js';
 import PrivacySettings from '../PrivacySettings.jsx';
 import Button from '../primitives/Button.jsx';
-import AccountModelPreferenceField from './AccountModelPreferenceField.jsx';
 import { captureSavedSettlementsHydration } from '../../store/savedSettlementsHydration.js';
 import {
   INK, BODY, SP, swatch,
@@ -46,9 +45,6 @@ export default function AccountDataPrivacySection({
   onDeleteAllSettlements,
   onDeleteAllCampaigns,
   onSignOut,
-  modelPreference, setModelPreference,
-  profileError, profileSaving, profileSaved,
-  handleSaveProfilePreferences,
 }) {
   const savedSettlements = useStore(s => s.savedSettlements);
   const savedSettlementsLoaded = useStore(s => s.savedSettlementsLoaded);
@@ -124,14 +120,6 @@ export default function AccountDataPrivacySection({
   return (
     <Section title="Data and privacy">
       <div style={{ display: 'flex', flexDirection: 'column', gap: SP.xl }}>
-
-        {/* The AI model preference (CURES LOOK 2, unit (31)): its own file, AccountModelPreferenceField.jsx,
-            which draws nothing until purchases open. */}
-        {setModelPreference && (
-          <AccountModelPreferenceField modelPreference={modelPreference} setModelPreference={setModelPreference}
-            profileError={profileError} profileSaving={profileSaving} profileSaved={profileSaved}
-            handleSaveProfilePreferences={handleSaveProfilePreferences} />
-        )}
 
         {/* ── Privacy & analytics consent (existing component) ──────────────
             Embedded `bare` so it flattens to a borderless sub-group: the

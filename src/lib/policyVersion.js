@@ -28,4 +28,4 @@ export const POLICY_LABEL = `v${POLICY_VERSION}`;
 export const POLICY_STATUS = `${POLICY_LABEL} · under review`;
 
 /** The date this draft went live (ISO). Displayed as the "last updated" line. */
-export const POLICY_EFFECTIVE = '2026-12-25';
+export const POLICY_EFFECTIVE = '2026-12-26';

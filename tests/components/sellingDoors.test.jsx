@@ -147,7 +147,7 @@ describe('rows 37/38 — the comparison rows and the task menu (PricingBands.jsx
     const plans = getPublicTiers().map((tier) => ({ tier, cta: { kind: 'navigate', label: 'x' } }));
     render(<ComparisonTable plans={plans} />);
     const said = [...document.querySelectorAll('[data-launch-pill]')];
-    expect(said.map((m) => m.parentElement.textContent)).toEqual([expect.stringMatching(/\$5\.99 a monthAvailable at launch$/), 'NarrationAvailable at launch', '$2.99 per settlementAvailable at launch']);
+    expect(said.map((m) => m.parentElement.textContent)).toEqual([expect.stringMatching(/\$5\.99 a monthAvailable at launch$/), 'EnhancementAvailable at launch', '$2.99 per settlementAvailable at launch']);
     const other = marks()[0];
     for (const m of said) for (const k of ['fontStyle', 'fontSize', 'fontWeight', 'color']) expect(m.style[k]).toBe(other.style[k]);
     cleanup();

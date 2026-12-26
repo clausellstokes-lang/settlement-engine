@@ -1,6 +1,5 @@
-import { useCallback, useEffect, useState } from 'react';
-import { fetchLivePricing, resolveLiveAiCost } from '../config/livePricing.js';
-import { useStore } from '../store/index.js';
+import { useEffect, useState } from 'react';
+import { fetchLivePricing } from '../config/livePricing.js';
 
 /**
  * Lazy-surface hook for the server-authoritative AI credit schedule.
@@ -22,14 +21,4 @@ export default function useLivePricing() {
   }, []);
 
   return pricing;
-}
-
-/** Reactive feature-cost resolver for lazy action surfaces. */
-export function useLiveAiCostResolver() {
-  const modelPreference = useStore((state) => state.auth?.modelPreference);
-  const pricing = useLivePricing();
-  return useCallback(
-    (feature) => resolveLiveAiCost(feature, modelPreference, pricing),
-    [modelPreference, pricing],
-  );
 }

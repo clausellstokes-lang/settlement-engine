@@ -54,6 +54,18 @@ export function approxDollarsForCredits(credits) {
   return `≈ $${dollars.toFixed(2)}`;
 }
 
+/** What so many credits cost at most, bought in the smallest pack ("$2.40"); null where no pack stands. @param {number} credits */
+export function dollarsAtMost(credits) {
+  const anchor = getCreditAnchor();
+  return anchor ? `$${((credits * anchor.perCreditCents) / 100).toFixed(2)}` : null;
+}
+
+/** What one credit of a pack costs ("$0.17"), and whether no pack on sale costs less a credit. @param {{ price: string, credits: number }} pack */
+export function packRate(pack) {
+  const rate = (/** @type {{ price: string, credits: number }} */ p) => Number(parsePriceCents(p.price)) / p.credits;
+  return { each: `$${(rate(pack) / 100).toFixed(2)}`, lowest: Object.values(getActivePacks()).every((p) => rate(p) >= rate(pack)) };
+}
+
 /**
  * The Founder charter's arithmetic sentence, derived: how many months of
  * Cartographer the one-time price equals (ceil — never overstate the deal).

@@ -35,6 +35,7 @@ const PAGES = [
 /** The file that holds each switch, by the switch's own name (the names of SITE_SWITCHES, checked below). */
 const SWITCH_FILES = {
   purchasesOpen: 'src/lib/launchGate.js',
+  creditsOpen: 'src/lib/launchGate.js',
   launchControlsShown: 'src/lib/launchGate.js',
   customContentShown: 'src/lib/launchGate.js',
   surveyorButtonShown: 'src/lib/launchGate.js',

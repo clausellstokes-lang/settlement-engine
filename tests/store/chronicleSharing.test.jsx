@@ -175,7 +175,7 @@ describe('the fields and the picture of the shared page', () => {
     shareAfter(get, 'save-1', { act: 'again', of: 'share' });
     await turns();
     expect((await listChanges('save-1')).entries.reverse().map(sentenceText)).toEqual([
-      'Shared the narration with readers, changed the title on the shared page.', 'Shared the settlement in the Gallery.',
+      'Shared the enhancement with readers, changed the title on the shared page.', 'Shared the settlement in the Gallery.',
       'Changed who can see it from Public to Private.', 'Made a new link. The old one no longer works.']);
   });
 });

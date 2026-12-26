@@ -169,7 +169,7 @@ const COHORT_A_COUNT = 23;
  * + the six covers and the four title sheets of the printed dossier, composed the same day (scripts/compose-print-art.mjs)
  * + the card of a link by night, and the eight pieces of a shared settlement's card, all laid the same day (scripts/derive-brand-marks.mjs).
  */
-const PRESENT_COUNT = 95;
+const PRESENT_COUNT = 99;
 
 /**
  * The six that never lost their marking. They are called out separately because

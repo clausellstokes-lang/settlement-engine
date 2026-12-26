@@ -21,7 +21,7 @@ import TermsPage from '../../src/components/legal/TermsPage.jsx';
 // how to ask for a refund opens the section, and the Founder's stands in the chairs' own section
 // (LONG PAGES 3, 2026-12-22, the owner's new text; before: five bold lead-in labels).
 const REFUND_TOPICS = [
-  'Narration',
+  'Enhancement',
   'Dossier PDF',
   'Cancelling your plan',
   'It has no price and no checkout, so there is nothing to refund.',

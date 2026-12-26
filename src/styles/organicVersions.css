@@ -23,6 +23,10 @@
 .lk-versions-page .lk-versions-one { display: flex; align-items: center; flex-wrap: wrap; gap: 0.2rem 2.75rem; min-height: 44px; } /* the black of a chosen line reaches past its words: the name stands clear of it */
 .lk-versions-page .lk-versions-one > button { min-height: 44px; text-align: start; font-variant-numeric: tabular-nums; }
 .lk-versions-page .lk-versions-name { margin-inline-start: 0.75em; font-variant-numeric: normal; overflow-wrap: anywhere; }
+/* the two an enhancement keeps: what they are in the kit's rubric, who scribed it beside it; on the black of a chosen line both take its letters */
+.lk-versions-page .lk-versions-tag { margin-inline-start: 0.9em; font-size: max(var(--lk-t5), 0.875rem); font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--_rubric); }
+.lk-versions-page .lk-versions-scribe { margin-inline-start: 0.6em; color: var(--_ink-secondary); }
+.lk-versions-page [aria-pressed='true'] .lk-versions-tag, .lk-versions-page [aria-pressed='true'] .lk-versions-scribe { color: inherit; }
 .lk-versions-page .lk-versions-label { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0.2rem 0.6rem; font-family: var(--_sans); font-size: var(--lk-t5); font-weight: 700; color: var(--_ink-secondary); }
 .lk-versions-page .lk-versions-label > label { display: flex; align-items: baseline; gap: 0.6rem; }
 .lk-versions-page .lk-versions-field { flex: 0 1 18rem; width: 18rem; font-weight: 400; }

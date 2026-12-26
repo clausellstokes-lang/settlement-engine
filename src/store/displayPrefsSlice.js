@@ -134,11 +134,11 @@ export const createDisplayPrefsSlice = (set, get) => ({
   setDossierMarks: (marks) =>
     set(state => { state.displayPrefs.dossierMarks = marks === 'hidden' ? 'hidden' : 'shown'; }),
 
-  /** The panel "Export dossier", Size: 'A4' or 'LETTER'; anything else is no choice, and the region decides. */
+  /** The page Exports, Size: 'A4' or 'LETTER'; anything else is no choice, and the region decides. */
   setPrintSize: (size) =>
     set(state => { state.displayPrefs.printSize = size === 'A4' || size === 'LETTER' ? size : null; }),
 
-  /** The panel "Export dossier", Paper: plain only for 'plain', anything else vellum. */
+  /** The page Exports, Paper: plain only for 'plain', anything else vellum. */
   setPrintPaper: (paper) =>
     set(state => { state.displayPrefs.printPaper = paper === 'plain' ? 'plain' : 'vellum'; }),
 

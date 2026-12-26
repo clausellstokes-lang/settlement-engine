@@ -16,7 +16,7 @@
  *   (i)  every proper name the narration says is held by another fixture field;
  *   (ii) every figure the narration says is derivable from voice.receipts — the claim
  *        table below sets each phrase beside the receipt field that licenses it, and
- *        no number-word in the narration falls outside the table.
+ *        no number-word in the enhancement falls outside the table.
  */
 import { describe, it, expect } from 'vitest';
 import { fixture } from '../../src/components/home/landingFixture.js';
@@ -62,7 +62,7 @@ describe('the narrated card says only what its receipts hold', () => {
     expect(fixture.forge.config.tradeRouteAccess).toBe('road');
   });
 
-  it('every proper name in the narration is held by another fixture field', () => {
+  it('every proper name in the enhancement is held by another fixture field', () => {
     // A capitalised word that does not open a sentence is a name. Sentence openers are
     // excluded by position, so "The" never counts and a name never hides behind it.
     const names = [...narrated.matchAll(/(?<![.!?]\s|^)\b([A-ZÀ-Þ][\p{L}’']+(?:\s[A-ZÀ-Þ][\p{L}’']+)*)/gu)].map((m) => m[1]);

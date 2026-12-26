@@ -152,6 +152,7 @@ cut round and they fall away. The uneven rim stays at every size, down to the ta
 | Where the plaque is cut | 391 px by 63 px of the strip | `PLAQUE_CROP = Object.freeze({ left: 121, top: 0, width: 391, height: 63 })` | `scripts/derive-brand-marks.mjs` |
 | The seal on the pages | The painting whole, 268 by 336 px, its drips a quarter of its width under it | `const WAX = Object.freeze({ width: 268, height: 336 });` | `src/components/brand/HouseDevice.jsx` |
 | Plaque, enlarged | twice | `PLAQUE_SCALE = 2` | `scripts/derive-brand-marks.mjs` |
+| The brass plate's three parts | Two ends of 91 and 94 px, and a middle that stretches | `border-image: var(--brass-plate) 0 94 0 91 fill` | `src/styles/brassPlate.css` |
 | Apple icon | 180 px, the seal in the inner 0.8 | `APPLE_TOUCH_PX = 180` `APPLE_TOUCH_SAFE = 0.8` | `scripts/derive-brand-marks.mjs` |
 | Seal in the print | 192 px | `PDF_SEAL_PX = 192` | `scripts/derive-brand-marks.mjs` |
 | Blue wax | The hue turned from 25 to 258 degrees, 0.6 as full, 1.07 times as light | `NIGHT_WAX = Object.freeze({ from: 25, to: 258, play: 0.4, full: 0.6, lift: 1.07 })` | `scripts/lib/nightWax.mjs` |
@@ -172,6 +173,7 @@ fails when a mark and the record disagree.
 - No mark stands in a round or square badge, except where Apple cuts its own corners.
 - Pressing a mark does one thing only: it leads home. The feathered end and the plaque of the arrow do, and so does the seal
   at the foot. Each is called "SettlementForge home" for a screen reader. No other button wears a mark.
+  The brass plate of the page Enhancement is cut from the arrow without its name or its seal (section 6).
 - One mark is enough in one view, beside the arrow.
 
 ## 2 The idea
@@ -971,12 +973,14 @@ Library or the Gallery, an empty page.
 | `ai`, `aiSolid` | Slate blot, paper words. | An action on a passage written by AI. |
 | `success`, `warning`, `info` | Green, brown, blue. | Rare. Ask first whether sepia would do. |
 | `launch` | Violet. | Kept for something under development. |
+| The brass plate | The plate of the arrow, stretched between its two ends. On it the maker’s credits, dark by day and gold by night, and the blot “Purchase more credits”: dark with gold words by day, gold with dark words by night. On a phone the blot stands under the plate, in gold. | The page Enhancement, and nowhere else. |
 
 | What | Value | Rule | File |
 |---|---|---|---|
 | Small | 32 px high | `sm: { fontSize: PRESSED_FLOOR, padding:` `icon: 12, minHeight: 32 }` | `src/components/primitives/Button.jsx` |
 | Middle | 40 px high | `md: { fontSize: PRESSED_FLOOR, padding:` `icon: 14, minHeight: 40 }` | `src/components/primitives/Button.jsx` |
 | Large | 44 px high | `lg: { fontSize: PRESSED_FLOOR, padding:` `icon: 16, minHeight: 44 }` | `src/components/primitives/Button.jsx` |
+| The brass plate | 60 px high | `.sf-brass` `min-height: 60px` | `src/styles/brassPlate.css` |
 | Every size on a phone | 44 px high | `isMobile ? Math.max(s.minHeight, 44) : s.minHeight` | `src/components/primitives/Button.jsx` |
 | Weight of the words | 800 | `fontWeight: 800` | `src/components/primitives/Button.jsx` |
 | On a sheet | 44 px high, sides 16 px | `.sg .sg-btn` `min-height: 44px; padding: var(--space-3) var(--space-4)` | `src/styles/siteGrammar.css` |
@@ -1106,6 +1110,9 @@ pop-up leaves it. Its two tabs, "Sign in" and "Create account", are marked by a 
 mark, unchanged, in the company's own colours, on the same ground as the other boxes. The mark is silent for a screen
 reader, since the words name the company.
 
+"Purchase credits" and "Your order" are the same box (`src/components/enhance/SheetDialog.jsx`): the same dark head, the
+same white sheet, the same width. Money is spent and credits are bought there, so nothing in them is drawn.
+
 | What | Value | Rule | File |
 |---|---|---|---|
 | Width | 420 px at most, 90 % of a narrower window | `width: '90%', maxWidth: 420` | `src/components/AuthModal.jsx` |
@@ -1138,7 +1145,7 @@ settlements**, each with its "Visit" (`src/components/home/HomePhoneSamples.jsx`
 from edge to edge as every page's does there, its torn head over the picture's foot. The film and the other papers are not
 loaded.
 
-Each of its papers begins with a small label in capitals that names it: Forge, Narrate, The Realm, The Gallery. **Every
+Each of its papers begins with a small label in capitals that names it: Forge, Enhance, The Realm, The Gallery. **Every
 paper but the last ends with a line that names the next one**, such as "Scroll down to see the Gallery", with an arrow under
 it. The opening picture carries one too. A press on it leads there. So nobody takes one paper for the end of the page. The
 last paper has none, since nothing comes after it (`src/components/home/ScrollCue.jsx`). None of this is a pattern for
@@ -1385,9 +1392,9 @@ no open page shows it today.
 
 ### Pop-ups
 
-A pop-up is for one thing that cannot stand on the page. For a reader that is signing in, which has a box of its own
-(section 6). The shared pop-up below asks before an AI writes a narration anew or is sent the notes of a campaign, and only
-an account that can do this sees it. The settings of a share are a page of the dossier. Questions such as "Delete this?" are
+A pop-up is for one thing that cannot stand on the page. For a reader that is signing in, buying credits, or
+confirming the order of an enhancement. These three have a box of their own (section 6). The shared pop-up below asks an
+administrator, or a maker on the map, before something is done that cannot be undone. The settings of a share are a page of the dossier. Questions such as "Delete this?" are
 asked in place. For new work ask first whether the question can stand on the page.
 
 | What | Value | Rule | File |
@@ -2164,11 +2171,11 @@ words that turn up in drafts.
 | The book of everything a settlement can hold | Compendium | Wiki, Encyclopedia |
 | How a thing is done | Guide | Help centre, Docs, Tutorial |
 | Where to write when something is wrong | Support | Customer service, Help desk |
-| The one who runs the game | DM. "Game master" where a page speaks to people who are new here | GM, referee, storyteller |
+| The one who runs the game | DM. "Game master" where a page speaks to people who are new here. GM only in two names, "GM’s Tab" and "GM notes" | GM, referee, storyteller |
 | Those who play | the players. In a settlement's own story, the party | PCs, users |
 | What a person pays for | plan: Wanderer, Cartographer. A Founder has a chair | tier, package, seat |
-| What pays for narration | credits | tokens, coins |
-| Prose that an AI writes for a settlement | narration | AI content, enhancement |
+| What pays for an enhancement | credits | tokens, coins |
+| Prose that an AI writes for a settlement | enhancement. The two texts are Enhanced and Simulated | AI content, narration |
 | The AI that answers questions about a settlement | the Surveyor | assistant, bot |
 | The map that settlements share | Realm | world, campaign |
 | What is not open yet | Available at launch, or under development | Coming soon, Beta |
@@ -2252,7 +2259,7 @@ things in a settlement have none: institution, power, crisis.
 | Another product, by name or by a nod | The site speaks for itself. |
 | How long a wait will be | It is wrong for somebody. |
 | What the site is not | Say what it is. |
-| A text that an AI wrote, without a word on it | The page says so beside the text: "AI writes the narration. You can remove it." |
+| A text that an AI wrote, without a word on it | The page says so beside the text: "AI writes the enhancement. You can remove it." |
 | Hurry or fear: last chance, don’t miss | A reader who is pushed stops trusting the rest. |
 | Something the site cannot do today: a safety that is not proved, a control that is not there, a next step that cannot be taken now | The first reader who tries it stops believing the page. |
 | Blame: invalid, illegal, you failed | Say what the entry has to be. |
@@ -2294,7 +2301,7 @@ One reader sees one line of a kind. A DM who forges ten settlements sees ten. A 
 - **It gives no figure** that no page of the settlement holds.
 - **It says the same as every other page.** A fact is worked out in one place, and each page reads it there.
 - **What people say** is marked as what people say, and what is true stands under "DM truth".
-- **Narration tells the same settlement again.** It adds no fact, changes none, and can be taken off. It wears slate, a
+- **An enhancement tells the same settlement again.** It adds no fact, changes none, and can be taken off. It wears slate, a
   colour that nothing else wears, so that a reader sees which text an AI wrote.
 - **Names are printed as the site prints them.** The settlement goes by its own name, an institution by the name in the
   Compendium, a person by the whole name at first.

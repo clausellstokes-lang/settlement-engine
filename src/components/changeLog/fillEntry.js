@@ -37,7 +37,7 @@ function besideThePages({ settlement: s, aiData }) {
   const count = Number(s?.population);
   return [
     { id: 'head', blocks: [{ head: '', lines: [{ label: W.name, words: String(s?.name || '') }, { label: 'Size', words: s?.tier ? String(sizeName(s.tier)) : '' }, { label: W.population, words: Number.isFinite(count) ? formatCount(count) : '' }].filter((l) => l.words) }] },
-    { id: 'notes', blocks: [{ head: 'DM notes', lines: paragraphs(notes.dmNotes) }, { head: 'Campaign context', lines: paragraphs(notes.aiGuidance) }] },
+    { id: 'notes', blocks: [{ head: 'GM notes', lines: paragraphs(notes.dmNotes) }, { head: 'Enhancement instructions', lines: paragraphs(notes.aiGuidance) }] },
   ];
 }
 

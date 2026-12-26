@@ -21,8 +21,8 @@ import { createAiSlice } from '../../src/store/aiSlice.js';
 const TOWN = { id: 's1', name: 'Testburg', population: 1200, institutions: [{ name: 'The mill', desc: 'It grinds.' }], history: { note: 'Old.' } };
 const THESIS = { field: 'thesis', value: 'A town that remembers its debts.' };
 const MILL = { field: 'institutions', value: [{ name: 'The mill', desc: 'It grinds the valley\'s grain and its gossip.' }] };
-const BACK = 'The narration broke off. What had arrived is kept, and its credits are back.';
-const MOST = 'Most of this narration could not be written. What was written is kept, and its credits are back.';
+const BACK = 'The enhancement broke off. What had arrived is kept, and its credits are back.';
+const MOST = 'Most of this enhancement could not be written. What was written is kept, and its credits are back.';
 
 const companions = (set) => ({
   settlement: TOWN, activeSaveId: 'save-A', creditBalance: 100, auth: {}, isElevated: () => true, lifetimeNarrateCount: 0,
@@ -84,7 +84,7 @@ describe('a narration that breaks off keeps what had arrived', () => {
     const s = await narrated(storeOf());
     expect(s.aiSettlement).toEqual({ ...TOWN, thesis: THESIS.value, institutions: MILL.value });
     expect(saved(s).aiSettlement).toEqual(s.aiSettlement);
-    expect(s.aiError).toBe('The narration broke off. What had arrived is kept.');
+    expect(s.aiError).toBe('The enhancement broke off. What had arrived is kept.');
     expect(TOWN.institutions[0].desc).toBe('It grinds.'); // the settlement itself is not written
   });
 
@@ -95,18 +95,18 @@ describe('a narration that breaks off keeps what had arrived', () => {
       const s = await narrated(storeOf(earlier));
       expect(s.aiSettlement).toEqual(earlier);
       expect(saved(s).aiSettlement).toEqual(earlier);
-      expect(s.aiError).toBe(`The narration broke off, so your earlier one stays.${words}`);
+      expect(s.aiError).toBe(`The enhancement broke off, so your earlier one stays.${words}`);
     }
   });
 
   it('credits the server could not give back are never said to be back: the line gives the code', async () => {
-    const lost = 'The credits for this narration were not returned. Write to Support and give this code: row-7.';
+    const lost = 'The credits for this enhancement were not returned. Write to Support and give this code: row-7.';
     const failed = { refund: 'failed', spend_id: 'row-7', reason: 'x', supportNote: 'y' };
     wire([THESIS, failed, { error: 'broke', refunded: false, result: { ...TOWN, thesis: THESIS.value } }]);
-    expect((await narrated(storeOf())).aiError).toBe(`The narration broke off. What had arrived is kept. ${lost}`);
-    wire([failed, { error: 'The settlement was not narrated. Try again.', refunded: false }]);
+    expect((await narrated(storeOf())).aiError).toBe(`The enhancement broke off. What had arrived is kept. ${lost}`);
+    wire([failed, { error: 'The settlement was not enhanced. Try again.', refunded: false }]);
     const none = await narrated(storeOf());
-    expect(none.aiError).toBe(`The settlement was not narrated. Try again. ${lost}`);
+    expect(none.aiError).toBe(`The settlement was not enhanced. Try again. ${lost}`);
     expect(none.aiSettlement).toBeNull();
   });
 
@@ -137,10 +137,10 @@ describe('a narration that ends', () => {
   it('a SECOND one with most of its parts missing: the earlier one stays, on the page and in the row, and nothing of it is written', async () => {
     const earlier = { ...TOWN, thesis: 'The earlier one.' };
     const failed = { refund: 'failed', spend_id: 'row-7', reason: 'x', supportNote: 'y' };
-    const stays = 'Most of this narration could not be written, so your earlier one stays.';
+    const stays = 'Most of this enhancement could not be written, so your earlier one stays.';
     for (const [lines, words] of [
       [[THESIS, done({ refunded: true, mostMissing: true })], `${stays} Its credits are back.`],
-      [[THESIS, failed, done({ refunded: false, mostMissing: true })], `${stays} The credits for this narration were not returned. Write to Support and give this code: row-7.`],
+      [[THESIS, failed, done({ refunded: false, mostMissing: true })], `${stays} The credits for this enhancement were not returned. Write to Support and give this code: row-7.`],
     ]) {
       vi.clearAllMocks();
       wire(lines);

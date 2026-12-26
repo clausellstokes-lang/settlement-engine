@@ -60,7 +60,7 @@ vi.mock('../../src/store/index.js', () => {
 
 import PricingPage from '../../src/components/PricingPage.jsx';
 import {
-  AI_MODEL_OPTIONS, getActivePacks, getAiCostForModel, SINGLE_DOSSIER, TIERS,
+  getActivePacks, SINGLE_DOSSIER, TIERS,
 } from '../../src/config/pricing.js';
 import {
   getCreditAnchor, approxDollarsForCredits, getFounderBreakEvenMonths,
@@ -98,16 +98,16 @@ describe('PricingPage — the five-band drift contract', () => {
     }
   });
 
-  it('under the packs, what the monthly credits buy, by the narration\'s two prices; none of it in the task table (rows 718, 751)', () => {
+  // RE-AIMED (the owner's order of 2026-12-26): each settlement has its own price for each choice, worked out by the server, so the page says no
+  // figure of it and no count of what a month's credits buy
+  it('under the packs, that an enhancement\'s price depends on the settlement, and the monthly credits; none of it in the task table (rows 718, 751)', () => {
     const { container } = renderPage();
     const text = container.textContent;
     const { monthlyCredits } = TIERS.cartographer;
-    const [standard, fast] = [getAiCostForModel('narrative'), getAiCostForModel('narrative', AI_MODEL_OPTIONS.find((o) => o.costTier === 'fast').key)];
-    expect(text).toContain('or 2 on a fast model. Cartographer’s 30 credits a month pay for 6 narrations, or 15 on a fast model. Larger packs');
-    expect([monthlyCredits, monthlyCredits / standard, monthlyCredits / fast]).toEqual([30, 6, 15]);
+    expect(text).toContain(`The price of an enhancement depends on the settlement’s length, and you see it before you order. Cartographer comes with ${monthlyCredits} credits a month. Larger packs cost less per credit.`);
     const tasks = [...container.querySelectorAll('table.pr-tasks tbody th')].map((th) => th.textContent);
     expect(tasks.length).toBeGreaterThan(0);
-    expect(tasks.filter((name) => /Narrate a settlement|narrative/.test(name))).toEqual([]);
+    expect(tasks.filter((name) => /Enhance a settlement|enhancement/i.test(name))).toEqual([]);
   });
 
   // The starter-rate sentence went (the strict pass, unit B, row 139): the packs' table states the price per credit.
@@ -323,7 +323,7 @@ describe('PricingPage — the five-band drift contract', () => {
     expect(ENTITLEMENT_LADDER.flatMap((g) => g.rows).some((r) => r.cartographer === TIERS.cartographer.monthlyCredits),
       'the row is the page\'s, not a ladder row').toBe(false);
     // anchored: the same container printed the row above, so an empty page cannot pass this
-    expect(container.textContent, 'the card line left with the row').not.toContain('narrative credits every month, then');
+    expect(container.textContent, 'the card line left with the row').not.toContain('credits every month, then');
   });
 
   it('copy-source guard: no hand-typed money or fact-counts in pricingPage strings', () => {

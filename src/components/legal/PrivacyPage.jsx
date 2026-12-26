@@ -63,8 +63,8 @@ export default function PrivacyPage() {
         </LegalP>
         <LegalP>
           We also keep versions of each settlement you save, and its Chronicle. A version is a copy. One is made every
-          day at 9 a.m. Eastern if the settlement has changed since the last one, and one each time you take a
-          snapshot. Each is deleted after 30 days. The
+          day at 9 a.m. Eastern if the settlement has changed since the last one, one each time you take a
+          snapshot, and two with each enhancement, from before and from after. Each is deleted after 30 days. The
           Chronicle lists every change you make, with what stood there before, for as long as the settlement does.
           So what you remove from a settlement stays in them. On the site, only you can open them.
         </LegalP>
@@ -90,7 +90,7 @@ export default function PrivacyPage() {
           visit, an event also says how many days ago your last visit was, and on which kind of page you came in.
         </LegalP>
         <LegalP>
-          When you forge, change, save, narrate or export a settlement, the event also carries a summary of it, or
+          When you forge, change, save, enhance or export a settlement, the event also carries a summary of it, or
           a part of one: its size, age, culture, terrain, trade route, magic, regional threat, crises and
           prosperity, how its main measures, its prices and its powers stand, what its priorities lean towards, and
           counts, such as the number of its people. The summary names no place and no person, and holds nothing you
@@ -177,12 +177,17 @@ export default function PrivacyPage() {
 
       <LegalSection heading="What goes to an AI" short="AI" id="privacy-ai">
         <LegalP>
-          When you use an AI feature, such as narration, the content it works on goes to the AI provider that
-          writes the result: Anthropic or OpenAI. If the first of them does not answer, the other is asked, so
-          both may receive it.
+          When you use an AI feature, such as enhancement, the content it works on goes to Anthropic, whose AI
+          writes the result.
         </LegalP>
         <LegalP>
-          What you write under “Campaign context”, in a settlement’s “Notes”, goes with every narration of it.
+          What you write under “Enhancement”, in a settlement’s “GM’s Tab”, goes with every enhancement of it. Your GM
+          notes are never sent.
+        </LegalP>
+        <LegalP>
+          Each enhancement keeps a copy of the settlement as it was sent and as it came back, for its two PDFs,
+          until the settlement or the account is deleted. It also keeps two versions of the settlement, from before
+          and from after, for 30 days like every other version.
         </LegalP>
       </LegalSection>
 

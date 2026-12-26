@@ -33,7 +33,7 @@ describe("the dossier's session notices are written on the paper", () => {
 
   test('the partial refinement: no ground, no side bar; the kit\'s hairline above', () => {
     render(<DossierSessionNotices showNarrative partialFailure={{ failedFields: ['history'] }} />);
-    const note = screen.getByText('Some parts were not narrated and keep their simulated text: History.');
+    const note = screen.getByText('Some parts were not enhanced and keep their simulated text: History.');
     expect(note.style.borderLeft || '', 'no side bar').toBe('');
     expect(note.style.background || note.style.backgroundColor || '', 'no ground').toBe('');
     expect(note.style.borderTop, 'the kit\'s hairline above').toBe('1px solid rgb(200, 184, 154)');

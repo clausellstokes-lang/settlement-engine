@@ -52,7 +52,7 @@ export default function TermsPage({ scrollToId = null } = {}) {
           each simulated from conditions such as its size and terrain.
         </LegalP>
         <LegalP>
-          Two parts are optional. One is narration: AI writes it from what the simulator made. The other is the
+          Two parts are optional. One is enhancement: AI writes it from what the simulator made. The other is the
           Realm, where time passes and your settlements change with it; it is under development.
         </LegalP>
       </LegalSection>
@@ -136,9 +136,13 @@ export default function TermsPage({ scrollToId = null } = {}) {
 
       <LegalSection heading="Plans and purchases" id="terms-billing">
         <LegalP>
-          The <LegalLink href="/pricing">Pricing page</LegalLink> describes the paid plans, the one-time
-          purchases and the credits that narration spends. For what each of them includes and costs, that page
-          is the one that counts. Payments are processed by Stripe.
+          The <LegalLink href="/pricing">Pricing page</LegalLink> describes the paid plans and the packs of
+          credits. For what each of them includes and costs, that page is the one that counts. Payments are
+          processed by Stripe.
+        </LegalP>
+        <LegalP>
+          Credits are sold in packs, each a single payment, and those you buy never expire. The monthly plan is
+          not open yet; it will bring credits each month. No PDF is sold on its own.
         </LegalP>
         <LegalP>
           If you turn on “Auto-reload” in your account, the card of your Cartographer subscription is charged
@@ -160,6 +164,11 @@ export default function TermsPage({ scrollToId = null } = {}) {
           When a payment is refunded, or your bank takes it back, the credits that came with it go back too. If
           you have already spent them, they come out of the next credits you get.
         </LegalP>
+        <LegalP>
+          A pack with none of its credits spent can be returned within 14 days of buying it, for its full price:
+          press “Return this pack” in your account, under “Past purchases”. Where the law of your country gives
+          you more, it holds.
+        </LegalP>
         <h3 id="terms-cancel">Cancelling your plan</h3>
         <LegalP>
           The Cartographer plan is billed monthly, and you can cancel it at any time from your account, under
@@ -171,23 +180,26 @@ export default function TermsPage({ scrollToId = null } = {}) {
           The <LegalLink href="/privacy#privacy-lapse">Privacy policy</LegalLink> says what becomes of your
           saved work after that.
         </LegalP>
-        <h3 id="terms-narration">Narration</h3>
+        <h3 id="terms-narration">Enhancement</h3>
         <LegalP>
-          Your first narration is free, unless you have chosen a fast model under “AI model” in your account.
-          Every other narration spends credits, and you are only charged for narrations you actually receive.
-          If a narration fails, its credits are returned automatically, and you keep any text that had already
-          arrived.
+          An enhancement is paid in credits, and each is paid in full. The price depends on the length of the
+          settlement and on the scribe you choose, and stands before you order. The credits are taken when you
+          press “Enhance”, and given back if the enhancement fails.
         </LegalP>
         <LegalP>
-          There are two exceptions. The credits are spent if you leave the page, or your connection is lost, after
-          some of the text has arrived, or if the narration reached its end with at least half of it written. If
-          credits that should come back do not, write to Support and we will correct the charge.
+          The work starts at once, so a finished enhancement cannot be returned. It goes on if you leave the
+          page, and the text is kept when it is done. When you change what a text tells of, that text goes back to
+          plain words. If credits that should come back do not, write to Support and we will correct the charge.
+        </LegalP>
+        <LegalP>
+          Each enhancement comes with two PDFs, a full one and one for your players, kept under “Exports” for as
+          long as the settlement. Two versions of the settlement, from before and from after, are kept for 30 days.
         </LegalP>
         <h3 id="terms-pdf">Dossier PDF</h3>
         <LegalP>
-          One settlement’s dossier as a PDF is a one-time purchase. After payment you download it from the page
-          you return to. If you are charged and the PDF never arrives, write to Support and we will make it
-          right.
+          We no longer sell one settlement’s dossier as a PDF on its own. If you bought one, you downloaded it from
+          the page you returned to after payment. If you were charged and the PDF never arrived, write to Support and we will
+          make it right.
         </LegalP>
         <LegalP>
           The PDF stays yours to download again for as long as that settlement is saved. If you delete the
@@ -224,7 +236,7 @@ export default function TermsPage({ scrollToId = null } = {}) {
         </LegalP>
         <LegalP>
           A chair is an entitlement held by a person, and not the same thing as your account. Your saved work,
-          your narration credits and your personal data remain yours, as set out in these terms.
+          your credits and your personal data remain yours, as set out in these terms.
         </LegalP>
       </LegalSection>
 

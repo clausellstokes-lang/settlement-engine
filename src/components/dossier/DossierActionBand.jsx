@@ -23,17 +23,15 @@ export default function DossierActionBand({
   settlement,
   saveId,
   liveSaveEntry: _liveSaveEntry, // the old share panel's props; the press below reads the save id alone
-  // When the first-save WelcomeCreditCard is showing it owns the single violet
-  // Narrate pitch in this region; the band then collapses to its plain
-  // owner-actions utility row so only one pitch competes for the focal point.
+  // Without the pitch the band is its plain owner-actions utility row.
   suppressNarrativePitch = false,
   // Wizard generate-flow: Buy + "How this was simulated" are hoisted into the
   // wizard toolbar / Save row, so this band suppresses them here.
   embedded = false,
 }) {
   // The narrative-layer pitch (violet tint + eyebrow + copy + Narrate buttons) is
-  // earned only when the strip flag is on, narrative can fire here, AND no other
-  // surface is already carrying the pitch (the welcome card).
+  // earned only when the strip flag is on, narrative can fire here, AND the host
+  // does not hold it back.
   // narrativeLayerStrip is GA (the labeled narrative strip is the only surface now).
   const mobile = useIsMobile();
   const signedIn = useStore((st) => !!st.auth?.user);
@@ -69,7 +67,7 @@ export default function DossierActionBand({
     >
       {showNarrativePitch && (
         <div style={{ flex: 1, minWidth: 200 }}>
-          <div style={{ fontSize: chromeFontSize(FS.xs, mobile), fontWeight: 800, letterSpacing: '0.14em', textTransform: 'uppercase', color: swatch['#5A6E82'] }}>Narrative Layer</div>
+          <div style={{ fontSize: chromeFontSize(FS.xs, mobile), fontWeight: 800, letterSpacing: '0.14em', textTransform: 'uppercase', color: swatch['#5A6E82'] }}>Enhancement</div>
         </div>
       )}
       {showNarrativePitch && narrativeButtons}

@@ -19,6 +19,7 @@ export const ChangeLogTab = lazy(() => import('../changeLog/ChangeLogTab.jsx'));
 // The old list of play, beneath the maker's own changes where an older settlement still holds such events.
 export const ChronicleTab = lazy(() => import('../new/tabs/ChronicleTab.jsx'));
 export const VersionsTab = lazy(() => import('../settlement/VersionsTab.jsx'));
+export const ExportsPage = lazy(() => import('../enhance/ExportsPage.jsx'));
 export const OverviewTab = lazy(() => import('../new/tabs/OverviewTab'));
 export const EconomicsTab = lazy(() => import('../new/tabs/EconomicsTab'));
 export const ServicesTab = lazy(() => import('../new/tabs/ServicesTab'));

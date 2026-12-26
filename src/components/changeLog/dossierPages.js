@@ -14,7 +14,7 @@ export const DRAWN_PAGES = Object.freeze([
   { id: 'history', label: 'History' }, { id: 'rumors', label: 'Rumours' }, { id: 'war', label: 'War' }, { id: 'faith', label: 'Faith' },
 ]);
 /** What stands over the pages, and the notes beneath them. */
-const BESIDE = Object.freeze({ head: 'Settlement', notes: 'Notes' });
+const BESIDE = Object.freeze({ head: 'Settlement', notes: 'GM’s Tab' });
 const LABELS = Object.freeze(Object.fromEntries([...DRAWN_PAGES.map((p) => [p.id, p.label]), ...Object.entries(BESIDE)]));
 /** A page's name as its tab prints it. @param {string} id @returns {string} */
 export const pageLabel = (id) => LABELS[id] || id;

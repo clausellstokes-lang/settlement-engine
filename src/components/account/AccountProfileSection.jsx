@@ -2,9 +2,7 @@
  * AccountProfileSection.jsx — Profile / identity section of the Account page.
  *
  * Extracted verbatim from AccountPage.jsx during decomposition. Presentational:
- * the name/model-preference state, handlers and store access stay in AccountPage (the model preference's field
- * itself stands at the head of the Data section since CURES LOOK 2, unit (31))
- * and arrive via props. The RoleBadge helper moved here with it (it was only
+ * the name's state, handlers and store access stay in AccountPage and arrive via props. The RoleBadge helper moved here with it (it was only
  * used by this section).
  *
  * THE ONE EXCEPTION, and the reason it is one: the profile-image block
@@ -175,8 +173,8 @@ export default function AccountProfileSection({
             hides itself while the chair schema is undeployed. */}
         <FounderChairBio />
         {/* NO "Save profile" HERE (CURES LOOK 3, unit (49); the chair's order of 07:07 UTC on 2026-12-16): its handler saved only
-            the AI model choice (and the e-mail notice setting, shown nowhere), and that field stands on Data with its own Save
-            since unit (31) (AccountModelPreferenceField.jsx). Each block above keeps its own save. */}
+            the AI model choice (and the e-mail notice setting, shown nowhere). That choice is made on the settlement's own page
+            "Enhancement" since 2026-12-26. Each block above keeps its own save. */}
       </div>
     </Section>
   );

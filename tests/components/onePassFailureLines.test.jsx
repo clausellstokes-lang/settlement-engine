@@ -19,8 +19,8 @@ describe('a settlement page\'s failure lines, in the approved form', () => {
   it('F3: the editing page\'s save', () => {
     expect(PAGE_WORDS.refused).toBe('This was not saved. Try again.');
   });
-  it('F4: the narrative layer', () => {
-    expect(toFriendlyAiError(new Error('engine said no'))).toBe('The narrative layer was not generated. Try again.');
+  it('F4: the enhancement', () => {
+    expect(toFriendlyAiError(new Error('engine said no'))).toBe('The settlement was not enhanced. Try again.');
   });
   it('F5: the notes', () => {
     expect(t('errors.notesSaveFail')).toBe('Those notes were not saved. Your text is still here. Try again.');

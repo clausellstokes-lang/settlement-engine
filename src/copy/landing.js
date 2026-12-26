@@ -32,7 +32,7 @@ export const landing = {
   scrollCue: {
     samples: 'Scroll down to see the sample settlements',
     forge: 'Scroll down to see Forge',
-    voice: 'Scroll down to see Narrate',
+    voice: 'Scroll down to see Enhance',
     realm: 'Scroll down to see the Realm',
     commons: 'Scroll down to see the Gallery',
     closer: 'Scroll down to set out',
@@ -129,7 +129,7 @@ export const landing = {
     // MiniDossierCard, which has never had a section ask — and the read-on line
     // now lives on `forge.readOn`, where it is actually painted. Two unrendered
     // strings are the same rot as `realm.whyTraceTag`, caught in the same act.
-    tabs:    ['Summary', 'Systems', 'World', 'Notes'],
+    tabs:    ['Summary', 'Systems', 'World', 'GM’s Tab'],
     population: 'Population: {n}',
     more:    '{n} more plot hooks in the dossier',
     save:     'Save to Library',
@@ -142,7 +142,7 @@ export const landing = {
   // are real trace output; the narration is owner-sanctioned stock prose
   // grounded exclusively in them.
   voice: {
-    waypoint: 'Narrate',
+    waypoint: 'Enhance',
     // "The same TOWN", not "the same facts": one word, and it is what ties this
     // stop to the one above instead of restarting the pitch.
     h2:     'The same {size}, told for the table.',
@@ -162,7 +162,7 @@ export const landing = {
     // feature" claim to the SCHEMA-WALL promise: every AI feature reads and
     // proposes; only the deterministic engine writes canon (structural, not
     // policy). The promise is true of the Narrative Layer and every AI surface.
-    aiNote: 'AI writes the narration. You can remove it.',
+    aiNote: 'Claude, an AI made by Anthropic, writes the enhancement. You can remove it.',
     rawTag: 'As forged',
     // The left card's three facts in plain words (ruled line 19), each one of voice.receipts in the fixture, in its
     // order: the route, the timber, the blacksmith. tests/copy/landingProseGrounding.test.js walks each against it.
@@ -171,8 +171,8 @@ export const landing = {
       'Timber: present but depleted.',
       'Blacksmith: one, favoured by the terrain and nearby resources.',
     ],
-    credit:      '5 credits',
-    cta:         'Narrate',
+    credit:      'Paid in credits',
+    cta:         'Enhance',
     // ⛔ THE DOOR OUT OF THE NARRATE REFUSAL (REVIEW-P F4, ODQ §934.24(c)). The CTA
     // used to navigate to /create on every click with nothing said; it now raises the
     // registered `narrateNeedsTown` reason where the reader clicked, and THIS is the
@@ -308,7 +308,7 @@ export const landing = {
       // The strict pass, ruled lines 37 to 39: each card says nothing the plans' page does not; no price is added.
       // The Cartographer line ends on the Realm, which wears the door's mark (LandingBelowFold CLOSED_TIER_SENTENCE).
       { name: 'Wanderer',     badge: 'Free', body: 'Every size, {freeSaves} saved settlements, sharing to the Gallery.' },
-      { name: 'Cartographer', badge: '',     body: 'Unlimited saved settlements and exports. Import from the Gallery. The Realm:', accent: true },
+      { name: 'Cartographer', badge: '',     body: 'Unlimited saved settlements. Import from the Gallery. The Realm:', accent: true },
       // `onHome: false`: the tier is not shown in Home's plan strip (the owner's word of about 12:58 UTC on 2026-12-16, "Hide surveyor
       // card from the home where it shows plans"; CURES LOOK 4, with (h1)(g)). Pricing keeps its own Surveyor section.
       { name: 'Surveyor',     badge: '',     body: 'AI tasks, paid by the credit, with Cartographer. Bring your own key.', aiWall: true, onHome: false },

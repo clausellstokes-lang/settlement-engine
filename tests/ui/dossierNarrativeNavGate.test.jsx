@@ -114,10 +114,10 @@ function activeTabId(container) {
   return (tab?.getAttribute('id') || '').replace(/^sf-tab-/, '');
 }
 
-function clickGenerateNarrative(container) {
+function pressEnhance(container) {
   const btn = [...container.querySelectorAll('button')]
-    .find(b => /Generate Narrative/.test((b.textContent || '').trim()));
-  expect(btn, 'Generate Narrative button present').toBeTruthy();
+    .find(b => /Enhance$/.test((b.textContent || '').trim()));
+  expect(btn, 'the button "Enhance" present').toBeTruthy();
   fireEvent.click(btn);
 }
 
@@ -125,20 +125,26 @@ function clickGenerateNarrative(container) {
 // master's post-narrative auto-landing was not adopted; this lineage does not
 // navigate on success. The failure-path gate (no navigation on error) stays.
 describe('Dossier narrative — navigation is gated on success', () => {
-  test('a FAILED requestNarrative does NOT navigate to the narrative surface', async () => {
+  // RE-AIMED (the owner's order of 2026-12-26): the head's button spends nothing any more. It leads to the page "Enhancement", where the order is
+  // confirmed, and it is the only move: a run that fails moves the reader nowhere.
+  test('the press leads to the page "Enhancement" and sends nothing', async () => {
     storeState = freshStore();
     const { container } = render(<OutputContainer settlement={storeState.settlement} saveId={SAVE_ID} />);
+    expect(activeTabId(container)).toBe('overview'); // default landing is Overview, not the Summary thesis
+    pressEnhance(container);
+    await waitFor(() => expect(activeTabId(container)).toBe('ai_notes'));
+    expect(storeState.requestNarrative).not.toHaveBeenCalled();
+  });
 
+  test('a FAILED requestNarrative does NOT navigate to the narrative surface', async () => {
+    storeState = freshStore();
+    const { container, rerender } = render(<OutputContainer settlement={storeState.settlement} saveId={SAVE_ID} />);
     const before = activeTabId(container);
-    expect(before).toBe('overview'); // default landing is Overview, not the Summary thesis
-
-    clickGenerateNarrative(container);
-
-    // Let the awaited requestNarrative resolve (it sets aiError) and give any
-    // (buggy) navigation a full macrotask to land before we assert its absence.
-    await waitFor(() => expect(storeState.requestNarrative).toHaveBeenCalledWith(SAVE_ID));
+    expect(before).toBe('overview');
+    await storeState.requestNarrative(SAVE_ID); // the run fails and says so (freshStore)
+    expect(storeState.aiError).toBeTruthy();
+    rerender(<OutputContainer settlement={storeState.settlement} saveId={SAVE_ID} />);
     await new Promise(r => setTimeout(r, 50));
-
     // The reader must stay where they were — a failed run has no payoff to land on.
     expect(activeTabId(container)).toBe(before);
     expect(activeTabId(container)).not.toBe('summary');

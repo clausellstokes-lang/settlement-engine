@@ -239,7 +239,7 @@ export default function ShareToGallery({
 
   const hasNarrative = !!(liveAiData?.aiSettlement) || liveAiData?.narrativeMode === 'narrated';
   const hasDailyLife = !!(liveAiData?.aiDailyLife);
-  const aiKinds = [hasNarrative && 'narrative', hasDailyLife && 'daily-life'].filter(Boolean).join(' and ');
+  const aiKinds = [hasNarrative && 'enhanced', hasDailyLife && 'daily-life'].filter(Boolean).join(' and ');
   // Shown when an AI overlay exists, so the user knows the gallery publishes
   // the raw simulation, not the narrated version.
   const aiOverlayNote = aiKinds ? (
@@ -256,8 +256,8 @@ export default function ShareToGallery({
         {shareNarrated && hasNarrative
           // The chair, 14:05 UTC: under Public with "Reveal DM-private content" on, the last clause is not true, so it goes.
           ? (choice === 'public' && shareDm
-            ? <>The page will show your <strong>AI-narrated dossier</strong>. Readers see the narrated prose.</>
-            : <>The page will show your <strong>AI-narrated dossier</strong>. Readers see the narrated prose; DM-private content (secrets, hooks, notes) is still removed.</>)
+            ? <>The page will show your <strong>AI-enhanced dossier</strong>. Readers see the enhanced prose.</>
+            : <>The page will show your <strong>AI-enhanced dossier</strong>. Readers see the enhanced prose; DM-private content (secrets, hooks, notes) is still removed.</>)
           : <>The page shows the <strong>settlement as simulated</strong>. Your AI {aiKinds} prose stays private and is not included.</>}
       </span>
     </div>
@@ -662,13 +662,13 @@ export default function ShareToGallery({
           <input
             id="share-to-gallery-narrated"
             type="checkbox"
-            aria-label="Share the AI-narrated version"
+            aria-label="Share the AI-enhanced version"
             checked={shareNarrated}
             onChange={event => setShareNarrated(event.target.checked)}
             style={{ marginTop: 2, flexShrink: 0 }}
           />
           <span style={{ color: 'var(--oc-ink-body)', fontFamily: sans, fontSize: proseFontSize(FS.xxs, mobile), lineHeight: 1.45 }}>
-            <strong style={{ color: 'var(--oc-ink-deepest)' }}>Share the AI-narrated version</strong> instead of the settlement as simulated. Readers see your narrated prose; DM-private content is removed{choice === 'public' ? ' unless you enable the option below' : ''}.
+            <strong style={{ color: 'var(--oc-ink-deepest)' }}>Share the AI-enhanced version</strong> instead of the settlement as simulated. Readers see your enhanced prose; DM-private content is removed{choice === 'public' ? ' unless you enable the option below' : ''}.
           </span>
         </label>
       )}

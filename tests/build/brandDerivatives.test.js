@@ -51,7 +51,7 @@
  *          own import closure are the inputs that record was minted over
  *                                                            — runs on every platform
  *   ARM C  a fresh run is byte-identical to the record ON THE MINTING STACK; on any
- *          other stack it must still produce all nineteen paths, each DECODING to the same
+ *          other stack it must still produce all twenty-three paths, each DECODING to the same
  *          pixel size as its committed twin, and it prints one line to the CI log
  *          naming the foreign stack and what it did instead.
  *
@@ -110,6 +110,10 @@ const DERIVED = Object.freeze([
   'public/brand/seal.png',
   'public/brand/seal-night.png',
   'public/brand/plaque.png',
+  'public/brand/brass-plate.png',
+  'public/brand/brass-crest.png',
+  'public/brand/brass-plate-night.png',
+  'public/brand/brass-crest-night.png',
   'public/favicon-32.png',
   'public/favicon-192.png',
   'public/favicon-512.png',
@@ -418,7 +422,7 @@ describe('the derivation is deterministic and the committed bytes are its output
     ).toEqual([]);
   });
 
-  it('the mint record is readable and certifies exactly the nineteen files the script writes', () => {
+  it('the mint record is readable and certifies exactly the twenty-three files the script writes', () => {
     // NON-VACUITY FIRST. Every arm below is a statement about this record's contents, so
     // a record that is missing, truncated or certifying nothing must red HERE, loudly,
     // rather than letting the three arms pass over an empty object.
@@ -526,7 +530,7 @@ describe('the derivation is deterministic and the committed bytes are its output
   });
 
   it('the run really produced files (the comparison is not comparing nothing)', () => {
-    expect(DERIVED.length).toBe(19);
+    expect(DERIVED.length).toBe(23);
     for (const rel of DERIVED) {
       expect(readFileSync(join(outA, rel)).length, `${rel} is empty`).toBeGreaterThan(1000);
     }
@@ -1016,7 +1020,7 @@ describe('the eager mark and the dossier cover draw the same seal', () => {
 describe('the register names every file the derivation ships', () => {
   it('the painted crops, the cards and their pieces are registered rows, and the compositions are declared', () => {
     const painted = DERIVED.filter((rel) => /^public\/(?:brand|cards)\/|og-craft/.test(rel));
-    expect(painted).toHaveLength(13);
+    expect(painted).toHaveLength(17);
     for (const rel of painted) {
       expect(register.assets[rel], `${rel} is not a register row`).toBeTruthy();
       expect(register.assets[rel].markers).toBe('present');

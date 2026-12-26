@@ -10,7 +10,7 @@
  *   1. Three subscription tiers (Wanderer / Cartographer / Founder Lifetime)
  *   2. Credit packs (volume-discount table)
  *
- * The single-dossier ($2.99 one-shot) is deliberately NOT on this
+ * The single dossier is deliberately NOT on this
  * subscription-focused page — it lives in-context on a freshly generated
  * dossier (BuyThisDossier).
  *
@@ -26,11 +26,9 @@ import { startCheckout, startCustomerPortal } from '../lib/stripe.js';
 import { isConfigured } from '../lib/supabase.js';
 import { getPendingRedeemCode, setPendingRedeemCode, clearPendingRedeemCode } from '../lib/referralRedeem.js';
 import { useReferralIntent } from '../hooks/useReferralIntent.js';
-import useLivePricing from '../hooks/useLivePricing.js';
 import usePageShownAgain from '../hooks/usePageShownAgain.js';
-import { resolveLiveAiCost, resolveLiveStandardCost } from '../config/livePricing.js';
 import {
-  AI_MODEL_OPTIONS, getVisibleTiers, getActivePacks, isInvitationOnly, SINGLE_DOSSIER, TIERS,
+  getVisibleTiers, getActivePacks, isInvitationOnly, SINGLE_DOSSIER, SINGLE_DOSSIER_ON_SALE, TIERS,
 } from '../config/pricing.js';
 import { tp } from '../copy/pricingPage.js';
 import { t } from '../copy/index.js';
@@ -38,7 +36,8 @@ import { swatch } from './theme.js';
 import { useCopy } from '../hooks/useCopy.js';
 import { useFlag } from '../lib/flags.js';
 import { SIGNIN_ADDRESS_MODE, viewToPath } from '../lib/routes.js';
-import { launchControlsShown, purchasesOpen } from '../lib/launchGate.js';
+import { creditsOpen, purchasesOpen } from '../lib/launchGate.js';
+import { SCRIBES_IN_WORDS } from '../config/enhanceChoices.js';
 // The site grammar and the wash (SITE-PAGE PRICING): imported here, so they arrive with this
 // page's chunk and never with the landing's first paint.
 import '../styles/siteGrammar.css';
@@ -97,7 +96,6 @@ export default function PricingPage({ onNavigate }) {
   // The surface label is WEB-3's only funnel prop beyond the outcome; the hook
   // owns the emit because it is the only place the outcome is observable.
   const referral = useReferralIntent('pricing');
-  const livePricing = useLivePricing();
 
   // Keep the cross-surface stash in sync with the field so the code survives
   // leaving for the credit-pack modal (and vice versa).
@@ -107,14 +105,7 @@ export default function PricingPage({ onNavigate }) {
     else clearPendingRedeemCode();
   };
 
-  // What the plan's monthly credits buy, by the narration's price at the standard and at the fast rate.
-  const monthly = TIERS.cartographer.monthlyCredits;
-  const fastModel = AI_MODEL_OPTIONS.find((o) => o.costTier === 'fast')?.key;
-  const monthlyBuys = tp('band3.packs.monthly', {
-    credits: monthly,
-    narrations: Math.floor(monthly / resolveLiveStandardCost('narrative', livePricing)),
-    fast: Math.floor(monthly / resolveLiveAiCost('narrative', fastModel, livePricing)),
-  });
+  const monthly = tp(purchasesOpen() ? 'band3.packs.monthly' : 'band3.packs.monthlyLater', { credits: TIERS.cartographer.monthlyCredits });
 
   const tiers = getVisibleTiers();
   const packs = Object.values(getActivePacks());
@@ -366,11 +357,11 @@ export default function PricingPage({ onNavigate }) {
           isPrimaryCta={pricingPrimaryKey === 'founder'}
         />
 
-        {/* THE ONE-TIME LANE: the $2.99 bundle, then the packs. */}
-        <section className="sg-block" aria-labelledby="one-time-heading">
+        {/* THE CREDITS: what they pay for, the packs, what holds of them. While credits are closed no word of it stands. */}
+        {creditsOpen() && <section className="sg-block" aria-labelledby="one-time-heading">
           <hr className="sg-rule" />
-          <h2 id="one-time-heading">{tp('band3.heading')}<AvailableAtLaunchMark /></h2>
-          <h3>{tp('band3.bundle.name')}</h3>
+          <h2 id="one-time-heading">{tp('band3.heading')}</h2>
+          {SINGLE_DOSSIER_ON_SALE && <><h3>{tp('band3.bundle.name')}</h3>
           <div className="sg-prose">
             <p>{tp('band3.bundle.lead', { price: SINGLE_DOSSIER.priceLabel })}</p>
             <p>{tp('band3.bundle.body')}</p>
@@ -380,9 +371,12 @@ export default function PricingPage({ onNavigate }) {
             <Button variant="secondary" size="lg" style={{ minHeight: 44 }} onClick={() => onNavigate?.(signedIn ? 'settlements' : 'generate')}>
               {tp(signedIn ? 'band3.bundle.ctaSignedIn' : 'band3.bundle.cta')}
             </Button>
-          </p>
+          </p></>}
+          <div className="sg-prose">
+            <p>{tp('band3.packs.lead')}</p>
+            <p>{tp('band3.packs.scribes', { scribes: SCRIBES_IN_WORDS })} {tp('band3.packs.pdfs')}</p>
+          </div>
           <h3 className="pr-h3-gap">{tp('band3.packs.heading')}</h3>
-          <div className="sg-prose"><p>{t('pricing.creditPacks.subhead', { monthly: monthlyBuys })}</p></div>
           <div className="sg-table-wrap">
             <table className="sg-table pr-packs">
               <thead>
@@ -390,9 +384,7 @@ export default function PricingPage({ onNavigate }) {
                   <th scope="col">{tp('band3.packs.heads.pack')}</th>
                   <th scope="col" className="sg-num">{tp('band3.packs.heads.price')}</th>
                   <th scope="col" className="sg-num">{tp('band3.packs.heads.each')}</th>
-                  {/* The buy column's head stands only over the buy cells: hidden with them while the launch controls are
-                      (lib/launchGate.js :: launchControlsShown; the chair's ruling of 00:08 UTC on 2026-12-19, row 12). */}
-                  {launchControlsShown() && <th scope="col"><span className="sg-vh">{tp('band3.packs.heads.buy')}</span></th>}
+                  <th scope="col"><span className="sg-vh">{tp('band3.packs.heads.buy')}</span></th>
                 </tr>
               </thead>
               <tbody>
@@ -403,13 +395,14 @@ export default function PricingPage({ onNavigate }) {
             </table>
           </div>
           {/* Expiry honesty, beside the prices (never a help-article footnote). */}
-          <p className="pr-terms">{tp('band3.packs.note')}</p>
+          <p className="pr-terms">{tp('band3.packs.note')} {monthly}</p>
+          <p className="pr-terms">{tp('band3.packs.back')}</p>
           {!isConfigured && (
             <div className="sg-notice pr-after">
               <p>Payments are unavailable in local mode: Supabase and Stripe are not configured.</p>
             </div>
           )}
-        </section>
+        </section>}
 
         {/* THE SURVEYOR, with the task menu directly under it. */}
         <SurveyorBand />

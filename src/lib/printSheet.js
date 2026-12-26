@@ -1,10 +1,10 @@
 /**
  * lib/printSheet.js: THE SHEET A SETTLEMENT'S PDF IS PRINTED ON, its size and its paper (2026-12-26).
  *
- * The choice is made on the panel "Export dossier" and kept on this device with the other display preferences
+ * The choice is made on the page Exports and kept on this device with the other display preferences
  * (`store/displayPrefsSlice.js :: printSize`, `printPaper`). Where no size was chosen it follows the region in the
  * browser's language: US Letter in the United States, Canada and Mexico, A4 everywhere else, and A4 where the language
- * names no region. The panel and the export both ask here, so what the panel shows chosen is what is printed.
+ * names no region. The page and the export both ask here, so what the page shows chosen is what is printed.
  *
  * Pure but for `printSheetNow`'s default, the browser's own language. Reached late, never by the first page.
  */

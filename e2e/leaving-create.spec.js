@@ -421,7 +421,7 @@ test('a visited sample is left with no question and opens again, the same settle
   const where = new URL(page.url()).pathname;
   expect(where).toMatch(/^\/gallery\/[a-z-]+$/);
   const name = await nameOf(page);
-  await expect(page.getByRole('tab', { name: 'Notes', exact: true })).toHaveCount(0);
+  await expect(page.getByRole('tab', { name: 'GM’s Tab', exact: true })).toHaveCount(0);
   await site(page, 'Compendium').click();
   await at(page, '/compendium');
   await expect(question(page)).toHaveCount(0);

@@ -178,7 +178,7 @@ function logChange(get, { id, saveId, halves, at, by, row, stood }) {
   // what the maker typed is printed as typed, whatever page is open
   const letGo = alsoAsTyped([before.settlement, after.settlement]);
   try {
-    const told = version ? { acts: [/** @type {Act} */ ({ act: 'restore', of: 'version', ...(version.version?.name ? { name: version.version.name } : {}), ...(version.version?.at ? { taken: version.version.at } : {}) })], own: [], renames: [], cards: [] }
+    const told = version ? { acts: [/** @type {Act} */ ({ act: 'restore', of: 'version', ...(version.version?.name ? { name: version.version.name } : {}), ...(version.version?.at ? { taken: version.version.at } : {}), ...(version.version?.kind === 'before' || version.version?.kind === 'enhanced' ? { how: version.version.kind } : {}) })], own: [], renames: [], cards: [] }
       : factsOf(/** @type {ReadonlyArray<Half>} */ (halves), before, after);
     if (!told.acts.length && !differ(before, after)) return;
     const acts = told.acts.length ? told.acts : [/** @type {Act} */ ({ act: 'change', of: 'settlement' })];
@@ -217,7 +217,8 @@ const actOf = (act) => (act.act === 'snapshot' ? { act: 'add', of: 'snapshot', i
  */
 export async function logAct(get, saveId, act, { at = new Date().toISOString(), own = [], id, before = null, after = null } = {}) {
   const acts = [act].flat().map(actOf);
-  layWith(get, String(saveId), { at, acts, own, ...(id ? { id } : {}) }, before && after && differ(before, after) ? { before, after, renames: [], cards: [] } : null);
+  // an enhancement is one line: the texts it wrote anew are read on their pages (the owner, 2026-12-26)
+  layWith(get, String(saveId), { at, acts, own, ...(id ? { id } : {}) }, before && after && acts[0]?.of !== 'narration' && differ(before, after) ? { before, after, renames: [], cards: [] } : null);
 }
 
 /** An act told as a line of its own, beneath the sentence of what brought it. @param {Act} act @returns {Line} */

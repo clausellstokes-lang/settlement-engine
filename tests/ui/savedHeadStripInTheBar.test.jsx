@@ -3,7 +3,7 @@
  * WHAT THE SAVED PAGE'S HEAD STRIP ALONE HELD STANDS IN THE BAR (the twentieth chair's T-49 point 9 (g); DRAFT ACTIONS 4, unit 3).
  * The strip (SettlementDetail.jsx) is drawn in edit mode alone now; in read mode the dossier's bar (organic/DossierBar.jsx) prints,
  * on the owner's face, the two states only the strip printed, in the strip's words with its hints, handed by the strip's own names:
- * the narrative's state ("Narrated"; "Raw" no more, FIXES 6 (BB)) where the bar draws no choice of view, and the count of hand edits ("Edited · N")
+ * the narrative's state ("Enhanced"; "Raw" no more, FIXES 6 (BB)) where the bar draws no choice of view, and the count of hand edits ("Edited · N")
  * where there are any. A visitor's face prints neither; a town with no edits prints no count. A browser case on a saved page holds
  * the strip's absence and the way back (e2e/saved-head-strip.spec.js); this file holds the count, which a free maker cannot make.
  */
@@ -42,12 +42,12 @@ describe('the head strip\'s two states, in the bar', () => {
     expect(container.querySelector(`[title="${EDITED_HINT}"]`)).toBeNull();
   });
 
-  test('a narrated town where no choice is drawn: "Narrated" with its hint; no edits: no count', () => {
+  test('a narrated town where no choice is drawn: "Enhanced" with its hint; no edits: no count', () => {
     const { container } = render(<DossierBar {...OWNER} narrated editedCount={0} />);
-    const n = byText(container, 'Narrated');
+    const n = byText(container, 'Enhanced');
     expect(n).toHaveLength(1);
     expect(n[0].getAttribute('title')).toBeNull(); // RE-AIMED (WORDS 2, group A row 9): the hover note is cut
-    // anchored: 'Narrated' is asserted once in this container above
+    // anchored: 'Enhanced' is asserted once in this container above
     expect(container.textContent).not.toContain('Edited');
   });
 

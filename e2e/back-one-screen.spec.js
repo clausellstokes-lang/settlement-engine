@@ -86,7 +86,7 @@ for (const [name, viewport] of [['a desk', DESK], ['a phone', PHONE]]) {
   test(`${name}: notes not saved: Back walks the tabs with the words kept, asks where it would leave, and "Discard changes" leaves`, async ({ page }) => {
     await signIn(page, viewport);
     const town = await savedTown(page);
-    await group(page, 'Notes');
+    await group(page, 'GM’s Tab');
     await tab(page, 'dm_notes');
     const words = page.locator('#sf-panel-dm_notes textarea').first();
     await words.fill('the reeve owes money');

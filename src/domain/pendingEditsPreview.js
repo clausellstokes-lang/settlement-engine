@@ -453,7 +453,7 @@ export function previewCascade(settlement, queue) {
 
   if (structuralCount > 0 && isNarrated) {
     preview.warnings.push(
-      'Structural change on a narrated save. The narrative layer is expected to need regeneration to stay coherent.',
+      'Structural change on an enhanced save. The enhancement is expected to need making again to stay coherent.',
     );
   }
   if (

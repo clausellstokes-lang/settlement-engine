@@ -310,7 +310,7 @@ export function EconomicsTab({ economicState, settlement, narrativeNote, saveId 
 
   return (
     <Surface as="article" className="lk-page lk-ledger-page">
-      {narrativeNote && <Unfolded summary="Narrative">{narrativeNote}</Unfolded>}
+      {narrativeNote && <Unfolded summary="Enhanced">{narrativeNote}</Unfolded>}
 
       <LedgerHead eco={{ ...eco, economicComplexity: complexityLabelShown(eco) }} settlement={s} tradeLabel={v.tradeLabel}
         headerRung={deskProse.prosperityHeader} economyRung={deskProse.prosperityRung} />

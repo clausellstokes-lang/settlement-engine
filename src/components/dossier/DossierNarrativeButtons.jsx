@@ -10,14 +10,13 @@ const AI_PASS_VARIANT = () => (launchControlsShown() ? 'launch' : 'ai');
 
 // ── Button group state ─────────────────────────────────────────────────────
 // Three distinct buttons replace the old single action so view-toggling
-// can't accidentally spend credits.
+// can't accidentally spend credits. "Enhance" spends none either: it leads to the page
+// "Enhancement", where the price and the order stand (2026-12-26).
 //
 // Extracted verbatim from OutputContainer's renderNarrativeButtons(); all
 // state/handlers stay in the parent and arrive via props. Presentational only.
 export default function DossierNarrativeButtons({
   narrativeEnabled,
-  isConfigured,
-  getCost,
   aiSettlement,
   aiLoading,
   aiRegenerating,
@@ -38,7 +37,6 @@ export default function DossierNarrativeButtons({
     const mobile = useIsMobile();
     if (!narrativeEnabled) return null;
 
-    const costLabel = isConfigured ? ` (${getCost('narrative')} credits)` : '';
     const btnBase = {
       display: 'flex', alignItems: 'center', gap: 6,
       padding: '6px 14px',
@@ -60,10 +58,9 @@ export default function DossierNarrativeButtons({
             variant={AI_PASS_VARIANT()}
             size="sm"
             onClick={runNarrativeLayer}
-            title="Narrative Layer. Uses credits."
             icon={<span style={{ fontSize: chromeFontSize(FS.xs, mobile) }}>{'\u2726'}</span>}
           >
-            {`Generate Narrative${costLabel}`}
+            Enhance
           </Button>
         </div>
       );
@@ -83,7 +80,7 @@ export default function DossierNarrativeButtons({
             }}
           >
             <span style={{ display: 'inline-block', animation: 'spin 1.2s linear infinite' }}>{'\u2726'}</span>
-            {displayProgress || 'Weaving\u2026'}
+            {displayProgress || 'Enhancing\u2026'}
           </div>
         </div>
       );
@@ -105,9 +102,9 @@ export default function DossierNarrativeButtons({
           disabled={regenerating}
           title="No credits used."
         >
-          {inNarrativeView ? 'View without narrative' : 'View Narrative'}
+          {inNarrativeView ? 'View simulated' : 'View enhanced'}
         </Button>
-        {/* Regenerate button — spends credits. Suppressed in read mode (the
+        {/* Enhance again: leads to the page. Suppressed in read mode (the
             rail owns the paid Regenerate rung); the free view toggle stays. */}
         {!suppressNarrativeCta && (
         <Button
@@ -116,9 +113,8 @@ export default function DossierNarrativeButtons({
           onClick={runNarrativeLayer}
           disabled={regenerating}
           busy={regenerating}
-          title={`Regenerate the narrative: ${getCost('narrative')} credits.`}
         >
-          {regenerating ? (displayProgress || 'Regenerating\u2026') : `Regenerate${costLabel}`}
+          {regenerating ? (displayProgress || 'Enhancing\u2026') : 'Enhance again'}
         </Button>
         )}
       </div>

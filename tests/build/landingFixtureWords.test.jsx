@@ -1,7 +1,7 @@
 /** @vitest-environment jsdom */
 /**
  * tests/build/landingFixtureWords.test.jsx: THE HOME PAGE SHOWS THE SAME CNOCBY AS "VISIT CNOCBY" (SAMPLE WORDS, 2026-12-25). What is written for the sample
- * stands in the home page's card too, and the card then says "Narrated"; an empty file changes nothing, and no written word reaches a fact, a count or a receipt.
+ * stands in the home page's card too, and the card then says "Enhanced"; an empty file changes nothing, and no written word reaches a fact, a count or a receipt.
  */
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { cleanup, render, screen, within } from '@testing-library/react';
@@ -31,7 +31,7 @@ describe('the home page\'s Cnocby', () => {
     expect(Object.hasOwn(plain.town, 'narrated')).toBe(false);
     held.town = plain.town;
     render(<MiniDossierCard onNavigate={() => {}} />);
-    expect(screen.queryByText('Narrated')).toBeNull();
+    expect(screen.queryByText('Enhanced')).toBeNull();
   });
 
   it('takes the written sentences, and nothing else moves', () => {
@@ -48,7 +48,7 @@ describe('the home page\'s Cnocby', () => {
   it('and the card that prints them says so, once', () => {
     held.town = told.town;
     const { container } = render(<MiniDossierCard onNavigate={() => {}} />);
-    expect(within(container).getAllByText('Narrated')).toHaveLength(1);
+    expect(within(container).getAllByText('Enhanced')).toHaveLength(1);
     expect(container.textContent).toContain('Smoke comes first, then the roofs.');
   });
 

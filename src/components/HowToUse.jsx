@@ -36,7 +36,8 @@
  */
 import { ANCHOR_OFFSET } from './theme.js';
 import { Fragment } from 'react';
-import { FREE_SAVE_LIMIT, SINGLE_DOSSIER_PRICE } from '../config/tierFacts.js';
+import { FREE_SAVE_LIMIT } from '../config/tierFacts.js';
+import { SCRIBES_IN_WORDS } from '../config/enhanceChoices.js';
 import { RETENTION_MONTHS } from '../config/entitlementLadder.js';
 import { DEFAULT_DAILY_FULL_CAP } from '../lib/anonGenCounter.js';
 import { useFlag } from '../lib/flags.js';
@@ -48,7 +49,7 @@ import useAboutHashScroll from './about/useAboutHashScroll.js';
 // V-26b: the house-voice header, rendered when the `handbookVoice` flag is on. Rides this already-lazy chunk (zero eager).
 import { VOICED_HEADER } from './howto/HandbookVoiced.jsx';
 import { doorClosed, DOOR } from '../lib/underDevelopment.js';
-import { purchasesOpen, surveyorButtonShown } from '../lib/launchGate.js';
+import { creditsOpen, purchasesOpen, surveyorButtonShown } from '../lib/launchGate.js';
 import { NEW_CAMPAIGN_SHOWN } from '../config/bookmarkLines.js';
 import { POWERS_PAGE_OPEN } from './townPages/powersPageOpen.js';
 import UnderDevelopmentMark from './UnderDevelopmentMark.jsx';
@@ -177,7 +178,7 @@ export const DOSSIER_TAB_GROUPS = Object.freeze([
     ['crisis', 'Crisis', 'If there is one: whom it touches, who could turn it, and what it does to the place.'],
     ['substrate', 'Foundations', 'What holds and what is strained, the weakest first.'],
     ['plot_hooks', 'Plot hooks', 'The hooks, each under the page it comes from. A crisis has one more, on its own page.'],
-    ['dm_compass', 'Guidance', 'Once an AI has narrated the settlement in prose: warning signs, and a way on when the session drags.'],
+    ['dm_compass', 'Guidance', 'Once an AI has enhanced the settlement: warning signs, and a way on when the session drags.'],
   ]},
   { group: 'systems', label: 'Systems', tabs: [
     ['institutions', 'Institutions', 'What each one offers and which powers it backs, with the person who runs it where one is named.'],
@@ -199,11 +200,12 @@ export const DOSSIER_TAB_GROUPS = Object.freeze([
     ['war', 'War', null],
     ['faith', 'Faith', null],
   ]},
-  { group: 'notes', label: 'Notes', tabs: [
-    ['dm_notes', 'DM notes', 'Your own. No reader sees them, and no AI is sent them.'],
-    ['ai_notes', 'Campaign context', 'What an AI should know of your campaign when it narrates a settlement in prose. It is sent with every narration, and may show in it.'],
+  { group: 'notes', label: 'GM’s Tab', tabs: [
+    ['dm_notes', 'GM notes', 'Your own. No reader sees them, and no AI is sent them.'],
+    ['ai_notes', 'Enhancement', 'Who writes the dossier anew, for how many credits, and what it should know or change.'],
+    ['exports', 'Exports', 'The two PDFs of each enhancement.'],
     ['chronicle', 'Chronicle', 'Every change you make to the settlement, with its date and time.'],
-    ['versions', 'Versions', 'The settlement as it was on earlier days, and the way back to each.'],
+    ['versions', 'Versions', 'The settlement as it was on earlier days, and before and after each enhancement, with the way back to each.'],
   ]},
 ]);
 
@@ -211,10 +213,11 @@ export const DOSSIER_TAB_GROUPS = Object.freeze([
 // switch until they are ready, so the Guide names neither. They stay in the list above, which mirrors TAB_GROUPS.
 export const GUIDE_UNNAMED_TABS = Object.freeze(['war', 'faith']);
 
-/** The tabs the Guide leaves out now: the two above, and "Guidance" until purchases open. */
+/** The tabs the Guide leaves out now: the two above, "Guidance" until purchases open, and the enhancement's two while credits are closed. */
 const unnamedTabs = () => [
   ...GUIDE_UNNAMED_TABS,
   ...(purchasesOpen() ? [] : ['dm_compass']),
+  ...(creditsOpen() ? [] : ['ai_notes', 'exports']),
 ];
 
 function ReadDossier() {
@@ -252,7 +255,7 @@ function ChangeSettlement() {
         <SubHead id="take-back-a-change">Take back a change</SubHead>
         <p>Under <Q>Actions</Q>, <Q>Undo</Q> takes back your last change. The line then reads <Q>Redo</Q> until you change something else. An eye is taken back by pressing it again.</p>
         <p><Q>Undo</Q> lasts until you close or reload the site.</p>
-        <p>Under <Q>Notes</Q>, the <Q>Chronicle</Q> lists every change you have made, with what stood there before.</p>
+        <p>Under <Q>GM’s Tab</Q>, the <Q>Chronicle</Q> lists every change you have made, with what stood there before.</p>
         <p>Every day at 9 a.m. Eastern, a version is kept if the settlement has changed. Each one stays for 30 days. You find them on the <Q>Versions</Q> page, beside the <Q>Chronicle</Q>. To keep one yourself, press <Q>Take a snapshot</Q> under <Q>Actions</Q> there.</p>
         <p>Choose a version and press <Q>Preview</Q> to walk through the settlement as it was. <Q>Restore</Q> brings it back: every page, every person and your own words. Your notes stay as they are. If the settlement is shared, what comes back may be hidden from readers until you show it.</p>
         <p><Q>Undo</Q> takes a restore back like any other change.</p>
@@ -414,7 +417,7 @@ function ShareSettlement() {
       <p>Pasted in a chat, a link shows as a card with the settlement’s name, your public name and a painting for its size. A Gallery page’s card shows your <Q>Cover image</Q> and <Q>Summary</Q>, where you gave them.</p>
       <div className="guide-group">
         <SubHead id="choose-what-readers-see">Choose what readers see</SubHead>
-        <p>A shared page leaves out secrets, plot hooks, what people want, criminal institutions, debts and rumours. <Q>Notes</Q> and <Q>Crisis</Q> are never on it.</p>
+        <p>A shared page leaves out secrets, plot hooks, what people want, criminal institutions, debts and rumours. <Q>GM’s Tab</Q> and <Q>Crisis</Q> are never on it.</p>
         <p>To hide more, press the eye beside a thing. It acts at once, on a page you have already shared too. A hidden person, institution, power, past event or tension stays there by its name alone; anything else you hide is not shown.</p>
         <p>On a public page you can show more: press the closed eye beside a secret, or beside a rumour where there is one. <Q>Hide all secrets</Q>, set to <Q>Off</Q>, shows every secret, every plot hook, what each person wants and what people say. A private link shows none of these.</p>
       </div>
@@ -439,24 +442,29 @@ function AtTheTable() {
       <p>Run the session from your own dossier: it has the secrets and plot hooks that a shared page leaves out. Sign in on the device you will use, for only one is signed in at a time.</p>
       <ol className="guide-steps">
         <Step>Before the session, read <Q>Overview</Q>, <Q>NPCs</Q> and <Q>Power</Q>. The <Q>Arrival scene</Q>, on <Q>Overview</Q>, is what your players meet first.</Step>
-        <Step>On <Q>Crisis</Q> or <Q>Plot hooks</Q>, choose what the session will be about. Write your plan in <Q>DM notes</Q>, and press <Q>Save notes</Q>.</Step>
+        <Step>On <Q>Crisis</Q> or <Q>Plot hooks</Q>, choose what the session will be about. Write your plan in <Q>GM notes</Q>, and press <Q>Save notes</Q>.</Step>
         <Step>At the table, when a player asks for something, type it into <Q>Search this dossier</Q>.</Step>
       </ol>
-      {!purchasesOpen() && <p>Narrating a settlement and exporting its dossier as a PDF open at launch, when purchases do.</p>}
-      {purchasesOpen() && (
+      {creditsOpen() && (
       <div className="guide-group">
-        <SubHead id="narrate-a-settlement">Narrate a settlement</SubHead>
-        <p><Q>Narrate with AI</Q> stands under a saved settlement’s <Q>Actions</Q>, with its price in credits beside it. It writes the dossier as prose, and the text as forged is kept. The <a href="/privacy#privacy-ai">Privacy policy</a> says what is sent.</p>
-        <p>Stay on the settlement’s page until it is done: if you leave, or your connection is lost, it stops and the credits are spent.</p>
-        <p>At the top of the page, choose <Q>Narrated</Q> or <Q>Simulated</Q>, the text as forged. <Q>Share the AI-narrated dossier</Q>, on <Q>Sharing</Q>, sets which of the two your readers get. What you add later shows only under <Q>Simulated</Q> until you press <Q>Narrate again</Q>, and that spends credits again.</p>
-        <p><Q>Remove narration</Q>, under <Q>Actions</Q>, deletes the narrated text for good.</p>
+        <SubHead id="narrate-a-settlement">Enhance a settlement</SubHead>
+        <p>A scribe, the AI Claude, made by Anthropic, writes a saved settlement’s dossier anew. Three scribes to choose from: {SCRIBES_IN_WORDS}. It is paid in credits, sold on <a href="/pricing">Pricing</a>.</p>
+        <ol className="guide-steps">
+          <Step>On a tablet or larger screen, open <Q>GM’s Tab</Q>, then <Q>Enhancement</Q>, and choose a scribe. The price stands beside each.</Step>
+          <Step>Under <Q>What should it know or change?</Q>, write what matters in your campaign.</Step>
+          <Step>Press <Q>Enhance</Q> under <Q>Actions</Q>, read your order, and press <Q>Enhance</Q> again.</Step>
+        </ol>
+        <p>You can leave the page while it works. If it fails, its credits come back. The <a href="/privacy#privacy-ai">Privacy policy</a> says what is sent.</p>
+        <p>At the top of the page, choose <Q>Enhanced</Q> or <Q>Simulated</Q>, the text as forged. <Q>Share the AI-enhanced dossier</Q>, on <Q>Sharing</Q>, sets which of the two your readers get. When you change what a text tells of, that text goes back to plain words.</p>
+        <p>An enhancement can go on from an earlier one: it reads what that one said and writes what came after. Each is paid in full.</p>
+        <p>Under <Q>Versions</Q>, two are kept for 30 days: one from before and one from after. <Q>Remove enhancement</Q>, under <Q>Actions</Q>, deletes the enhanced text for good.</p>
       </div>
       )}
-      {purchasesOpen() && (
+      {creditsOpen() && (
       <div className="guide-group">
         <SubHead id="export-a-pdf">Export a dossier as a PDF</SubHead>
-        <p>On a tablet or larger screen, press <Q>Export dossier</Q> under <Q>Actions</Q>, then <Q>Export PDF</Q>. Choose the size, A4 or US Letter, and the paper, vellum or plain, before you export. The PDF has a page called <Q>Tonight</Q> to run the session from. It also holds every secret, so give your players a private link instead.</p>
-        <p>Cartographer exports any saved settlement; on Wanderer, {SINGLE_DOSSIER_PRICE} buys one settlement’s dossier as a PDF.</p>
+        <p>Every enhancement comes with two PDFs, a full one and one for your players. Under <Q>GM’s Tab</Q>, open <Q>Exports</Q>, choose the size and the paper, and press <Q>Full PDF</Q> or <Q>Players’ PDF</Q>.</p>
+        <p>The full one has a page called <Q>Tonight</Q> to run the session from, and holds every secret. The players’ one leaves out everything secret or hidden.</p>
         {NEW_CAMPAIGN_SHOWN && <p>With Cartographer, a campaign’s <Q>Books and export</Q> holds a <Q>World book</Q> and a short <Q>Campaign PDF</Q> for you, and a <Q>Player book</Q> for your players.</p>}
       </div>
       )}
@@ -521,7 +529,7 @@ function Account() {
       <Rows rows={[
         ['Profile', 'The public name and picture others see, and the display name only you see.', 'account-profile'],
         ...(surveyorButtonShown() ? [['AI provider and keys', <>With Cartographer, your own Anthropic key can run the Surveyor, the AI you ask about a settlement. <Q>Save and verify</Q> checks it.</>, 'account-ai-keys']] : []),
-        ['Data and privacy', <>{purchasesOpen() && <><Q>AI model</Q> sets which AI narrates your settlements; press <Q>Save</Q> to keep your choice. </>}The switches there, on usage and research, are explained in the <a href="/privacy#privacy-consent">Privacy policy</a>.</>, 'account-data'],
+        ['Data and privacy', <>The switches there, on usage and research, are explained in the <a href="/privacy#privacy-consent">Privacy policy</a>.</>, 'account-data'],
         ['Delete your account', <>What you have saved or shared is not deleted with your account: delete your work, or stop sharing it, first. Then, under <Q>Data and privacy</Q>, press <Q>Delete account</Q>, type DELETE, and press <Q>Delete account</Q> again. The <a href="/privacy#privacy-deletion">Privacy policy</a> tells the rest.</>, 'delete-your-account'],
         ['Messages', 'What other people and SettlementForge write to you, and the replies to your comments in the Gallery. No email tells you when a person has written: a number beside your name or picture does.', 'account-messages'],
         ['Send a private message', <>Under <Q>Messages</Q>, press <Q>Write a message</Q>, type the person’s public name or account ID and press <Q>Find</Q>. A person’s page in the Gallery has the same button, if they let anyone write to them. Someone you find by name gets one message from you until they answer.</>, 'send-a-private-message'],

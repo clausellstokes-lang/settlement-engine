@@ -85,7 +85,7 @@ beforeEach(() => {
 });
 
 describe('a new name and the maker\'s own words, one change', () => {
-  it('an NPC\'s: in the record\'s lines, in every part\'s words and in the narration; one "Undo" takes it all back', async () => {
+  it('an NPC\'s: in the record\'s lines, in every part\'s words and in the enhancement; one "Undo" takes it all back', async () => {
     const { get, set } = open();
     const before = state(get);
     await save(get, set, { kind: 'set-person-attribute', id: 'npc_1', attribute: 'name', value: 'Isolde Marsh' });

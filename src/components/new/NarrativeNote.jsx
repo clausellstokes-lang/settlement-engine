@@ -14,7 +14,7 @@ import { Unfolded } from '../organic/Devices.jsx';
  */
 export function NarrativeNote({ note }) {
   if (!note) return null;
-  return <Unfolded summary="Narrative Layer">{note}</Unfolded>;
+  return <Unfolded summary="Enhanced">{note}</Unfolded>;
 }
 
 export default NarrativeNote;

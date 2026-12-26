@@ -131,10 +131,10 @@ describe('each way by its own write, never the old remove path', () => {
 });
 
 describe('the narrated lines say only what is true (the chair, 14:05 UTC)', () => {
-  const ROW21_PUBLIC = 'Readers see your narrated prose; DM-private content is removed unless you enable the option below.';
-  const ROW21_LINK = 'Readers see your narrated prose; DM-private content is removed.';
-  const ROW18 = 'The page will show your AI-narrated dossier. Readers see the narrated prose; DM-private content (secrets, hooks, notes) is still removed.';
-  const ROW18_DM = 'The page will show your AI-narrated dossier. Readers see the narrated prose.';
+  const ROW21_PUBLIC = 'Readers see your enhanced prose; DM-private content is removed unless you enable the option below.';
+  const ROW21_LINK = 'Readers see your enhanced prose; DM-private content is removed.';
+  const ROW18 = 'The page will show your AI-enhanced dossier. Readers see the enhanced prose; DM-private content (secrets, hooks, notes) is still removed.';
+  const ROW18_DM = 'The page will show your AI-enhanced dossier. Readers see the enhanced prose.';
   const narrated = async (props) => {
     storeState.savedSettlements = [{ id: 's1', aiData: { aiSettlement: { name: 'Saltmoor' } } }];
     return mount({ galleryShareNarrated: true, ...props });

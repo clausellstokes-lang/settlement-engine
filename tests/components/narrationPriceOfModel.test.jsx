@@ -1,24 +1,25 @@
 /**
- * THE PRICE OF A NARRATION IS THE PRICE OF THE MODEL CHOSEN IN THE ACCOUNT (NEW WORDS 6, rows 455 and 456, HELD): the bookmark's
- * line and its question quote what the narration is charged at, read from the one place that knows it and typed nowhere.
+ * THE BOOKMARK'S LIST STATES NO PRICE OF AN ENHANCEMENT (NEW WORDS 6, rows 455 and 456, HELD: a price shown is the price charged). Until
+ * 2026-12-26 the list quoted the price of the model chosen in the account. The price is the server's now and each settlement has its own, so the
+ * list says none, whatever an account had chosen, and the page "Enhancement" hands its own to the line (tests/ui/bookmarkPriceOfModel.test.jsx).
  */
 import { describe, it, expect } from 'vitest';
 import { computeItems } from '../../src/components/settlement/NextActionRail.jsx';
-import { getAiCostForModel, getAiCost, AI_MODEL_OPTIONS } from '../../src/config/pricing.js';
-
-const FAST = AI_MODEL_OPTIONS.filter((m) => m.costTier === 'fast').map((m) => m.key);
+import { AI_MODEL_OPTIONS } from '../../src/config/pricing.js';
 
 const lines = (/** @type {any} */ over) => computeItems(/** @type {any} */ ({ phase: 'draft', eventCount: 0, simulated: false, settlement: {}, save: { id: 's' },
   handlers: { onPolishAi() {}, onRegenerateAi() {} }, ...over }));
 
-describe('the price beside "Narrate with AI" and "Narrate again"', () => {
-  it('is the chosen model\'s, on both lines', () => {
-    expect(FAST.length).toBeGreaterThan(0);
-    for (const model of FAST) {
-      const cost = getAiCostForModel('narrative', model);
-      expect(cost).not.toBe(getAiCost('narrative')); // a faster model costs another price, or this case guards nothing
-      expect(lines({ narrated: false, modelPreference: model }).find((/** @type {any} */ i) => i.id === 'polish').hint).toBe(`${cost} credits`);
-      expect(lines({ narrated: true, modelPreference: model }).find((/** @type {any} */ i) => i.id === 'regenerate').hint).toContain(`${cost} credits`);
+describe('the price beside "Enhance"', () => {
+  it('is not guessed by the list, whatever model an account had chosen', () => {
+    expect(AI_MODEL_OPTIONS.length).toBeGreaterThan(1);
+    for (const { key: model } of AI_MODEL_OPTIONS) {
+      const first = lines({ narrated: false, modelPreference: model }).find((/** @type {any} */ i) => i.id === 'polish');
+      const again = lines({ narrated: true, modelPreference: model }).find((/** @type {any} */ i) => i.id === 'regenerate');
+      for (const line of [first, again]) {
+        expect(line.label).toBe('Enhance');
+        expect(line.hint ?? null).toBeNull();
+      }
     }
   });
 });

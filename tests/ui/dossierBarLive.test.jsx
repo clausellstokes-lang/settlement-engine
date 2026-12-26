@@ -233,10 +233,10 @@ const constant = (name, value, tag) => (name === 'class' && value.split(' ').eve
  * (c); E-70 point 4 (b)), nothing else:
  *  - THE ONE WAY BACK AND THE FIVE STEPS stand in the bar: the band's way back and its steps, their words and the current
  *    step's announcement as the live band prints them (read each as its own run of words).
- *  - THE CHOICE'S TWO WORDS, "Narrated" and "Raw" (the chip's own), where the live head prints the one flipping button
+ *  - THE CHOICE'S TWO WORDS, "Enhanced" and "Raw" (the chip's own), where the live head prints the one flipping button
  *    "View Narrative" / "View without narrative"; one group named by the view shown, each word saying whether it is pressed.
  *  - THE PROGRESS OF A NARRATION AND EDIT MODE'S PAID VERBS are the rail's, never the bar's: none of their words is drawn.
- *  - "Back to list", the phase chip and the "Narrated"/"Raw" chip are the host's strip (SettlementDetail.jsx), not the live
+ *  - "Back to list", the phase chip and the "Enhanced"/"Raw" chip are the host's strip (SettlementDetail.jsx), not the live
  *    row's: not drawn, and not read here.
  */
 /** The kit's verb draws through the app's own button (Devices.jsx :: Verb), which carries its two classes of its own. */
@@ -425,7 +425,7 @@ describe('THE BAR, LIVE: (1) and (2), what it is handed and what it decides', ()
     expect(WAY_BACK, 'no way back is drawn in the bar (X-2 point 3 (a))').toBeUndefined();
     // anchored: the same code is asserted above to hold the choice and the regenerating lines
     expect(code, 'no way back and no steps in the bar').not.toMatch(/onBack\?\.\(|lifecycle\.labels|<ol\b/);
-    expect(TOGGLE_WORDS).toEqual(['View without narrative', 'View Narrative']);
+    expect(TOGGLE_WORDS).toEqual(['View simulated', 'View enhanced']);
     const P = await loadPart();
     expect(P, 'the part is built').toBeTruthy();
   });

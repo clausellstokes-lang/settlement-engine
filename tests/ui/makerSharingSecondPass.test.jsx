@@ -99,7 +99,7 @@ describe('what the desk\'s form says', () => {
   test('the narrated dossier with nothing withheld: its Guidance is included (219)', async () => {
     useStore.setState({ savedSettlements: [{ id: 'zq-save', aiData: { aiSettlement: { name: 'Zq' } } }] });
     await mount({ ...NEW, gallery_share_dm: true, gallery_share_narrated: true });
-    expect(form().querySelector('[data-sharing-narrated-line]').textContent).toBe('The page will show your AI-narrated dossier, its Guidance included.');
+    expect(form().querySelector('[data-sharing-narrated-line]').textContent).toBe('The page will show your AI-enhanced dossier, its Guidance included.');
   });
   test('Stop sharing says what is lost: the private link for good; a public page, nothing (221)', async () => {
     await mount(LINKED);

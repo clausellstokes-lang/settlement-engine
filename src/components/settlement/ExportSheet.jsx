@@ -168,7 +168,7 @@ export default function ExportSheet({ open, onClose, onExport, onExportFoundry, 
           <div style={{ padding: '0 12px 4px' }}>
             <GroupLabel>Text</GroupLabel>
             <div data-blot-set style={{ display: 'flex', gap: 6 }}>
-              {[{ ai: true, label: 'Narrated' }, { ai: false, label: 'Simulated' }].map(opt => (
+              {[{ ai: true, label: 'Enhanced' }, { ai: false, label: 'Simulated' }].map(opt => (
                 <Button
                   key={opt.label}
                   variant={useAi === opt.ai ? 'secondary' : 'ghost'}

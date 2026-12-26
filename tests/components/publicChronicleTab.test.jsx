@@ -66,7 +66,7 @@ describe('a shared page has no chronicle, whatever it is handed', () => {
       render(<PublicDossierView dossier={{ ...dossier(), ...over }} showHeader={false} />);
       expect(await screen.findByText('Summary')).toBeTruthy();
       // The maker's own tabs stay off the page: the strings are the tab strip's own labels (OutputContainer.jsx).
-      for (const label of ['Chronicle', 'Notes', 'DM notes', 'Campaign context', 'Versions']) expect(screen.queryByText(label), label).toBeNull(); // anchored: the tab strip is found ("Summary") above
+      for (const label of ['Chronicle', 'GM’s Tab', 'GM notes', 'Enhancement', 'Versions']) expect(screen.queryByText(label), label).toBeNull(); // anchored: the tab strip is found ("Summary") above
       for (const line of [/tremor damaged/, /cleared the flooded mine/, /natural disaster/, /No chronicle yet/, /No changes here/]) expect(screen.queryByText(line)).toBeNull(); // anchored: the page is drawn, above
     });
   }
@@ -89,21 +89,21 @@ describe('collectChronicle: the maker\'s events of play', () => {
   });
 });
 
-describe('campaign-context confirm copy (sibling rename pin)', () => {
-  test('the pre-narration confirm speaks Campaign Context, not AI guidance', async () => {
+describe('what is said before an enhancement is sent (sibling rename pin)', () => {
+  // RE-AIMED (the owner's order of 2026-12-26): the question "Send campaign context?" is a row and a line of the order that every enhancement
+  // is confirmed in (enhance/OrderSheet.jsx, its words in copy/enhance.js); the pin follows the copy.
+  test('the order names the maker\'s instructions, says that the facts stay and that GM notes are never sent, and never speaks of AI guidance', async () => {
     const { readFileSync } = await import('node:fs');
     const { join } = await import('node:path');
     // import.meta.url is not a file: URL under jsdom; vitest runs from the repo root.
-    // The confirm dialog was extracted from OutputContainer into the
-    // DossierAiConfirms leaf — the copy pin follows the copy.
-    const src = readFileSync(join(process.cwd(), 'src', 'components', 'dossier', 'DossierAiConfirms.jsx'), 'utf8');
-    // Syntax-agnostic: the ConfirmDialog title prop is now JSX (title="…") after
-    // the createElement→JSX conversion (A+ components-core.2); match either form.
-    expect(src).toMatch(/title[:=]\s*['"]Send campaign context\?['"]/);
-    expect(src).toMatch(/woven into the narration as established lore\. Settlement facts still take precedence\. DM Notes stay private and are not included\./);
-    expect(src).not.toMatch(/Send AI guidance\?/);
-    // And the extraction left no stale confirm copy behind in the container.
-    const container = readFileSync(join(process.cwd(), 'src', 'components', 'OutputContainer.jsx'), 'utf8');
-    expect(container).not.toMatch(/Send AI guidance\?/);
+    const read = (/** @type {string[]} */ ...p) => readFileSync(join(process.cwd(), 'src', ...p), 'utf8');
+    const words = read('copy', 'enhance.js');
+    expect(words).toMatch(/instructions: 'Your instructions'/);
+    expect(words).toMatch(/The settlement’s facts stay as they are, and GM notes are never sent\./);
+    const order = read('components', 'enhance', 'OrderSheet.jsx');
+    expect(order).toMatch(/\[w\.instructions, ENHANCE\.instructions\(words\)\]/);
+    expect(order).toMatch(/ENHANCE\.facts/);
+    // And no stale words of the old question stand in either, or in the container it was asked in.
+    for (const src of [words, order, read('components', 'OutputContainer.jsx')]) expect(src).not.toMatch(/Send (AI guidance|campaign context)\?/); // anchored: each file is read above
   });
 });

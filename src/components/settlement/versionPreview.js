@@ -3,7 +3,8 @@
  * gallery/readerPreview.js). Held in this tab's memory alone, never in the browser's storage, the store or the address: the version that stands, its
  * copy, and the state the page draws; and, after "Exit preview", which version the page "Versions" takes as chosen. A reload forgets them.
  *
- * @typedef {{ id: string, at: string, kind: 'daily' | 'hand' | 'earlier', name: string | null }} Version
+ * @typedef {{ id: string, at: string, kind: 'daily' | 'hand' | 'earlier' | 'before' | 'enhanced', name: string | null, enhancement?: string }} Version
+ *   `before` and `enhanced`: the two an enhancement keeps, `enhancement` its id
  * @typedef {{ saveId: string, version: Version, copy: any, state: import('../../domain/versions/wholeState.js').Whole }} Shown
  */
 import { useSyncExternalStore } from 'react';

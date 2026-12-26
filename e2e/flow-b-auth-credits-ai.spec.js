@@ -352,6 +352,20 @@ async function liveGenerate(page) {
   await waitForDossier(page);
 }
 
+/** The one place that spends (the owner's order of 2026-12-26): "Enhance" leads to the page "Enhancement", its verb opens the order, and the order's
+ *  gold button names the price and starts the run. Answers that price. The settlement is saved: an unsaved one has no price. */
+async function liveEnhance(page) {
+  const line = page.getByRole('button', { name: /^Enhance( again)?$/ });
+  await line.first().click();
+  const verb = page.locator('#sf-panel-ai_notes').getByRole('button', { name: /^Enhance( again)?$/ });
+  await expect(verb).toBeEnabled({ timeout: 60_000 }); // the price has been worked out
+  await verb.click();
+  const gold = page.getByRole('dialog', { name: 'Your order' }).getByRole('button', { name: /^Enhance for / });
+  const price = Number(/^Enhance for (\d+) credit/.exec((await gold.textContent()) || '')?.[1]);
+  await gold.click();
+  return price;
+}
+
 test.describe('Tier 3.7 Flow B (live) — signin → checkout → webhook grant → AI spend', () => {
   // Serial: the refund leg reuses the credits granted by the checkout leg.
   test.describe.configure({ mode: 'serial' });
@@ -372,7 +386,7 @@ test.describe('Tier 3.7 Flow B (live) — signin → checkout → webhook grant 
     ).toBeTruthy();
   });
 
-  test('checkout → webhook grant → AI narrative spend decrements the real balance', async ({ page }) => {
+  test('checkout → webhook grant → AI enhancement spend decrements the real balance', async ({ page }) => {
     // Stripe hosted checkout + webhook delivery + AI streaming are slow.
     test.setTimeout(420_000);
 
@@ -428,12 +442,11 @@ test.describe('Tier 3.7 Flow B (live) — signin → checkout → webhook grant 
     }).toBeGreaterThanOrEqual(startBalance + packCredits);
     const grantedBalance = await settledBalance(page);
 
-    // ── 4. AI spend: generate, run the Narrative Layer, assert decrement ─
+    // ── 4. AI spend: generate, enhance it, assert decrement ─
     await liveGenerate(page);
-    const cost = (await storeState(page, "s.getCost('narrative')")).value;
-    expect(cost, 'narrative cost must be a positive number').toBeGreaterThan(0);
+    const cost = await liveEnhance(page);
+    expect(cost, 'the price of an enhancement must be a positive number').toBeGreaterThan(0);
 
-    await page.getByRole('button', { name: /Generate Narrative/i }).first().click();
     // Wait for the NDJSON stream to finish: aiLoading drops and either prose
     // landed or an error surfaced (asserted next).
     await expect.poll(
@@ -441,7 +454,7 @@ test.describe('Tier 3.7 Flow B (live) — signin → checkout → webhook grant 
       { timeout: 180_000, intervals: [2_000] },
     ).toBe(true);
     const aiError = (await storeState(page, 's.aiError')).value;
-    expect(aiError, `AI narrative failed: ${aiError}`).toBeFalsy();
+    expect(aiError, `the enhancement failed: ${aiError}`).toBeFalsy();
     expect((await storeState(page, '!!(s.aiSettlement || s.aiDailyLife)')).value).toBe(true);
 
     // The success path writes the server's creditsRemaining straight into the
@@ -465,7 +478,7 @@ test.describe('Tier 3.7 Flow B (live) — signin → checkout → webhook grant 
     expect(before, 'Refund leg needs a positive starting balance (run the checkout leg first)').toBeGreaterThan(0);
 
     await liveGenerate(page);
-    await page.getByRole('button', { name: /Generate Narrative/i }).first().click();
+    await liveEnhance(page);
 
     // The spend reserves credits up-front; the provider failure must surface
     // as an aiError rather than prose.

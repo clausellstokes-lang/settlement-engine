@@ -18,7 +18,7 @@
  *
  * The gate is scoped, not blanket, and the same closed build pins that: the ladder's
  * create-account rung, the signed-in save-first rung, a premium owner's Edit dossier, the
- * popup's Not now and the rail's Narrate with AI all stay live with no pill. Since the owner's
+ * popup's Not now and the rail's Enhance all stay live with no pill. Since the owner's
  * 2026-11-03 word a non-staff owner's EXPORT (a premium owner's, or a free owner's holding a
  * durable right) is the export launch teaser instead (LaunchGatedExport, X-53; pinned whole by
  * tests/components/exportLaunchTeaser.test.jsx): live, no pill inside, its click opens the
@@ -226,7 +226,7 @@ describe('launch lock (dossier): DossierSessionNotices', () => {
 });
 
 describe('launch lock (dossier): NextActionRail', () => {
-  it('a free owner: "Edit dossier" and "Export dossier" are locked with the pill; Narrate with AI stays live', () => {
+  it('a free owner: "Edit dossier" and "Export dossier" are locked with the pill; Enhance stays live', () => {
     storeRef.current = freeOwnerStore();
     const handlers = { onEdit: vi.fn(), onExport: vi.fn(), onPolishAi: vi.fn() };
     render(<NextActionRail settlement={{ name: 'X' }} save={{ id: 'save-1' }} handlers={handlers} canEdit={false} />);
@@ -253,7 +253,7 @@ describe('launch lock (dossier): NextActionRail', () => {
     expect(handlers.onEdit).toHaveBeenCalledTimes(0);
     expect(handlers.onExport).toHaveBeenCalledTimes(0);
 
-    const polish = screen.getByRole('button', { name: 'Narrate with AI' });
+    const polish = screen.getByRole('button', { name: 'Enhance' });
     expectLiveWithoutPill(polish);
     fireEvent.click(polish);
     expect(handlers.onPolishAi).toHaveBeenCalledTimes(1);

@@ -34,7 +34,7 @@ function lineOf(v, town) {
     const fact = FACT_WORDS[v.field];
     if (!fact) return '';
     const as = v.field === 'name' ? (/** @type {unknown} */ x) => String(x ?? '') : factOf;
-    return `Changed: ${fact}, ${as(v.before)} in the settlement, ${as(v.after)} in the narration`;
+    return `Changed: ${fact}, ${as(v.before)} in the settlement, ${as(v.after)} in the enhancement`;
   }
   const name = nameOf(v, town);
   if (!name) return '';

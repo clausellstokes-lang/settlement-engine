@@ -585,7 +585,7 @@ function aiAppendixPage(vm) {
   const friction = (a.frictionPoints || []).map(grievanceLine).filter(Boolean);
   const edges = (a.connectionsMap || []).map(edgeLine).filter(Boolean);
   return md(
-    a.thesis ? md('## Narrated', esc(a.thesis)) : null,
+    a.thesis ? md('## Enhanced', esc(a.thesis)) : null,
     (a.identityMarkers || []).length ? md('', '## What sets it apart', a.identityMarkers.map(bullet)) : null,
     ...compassParts(a.dmCompass),
     friction.length ? md('', '## Grievances', friction) : null,

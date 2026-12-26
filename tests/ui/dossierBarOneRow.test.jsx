@@ -59,9 +59,9 @@ describe('THE ONE ROW on the maker\'s own page', () => {
     expect(row.contains(container.querySelector('[data-chip]'))).toBe(true);
   });
 
-  test('a narrated town where no choice is drawn: "Narrated" with its hint stays', () => {
+  test('a narrated town where no choice is drawn: "Enhanced" with its hint stays', () => {
     const { container } = render(<DossierBar {...MAKER} narrated />);
-    const n = [...container.querySelectorAll('span')].filter((e) => e.textContent === 'Narrated');
+    const n = [...container.querySelectorAll('span')].filter((e) => e.textContent === 'Enhanced');
     expect(n).toHaveLength(1);
     expect(n[0].getAttribute('title')).toBeNull(); // RE-AIMED (WORDS 2, group A row 9): the hover note is cut
   });

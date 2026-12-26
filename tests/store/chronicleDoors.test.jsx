@@ -107,7 +107,7 @@ describe('the narration', () => {
     layNarration(at, 's1', { aiSettlement: { thesis: 'Two.' } }); await turns();
     layNarration(at, 's1', { aiSettlement: null }); await turns();
     layNarration(at, 's1', { aiSettlement: null });
-    expect(await sentences('s1')).toEqual(['Narrated the settlement.', 'Narrated the settlement again.', 'Removed the narration.']);
+    expect(await sentences('s1')).toEqual(['Enhanced the settlement.', 'Enhanced the settlement again.', 'Removed the enhancement.']);
   });
 });
 

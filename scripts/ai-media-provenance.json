@@ -22,10 +22,10 @@
   },
   "_indemnity_standing_risk": "NOBODY INDEMNIFIES THE ESTATE. Higgsfield offers IP indemnification on the Enterprise plan only and the account was a paid consumer subscription; BytePlus's indemnity runs one way, toward BytePlus, and its section 7.5(c) voids protection where output was 'modified, transformed, or combined with products or services not provided by BytePlus' - which describes every file listed here. Not curable by any change in this repository; recorded so it is not re-found as a bug.",
   "_counts": {
-    "present": 95,
+    "present": 99,
     "absent": 0,
     "n/a": 23,
-    "total": 118
+    "total": 122
   },
   "_derived_marks": {
     "what": "The icons the estate ships at the root of public/ are COMPOSITIONS: the painted seal round, without its two drips (of public/brand/seal-hot-wax.png the square at columns [2, 266) and rows [0, 264), masked to a disc of radius 131.5), on clear ground, the touch icon's on an estate-authored parchment. The painted crops themselves are rows in `assets` above and carry the credit; these compositions embed the seal and are named here so no shipped pixel of the master's art is unrecorded, even where the walker's roots (directories of shipped art) do not reach. The card of a link (public/og-craft.png, by night public/og-craft-night.png) shows most of a painting, so it is a row of its own, and so is each piece of a shared settlement's card under public/cards.",
@@ -924,6 +924,98 @@
       "generated": "2026-09-16",
       "credit": null,
       "mapped_by": "worked out from public/brand/arrow/arrow-strip.webp by scripts/derive-night-arrow.mjs on 2026-12-26 at the owner's order: by night the wood is ebony, the letters gold, the twine and the wax of the seal blue, and the fields of the two plates are blackened behind the letters; every pixel from the same pixel of the day's strip, its alpha unchanged, with no picture model used, then one q90 WebP encode",
+      "manifest_when": "2026-09-17T00:00:00Z in the master's C2PA manifest (UTC; 2026-09-16 about 20:15 EDT by the master's filename), signed by OpenAI OpCo, LLC for the OpenAI Media Service API",
+      "require": [
+        "<x:xmpmeta",
+        "trainedAlgorithmicMedia",
+        "NOT a C2PA manifest",
+        "openai:gpt-image@2026-09-16",
+        "sfp:restoredOn=\"2026-12-26\""
+      ],
+      "forbid": [
+        "urn:c2pa",
+        "Made with Google AI"
+      ],
+      "restored": "2026-12-26"
+    },
+    "public/brand/brass-plate.png": {
+      "origin": "openai:gpt-image@2026-09-16",
+      "markers": "present",
+      "master": "ChatGPT Image Sep 16, 2026, 08_15_41 PM.png (the owner's file, sha1 e3bc346157045101faf8a46659107de5e7679e71), by way of public/brand/arrow/arrow-strip.webp",
+      "model": "gpt-image 2.0 (the softwareAgent the master's C2PA manifest names)",
+      "agent": "OpenAI",
+      "generated": "2026-09-16",
+      "credit": null,
+      "mapped_by": "cut from the shipped strip by scripts/derive-brand-marks.mjs (scripts/lib/brassPlate.mjs) on 2026-12-26 at the owner's order (\"purchase more credits should have a button thematic to our brand\"): the two ends of the arrow's empty plate and between them the plain brass of both, running from one into the other, that a page stretches, taken along the brass's own outer line at strip columns [1628, 1877) and rows [1, 62), scaled to 88 rows, with nothing of the wood and no picture model used",
+      "manifest_when": "2026-09-17T00:00:00Z in the master's C2PA manifest (UTC; 2026-09-16 about 20:15 EDT by the master's filename), signed by OpenAI OpCo, LLC for the OpenAI Media Service API",
+      "require": [
+        "<x:xmpmeta",
+        "trainedAlgorithmicMedia",
+        "NOT a C2PA manifest",
+        "openai:gpt-image@2026-09-16",
+        "sfp:restoredOn=\"2026-12-26\""
+      ],
+      "forbid": [
+        "urn:c2pa",
+        "Made with Google AI"
+      ],
+      "restored": "2026-12-26"
+    },
+    "public/brand/brass-crest.png": {
+      "origin": "openai:gpt-image@2026-09-16",
+      "markers": "present",
+      "master": "ChatGPT Image Sep 16, 2026, 08_15_41 PM.png (the owner's file, sha1 e3bc346157045101faf8a46659107de5e7679e71), by way of public/brand/arrow/arrow-strip.webp",
+      "model": "gpt-image 2.0 (the softwareAgent the master's C2PA manifest names)",
+      "agent": "OpenAI",
+      "generated": "2026-09-16",
+      "credit": null,
+      "mapped_by": "cut from the shipped strip by scripts/derive-brand-marks.mjs (scripts/lib/brassPlate.mjs) on 2026-12-26 at the owner's order (\"purchase more credits should have a button thematic to our brand\"): the openwork in the middle of the arrow's empty plate, fading at both sides, taken along the brass's own outer line at strip columns [1628, 1877) and rows [1, 62), scaled to 88 rows, with nothing of the wood and no picture model used",
+      "manifest_when": "2026-09-17T00:00:00Z in the master's C2PA manifest (UTC; 2026-09-16 about 20:15 EDT by the master's filename), signed by OpenAI OpCo, LLC for the OpenAI Media Service API",
+      "require": [
+        "<x:xmpmeta",
+        "trainedAlgorithmicMedia",
+        "NOT a C2PA manifest",
+        "openai:gpt-image@2026-09-16",
+        "sfp:restoredOn=\"2026-12-26\""
+      ],
+      "forbid": [
+        "urn:c2pa",
+        "Made with Google AI"
+      ],
+      "restored": "2026-12-26"
+    },
+    "public/brand/brass-plate-night.png": {
+      "origin": "openai:gpt-image@2026-09-16",
+      "markers": "present",
+      "master": "ChatGPT Image Sep 16, 2026, 08_15_41 PM.png (the owner's file, sha1 e3bc346157045101faf8a46659107de5e7679e71), by way of public/brand/arrow/arrow-strip-night.webp",
+      "model": "gpt-image 2.0 (the softwareAgent the master's C2PA manifest names)",
+      "agent": "OpenAI",
+      "generated": "2026-09-16",
+      "credit": null,
+      "mapped_by": "cut from the shipped strip by night by scripts/derive-brand-marks.mjs (scripts/lib/brassPlate.mjs) on 2026-12-26 at the owner's order (\"purchase more credits should have a button thematic to our brand\"): the two ends of the arrow's empty plate and between them the plain brass of both, running from one into the other, that a page stretches, taken along the brass's own outer line at strip columns [1628, 1877) and rows [1, 62), scaled to 88 rows, with nothing of the wood and no picture model used",
+      "manifest_when": "2026-09-17T00:00:00Z in the master's C2PA manifest (UTC; 2026-09-16 about 20:15 EDT by the master's filename), signed by OpenAI OpCo, LLC for the OpenAI Media Service API",
+      "require": [
+        "<x:xmpmeta",
+        "trainedAlgorithmicMedia",
+        "NOT a C2PA manifest",
+        "openai:gpt-image@2026-09-16",
+        "sfp:restoredOn=\"2026-12-26\""
+      ],
+      "forbid": [
+        "urn:c2pa",
+        "Made with Google AI"
+      ],
+      "restored": "2026-12-26"
+    },
+    "public/brand/brass-crest-night.png": {
+      "origin": "openai:gpt-image@2026-09-16",
+      "markers": "present",
+      "master": "ChatGPT Image Sep 16, 2026, 08_15_41 PM.png (the owner's file, sha1 e3bc346157045101faf8a46659107de5e7679e71), by way of public/brand/arrow/arrow-strip-night.webp",
+      "model": "gpt-image 2.0 (the softwareAgent the master's C2PA manifest names)",
+      "agent": "OpenAI",
+      "generated": "2026-09-16",
+      "credit": null,
+      "mapped_by": "cut from the shipped strip by night by scripts/derive-brand-marks.mjs (scripts/lib/brassPlate.mjs) on 2026-12-26 at the owner's order (\"purchase more credits should have a button thematic to our brand\"): the openwork in the middle of the arrow's empty plate, fading at both sides, taken along the brass's own outer line at strip columns [1628, 1877) and rows [1, 62), scaled to 88 rows, with nothing of the wood and no picture model used",
       "manifest_when": "2026-09-17T00:00:00Z in the master's C2PA manifest (UTC; 2026-09-16 about 20:15 EDT by the master's filename), signed by OpenAI OpCo, LLC for the OpenAI Media Service API",
       "require": [
         "<x:xmpmeta",

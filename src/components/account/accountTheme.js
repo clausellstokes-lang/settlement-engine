@@ -26,7 +26,7 @@ export const SHORT_FIELD = Object.freeze({ maxWidth: '28.75rem' });
 export const TINT_GOLD = 'rgba(201,162,76,0.12)';
 /** THE NAME OF A PART inside a section, one form everywhere (NEW WORDS 13, row 1002): that of "Password". */
 export const PART_NAME = { fontSize: FS['14'], fontWeight: 700, color: INK };
-/** EVERY FIELD of Account is the line to write on (row 1005), as "AI model" is. */
+/** EVERY FIELD of Account is the line to write on (row 1005). */
 export const LINE_FIELD = {
   padding: `${SP.sm}px 0`, border: 0, borderBottom: '1px solid var(--oc-btn-border)', borderRadius: 0,
   background: 'transparent', color: INK, fontFamily: sans, fontSize: FS['14'], boxSizing: 'border-box',

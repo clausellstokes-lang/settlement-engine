@@ -22,7 +22,7 @@ describe('labelForSource()', () => {
   });
 
   it('labels every documented spend source', () => {
-    expect(labelForSource('narrative')).toBe('Narrative synthesis');
+    expect(labelForSource('narrative')).toBe('Enhancement');
     expect(labelForSource('daily_life')).toBe('Daily life generation');
     expect(labelForSource('progression')).toBe('Progression evolution');
   });
@@ -68,7 +68,7 @@ describe('formatLedgerRow()', () => {
     });
     expect(out.sign).toBe('−');             // U+2212 minus, not ASCII '-'
     expect(out.amount).toBe(3);
-    expect(out.label).toBe('Narrative synthesis');
+    expect(out.label).toBe('Enhancement');
   });
 
   it('parses expires_at into a Date when present', () => {

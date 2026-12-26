@@ -262,7 +262,7 @@ export default function App() {
       // A saved settlement's PDF waits for its right in lib/awaitPaidPdf.js, with this page's words (MEND 1 (L2), (O)).
       const awaitPdf = () => import('./lib/awaitPaidPdf.js').then(({ awaitPaidPdf }) => awaitPaidPdf({
         verifySession: (sid) => stripeLib.verifyCheckoutSession(sid), store: useStore, toast: setCheckoutToast, stopped: () => cancelled,
-        words: { waiting: WAITING, notYetConfirmed: NOT_YET_CONFIRMED, unconfirmed: UNCONFIRMED, unlocked: 'Your dossier PDF is unlocked. Download it with “Export dossier”.' },
+        words: { waiting: WAITING, notYetConfirmed: NOT_YET_CONFIRMED, unconfirmed: UNCONFIRMED, unlocked: 'Your dossier PDF is unlocked. You find it under GM’s Tab, then Exports.' },
       })).catch(() => { // the wait's own file did not load: the page says so in its words, and "Check again" can be pressed
         const mark = paidReturn();
         if (cancelled || !mark) return;

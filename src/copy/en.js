@@ -101,9 +101,8 @@ export const en = Object.freeze({
     // (the owner), so the written-out list grew hamlet and village.
     capUnlock: {
       headline:   'You’ve forged today’s free towns.',
-      body:       'Sign in (free) to reach thorpe, hamlet, village, city, and metropolis and save your drafts. Keep any dossier’s PDF for $2.99.',
+      body:       'Sign in (free) to reach thorpe, hamlet, village, city, and metropolis and save your drafts.',
       primaryCta: 'Create free account →',
-      sideDoor:   'or keep this one: buy the dossier for $2.99 ↓',
     },
     // ── At-cap unlock copy rendered by HomeHero ─────────────────────────
     // `spent` is the quiet recap; `unlockTpl` is the louder next-step value.
@@ -117,7 +116,7 @@ export const en = Object.freeze({
       // both owed the reader a THORPE as well, since the anonymous sizes are the three
       // `spent` names. `{sizes}` comes from config/tierFacts.js signInUnlocksSizes(),
       // the ladder minus the anonymous set, so a ceiling that moves rewrites this line.
-      unlockTpl: '{signin} to reach {sizes} and save your drafts. Keep any dossier’s PDF for $2.99.',
+      unlockTpl: '{signin} to reach {sizes} and save your drafts.',
     },
     // ── Return-visit ────────────────────────────────────────────────────
     welcomeBack: {
@@ -519,7 +518,7 @@ export const en = Object.freeze({
     // credits plate beside the button already carries the price and the reader's
     // problem here is that there is no dossier to read.
     narrateNeedsTown: {
-      rubric: 'No settlement to narrate',
+      rubric: 'No settlement to enhance',
       body:   'Forge a settlement first.',
     },
     // ⛔ THE DESTINATION WAS KEPT AND THE REASON DROPPED (REVIEW-P F10). `{page}` is the
@@ -577,8 +576,7 @@ export const en = Object.freeze({
           'Forge any size, from thorpe to metropolis',
           '3 saved settlements',
           'Share settlements to the Gallery',
-          'Keep any dossier’s PDF for $2.99, yours to re-download',
-          'Pay-per-use narrative refinement (credit packs)',
+          'Enhancements, paid in credits',
         ],
       },
       cartographer: {
@@ -638,15 +636,8 @@ export const en = Object.freeze({
         ],
       },
     },
-    singleDossier: {
-      title:       'Just want one dossier?',
-      priceLabel:  '$2.99',
-      description: 'One-time payment. We’ll generate, export, and email you a full PDF. No account needed.',
-      cta:         'Buy a one-shot dossier',
-    },
     creditPacks: {
-      heading:  'Narrative Credit Packs',
-      subhead:  'A settlement’s narration costs 5 credits, or 2 on a fast model. {monthly} Larger packs cost less per credit.',
+      heading:  'Credit packs',
       pack:     '{credits} credits',
       perEach:  '{price}',
       best:     'Best value',
@@ -667,8 +658,7 @@ export const en = Object.freeze({
           features: [
             'Forge any size, from thorpe to metropolis, free',
             '3 saved settlements',
-            'Keep any dossier’s PDF for $2.99, yours to re-download',
-            'Pay-per-use narrative refinement (credit packs)',
+              'Enhancements, paid in credits',
           ],
         },
         cartographer: {
@@ -678,7 +668,7 @@ export const en = Object.freeze({
             'Custom content',
             'Unlimited saves',   // secondary bullet — storage stays
             'Unlimited PDF export of every settlement',
-            '30 narrative credits every month, then pay-per-use packs',
+            '30 credits every month, then pay-per-use packs',
           ],
         },
         founder: {
@@ -713,7 +703,7 @@ export const en = Object.freeze({
       saves: {
         tier:    'Free account',
         // Full-size generation belongs to the FREE rung — size is not premium.
-        body:    'Forge any size, from thorpe to metropolis, and save your work. Keep any dossier’s PDF for {dossierPrice}.',
+        body:    'Forge any size, from thorpe to metropolis, and save your work.',
         cta:     'Create a free account',
       },
       simulates: {
@@ -728,8 +718,8 @@ export const en = Object.freeze({
   // Cost is interpolated at call time so we never drift between UI + ledger.
   ai: {
     narrative: {
-      button:      'Generate narrative ({cost} credits)',
-      shortLabel:  'Narrative',
+      button:      'Enhance ({cost} credits)',
+      shortLabel:  'Enhancement',
       running:     'Composing the thesis…',
     },
     progression: {
@@ -742,18 +732,16 @@ export const en = Object.freeze({
     // Inline "Polish with AI" hook + CTA shown on the dossier (migrated here
     // from the retired copy/strings.js so there is one copy registry).
     inlineHook:   'Want table-ready prose?',
-    polishCta:    'Narrate with AI',
+    polishCta:    'Enhance',
     // Cost is interpolated at call time. Follows the house convention (see
     // ai.narrative.button / ai.insufficient) of always pluralizing "credits" —
     // the narrative cost is 3 (fast 2), so the singular case never renders.
     // The price alone (the chair's N-136 point 2 (g)): a price is a promise; the working and the
     // reassurance that stood beside it went.
     inlineHint:   '{cost} credits',
-    // In the price's place while the account's free narration is unused (MEND 2 (D)), in the Account page's own words.
-    freeHint:     'Your first narration is free.',
     // Regenerate verbs (migrated from copy/strings.js `ai.*`).
-    regenerateCta:  'Narrate again',
-    regenerateHint: '{cost} credits · replaces the narration',
+    regenerateCta:  'Enhance again',
+    regenerateHint: '{cost} credits · replaces the enhancement',
   },
 
   // ── THE ONE DOOR (C13) — the single Surveyor entry + the proposal register ─
@@ -1081,7 +1069,7 @@ export const en = Object.freeze({
   // ── Purchase modal (credit packs + single dossier) ──────────────────────
   purchase: {
     title:             'Buy credits',
-    subtitle:          'Purchased credits never expire and apply to every narrative refinement feature (monthly Cartographer credits reset each cycle).',
+    subtitle:          'Purchased credits never expire and pay for every enhancement (monthly Cartographer credits last until the end of their billing period).',
     packsHeading:      'Credit packs',
     bestLabel:         'Best value',
     valueLabel:        'Most popular',
@@ -1124,7 +1112,6 @@ export const en = Object.freeze({
     deletionSendFail: 'Your deletion request was not sent, and you are still signed in. Try again, or write to Support.',
     autoReloadSaveFail: 'Your auto-reload settings were not saved. Try again.',
     usageLoadFail: 'Your usage did not load. Reload the page.',
-    aiModelSaveFail: 'Your AI model was not saved. Try again.',
     billingOpenFail: 'The billing page did not open. Try again, or write to Support.',
     accountInactive: 'This account is not active. Write to Support.',
     saveFailed:   'Not saved. Your work is still on screen. Try again.',
@@ -1300,9 +1287,9 @@ export const en = Object.freeze({
     forge:       'Forge',
     reforge:     'Reforge',
     rerollTpl:   'Reroll {section}',
-    narrate:     'Narrate',
+    narrate:     'Enhance',
     forging:     'Forging…',
-    narrating:   'Narrating…',
+    narrating:   'Enhancing…',
     rerolling:   'Rerolling…',
   },
 
@@ -1365,14 +1352,14 @@ export const en = Object.freeze({
       canon:         'Canon',
       preplay:       'Preplay',
       event_pending: 'Pending',
-      narrated:      'Narrated',
+      narrated:      'Enhanced',
       raw:           'Simulated',
     },
     tooltips: {
       draft:    'Editable, not yet part of your campaign world.',
       canon:    'Live campaign truth. Changes are logged as events.',
-      narrated: 'Narrative refinement layer is present.',
-      raw:      'Raw simulation output. No narrative layer.',
+      narrated: 'Enhanced by AI.',
+      raw:      'Raw simulation output. Not enhanced.',
     },
   },
 
@@ -1453,7 +1440,7 @@ export const en = Object.freeze({
       body:     'Cartographer adds editing after generation, the living realm, and unlimited export. Everything else works the same on the free tier.',
     },
     first_ai_use: {
-      headline: 'Narrative refinement costs credits per pass.',
+      headline: 'Each enhancement costs credits.',
       body:     'Upgrade includes a monthly credit allowance plus discounted top-ups.',
     },
     first_canon_export: {
@@ -1469,11 +1456,11 @@ export const en = Object.freeze({
       // The sizes signing in ADDS (see hero.capUnlock). Written out because this
       // moment's card renders the string with no vars; bound to the derivation by
       // tests/copy/signInUnlocks.test.js so it cannot drift from it.
-      body:     'Sign in (free) to reach thorpe, hamlet, village, city, and metropolis and save your drafts. Keep any dossier’s PDF for $2.99.',
+      body:     'Sign in (free) to reach thorpe, hamlet, village, city, and metropolis and save your drafts.',
     },
     first_pdf_export: {
       headline: 'You just downloaded your first dossier.',
-      body:     'Save this settlement and keep its PDF for $2.99, yours to re-download. Cartographer exports every settlement, unlimited.',
+      body:     'Every enhancement comes with two PDFs, a full one and one for your players.',
     },
     third_save: {
       headline: 'You’re building a campaign.',
@@ -1512,10 +1499,6 @@ export const en = Object.freeze({
     weekly_user: {
       headline: 'Three sessions in two weeks.',
       body:     'You’re using SettlementForge weekly. Cartographer pays for itself in two.',
-    },
-    welcome_credit: {
-      headline: 'Try the Narrative Layer once, on us.',
-      body:     'Your first Narrative is on us. It turns this town’s data into prose your players can hear.',
     },
     founder_eligible: {
       headline: 'The Hall should know your name.',
@@ -1773,7 +1756,7 @@ export const en = Object.freeze({
   accountFaq: {
     creditGrant: {
       q: 'What do credits pay for?',
-      a: 'Narrations and the Surveyor’s tasks. Each shows its price before you run it. Credits come with Cartographer each month, and packs are on the Pricing page.',
+      a: 'Enhancements. The price depends on the settlement’s length and on the scribe, and stands before you order. Credits are sold in packs, on the Pricing page, and those you buy never expire.',
     },
     cancelAnytime: {
       q: 'Can I cancel my subscription?',
@@ -1781,7 +1764,7 @@ export const en = Object.freeze({
     },
     refundWindow: {
       q: 'Can I get a refund?',
-      a: 'If you were charged twice, charged in error, or did not receive what you bought, write to Support with your receipt. Other refunds follow the Terms and the law.',
+      a: 'If you were charged twice, charged in error, or did not receive what you bought, write to Support with your receipt. A pack with none of its credits spent can be returned within 14 days of buying it, for its full price: press “Return this pack” in Past purchases. Other refunds follow the Terms and the law.',
     },
     founderLifetime: {
       q: 'What is a Founder chair?',
@@ -1793,7 +1776,7 @@ export const en = Object.freeze({
     },
     aiOrSim: {
       q: "Does SettlementForge use AI to write my settlement?",
-      a: 'Only when you narrate it. Its population, powers, supply chains and hooks are worked out from the conditions you set. Narrating is optional, spends credits, and writes the prose with AI.',
+      a: 'Only when you enhance it. Its population, powers, supply chains and hooks are worked out from the conditions you set. Enhancing is optional and spends credits. The words are written by Claude, made by Anthropic.',
     },
   },
 

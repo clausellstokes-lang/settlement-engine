@@ -51,7 +51,7 @@ const crisisTown = () => generateSettlementPipeline({ settType: 'town', stressTy
 
 afterEach(() => { cleanup(); });
 
-const GROUP_ORDER = ['Summary', 'Systems', 'World', 'Notes'];
+const GROUP_ORDER = ['Summary', 'Systems', 'World', 'GM’s Tab'];
 const FACES = [
   { name: "the maker's page at a desk", phone: false, props: {}, crisis: true },
   { name: "the maker's page on a phone", phone: true, props: {}, crisis: true },

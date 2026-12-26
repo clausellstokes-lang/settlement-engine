@@ -84,7 +84,7 @@ export default function DossierSessionNotices({
             fontSize: LABEL_SIZE, color: swatch['#8A5A20'],
             fontFamily: 'Nunito, sans-serif',
           }}
-        >{`Some parts were not narrated and keep their simulated text: ${narrationPartNames(partialFailure.failedFields)}.`}</div>
+        >{`Some parts were not enhanced and keep their simulated text: ${narrationPartNames(partialFailure.failedFields)}.`}</div>
       )}
       {/* Runtime verifier findings — surfaces hard violations (invented entity,
           renamed proper noun, overwritten user edit) so the DM sees the AI output
@@ -96,7 +96,7 @@ export default function DossierSessionNotices({
           simulated page alone, and this line says where, in the page's own ink. */}
       {hasAddedSince && (
         <p data-added-since-narration="" style={{ margin: 0, padding: '6px 0 6px 13px', fontSize: LABEL_SIZE, color: OINK.body, fontFamily: 'Nunito, sans-serif' }}>
-          What you added since the narration stands under “Simulated” only. “Narrate again” brings it in.
+          What you added since the enhancement stands under “Simulated” only. “Enhance again” brings it in.
         </p>
       )}
       {/* What changed in the most recent regenerate — visible regardless of

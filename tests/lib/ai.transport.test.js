@@ -95,7 +95,7 @@ describe('generateNarrative transport — abort / watchdog (F18)', () => {
     expect(err).toBeTruthy();
     expect(err.name).toBe('AbortError'); // → errorKindFromError classifies 'aborted'
     // RE-AIMED (sheet 10, rows 1192 and 1193): the page's own sentence, in place of the program's.
-    expect(err.message).toBe('The narration stopped before it was finished. Try again.');
+    expect(err.message).toBe('The enhancement stopped before it was finished. Try again.');
   });
 
   it('an external cancel signal tears the stream down (AbortError, "cancelled")', async () => {
@@ -184,7 +184,7 @@ describe('generateNarrative transport — completion / truncation', () => {
     const err = await generateNarrative('narrative', SETTLEMENT, 's1', {})
       .then(() => null, (e) => e);
     expect(err).toBeTruthy();
-    expect(err.message).toBe('The narration did not arrive whole. Try again.'); // RE-AIMED (row 1193)
+    expect(err.message).toBe('The enhancement did not arrive whole. Try again.'); // RE-AIMED (row 1193)
   });
 });
 

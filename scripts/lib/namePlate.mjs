@@ -38,7 +38,7 @@ const onLine = (points, x) => {
 };
 const smooth = (v) => { const t = Math.max(0, Math.min(1, v)); return t * t * (3 - 2 * t); };
 /** One colour of the picture between its pixels (Catmull and Rom's curve through the four nearest, each way). */
-const between = ({ data, width, height }, x, y, c) => {
+export const between = ({ data, width, height }, x, y, c) => {
   const px = x - 0.5, py = y - 0.5, x0 = Math.floor(px), y0 = Math.floor(py), u = px - x0, v = py - y0;
   const w = (t) => [((2 - t) * t - 1) * t / 2, ((3 * t - 5) * t * t + 2) / 2, ((4 - 3 * t) * t + 1) * t / 2, ((t - 1) * t * t) / 2];
   const wx = w(u), wy = w(v);
@@ -61,18 +61,14 @@ const unlit = ([r, g, b]) => {
 };
 
 /**
- * @param {{ data: Buffer, width: number, height: number }} strip the arrow's strip, four channels
- * @param {number} wide the plaque's width in pixels of the card
- * @returns {{ data: Buffer, width: number, height: number, above: number }} the plaque, cut free; `above` = rows of it that stand over the strip's first row
+ * A plate's brass inside its line, carried a little out over the line: no pixel of the wood is ever read.
+ * @param {{ data: Buffer, width: number, height: number }} strip @param {ReadonlyArray<ReadonlyArray<number>>} outline @param {number} left @param {number} across
  */
-export const namePlate = (strip, wide) => {
-  const xs = NAME_PLATE.edge.map(([x]) => x), left = Math.floor(Math.min(...xs)) - 1, across = Math.ceil(Math.max(...xs)) + 1 - left;
-  const size = wide / across, high = Math.round((AIR + 65) * size);
-  // The brass inside its line, carried out over the line: no pixel of the wood is ever read.
+export const brassWithin = (strip, outline, left, across) => {
   const deep = 66, brass = { data: Buffer.alloc(across * deep * 4), width: across, height: deep };
   const known = new Uint8Array(across * deep);
   for (let y = 0; y < deep; y += 1) for (let x = 0; x < across; x += 1) {
-    if (cover(NAME_PLATE.edge, x + left, y) < 1) continue;
+    if (cover(outline, x + left, y) < 1) continue;
     known[y * across + x] = 1;
     for (let c = 0; c < 4; c += 1) brass.data[(y * across + x) * 4 + c] = strip.data[(y * strip.width + x + left) * 4 + c];
   }
@@ -100,6 +96,18 @@ export const namePlate = (strip, wide) => {
     }
     for (const [k, rgb] of add) { known[k] = 1; for (let c = 0; c < 3; c += 1) brass.data[k * 4 + c] = Math.round(rgb[c]); brass.data[k * 4 + 3] = 255; }
   }
+  return brass;
+};
+
+/**
+ * @param {{ data: Buffer, width: number, height: number }} strip the arrow's strip, four channels
+ * @param {number} wide the plaque's width in pixels of the card
+ * @returns {{ data: Buffer, width: number, height: number, above: number }} the plaque, cut free; `above` = rows of it that stand over the strip's first row
+ */
+export const namePlate = (strip, wide) => {
+  const xs = NAME_PLATE.edge.map(([x]) => x), left = Math.floor(Math.min(...xs)) - 1, across = Math.ceil(Math.max(...xs)) + 1 - left;
+  const size = wide / across, high = Math.round((AIR + 65) * size);
+  const brass = brassWithin(strip, NAME_PLATE.edge, left, across);
   const out = Buffer.alloc(wide * high * 4), edge = NAME_PLATE.edge.map(([x, y]) => [(x - left) * size, (y + AIR) * size]);
   for (let y = 0; y < high; y += 1) for (let x = 0; x < wide; x += 1) {
     const px = left + (x + 0.5) / size, py = (y + 0.5) / size - AIR, k = (y * wide + x) * 4;

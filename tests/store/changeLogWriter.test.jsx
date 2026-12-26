@@ -256,7 +256,7 @@ describe('the other roads', () => {
     await later();
     rememberChange(get, set, 'save-1', { road: 'notes', before: { dmNotes: 'It stays.\nQuietword', aiGuidance: '' }, after: { dmNotes: 'It stays.', aiGuidance: 'Softword' } });
     const log = await said(get);
-    expect(log.map(sentenceText)).toEqual(['Renamed the settlement from Cnocby to Cnocmor.', 'Changed the DM notes.', 'Changed the DM notes and the campaign context.']);
+    expect(log.map(sentenceText)).toEqual(['Renamed the settlement from Cnocby to Cnocmor.', 'Changed the GM notes.', 'Changed the GM notes and the enhancement instructions.']);
     expect(log[1].own.map((l) => [l.was, l.now])).toEqual([[undefined, 'Quietword']]);
     expect(log[2].own.map((l) => [l.was, l.now])).toEqual([['Quietword', undefined], [undefined, 'Softword']]);
     await later();
