@@ -223,7 +223,7 @@ export function EconomicsTrade({ settlement, chapter = null, narrativeMode, vm, 
           <SupplyChainFlow
             chains={chainsOnPage(settlement)}
             instNames={(settlement?.institutions || []).map((inst) => inst.name || '')}
-            tier={settlement?.tier} town={settlement}
+            tier={settlement?.tier} town={settlement} stood={chapter?.stood}
           />
         ) : orderByName(e.chains.map((c, i) => ({ c, i })), ({ c }) => c.name).map(({ c, i }) => (
           <EntryBlock key={`ch-${i}`} name={c.name} facts={[cap(c.status)]}>
