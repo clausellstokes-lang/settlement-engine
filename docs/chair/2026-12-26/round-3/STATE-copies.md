@@ -13,6 +13,7 @@ The owner's line of this morning holds: a fault is cured where somebody who forg
 - 23: cured at the change, src/domain/townEdit/rulersPushedOut.js, asked by houseCrisis.js: the line of the crisis and the recent conflict speak of who ruled until today. No draw, no new word. Sweep: round3CopiesChanges.test.js, red on 9211ccf979.
 - 24: cured on the joined copy already (src/domain/facts/groundsStanding.js): crossroads made a river's settlement print no crossroads as a ground or a trade on any page or in the export.
 - The two tests of 17 are set to the new words.
+- "The village" in a place that became a town: no fault on the page or in the export as it is handed its record (printRecordOf). What still says it is a house's own name (the village watch) and the past.
 
 Next: the proof on the merged copy, then the end line.
 

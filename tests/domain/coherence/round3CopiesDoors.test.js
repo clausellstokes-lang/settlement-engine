@@ -12,6 +12,7 @@ import { coherenceNotePrinted } from '../../../src/domain/display/coherenceNoteP
 import { deriveGuardAssessment, deriveSafetyLine } from '../../../src/domain/display/defenseDisplay.js';
 import { lineSaidAnew } from '../../../src/domain/display/linesSaidAnew.js';
 import { outlookItemShown } from '../../../src/domain/display/outlookShown.js';
+import { printRecordOf } from '../../../src/domain/display/printRecord.js';
 import { withPublicProse } from '../../../src/domain/display/publicProse.js';
 import { toPublicSafe } from '../../../src/domain/display/publicSafe.js';
 import { buildPrintProse } from '../../../src/domain/display/stateProse/printProse.js';
@@ -38,7 +39,7 @@ beforeAll(async () => {
     const s = withPeopleShown(JSON.parse(JSON.stringify({ ...settlement, id: 'save-1' })));
     const reader = withPeopleShown(toPublicSafe(s, { full: false, memberOverrides: null, pressed: true }));
     const stamped = withPeopleShown(toPublicSafe(withPublicProse(s, { ownWords: {} }), { full: false, memberOverrides: null, pressed: true }));
-    const pages = buildJournalPages(/** @type {any} */ (buildViewModel({ settlement: s })), { settlement: s });
+    const printed = printRecordOf(s, { audience: 'owner' }), pages = buildJournalPages(/** @type {any} */ (buildViewModel({ settlement: printed })), { settlement: printed }); // as the export is handed it
     const journal = plain(pages.map((p) => p.markdown).join('\n'));
     return { at: `${size} ${i}`, s, reader, stamped, journal, houses: plain(pages.find((p) => p.name === 'Institutions')?.markdown) };
   }));
