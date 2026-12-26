@@ -122,6 +122,7 @@ describe('127-31 F3: EVERY READ OF A PERSON\'S `gender` OUTSIDE THE MINT IS ONE 
       [join('src', 'components', 'new', 'npcComponents.jsx')]: 2, // the title in the culture's words, handed to `titleShownIn`
       [join('src', 'components', 'new', 'tabs', 'relationshipsView.js')]: 1, // the title in the culture's words, handed to `titleShownIn`
       [join('src', 'domain', 'display', 'churchLinesElsewhere.js')]: 2, // `titleShownIn` itself, the one door for a title in the culture's words
+      [join('src', 'domain', 'people', 'linesThatFit.js')]: 2, // 2026-12-26: a woman is dealt no beard; and the title in the culture's words, handed to `titleShownIn`
       [join('src', 'domain', 'people', 'patronage.js')]: 1, // the title in the culture's words, handed to `titleShownIn`
       [join('src', 'domain', 'seat', 'changeOfRuler.js')]: 1, // the kin who follows a ruler, for the line's word (son, daughter)
       [join('src', 'domain', 'seat', 'seatRead.js')]: 1, // the seat's `sex`, for the ruler's own title
