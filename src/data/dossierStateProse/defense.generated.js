@@ -2009,7 +2009,8 @@ export const DOSSIER_STATE_PROSE_DEFENSE = /* #__PURE__ */ Object.freeze({
         {
           "angle": "ledger",
           "marks": [
-            "no crisis: hunger"
+            "no crisis: hunger",
+            "no crisis: occupied"
           ],
           "text": "{settlement} can defend itself better because of what its trades supply.",
           "slots": [
@@ -2020,7 +2021,8 @@ export const DOSSIER_STATE_PROSE_DEFENSE = /* #__PURE__ */ Object.freeze({
         {
           "angle": "street",
           "marks": [
-            "no crisis: hunger"
+            "no crisis: hunger",
+            "no crisis: occupied"
           ],
           "text": "{settlement}'s defenders are better off for the trades behind them.",
           "slots": [
@@ -2042,7 +2044,8 @@ export const DOSSIER_STATE_PROSE_DEFENSE = /* #__PURE__ */ Object.freeze({
         {
           "angle": "unfolding",
           "marks": [
-            "no crisis: hunger"
+            "no crisis: hunger",
+            "no crisis: occupied"
           ],
           "text": "While the trades behind {settlement}'s defence keep working, its defenders will not go short.",
           "slots": [
@@ -6056,7 +6059,7 @@ export const DOSSIER_STATE_PROSE_DEFENSE = /* #__PURE__ */ Object.freeze({
         {
           "angle": "street",
           "marks": [
-            "colour"
+            "no crisis: occupied"
           ],
           "text": "People at {settlement} know that magic has a part in the town's defence.",
           "slots": [
@@ -6379,6 +6382,9 @@ export const DOSSIER_STATE_PROSE_DEFENSE = /* #__PURE__ */ Object.freeze({
         },
         {
           "angle": "ledger",
+          "marks": [
+            "no crisis: occupied"
+          ],
           "text": "Divine magic is part of {settlement}'s defence, but the town cannot order out the priests who heal its wounded.",
           "slots": [
             "settlement"
@@ -9786,7 +9792,8 @@ export const DOSSIER_STATE_PROSE_DEFENSE = /* #__PURE__ */ Object.freeze({
         {
           "angle": "street",
           "marks": [
-            "soldiers"
+            "soldiers",
+            "no crisis: occupied"
           ],
           "text": "The soldiers at {settlement} command its magic: the arcane houses answer to them, and their work goes first to the town's defence.",
           "slots": [
@@ -9796,6 +9803,9 @@ export const DOSSIER_STATE_PROSE_DEFENSE = /* #__PURE__ */ Object.freeze({
         },
         {
           "angle": "ledger",
+          "marks": [
+            "no crisis: occupied"
+          ],
           "text": "Arcane work at {settlement} answers to its military, and the practitioners' own books show it: defence work first, paying work after.",
           "slots": [
             "settlement"

@@ -36,20 +36,36 @@ const FED_AND_ARMED = /^Must keep (.+) fed and armed on what the seat allows\.$/
 const TO_VOLUNTEERS = new Map(PAID_AND_VOLUNTEERS);
 const TO_PAID = new Map(PAID_AND_VOLUNTEERS.map(([paid, unpaid]) => [unpaid, paid]));
 
-/** What the one who defends wants in a siege (`crisis/castWants.js`): under an occupation the line is not theirs to hold, and the people still are (ROUND 2, force, 4). */
-const HOLDS_THE_LINE = /^([Hh])old the line through (the [^.]+?) with the people they have\./;
-/** @param {string} line @param {unknown} settlement @returns {string} */
-const withoutTheLine = (line, settlement) => (activeCrisisTypes(/** @type {object} */ (settlement)).includes('occupied') ? line.replace(HOLDS_THE_LINE, (_, h, crisis) => `${h === 'H' ? 'L' : 'l'}ook after the people they have through ${crisis}.`) : line);
+/**
+ * WHOEVER HAS A COMMAND OR A DECISION WHILE OCCUPIERS HOLD THE PLACE (ROUND 2, force, 4): the walls, the line and the terms are not theirs to hold or to
+ * settle (`crisis/castWants.js`, `npcStructureVariants.js`, `npcGenerator.js :: SIEGE_GOALS`), and the order they keep is kept under the occupiers' eye.
+ */
+const UNDER_OCCUPIERS = Object.freeze(/** @type {Array<[RegExp, string]>} */ ([
+  [/^Hold the line through (the [^.]+?) with the people they have\b/, 'Look after the people they have through $1'],
+  [/^hold the line through (the [^.]+?) with the people they have\b/, 'look after the people they have through $1'],
+  [/^Decide whether to ask for terms or hold out for relief\b/, 'Find out whether any relief is coming'],
+  [/^Commands those under arms, and sees that the walls are manned\b/, 'Commands those under arms'],
+  [/^Keeps order (on less pay than before|with neighbours who have less time to give), and there is more trouble to stop\b/, 'Keeps order under the occupiers\u2019 eye, $1, and there is more trouble to stop'],
+]));
 
 /**
  * A commander's line as the force that stands bears it; any other line, and every line where no force is kept, comes back as it is.
  * @template T @param {T} line @param {unknown} settlement @returns {T}
  */
 export function lineOfTheForce(line, settlement) {
-  if (typeof line === 'string' && HOLDS_THE_LINE.test(line)) return /** @type {T} */ (/** @type {unknown} */ (withoutTheLine(line, settlement)));
   if (typeof line !== 'string' || !(TO_VOLUNTEERS.has(line) || TO_PAID.has(line) || FED_AND_PAID.test(line) || FED_AND_ARMED.test(line))) return line;
   const force = orderForceOf(settlement);
   const said = force.volunteers ? TO_VOLUNTEERS.get(line) ?? line.replace(FED_AND_PAID, 'Must keep $1 fed and armed on what the seat allows.')
     : force.paid ? TO_PAID.get(line) ?? line.replace(FED_AND_ARMED, 'Must keep $1 fed and paid on what the seat allows.') : line;
   return /** @type {T} */ (/** @type {unknown} */ (said));
+}
+
+/**
+ * A line of a card's row as occupiers leave it: for the page alone, never for the birth, so that a card says the older line again once they are gone.
+ * @template T @param {T} line @param {unknown} settlement @returns {T}
+ */
+export function lineUnderOccupiers(line, settlement) {
+  const row = typeof line === 'string' && UNDER_OCCUPIERS.find(([was]) => was.test(line));
+  if (!row || !settlement || typeof settlement !== 'object' || !activeCrisisTypes(settlement).includes('occupied')) return line;
+  return /** @type {T} */ (/** @type {unknown} */ (String(line).replace(row[0], row[1])));
 }

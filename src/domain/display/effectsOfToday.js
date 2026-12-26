@@ -18,7 +18,7 @@ const denied = (atom, facts) => atomHolds(atom, facts) === false;
 /** @param {Facts} facts */
 const littleInStore = (facts) => denied('stores: \u2265 3', facts);
 /** @param {Facts} facts */
-const nobodyDrills = (facts) => denied('garrison', facts) && denied('militia', facts);
+const nobodyDrills = (facts) => (denied('garrison', facts) && denied('militia', facts)) || atomHolds('crisis: occupied', facts) === true; // ROUND 2 (force, 4): occupiers let nobody of the place keep towers, musters or a levy
 /** @param {Facts} facts */
 const noWallsOrDrills = (facts) => denied('walls', facts) || nobodyDrills(facts);
 /** @param {Facts} facts @param {unknown} settlement */

@@ -18,7 +18,7 @@
       "src/domain/display/stateProse/stressorsStateProseCandidates.js": "ee0548fc8b662da76e4bf85a1fae30433e9f738277c774e16c6a7abd7fb93552",
       "src/domain/display/stateProse/warFaithStateProseCandidates.js": "b5b193dd2a2c83d077da5f82fd4a5fc5f5ad15a3b6a214725daf41ede442324b"
     },
-    "producerIndexFiles": 1938
+    "producerIndexFiles": 1937
   },
   "totals": {
     "pools": 861,
@@ -2235,7 +2235,8 @@
       "declares": [],
       "lineDeclares": {
         "crisis: hunger": 1,
-        "no crisis: hunger": 4
+        "no crisis: hunger": 4,
+        "no crisis: occupied": 3
       },
       "undeclared": 0,
       "crisisScoped": false
@@ -5850,9 +5851,9 @@
       },
       "declares": [],
       "lineDeclares": {
-        "colour": 2,
+        "colour": 1,
         "gate": 1,
-        "no crisis: occupied": 1
+        "no crisis: occupied": 2
       },
       "undeclared": 0,
       "crisisScoped": false
@@ -6544,7 +6545,7 @@
       },
       "declares": [],
       "lineDeclares": {
-        "no crisis: occupied": 1
+        "no crisis: occupied": 2
       },
       "undeclared": 0,
       "crisisScoped": false
@@ -10168,6 +10169,7 @@
       },
       "declares": [],
       "lineDeclares": {
+        "no crisis: occupied": 2,
         "soldiers": 1
       },
       "undeclared": 0,
@@ -54375,7 +54377,8 @@
       "declares": [],
       "lineDeclares": {
         "garrison": 2,
-        "institution: temple": 2
+        "institution: temple": 2,
+        "no crisis: occupied": 2
       },
       "undeclared": 0,
       "crisisScoped": false

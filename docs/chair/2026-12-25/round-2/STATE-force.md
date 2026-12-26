@@ -72,7 +72,8 @@ new words stand, with this lane's marks on them. Since that merge the Defence pa
 - 4: the town watch's three lines about the gates exclude an occupation. The choice of a card's line is a hash and takes no draw: births made with and without the lane's edits differ in those words alone.
 - 5: the work on the walls is named as the page prints it (defworkFill); the stored name still says whether it is one.
 - 6: the row on a lone citadel reads the creatures' row again, as it did before.
-- 7: the marks on the pools: "People keep a lookout", "Nobody who defends", "Whoever keeps the gate can call on magic", the Power page's "the gates and the watch rota" and the condition's "the lookouts count more of them".
+- 7: the marks on the pools: "People keep a lookout", "Nobody who defends", "Whoever keeps the gate can call on magic", the Power page's "the gates and the watch rota" and the condition's "the lookouts count more of them";
+  "its defenders will not go short" and its kind, the soldiers who command the magic or see that the priests are obeyed, and magic as a part of the town's own defence.
 - Beside them: nobody of the place is paid late or kept paid under an occupation; the quarantine and the guarded food of a famine name no garrison, watch or neighbours who keep them.
 - narrativeData.js, "There are people on the walls": yes. A birth holds a siege and an occupation together when its maker chooses both crises on Create, or, seldom, by chance (stressGenerator.js may keep two that fired together), and a siege's scene is
   kept when an occupation is laid on it later. Four of the siege's scenes had the place's own people on the walls, at the gate, behind the barricades or at the lookout; crisisLinesHere.js answers each where it is printed.
@@ -80,10 +81,13 @@ new words stand, with this lane's marks on them. Since that merge the Defence pa
   who asks for terms and on the people on the walls; the powers under arms that keep the order or take up arms (powerStrata.js); the weaknesses that name who would hold the works (guardLineUnderTheLaw.js ::
   fundingReasonAsPrinted); the one who leads the defence, on the crisis page, in its hook and on tonight's sheet (crisisHooks.js), and what that person wants; the first work of the day and a
   visitor's word on order (dawnWork.js, outsiderImpressions.js).
+- The book alone prints a row on the way a people defends itself (cultureOnPage.js): it is left out under an occupation, and the scope line drops who keeps the place in order or holds it (settlementQuickGuide.js). Watch
+  towers and musters that an old alarm left were kept for some years (effectsOfToday.js). A commander keeps order under the occupiers' eye and sees to no walls (linesOfVolunteers.js :: lineUnderOccupiers, asked for the
+  page alone, so that nothing of it is stored), and a traitor's stake names no defenders (npcInteriorityRead.js).
 
 THE SWEEP. Real births as the button sends them, of all six sizes, several seeds a size and the cultures they fell to, some with two crises chosen at the forge; on each, by the door, no force, a militia, a watch, a garrison, a
 hired company or a navy, with no work, a palisade, walls with gates or a lone citadel, under an occupation alone and beside a siege, a famine or a sickness. Read: every tab of the page as its owner sees it, each
-fold opened; the guard, public order, the box with its summary and drawn line, the head, the rows, the notes, the weaknesses, the cards, the powers; the journal, whose slices are the book's; tonight's sheet; and
+fold opened, and every chapter of the book; the guard, public order, the box with its summary and drawn line, the head, the rows, the notes, the weaknesses, the cards, the powers; the journal; tonight's sheet; and
 what a maker is offered for the guard and for public order. A navy stands in no catalogue: it was laid in the record as a maker's own house, with its port.
 Every sentence that names a holder beside a verb of holding, keeping, manning, guarding, watching, defending, commanding or deciding was read once by eye. These stay, because they are true:
 - What a house is, or a trade does: housing for the guards; gates with keepers, who watch all who come and go (whose keepers, nobody says); arrows for the guard by contract; guard hire and night watch as goods; a toll at
@@ -91,7 +95,9 @@ Every sentence that names a holder beside a verb of holding, keeping, manning, g
 - What the force still does under the occupiers' eye: it walks the rounds they allow, enforces their curfew, catches offenders for the court, takes bribes, is thinly kept or short of pay; "The watch is small for the ground
   it has to cover", "The watch is kept busy here"; the ties of the watch with the clergy, the guilds and the criminals.
 - Who holds an office or a house: the watch sergeant, the garrison commander and what they want, fear or hide; "Village watch, held by" its head; "Commands those under arms". A commander still commands, and the occupiers command them.
+- "The village pays nobody to defend it", "The city has no garrison and no professional watch": what the place has not.
 - What people talk of, fear or offer: whether to hold out or give in; who should keep watch for fires; the young ones who offer to keep a lookout; what a power would like to be asked.
+- What the book says of the way a culture is governed ("bargain over who commands"), which is no word on this place's walls or watch.
 - What the leaders decide that is no matter of arms: rations, imports, petitions. The occupation's own lines say that every decision goes to the occupiers for approval.
 - "The siege turns on the village watch, run by" its head: it says whose side the house may be won to, and not who holds the place.
 - "Told at the town gates by a watch sergeant", and its kind, on Rumours: who told it and where. The page names no keeper of the gates by it.
@@ -284,3 +290,7 @@ The powers, the weaknesses and the crisis's people:
 97. {Person} would lead the defence if the occupiers allowed it.
 98. Would lead the defence in the siege if the occupiers allowed it. (The label on the crisis page: would defend.)
 99. Look after the people they have through the siege.
+100. Find out whether any relief is coming. (What a leader of a besieged place wants.)
+101. Keeps order under the occupiers' eye, on less pay than before, and there is more trouble to stop. (Or: with neighbours who have less time to give.)
+102. Commands those under arms. (The older sentence's beginning.)
+103. It is treason, and they would be killed on the spot if it were known.

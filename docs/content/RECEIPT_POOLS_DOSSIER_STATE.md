@@ -3115,10 +3115,10 @@ position: plain lines, one vantage each; the military pools carry four because t
 in about two towns in five that keep a force.
 
 **CHAIN: defence supplied** {colour}
-1. `[ledger · no crisis: hunger]` {settlement} can defend itself better because of what its trades supply.
-2. `[street · no crisis: hunger]` {settlement}'s defenders are better off for the trades behind them.
+1. `[ledger · no crisis: hunger · no crisis: occupied]` {settlement} can defend itself better because of what its trades supply.
+2. `[street · no crisis: hunger · no crisis: occupied]` {settlement}'s defenders are better off for the trades behind them.
 3. `[visitor · no crisis: hunger]` The trades behind {settlement}'s defence do it more good than harm.
-4. `[unfolding · no crisis: hunger]` While the trades behind {settlement}'s defence keep working, its defenders will not go short.
+4. `[unfolding · no crisis: hunger · no crisis: occupied]` While the trades behind {settlement}'s defence keep working, its defenders will not go short.
 5. `[street · crisis: hunger]` Food is short at {settlement}, but the trades behind its defence still do it more good than harm.
 
 **CHAIN: defence short** {colour}
@@ -3556,7 +3556,7 @@ may not say the contract is failing unless the economic arm supplies that.
 **arcane defense PRESENT**
 1. `[ledger · colour]` Some of what protects {settlement} is magic.
 2. `[visitor · gate · no crisis: occupied]` Whoever keeps {settlement}'s gate can call on magic if steel is not enough.
-3. `[street · colour]` People at {settlement} know that magic has a part in the town's defence.
+3. `[street · no crisis: occupied]` People at {settlement} know that magic has a part in the town's defence.
 
 **arcane defense ABSENT** {colour}
 1. `[ledger]` {settlement} has no arcane defence, so nothing would warn the town if something came unseen.
@@ -3624,7 +3624,7 @@ print nowhere). Description position: plain lines.
 
 **ARCANE: divine** {colour}
 1. `[street · no crisis: occupied]` The clergy at {settlement} heal and ward by prayer, and the town counts them among its defences.
-2. `[ledger]` Divine magic is part of {settlement}'s defence, but the town cannot order out the priests who heal its wounded.
+2. `[ledger · no crisis: occupied]` Divine magic is part of {settlement}'s defence, but the town cannot order out the priests who heal its wounded.
 
 **ARCANE: druidic** {colour}
 1. `[street · no crisis: occupied]` Druids at {settlement} ward the land around the town and know its ground better than anyone.
@@ -4059,8 +4059,8 @@ one vantage each.
 2. `[ledger]` With no temple and a weak market, people at {settlement} take their oaths and quarrels to the arcane houses, and no parish register records what was settled there.
 
 **FLAG: magicMilitarized** {colour}
-1. `[street · soldiers]` The soldiers at {settlement} command its magic: the arcane houses answer to them, and their work goes first to the town's defence.
-2. `[ledger]` Arcane work at {settlement} answers to its military, and the practitioners' own books show it: defence work first, paying work after.
+1. `[street · soldiers · no crisis: occupied]` The soldiers at {settlement} command its magic: the arcane houses answer to them, and their work goes first to the town's defence.
+2. `[ledger · no crisis: occupied]` Arcane work at {settlement} answers to its military, and the practitioners' own books show it: defence work first, paying work after.
 
 ---
 
@@ -7648,8 +7648,8 @@ no compass word, no real-world place, no named analogy.*
 ⭐ **THE GENERATION LENS — THE CHURCH'S STANDING WITH THE TOWN'S OTHER POWERS (W4 PEOPLE, 2026-11-07; the wiring inventory's C1–C4, WAVE-RULINGS item 10: the block MOUNTED at `faith.templeGround` in the same commit).** Four pools keyed on the birth-time stress flags `safetyProfile.flags.{crusaderSynthesis, heresySuppression, heresyIntensity, religiousFraud, mageTheocracy}` (`priorityHelpers.js`), each drawn ONLY WHEN its flag is true and silent otherwise. These are GENERATION facts and hold on every settlement, deity or none, so they speak where `CONTESTED`/`ROOTED`/`ENDOWED`/`THIN` cannot (those four stay dark until the religion state and `templeWealth` reach the record). `heresyIntensity` bands the heresy pool: at or above one half the church hunts, below it the church preaches. Each flag already requires a church on the roster (and a garrison, a criminal house or a magic house as its own antecedent names), and each variant declares the house it presumes. Description position: plain lines, two vantages each (the projection's floor refuses a single-voiced pool). No variant names a creed or a god.
 
 **`FLAG: crusaderSynthesis`**
-1. `[watch · garrison · institution: temple]` In {settlement} the temple has the garrison at its side. Soldiers keep the feast days, priests stand at the musters, and anyone who offends against the faith answers to armed men sworn to it.
-2. `[local · garrison · institution: temple]` Soldiers in {settlement} keep the faith's feast days as if under holy vows, and the garrison sees that the priests are obeyed.
+1. `[watch · garrison · institution: temple · no crisis: occupied]` In {settlement} the temple has the garrison at its side. Soldiers keep the feast days, priests stand at the musters, and anyone who offends against the faith answers to armed men sworn to it.
+2. `[local · garrison · institution: temple · no crisis: occupied]` Soldiers in {settlement} keep the faith's feast days as if under holy vows, and the garrison sees that the priests are obeyed.
 
 **`FLAG: heresySuppression: hunted`**
 1. `[local · institution: temple]` The temple in {settlement} hunts heresy openly: anyone suspected of working magic against the faith is denounced at the rites and handed to the authorities.

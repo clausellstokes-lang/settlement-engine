@@ -6490,7 +6490,8 @@ export const DOSSIER_STATE_PROSE_WAR_FAITH = /* #__PURE__ */ Object.freeze({
           "angle": "watch",
           "marks": [
             "garrison",
-            "institution: temple"
+            "institution: temple",
+            "no crisis: occupied"
           ],
           "text": "In {settlement} the temple has the garrison at its side. Soldiers keep the feast days, priests stand at the musters, and anyone who offends against the faith answers to armed men sworn to it.",
           "slots": [
@@ -6502,7 +6503,8 @@ export const DOSSIER_STATE_PROSE_WAR_FAITH = /* #__PURE__ */ Object.freeze({
           "angle": "local",
           "marks": [
             "garrison",
-            "institution: temple"
+            "institution: temple",
+            "no crisis: occupied"
           ],
           "text": "Soldiers in {settlement} keep the faith's feast days as if under holy vows, and the garrison sees that the priests are obeyed.",
           "slots": [

@@ -44,6 +44,7 @@ import { waresBroughtBy } from '../supply/goodsTownInputs.js';
 import { houseWordsPrinted } from './printedNames.js';
 import { allegianceOf, handlerNameableOf } from '../people/allegiance.js'; // ALLEGIANCE-CAR1: the hidden allegiance's one reader (J-1); FAITH-CURE D-3b: AR-28's belt
 import { cardRowShown } from '../people/cardPlaceShown.js';
+import { crisisOf } from '../facts/crisisKind.js'; import { lineUnderOccupiers } from '../people/linesOfVolunteers.js';
 
 // ⛔ NO STANDING WORD FROM `influence` (PAGE-1 CARD, F4, 2026-11-20). "commanding", "established" and "marginal" were
 // the stored `influence` band in words, and that band is a keyword misread at birth (npcGenerator.js:59-76; 88.6% of the
@@ -332,7 +333,7 @@ export function npcGoalShownOf(settlement, npc) {
   const goal = card && card.goal && typeof card.goal === 'object' ? /** @type {Record<string, unknown>} */ (card.goal) : null;
   if (!goal) return npc;
   const withheld = crossedGoalHalvesOf(settlement).get(String(card?.id ?? ''));
-  const short = houseWordsPrinted(wantOnPrices(/** @type {string} */ (cardRowShown(card, settlement).want), settlement)); // with the place and the limit of the same row
+  const short = houseWordsPrinted(wantOnPrices(/** @type {string} */ (asOccupiersLeaveIt(card, ['goal.short', 'goal'], cardRowShown(card, settlement).want, settlement)), settlement)); // with the place and the limit of the same row
   const long = houseWordsPrinted(wantOnPrices(goal.long, settlement));
   if (!withheld?.size && short === goal.short && long === goal.long) return npc;
   /** @type {Record<string, unknown>} */
@@ -375,7 +376,9 @@ function livesOnOrSells(line, settlement) {
 export function npcOnImportsOf(settlement, npc) {
   const card = /** @type {Record<string, unknown> | null} */ (npc && typeof npc === 'object' ? npc : null);
   const stored = card?.structuralPosition;
-  const { place, limit: constraint } = cardRowShown(card, settlement);
+  const row = cardRowShown(card, settlement);
+  const place = /** @type {string} */ (asOccupiersLeaveIt(card, ['structuralPosition'], row.place, settlement));
+  const constraint = asOccupiersLeaveIt(card, ['activeConstraint'], row.limit, settlement);
   const position = typeof stored === 'string' ? livesOnOrSells(place, settlement) : stored;
   const half = typeof position === 'string' ? HOLDS_AND_BUYS_IN.exec(position) : null;
   const whole = typeof constraint === 'string' ? BUYS_IN.exec(constraint) : null;
@@ -385,8 +388,14 @@ export function npcOnImportsOf(settlement, npc) {
   if (constraint !== card?.activeConstraint) over.activeConstraint = constraint;
   if (half && !comesIn(half[1], settlement)) over.structuralPosition = String(position).replace(HOLDS_AND_BUYS_IN, '.');
   if (whole && !comesIn(whole[1], settlement)) over.activeConstraint = '';
+  // ROUND 2 (force, 4): the traitor's stake in a siege names defenders, whom an occupied place has not
+  const secret = /** @type {{ stakes?: unknown } | null | undefined} */ (card?.secret);
+  if (typeof secret?.stakes === 'string' && DEFENDERS_KILL.test(secret.stakes) && crisisOf(asRecord(settlement)).has('occupied') && !Object.hasOwn(asRecord(card?._userEdits), 'secret.stakes')) over.secret = { ...secret, stakes: secret.stakes.replace(DEFENDERS_KILL, 'they would be killed on the spot if it were known') };
   return Object.keys(over).length ? /** @type {T} */ ({ ...card, ...over }) : npc;
 }
+/** A line of the card as occupiers leave it (ROUND 2, force, 4), asked for the page alone: the birth writes the row without it. What a maker wrote stays. @param {Record<string, unknown> | null} card @param {string[]} fields @param {unknown} line @param {unknown} settlement @returns {unknown} */
+const asOccupiersLeaveIt = (card, fields, line, settlement) => (fields.some((k) => Object.hasOwn(asRecord(card?._userEdits), k)) ? line : lineUnderOccupiers(line, settlement));
+const DEFENDERS_KILL = /\bthe defenders would kill them on the spot if they knew\b/;
 
 /** @type {WeakMap<object, Map<string, Set<'short' | 'long'>>>} */
 const CROSSED_GOALS = new WeakMap();
