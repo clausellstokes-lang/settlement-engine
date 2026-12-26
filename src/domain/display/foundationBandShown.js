@@ -104,13 +104,11 @@ import { causalBand, deriveSystemVariable } from '../causalState.js';
 import { seatPowerOf } from '../seat/governmentRecord.js';
 import { estrangedPowersOf } from './governanceAccount.js';
 
-/** What the model gives a clear lead (`causalState.js :: deriveFactionPower`). */
-const LEAD = 8;
 /**
  * ORDER AMONG THE POWERS: a clear lead counts as good only where the strongest power holds the seat and is obeyed. The model asks only
  * how large the largest share is, so "Adequate" stood beside "The Military no longer takes the hall's orders". The printed mark gives
- * back the model's eight for a lead that is not the seat's, and loses eight where another power takes no more orders from
- * the hall (the Power page's own reading of the tie). The model's score does not move, and the word is never better than the model's.
+ * back what the model added for a lead that is not the seat's or is defied, and it is at most "strained" where another power takes no more
+ * orders from the hall (the Power page's own reading of the tie). The model's score does not move, and the word is never better than the model's.
  * @param {unknown} settlement @param {string} band the model's band @returns {string}
  */
 function powersOrderShown(settlement, band) {
@@ -125,7 +123,8 @@ function powersOrderShown(settlement, band) {
   if (leads && !defied) return band;
   const model = deriveSystemVariable('faction_power', r);
   if (!model) return band;
-  const counted = (model.contributors || []).some((/** @type {{ effect?: unknown }} */ c) => c?.effect === 'concentrated');
-  const shown = causalBand(model.score - (counted ? LEAD : 0) - (defied ? LEAD : 0));
+  const added = (model.contributors || []).find((/** @type {{ effect?: unknown }} */ c) => c?.effect === 'concentrated');
+  const without = causalBand(model.score - Number(added?.delta ?? 0));
+  const shown = defied && RANK[/** @type {keyof typeof RANK} */ (without)] > RANK.strained ? 'strained' : without;
   return RANK[/** @type {keyof typeof RANK} */ (shown)] < RANK[/** @type {keyof typeof RANK} */ (band)] ? shown : band;
 }

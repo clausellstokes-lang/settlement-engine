@@ -10,7 +10,7 @@
  * the crime is drawn. The structure's key and label stay. Pure: no draw, no clock, no write.
  * @enforced-by tests/domain/coherence/round2Defence.test.js
  */
-import { gangHousesOf } from '../crimeSignal.js';
+import { criminalSeatGoverns, criminalSeatsNotGoverning, gangHousesOf } from '../crimeSignal.js';
 import { houseBacksOnPageOf } from '../dossier/powerSupport.js';
 import { liveInstitutions } from '../institutions/institutionRoster.js';
 import { weighedRecord } from '../seat/governmentRecord.js';
@@ -23,9 +23,10 @@ import { weighedRecord } from '../seat/governmentRecord.js';
  */
 export function gangsServeTheHead(settlement) {
   const r = /** @type {any} */ (settlement);
-  const heads = (weighedRecord(r)?.powerStructure?.factions || []).filter((/** @type {{ category?: unknown } | null} */ f) => f?.category === 'criminal');
-  if (heads.length !== 1) return false;
-  const head = String(heads[0]?.faction ?? '');
+  const seats = weighedRecord(r)?.powerStructure?.factions || [];
+  const free = criminalSeatsNotGoverning(seats); const governs = criminalSeatGoverns(seats);
+  if (free.length + (governs ? 1 : 0) !== 1) return false;
+  const head = String((governs ? seats.find((/** @type {{ isGoverning?: unknown } | null} */ f) => f?.isGoverning === true) : free[0])?.faction ?? '');
   const gangs = liveInstitutions(r).filter((i) => gangHousesOf([i]) > 0).map((i) => String(/** @type {{ name?: unknown }} */ (i)?.name ?? ''));
   if (!head || !gangs.length) return false;
   const backs = houseBacksOnPageOf(r);

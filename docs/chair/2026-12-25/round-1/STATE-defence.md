@@ -98,7 +98,7 @@ The classes are ../round-2/again-defence.md on lane/r2-after-2026-12-25. Each is
 | Stored food | No sentence of the Defence page says that food is laid by, is lacking in store, or how long it lasts, but the Food endurance line, which the owner asked for by name the same day (X-52). Gone: the clause of the walls and garrison line, "a long siege would be another matter", the store halves of the two pools of the food trades, four lines of DS-DEF-8, and "as the food runs down" in the siege's order clause (at the print step, guardLineUnderTheLaw.js; the stored line stays). The marks that asked for months in store went with them |
 | Stored food, left | Lines about hunger, theft and rations (they say what people do), money laid by, and the pools of DS-DEF-2 (Disasters and Famine), DS-DEF-6 (Logistics), DS-DEF-7 and DS-DEF-10 that no page draws |
 | 1 | The grievance against those who rule opens on the printed word of public legitimacy (Contested, Legitimacy Crisis), and on the inner band only where a record has no word. The visitors' long wait is silent where one person rules, for every line Power can print of such a seat says that it answers quickly. dailyLife.js |
-| 2 | The printed mark alone, foundationBandShown.js powersOrderShown: the model's gain for a clear lead is given back where the strongest power does not hold the seat or another power takes no more orders, and that refusal costs the same again. Read by Foundations, the print and the outlook. The Compendium says what the mark asks |
+| 2 | The printed mark alone, foundationBandShown.js powersOrderShown: the model's gain for a clear lead is given back where the strongest power does not hold the seat or is not obeyed, and the mark is at most Strained where another power takes no more orders. Read by Foundations, the print and the outlook. The Compendium says what the mark asks |
 | 3 | New leaf gangsOfTheHead.js: gangs whose house backs the one criminal power, or whose keeper is its member, are no rivals of it. Read by the structure's note, the desks' atom "rival rings" and the cause of a rise in crime. Asked at the page alone, so no draw moves. The house keeps its name and its line: its gangs may still quarrel among themselves |
 | A curfew | Where a quarrel or a crisis names a curfew the owner's Very Safe sentence says "by day"; two drawn lines no longer say "at any hour". A reader's sentence names no hour. verySafeLineShown.js |
 
@@ -152,6 +152,11 @@ Every test file that names a touched file was run on the lane and on the start c
 that is not red there. Some old reds count other figures now, because lines were added.
 
 One name came in with the join and is red on the join's d86fb4d2 without this lane: tests/domain/generalStateProseDesk.test.js, R7 C (a place whose consistency check now passes).
+Two more came with the join at be706a27 and are red on this lane before round 2 too: tests/domain/townEdit/seatKept.test.js, the Occupiers come and gone, and
+tests/generators/tailNarrativeRows.test.js, B5. tests/lint/stablePickIds.walker.test.js and the roster arms of tests/lint/tuningRegister.walker.test.js came the same way.
+
+Round 2 set to the new truth, each with its reason in the line: bar3Defecon2Lines, bar6SeamDesks, bar7OrderUnderTheLaw, tailDisplayCivic4BatchB, tensionCause, dailyLifeFoodResentments,
+dailyLifeOutsiderUnspokenRecent and dailyLifeNoRepeat. The last two now also ask which side the place is on, as the page does, for a birth of theirs draws such a line now.
 
 Recorded surfaces that move by the cured words, red before this round and not recorded again: tests/property/espionageDormancyFence.test.js (the driven corpus),
 tests/ui/safetyReaderBytes.test.jsx, tests/data/dossierStateProseProjection.contract.test.js, and the counts of composeStateProse, stateProseKernel, proseComposed,
@@ -167,11 +172,12 @@ Closed registers, not edited. What this round moves in them, for the chair:
 - presumedThings, the register and its widened twin. New: defenceTruths.js, four; guardLineUnderTheLaw.js, five; defenceLineDisqualifiers.js, five; threatAssessment.js, three; safetyProfile.js,
   the walls. The openings in defenceLineDisqualifiers.js name a line to strike and are never printed.
 - The pool table of tests/lint/poolDominance.walker.test.js and the hand list of samenessHideable: the pools SAFE_COURT and SAFE_WALLS have no row, as SAFE_RISK and SAFE_FORCE have none.
-- The tuning register: the dependents of LINES_WITHIN and MOST_ANSWERS. No value moved.
+- The tuning register: the dependents of LINES_WITHIN, MOST_ANSWERS and QUADRANT_TUNING. No value moved.
+- Round 2 moves in presumedThings: defense.generated.js, five lines that name the siege, the hunger or the war of their own crisis pool, under their new words.
 
 ## What is next
 
-Nothing of the nine classes, D1 to D3 or the two pools is open. The last run was made on the joined tree at the join's d86fb4d2: the sweeps, tests/domain/coherence, every test file that names a touched
+Nothing of the nine classes, D1 to D3 or the two pools is open. The last run was made on the joined tree at the join's be706a27: the sweeps, tests/domain/coherence, every test file that names a touched
 file, the build and the boot smoke, and the three gates of the push. The sweep is red on the start commit and green here.
 
 ## How to run the proof again
