@@ -66,7 +66,7 @@ describe('a settlement shared with its secrets shown', () => {
 });
 
 describe('whoever the maker hid is neither heard nor named', () => {
-  it('each person in turn, in every settlement', async () => {
+  it('each person in turn, in the settlements read here', async () => {
     let spoke = 0;
     let wereNamed = 0;
     const wrong = [];
@@ -121,7 +121,7 @@ describe('whoever the maker hid is neither heard nor named', () => {
     expect(whispers, 'positive control: the maker\'s own pages have them').toBeGreaterThan(0);
   }, 60_000);
 
-  it('the one who lies for a house of crime is silent where that house is kept back, as every page does of itself; and where the corruption is hidden', async () => {
+  it('the one who lies for a house of crime is silent where that house is kept back, as a page does of itself; and where the corruption is hidden', async () => {
     const liars = { mine: 0, opened: 0 };
     for (const [name, town] of [...TOWNS, ...MORE]) {
       const liesOf = (/** @type {any} */ s, shared = true) => [...voicePlanOf(withHistoryShown(s), { audience: OWNER_AUDIENCE, shared }).quotes.values()].filter((q) => q.liar);
