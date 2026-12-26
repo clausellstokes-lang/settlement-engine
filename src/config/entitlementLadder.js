@@ -76,7 +76,7 @@
  * first paint.
  */
 
-import { TIERS, SINGLE_DOSSIER } from './pricing.js';
+import { TIERS, SINGLE_DOSSIER, SINGLE_DOSSIER_ON_SALE } from './pricing.js';
 import { TIER_FACTS } from './tierFacts.js';
 
 /** Cell vocabulary: true (included) · false (not included) · a short string
@@ -123,7 +123,7 @@ export const ENTITLEMENT_LADDER = Object.freeze([
     // presentational reason.
     area: 'maps-exports',
     rows: Object.freeze([
-      Object.freeze({ id: 'export-bundle',   free: SINGLE_DOSSIER.priceLabel + ' per settlement', cartographer: true, axis: 'account', enforcement: 'TIER_GATE.export' }),
+      Object.freeze({ id: 'export-bundle',   free: SINGLE_DOSSIER_ON_SALE ? `${SINGLE_DOSSIER.priceLabel} per settlement` : false, cartographer: true, axis: 'account', enforcement: 'TIER_GATE.export' }),
     ]),
   }),
   Object.freeze({

@@ -401,7 +401,7 @@ export default function AccountPage({ onNavigateAdmin, routeSection, routeMessag
             billingError={billingError}
             onNavigatePricing={() => navigate('pricing')}
           />
-          <AccountPurchaseHistoryPanel auth={auth} />
+          <AccountPurchaseHistoryPanel auth={auth} onSupport={() => navigate('account', { search: '?section=support', scroll: false })} />
           <AccountAutoReloadPanel auth={auth} />
           <AccountSeatTransferPanel auth={auth} />
           <div>

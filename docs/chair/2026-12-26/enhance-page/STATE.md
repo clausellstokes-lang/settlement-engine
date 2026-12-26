@@ -17,12 +17,12 @@
 - Credits are open unless VITE_CREDITS_OPEN is "false" (src/lib/launchGate.js). THE OWNER SHOULD KNOW: with the merge of this lane the site offers the
   packs at once; the server refuses them until its own switch is set. Closed, neither page stands, no "Enhance", no pop-up; Exports stays where a
   settlement has an enhancement; the maker's own GM's Tab asks once whether credits are open to that account.
+- Size and paper of both PDFs on the page Exports (lane/front-2-2026-12-26 is merged into this lane for them).
+- Nothing free anywhere, the single PDF off sale, the money and legal words of the other pages, "Return this pack". See LEGAL AND MONEY.
 - "Export dossier" is no line of any bookmark and "Export PDF" no press of a Library card (EXPORT_LINE_SHOWN in src/config/bookmarkLines.js).
   A settlement put aside for want of a plan had that one press as its only way to a PDF.
 
 ## NOT BUILT YET
-- Size and paper on the page Exports: the choice stands on lane/front-2-2026-12-26 (src/lib/printSheet.js), which this lane does not hold yet.
-- Nothing free anywhere, the single PDF off sale, the money and legal words of the other pages, "Return this pack".
 - The texts on the living settlement (words, over), and a run that goes on without its reader.
 - The events of telemetry. The Admin page and the dictionary's companions wait until after the opening.
 - The tests of the old shape are still red; they follow the new one next.
@@ -52,34 +52,65 @@ No picture can show the list of "Continue from" open: it is the browser's own li
    engine-generate/index.ts. The browser specs I changed were run with the engine in the page instead.
 7. The server's own sentences that still say "narrated" (generate-narrative/index.ts) reach the page as they are sent.
 
-## LEGAL (every changed sentence, old and new; the first chair reads each)
-The version of the legal pages is untouched (3, of 2026-12-25). src/lib/policyVersion.js asks for a new one when the substance changes, and P4 is
-a new fact: the first chair says whether it becomes 4, of what day.
+## LEGAL AND MONEY (every changed sentence, old and new; the first chair reads each)
+"Last updated" is 26 December 2026; the version is untouched (3). Two new sentences are true only together with other work: "It goes on if you leave
+the page" needs the engine's function to follow 271, and "that text goes back to plain words" needs the texts on the living settlement. Neither may
+be published before both stand.
 Privacy page
-- P1 OLD: When you forge, change, save, narrate or export a settlement, the event also carries a summary of it, ...
-     NEW: When you forge, change, save, enhance or export a settlement, the event also carries a summary of it, ... (the rest as it was)
-- P2 OLD: When you use an AI feature, such as narration, the content it works on goes to the AI provider that writes the result: ...
-     NEW: When you use an AI feature, such as enhancement, the content it works on goes to the AI provider that writes the result: ... (the rest as it was)
-- P3 OLD: What you write under "Campaign context", in a settlement's "Notes", goes with every narration of it.
-     NEW: What you write under "Enhancement", in a settlement's "GM's Tab", goes with every enhancement of it.
-- P4 NEW FACT, as ordered: Each enhancement keeps a copy of the settlement as it was sent and as it came back, for its two PDFs, until the
-     settlement or the account is deleted.
+- P1 OLD: When you forge, change, save, narrate or export a settlement, ...  NEW: ... enhance or export ...
+- P2 OLD: When you use an AI feature, such as narration, the content it works on goes to the AI provider that writes the result: Anthropic or OpenAI. If
+     the first of them does not answer, the other is asked, so both may receive it. What you write under "Campaign context", in a settlement's
+     "Notes", goes with every narration of it.
+     NEW: When you enhance a settlement, the settlement and what you write on its page "Enhancement", under "GM's Tab", go to Anthropic, whose AI,
+     Claude, writes the text. They go to no other AI. Your GM notes are never sent.
+     FOR THE CHAIR: the Surveyor is the other AI feature. It is closed. Before it opens the page needs a sentence on it again.
+- P3 NEW FACT: Each enhancement keeps a copy of the settlement as it was sent and as it came back, for its two PDFs, until the settlement or the
+     account is deleted. It also keeps two versions of the settlement, from before and from after, for 30 days like every other version.
+- P4 OLD: ... and one each time you take a snapshot.  NEW: ... one each time you take a snapshot, and two with each enhancement, from before and from
+     after.
+- P5 UNCHANGED AND IN DOUBT: "export each as a PDF in that time" (a plan that ended). The press for it went with "Export PDF" on the Library's
+     card. No plan has been sold, so nobody has lost it; before the plan opens the press returns there or the sentence changes. The same sentence stands
+     in Pricing's questions ("The rest can be exported as a PDF for ... months").
 Terms
-- T1 OLD: One is narration: AI writes it from what the simulator made.
-     NEW: One is enhancement: AI writes it from what the simulator made.
-- T2 OLD: ... the one-time purchases and the credits that narration spends.
-     NEW: ... the one-time purchases and the credits that enhancement spends.
-- T3 The head "Narration" reads "Enhancement". Its address (#terms-narration) stays.
-- T4 OLD: Your first narration is free, unless you have chosen a fast model under "AI model" in your account. Every other narration spends
-     credits, and you are only charged for narrations you actually receive. If a narration fails, its credits are returned automatically, ...
-     NEW: the same with "enhancement", "enhancements" and "an enhancement".
-     IT IS NO LONGER TRUE as it stands: the account has no "AI model" any more, and the server says which choice is free. The meaning is not mine
-     to change. A sentence that would be true: "Your first enhancement is free with the choice that the page marks as free."
-- T5 OLD: ... or if the narration reached its end with at least half of it written.   NEW: ... or if the enhancement reached its end ...
-- T6 OLD: Your saved work, your narration credits and your personal data remain yours, ...
-     NEW: Your saved work, your credits and your personal data remain yours, ...
-Not changed, for the chair: the Privacy page says "Anthropic or OpenAI. If the first of them does not answer, the other is asked", while the
-owner's word is "a claude specific model". True or not is the engine's to say.
+- T1 OLD: The Pricing page describes the paid plans, the one-time purchases and the credits that narration spends.
+     NEW: The Pricing page describes the paid plans and the packs of credits. ... Credits are sold in packs, each a single payment, and those you buy never
+     expire. The monthly plan is not open yet; it will bring credits each month. No PDF is sold on its own.
+- T2 NEW RIGHT: A pack with none of its credits spent can be returned within 14 days of buying it, for its full price: press "Return this pack" in
+     your account, under "Past purchases". Where the law of your country gives you more, it holds.
+- T3 OLD: Your first narration is free, unless you have chosen a fast model under "AI model" in your account. Every other narration spends credits, and
+     you are only charged for narrations you actually receive. If a narration fails, its credits are returned automatically, and you keep any text that
+     had already arrived. There are two exceptions. The credits are spent if you leave the page, or your connection is lost, after some of the text has
+     arrived, or if the narration reached its end with at least half of it written. If credits that should come back do not, write to Support and we
+     will correct the charge.
+     NEW: An enhancement is paid in credits, and each is paid in full. The price depends on the length of the settlement and on the scribe you choose, and
+     stands before you order. The credits are taken when you press "Enhance", and given back if the enhancement fails. The work starts at once, so a
+     finished enhancement cannot be returned. It goes on if you leave the page, and the text is kept when it is done. When you change what a text
+     tells of, that text goes back to plain words. If credits that should come back do not, write to Support and we will correct the charge.
+     GONE WITH IT: the free first one, and the text that a broken run had left (a broken run is given back whole).
+- T4 NEW: Each enhancement comes with two PDFs, a full one and one for your players, kept under "Exports" for as long as the settlement. Two versions of
+     the settlement, from before and from after, are kept for 30 days.
+- T5 OLD: One settlement's dossier as a PDF is a one-time purchase. After payment you download it from the page you return to. If you are charged and the
+     PDF never arrives, write to Support ...
+     NEW: We no longer sell one settlement's dossier as a PDF on its own. If you bought one, you downloaded it from the page you returned to after
+     payment. If you were charged and the PDF never arrived, write to Support ... UNCHANGED: "The PDF stays yours to download again ...". With
+     "Export dossier" gone no press gives it again. Purchases were never open, so nobody should hold one; if somebody does, Support sends it.
+- T6 "narration credits" reads "credits" (a founder's rights). The head "Narration" reads "Enhancement"; its address stays.
+Pricing
+- "One-time purchases" is "Credits". Gone: the lane "Dossier PDF" with its price, its row in the table, "Larger packs cost less per credit".
+- NEW: Credits pay for enhancements: a scribe, an AI, writes a settlement's dossier anew. The price depends on the settlement's length and on the
+  scribe, and stands before you order. Three scribes to choose from: ... Every enhancement comes with two PDFs, a full one and one for your players.
+- OLD: Credits bought in a pack do not expire. Monthly Cartographer credits last until the end of the billing period they came with.
+  NEW: Credits you buy never expire and add up. One payment, no subscription. The monthly plan is not open yet. It will bring 30 credits a month, which
+  last until the end of the billing period they came with. And the return of a pack, as T2.
+- OLD QUESTION: What if an AI task fails? Its credits come back, and you keep any text that had already arrived. They are spent if you leave the page ...
+  NEW: What if an enhancement fails? Its credits come back, and the settlement stays as it was. It goes on if you leave the page, and the text is kept
+  when it is done. A finished one cannot be returned.
+Account
+- "Return this pack" beside a pack for 14 days: it opens a ticket to Support with its words written. Whether a credit is spent is Support's to see.
+- Questions: what credits pay for; the refund, with the pack's return; who writes the enhanced words (Claude, made by Anthropic).
+Guide, home page, roadmap, search, search engines' lines, status page: the same facts; nothing free, no $2.99.
+FOR THE CHAIR: "Unlimited PDF export of every settlement" stands among the plan's lines in copy/en.js (drawn nowhere today). With "Export dossier" gone
+for good it would not be true when the plan opens.
 
 ## THE LIST OF WORDS (old -> new, file by file; a tag inside a sentence is left out here)
 src/components/HowToUse.jsx

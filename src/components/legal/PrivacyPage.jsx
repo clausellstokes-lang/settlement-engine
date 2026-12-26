@@ -63,8 +63,8 @@ export default function PrivacyPage() {
         </LegalP>
         <LegalP>
           We also keep versions of each settlement you save, and its Chronicle. A version is a copy. One is made every
-          day at 9 a.m. Eastern if the settlement has changed since the last one, and one each time you take a
-          snapshot. Each is deleted after 30 days. The
+          day at 9 a.m. Eastern if the settlement has changed since the last one, one each time you take a
+          snapshot, and two with each enhancement, from before and from after. Each is deleted after 30 days. The
           Chronicle lists every change you make, with what stood there before, for as long as the settlement does.
           So what you remove from a settlement stays in them. On the site, only you can open them.
         </LegalP>
@@ -177,16 +177,14 @@ export default function PrivacyPage() {
 
       <LegalSection heading="What goes to an AI" short="AI" id="privacy-ai">
         <LegalP>
-          When you use an AI feature, such as enhancement, the content it works on goes to the AI provider that
-          writes the result: Anthropic or OpenAI. If the first of them does not answer, the other is asked, so
-          both may receive it.
-        </LegalP>
-        <LegalP>
-          What you write under “Enhancement”, in a settlement’s “GM’s Tab”, goes with every enhancement of it.
+          When you enhance a settlement, the settlement and what you write on its page “Enhancement”, under “GM’s
+          Tab”, go to Anthropic, whose AI, Claude, writes the text. They go to no other AI. Your GM notes are never
+          sent.
         </LegalP>
         <LegalP>
           Each enhancement keeps a copy of the settlement as it was sent and as it came back, for its two PDFs,
-          until the settlement or the account is deleted.
+          until the settlement or the account is deleted. It also keeps two versions of the settlement, from before
+          and from after, for 30 days like every other version.
         </LegalP>
       </LegalSection>
 

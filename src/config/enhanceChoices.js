@@ -15,3 +15,6 @@ export const FIRST_CHOICE = DEFAULT_ENHANCEMENT_CHOICE;
 
 /** @param {unknown} key @returns {EnhanceChoice | null} */
 export const enhanceChoiceOf = (key) => ENHANCE_CHOICES.find((c) => c.key === key) ?? null;
+
+/** "the Apprentice (Claude Sonnet 5.6), the Scribe (Claude Opus 5.6) and the Master Scribe (Claude Opus 5.6, thinking longer)" */
+export const SCRIBES_IN_WORDS = ENHANCE_CHOICES.map((c, i) => `${i === 0 ? '' : i === ENHANCE_CHOICES.length - 1 ? ' and ' : ', '}the ${c.name} (${c.by})`).join('');

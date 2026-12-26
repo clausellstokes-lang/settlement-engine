@@ -68,15 +68,15 @@ export const pricingPage = {
 
   // ── Band 3 — the one-time lane ────────────────────────────────────────────
   band3: {
-    heading: 'One-time purchases',
-    // The $2.99 dossier PDF LEADS the lane (the mourned a-la-carte pattern).
+    heading: 'Credits',
+    // One settlement's PDF alone, while it is on sale (config/pricing.js :: SINGLE_DOSSIER_ON_SALE).
     bundle: {
       name: 'Dossier PDF',
       lead: '{price} buys one settlement’s dossier as a PDF.',
       // RULED by the twenty-first chair at 11:32 UTC on 2026-12-16 (CURES LOOK B 3, unit (64)): "Buy this dossier" is hidden for
       // release, so a visitor without an account can no longer buy; the bundle is bought from a saved settlement's page.
       body: 'You can download it again while the settlement stays in your Library, on any plan.',
-      where: 'You buy it from a saved settlement’s page, with “Export dossier”, on a tablet or larger screen.',
+      where: 'You find it under GM’s Tab, then Exports.',
       cta: 'Forge a settlement',
       // For a person signed in: where a saved settlement is opened.
       ctaSignedIn: 'Go to Library',
@@ -85,9 +85,15 @@ export const pricingPage = {
       heading: 'Credit packs',
       // The packs table's column heads (the sample's; `buy` for a screen reader only).
       heads: { pack: 'Pack', price: 'Price', each: 'Per credit', buy: 'Buy' },
-      // The plan's own monthly credits, the figure from config (PricingPage.jsx). What an enhancement costs is worked out for each settlement.
-      monthly: 'Cartographer comes with {credits} credits a month.',
-      note: 'Credits bought in a pack do not expire. Monthly Cartographer credits last until the end of the billing period they came with.',
+      // What an enhancement costs is worked out for each settlement; the scribes' names and models from config/pricing.js.
+      lead: 'Credits pay for enhancements: a scribe, an AI, writes a settlement’s dossier anew. The price depends on the settlement’s length and on the scribe, and stands before you order.',
+      scribes: 'Three scribes to choose from: {scribes}.',
+      pdfs: 'Every enhancement comes with two PDFs, a full one and one for your players.',
+      note: 'Credits you buy never expire and add up. One payment, no subscription.',
+      back: 'A pack with none of its credits spent can be returned within 14 days of buying it, for its full price. Where the law of your country gives you more, it holds.',
+      // The plan's own monthly credits, the figure from config (PricingPage.jsx): once the plan is open, and until then.
+      monthly: 'Cartographer comes with {credits} credits a month. They last until the end of the billing period they came with.',
+      monthlyLater: 'The monthly plan is not open yet. It will bring {credits} credits a month, which last until the end of the billing period they came with.',
     },
     taskMenu: {
       heading: 'What each task costs',
@@ -180,8 +186,8 @@ export const pricingPage = {
         a: 'When the period you paid for ends, your saved settlements are frozen, and you can reactivate up to {freeSaves}. The rest can be exported as a PDF for {retentionMonths} months, then are deleted. A settlement whose PDF you bought is kept. Campaigns are frozen too. Subscribe again within {retentionMonths} months and everything comes back.',
       },
       {
-        q: 'What if an AI task fails?',
-        a: 'Its credits come back, and you keep any text that had already arrived. They are spent if you leave the page, or your connection is lost, while it runs, or if it reached its end with at least half of it written.',
+        q: 'What if an enhancement fails?',
+        a: 'Its credits come back, and the settlement stays as it was. It goes on if you leave the page, and the text is kept when it is done. A finished one cannot be returned.',
       },
       {
         q: 'Do I need a card to try it?',

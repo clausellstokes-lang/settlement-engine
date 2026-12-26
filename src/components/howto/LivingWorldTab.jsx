@@ -15,7 +15,7 @@
 
 import { GOLD_TXT, INK, RED } from '../theme.js';
 import { t, tx } from '../../copy/index.js';
-import { ANON_MAX_SIZE_LABEL, SINGLE_DOSSIER_PRICE } from '../../config/tierFacts.js';
+import { ANON_MAX_SIZE_LABEL } from '../../config/tierFacts.js';
 import { TIERS } from '../../config/pricing.js';
 import Button from '../primitives/Button.jsx';
 import { navigate } from '../../hooks/useRoute.js';
@@ -35,10 +35,10 @@ import UnderDevelopmentMark from '../UnderDevelopmentMark.jsx';
 const CARTOGRAPHER_PRICE = `$${(TIERS.cartographer.priceCents / 100).toFixed(2)}`;
 const CARTOGRAPHER_GLOSS = `Cartographer is the paid tier that runs the living simulation, ${CARTOGRAPHER_PRICE} a month.`;
 
-/** The ladder's printed figures, each from the config: the no-account size, the
- *  dossier's PDF price and the Cartographer price (RULED-3 VL5, VL8, VL11). */
+/** The ladder's printed figures, each from the config: the no-account size
+ *  and the Cartographer price (RULED-3 VL5, VL8, VL11). */
 export const LADDER_VARS = Object.freeze({
-  size: ANON_MAX_SIZE_LABEL, dossierPrice: SINGLE_DOSSIER_PRICE, price: CARTOGRAPHER_PRICE,
+  size: ANON_MAX_SIZE_LABEL, price: CARTOGRAPHER_PRICE,
 });
 
 // 3-rung value ladder. Size is FREE — it lives on the FREE ("saves") rung, never

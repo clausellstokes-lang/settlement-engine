@@ -8,7 +8,7 @@
  */
 import { DOOR, doorClosed } from '../underDevelopment.js';
 import {
-  customContentShown, galleryMapsCampaignsShown, launchControlsShown, purchasesOpen, surveyorButtonShown,
+  creditsOpen, customContentShown, galleryMapsCampaignsShown, launchControlsShown, purchasesOpen, surveyorButtonShown,
 } from '../launchGate.js';
 import { compendiumOperationsShown } from '../compendiumOperationsGate.js';
 import { humanCheckOn } from '../humanCheck.js';
@@ -19,6 +19,7 @@ import { POWERS_PAGE_OPEN } from '../../components/townPages/powersPageOpen.js';
 /** @type {Readonly<Record<string, () => boolean>>} each switch by its own name: is it open now? A door's name is `door:<name>`. */
 export const SITE_SWITCHES = Object.freeze({
   purchasesOpen: () => purchasesOpen(),
+  creditsOpen: () => creditsOpen(),
   launchControlsShown: () => launchControlsShown(),
   customContentShown: () => customContentShown(),
   surveyorButtonShown: () => surveyorButtonShown(),

@@ -25,6 +25,7 @@ import Button from '../primitives/Button.jsx';
 import Pill from '../primitives/Pill.jsx';
 import PictureField from '../support/PictureField.jsx';
 import SentPictures from '../support/SentPictures.jsx';
+import { takeTicketStart } from '../../lib/packReturn.js';
 import { useSupportPictures } from '../../hooks/useSupportPictures.js';
 import useIsMobile from '../../hooks/useIsMobile.js';
 import {
@@ -173,6 +174,14 @@ export default function AccountTickets({ operatorMessage = null }) {
     setError(null);
     setView('create');
   }, [operatorMessage]);
+
+  // a ticket whose words another part of the account has written ("Return this pack")
+  useEffect(() => {
+    const start = takeTicketStart();
+    if (!start) return;
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- the words are taken once, as the page opens
+    setCategory(start.category); setSubject(start.subject); setMessage(start.message); setView('create');
+  }, []);
 
   const showThread = useCallback(async (ticket) => {
     setActive(ticket); setView('thread'); setEvents([]); setWhole(null); setError(null);

@@ -1,6 +1,7 @@
 import { swatch } from '../theme.js';
 import ProseParagraph from '../ProseParagraph.jsx';
 import AvailableAtLaunchMark from '../pricing/AvailableAtLaunchMark.jsx';
+import { creditsOpen } from '../../lib/launchGate.js';
 
 /** ROW 479: the passage in the page's own face at the size of its text; the label at the size of the page's labels. */
 const PASSAGE = Object.freeze({ fontSize: 'var(--oc-type-body)', color: swatch['#2D1F0E'], lineHeight: 1.55, fontFamily: "'Lora', 'Crimson Text', Georgia, serif" });
@@ -47,7 +48,7 @@ export default function DossierNarrativeBanner({
                   action strip, this banner, the per-tab note): "Enhanced",
                   the bar's own word, in one violet treatment. */}
               <div style={{ fontSize: 'var(--oc-type-uiS)', fontWeight: 800, color: swatch['#5A6E82'], textTransform: 'uppercase', letterSpacing: '0.08em', marginBottom: 6 }}>
-                Enhanced{sample && <span style={{ fontWeight: 400, letterSpacing: 'normal' }}><AvailableAtLaunchMark /></span>}
+                Enhanced{sample && !creditsOpen() && <span style={{ fontWeight: 400, letterSpacing: 'normal' }}><AvailableAtLaunchMark /></span>}
               </div>
               {/* THE KIT'S QUOTATION (organicDevices.css `.lk-quote`: indented italic, no rule at its left) */}
               <blockquote className="lk-quote">

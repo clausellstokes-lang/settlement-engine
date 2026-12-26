@@ -28,7 +28,7 @@ import { Suspense, useEffect, useRef, useState } from 'react'; import { lazyAgai
 import Button from '../primitives/Button.jsx';
 import AvailableAtLaunchPill from '../primitives/AvailableAtLaunchPill.jsx';
 import AvailableAtLaunchMark from '../pricing/AvailableAtLaunchMark.jsx';
-import { purchasesOpen } from '../../lib/launchGate.js';
+import { creditsOpen, purchasesOpen } from '../../lib/launchGate.js';
 import WelcomeJourneyBackdrop from './WelcomeJourneyBackdrop.jsx';
 import ScrollCue from './ScrollCue.jsx';
 import {
@@ -131,7 +131,7 @@ const twoColGrid = (gap = 28) => ({ margin: `${SP.xl}px 0 0`, display: 'grid', g
 // ── The stop's label ─────────────────────────────────────────────────────────
 // The road's line and its square over every label are gone (the owner, 2026-12-25: "remove these lines and dots"); the label is
 // the paper's first line. `dark` is the closer's marker alone, on the dark picture: its word stands in a thin frame.
-function Waypoint({ pill, goldPill, dark = false, markDoors = null, atLaunch = false }) {
+function Waypoint({ pill, goldPill, dark = false, markDoors = null }) {
   return (
     // The stop's labels are hidden from speech; the door's mark is not (the strict pass, unit A, row D2: it is the one line of
     // the stop that says the Realm is closed).
@@ -163,9 +163,6 @@ function Waypoint({ pill, goldPill, dark = false, markDoors = null, atLaunch = f
           <span style={{ fontFamily: sans, fontSize: FS['14'], lineHeight: 1.4 }}>
             <UnderDevelopmentMark doors={markDoors} ground={dark ? 'dark' : 'light'} />
           </span>
-        )}
-        {atLaunch && !purchasesOpen() && (
-          <span style={{ fontFamily: sans, fontSize: FS['14'], lineHeight: 1.4 }}><AvailableAtLaunchMark /></span>
         )}
       </div>
     </div>
@@ -663,7 +660,7 @@ export default function LandingBelowFold({ isMobile, onNavigate, signedIn = fals
         style={{ ...pad, ...tail, borderTop: '1px solid transparent', borderBottom: '1px solid transparent' }}
       >
         <div className={SHEET}>
-          <Waypoint pill={tl('voice.waypoint')} atLaunch />
+          <Waypoint pill={tl('voice.waypoint')} />
           <div style={{ textAlign: 'center' }}>
             <h2 id="sf-voice-title" style={{ ...h2Style(isMobile), marginBottom: SP.md }}>{tl('voice.h2', { size: SAMPLE_SIZE_WORD })}</h2>
             {/* AI disclosure: upfront, deliberately understated (owner). Its words are held for the owner (ruled line 20). */}
@@ -672,8 +669,8 @@ export default function LandingBelowFold({ isMobile, onNavigate, signedIn = fals
             </p>
           </div>
           <VoiceCards />
-          {/* Narrating opens with purchases: until then the control is not drawn. */}
-          {purchasesAreOpen && <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: SP.md, marginTop: SP.xl, flexWrap: 'wrap' }}>
+          {/* Enhancing stands while credits are open. */}
+          {creditsOpen() && <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: SP.md, marginTop: SP.xl, flexWrap: 'wrap' }}>
             {/* ⛔ THE ASK IS A CONTROL WITH A REASON NOW (REVIEW-P F4). It used to be a
                 bare `onNavigate('generate')` that moved the reader off the landing with
                 nothing forged and nothing said; VoiceNarrateButton keeps the navigation

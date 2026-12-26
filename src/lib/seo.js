@@ -80,7 +80,7 @@ export const VIEW_DESCRIPTIONS = {
   // THE DOORS (lib/underDevelopment.js, the owner's order of 2026-12-06): the clause that
   // sells the Realm is withheld while its door is closed.
   pricing:    doorClosed(DOOR.REALM)
-    ? 'Plans and prices: forge and save settlements free; Cartographer, a dossier’s PDF and credit packs are paid.'
+    ? 'Plans and prices: forge and save settlements free; credits pay for enhancements, and Cartographer is a monthly plan.'
     : 'Plans and prices: forge and save settlements free; Cartographer, the Realm and AI tasks are paid.',
   // THE ABOUT SPLIT: the trust page keeps the old /how-to description (it kept
   // the content); the Practical Guide gets its own, task-shaped one. `howto`
@@ -97,7 +97,7 @@ export const VIEW_DESCRIPTIONS = {
   // /refunds is a back-compat alias that renders the Terms "Refunds and
   // cancellation" section — kept so a shared /refunds link still unfurls with an
   // accurate refund-policy description, even though the URL is noindex (below).
-  refunds:    'The SettlementForge refund policy: credits returned when a task fails, how to cancel a plan, and what a PDF purchase includes.',
+  refunds:    'The SettlementForge refund policy: how to return a pack of credits, what happens when an enhancement fails, and how to cancel a plan.',
   // SB4 (SEO bar 14): the public content routes below previously fell back to
   // DEFAULT_DESCRIPTION, so sharing /roadmap unfurled with the
   // whole-product tagline. Copy is receipt-true to each page's actual content.

@@ -48,10 +48,16 @@ export const ROADMAP_LEDGER = Object.freeze(/** @type {RoadmapEntry[]} */ ([
     summary: 'Forge a settlement, read why it stands as it does, change it, and share its page with your players.',
   },
   {
+    id: 'enhancement',
+    title: 'Enhance a settlement',
+    status: 'available',
+    summary: 'Choose a scribe, and Claude writes the dossier anew. Each enhancement is paid in credits and comes with two PDFs, a full one and one for your players.',
+  },
+  {
     id: 'at-launch',
-    title: 'Export, enhance or import a settlement',
+    title: 'The monthly plan',
     status: 'launch',
-    summary: 'Take a settlement’s dossier with you as a PDF, have AI tell it for the table, or import a Gallery settlement whose maker allows it.',
+    summary: 'Cartographer: as many saved settlements as you like, credits each month, and imports from the Gallery where a maker allows it.',
   },
   {
     id: 'world-map',

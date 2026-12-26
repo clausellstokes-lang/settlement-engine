@@ -36,7 +36,8 @@
  */
 import { ANCHOR_OFFSET } from './theme.js';
 import { Fragment } from 'react';
-import { FREE_SAVE_LIMIT, SINGLE_DOSSIER_PRICE } from '../config/tierFacts.js';
+import { FREE_SAVE_LIMIT } from '../config/tierFacts.js';
+import { SCRIBES_IN_WORDS } from '../config/enhanceChoices.js';
 import { RETENTION_MONTHS } from '../config/entitlementLadder.js';
 import { DEFAULT_DAILY_FULL_CAP } from '../lib/anonGenCounter.js';
 import { useFlag } from '../lib/flags.js';
@@ -48,7 +49,7 @@ import useAboutHashScroll from './about/useAboutHashScroll.js';
 // V-26b: the house-voice header, rendered when the `handbookVoice` flag is on. Rides this already-lazy chunk (zero eager).
 import { VOICED_HEADER } from './howto/HandbookVoiced.jsx';
 import { doorClosed, DOOR } from '../lib/underDevelopment.js';
-import { purchasesOpen, surveyorButtonShown } from '../lib/launchGate.js';
+import { creditsOpen, purchasesOpen, surveyorButtonShown } from '../lib/launchGate.js';
 import { NEW_CAMPAIGN_SHOWN } from '../config/bookmarkLines.js';
 import { POWERS_PAGE_OPEN } from './townPages/powersPageOpen.js';
 import UnderDevelopmentMark from './UnderDevelopmentMark.jsx';
@@ -201,9 +202,10 @@ export const DOSSIER_TAB_GROUPS = Object.freeze([
   ]},
   { group: 'notes', label: 'GM’s Tab', tabs: [
     ['dm_notes', 'GM notes', 'Your own. No reader sees them, and no AI is sent them.'],
-    ['ai_notes', 'Enhancement', 'What an AI should know of your campaign when it enhances a settlement. It is sent with every enhancement, and may show in it.'],
+    ['ai_notes', 'Enhancement', 'Who writes the dossier anew, for how many credits, and what it should know or change.'],
+    ['exports', 'Exports', 'The two PDFs of each enhancement.'],
     ['chronicle', 'Chronicle', 'Every change you make to the settlement, with its date and time.'],
-    ['versions', 'Versions', 'The settlement as it was on earlier days, and the way back to each.'],
+    ['versions', 'Versions', 'The settlement as it was on earlier days, and before and after each enhancement, with the way back to each.'],
   ]},
 ]);
 
@@ -211,10 +213,11 @@ export const DOSSIER_TAB_GROUPS = Object.freeze([
 // switch until they are ready, so the Guide names neither. They stay in the list above, which mirrors TAB_GROUPS.
 export const GUIDE_UNNAMED_TABS = Object.freeze(['war', 'faith']);
 
-/** The tabs the Guide leaves out now: the two above, and "Guidance" until purchases open. */
+/** The tabs the Guide leaves out now: the two above, "Guidance" until purchases open, and the enhancement's two while credits are closed. */
 const unnamedTabs = () => [
   ...GUIDE_UNNAMED_TABS,
   ...(purchasesOpen() ? [] : ['dm_compass']),
+  ...(creditsOpen() ? [] : ['ai_notes', 'exports']),
 ];
 
 function ReadDossier() {
@@ -442,21 +445,26 @@ function AtTheTable() {
         <Step>On <Q>Crisis</Q> or <Q>Plot hooks</Q>, choose what the session will be about. Write your plan in <Q>GM notes</Q>, and press <Q>Save notes</Q>.</Step>
         <Step>At the table, when a player asks for something, type it into <Q>Search this dossier</Q>.</Step>
       </ol>
-      {!purchasesOpen() && <p>Enhancing a settlement and exporting its dossier as a PDF open at launch, when purchases do.</p>}
-      {purchasesOpen() && (
+      {creditsOpen() && (
       <div className="guide-group">
         <SubHead id="narrate-a-settlement">Enhance a settlement</SubHead>
-        <p><Q>Enhance</Q>, under a saved settlement’s <Q>Actions</Q>, opens the page <Q>Enhancement</Q>. There you choose how much care it takes and see its price in credits. The AI writes the dossier as prose, and the text as forged is kept. Its two PDFs stay under <Q>Your dossiers</Q> on that page. The <a href="/privacy#privacy-ai">Privacy policy</a> says what is sent.</p>
-        <p>Stay on the settlement’s page until it is done: if you leave, or your connection is lost, it stops and the credits are spent.</p>
-        <p>At the top of the page, choose <Q>Enhanced</Q> or <Q>Simulated</Q>, the text as forged. <Q>Share the AI-enhanced dossier</Q>, on <Q>Sharing</Q>, sets which of the two your readers get. What you add later shows only under <Q>Simulated</Q> until you press <Q>Enhance again</Q>, and that spends credits again.</p>
-        <p><Q>Remove enhancement</Q>, under <Q>Actions</Q>, deletes the enhanced text for good.</p>
+        <p>A scribe, the AI Claude, made by Anthropic, writes a saved settlement’s dossier anew. Three scribes to choose from: {SCRIBES_IN_WORDS}. It is paid in credits, sold on <a href="/pricing">Pricing</a>.</p>
+        <ol className="guide-steps">
+          <Step>On a tablet or larger screen, open <Q>GM’s Tab</Q>, then <Q>Enhancement</Q>, and choose a scribe. The price stands beside each.</Step>
+          <Step>Under <Q>What should it know or change?</Q>, write what matters in your campaign.</Step>
+          <Step>Press <Q>Enhance</Q> under <Q>Actions</Q>, read your order, and press <Q>Enhance</Q> again.</Step>
+        </ol>
+        <p>You can leave the page while it works. If it fails, its credits come back. The <a href="/privacy#privacy-ai">Privacy policy</a> says what is sent.</p>
+        <p>At the top of the page, choose <Q>Enhanced</Q> or <Q>Simulated</Q>, the text as forged. <Q>Share the AI-enhanced dossier</Q>, on <Q>Sharing</Q>, sets which of the two your readers get. When you change what a text tells of, that text goes back to plain words.</p>
+        <p>An enhancement can go on from an earlier one: it reads what that one said and writes what came after. Each is paid in full.</p>
+        <p>Under <Q>Versions</Q>, two are kept for 30 days: one from before and one from after. <Q>Remove enhancement</Q>, under <Q>Actions</Q>, deletes the enhanced text for good.</p>
       </div>
       )}
-      {purchasesOpen() && (
+      {creditsOpen() && (
       <div className="guide-group">
         <SubHead id="export-a-pdf">Export a dossier as a PDF</SubHead>
-        <p>On a tablet or larger screen, press <Q>Export dossier</Q> under <Q>Actions</Q>, then <Q>Export PDF</Q>. Choose the size, A4 or US Letter, and the paper, vellum or plain, before you export. The PDF has a page called <Q>Tonight</Q> to run the session from. It also holds every secret, so give your players a private link instead.</p>
-        <p>Cartographer exports any saved settlement; on Wanderer, {SINGLE_DOSSIER_PRICE} buys one settlement’s dossier as a PDF.</p>
+        <p>Every enhancement comes with two PDFs, a full one and one for your players. Under <Q>GM’s Tab</Q>, open <Q>Exports</Q>, choose the size and the paper, and press <Q>Full PDF</Q> or <Q>Players’ PDF</Q>.</p>
+        <p>The full one has a page called <Q>Tonight</Q> to run the session from, and holds every secret. The players’ one leaves out everything secret or hidden.</p>
         {NEW_CAMPAIGN_SHOWN && <p>With Cartographer, a campaign’s <Q>Books and export</Q> holds a <Q>World book</Q> and a short <Q>Campaign PDF</Q> for you, and a <Q>Player book</Q> for your players.</p>}
       </div>
       )}

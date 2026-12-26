@@ -162,7 +162,7 @@ export const landing = {
     // feature" claim to the SCHEMA-WALL promise: every AI feature reads and
     // proposes; only the deterministic engine writes canon (structural, not
     // policy). The promise is true of the Narrative Layer and every AI surface.
-    aiNote: 'AI writes the enhancement. You can remove it.',
+    aiNote: 'Claude, an AI made by Anthropic, writes the enhancement. You can remove it.',
     rawTag: 'As forged',
     // The left card's three facts in plain words (ruled line 19), each one of voice.receipts in the fixture, in its
     // order: the route, the timber, the blacksmith. tests/copy/landingProseGrounding.test.js walks each against it.
@@ -308,7 +308,7 @@ export const landing = {
       // The strict pass, ruled lines 37 to 39: each card says nothing the plans' page does not; no price is added.
       // The Cartographer line ends on the Realm, which wears the door's mark (LandingBelowFold CLOSED_TIER_SENTENCE).
       { name: 'Wanderer',     badge: 'Free', body: 'Every size, {freeSaves} saved settlements, sharing to the Gallery.' },
-      { name: 'Cartographer', badge: '',     body: 'Unlimited saved settlements and exports. Import from the Gallery. The Realm:', accent: true },
+      { name: 'Cartographer', badge: '',     body: 'Unlimited saved settlements. Import from the Gallery. The Realm:', accent: true },
       // `onHome: false`: the tier is not shown in Home's plan strip (the owner's word of about 12:58 UTC on 2026-12-16, "Hide surveyor
       // card from the home where it shows plans"; CURES LOOK 4, with (h1)(g)). Pricing keeps its own Surveyor section.
       { name: 'Surveyor',     badge: '',     body: 'AI tasks, paid by the credit, with Cartographer. Bring your own key.', aiWall: true, onHome: false },
