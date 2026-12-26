@@ -11,12 +11,17 @@ import { rulerChoicesOf } from '../../../src/domain/townEdit/rulerChoose.js';
 import { governmentChoicesOf } from '../../../src/domain/townEdit/governmentChoose.js';
 import { DEFAULT_CONFIG } from '../../../src/store/configSlice.js';
 import { defenseDeskRead } from '../../../src/components/new/defenseDeskRead.js';
-import { deriveCriminalStructure, deriveDefenseReadiness, deriveGuardAssessment, deriveSafetyLine, deriveSupportingCapabilities } from '../../../src/domain/display/defenseDisplay.js';
-import { crimeKindsShown } from '../../../src/domain/display/crimeKindsShown.js';
+import { crisisNoteOnDefence, deriveCriminalStructure, deriveDefenseReadiness, deriveGuardAssessment, deriveSafetyLine, deriveSupportingCapabilities } from '../../../src/domain/display/defenseDisplay.js';
+import { crimeDescShown, crimeKindsShown } from '../../../src/domain/display/crimeKindsShown.js';
 import { foundationRowsShown } from '../../../src/domain/display/foundationRowsShown.js';
 import { governanceAccountOf } from '../../../src/domain/display/governanceAccount.js';
 import { safetyLineAsPrinted } from '../../../src/domain/display/guardLineUnderTheLaw.js';
 import { institutionDescShown } from '../../../src/domain/display/institutionDescShown.js';
+import { crisisNoteFor } from '../../../src/domain/crisis/crisisHooks.js';
+import { crisisSummaryForSurface } from '../../../src/domain/crisis/crisisSummaryVantage.js';
+import { pickKeyOf } from '../../../src/domain/display/pickKey.js';
+import { STRESS_TYPE_MAP } from '../../../src/data/stressTypes.js';
+import { verySafeLineShown } from '../../../src/domain/display/verySafeLineShown.js';
 import { houseBacksOnPageOf } from '../../../src/domain/dossier/powerSupport.js';
 import { seatLensOf } from '../../../src/domain/spatial/cohesionWeave.js';
 import { deriveDailyLife } from '../../../src/domain/dailyLife.js';
@@ -52,7 +57,10 @@ const sentencesOf = (v) => (!v || typeof v !== 'object' ? [] : Object.entries(v)
 /** The Defence page's sentences, the Food endurance line apart. @param {any} s */
 function defenceOf(s) {
   const safety = deriveSafetyLine(s, { audience: 'owner' }) || ''; const crime = deriveCriminalStructure(s);
-  return [deriveGuardAssessment(s, { audience: 'owner' }) || '', safety, crime?.note || '', ...deriveDefenseReadiness(s).map((r) => r.assess), ...crimeKindsShown(s, safety).map((k) => k.said),
+  const crisis = [s.stress].flat().find((x) => x?.type);
+  // the crisis box: its line, and the note that a player's page and a shared page print there
+  const box = crisis ? [crisisSummaryForSurface(crisis, s.name, 'defence', undefined, pickKeyOf(s, s.name), s) || '', crisisNoteOnDefence(crisisNoteFor(s, crisis))] : [];
+  return [...box, deriveGuardAssessment(s, { audience: 'owner' }) || '', safety, crime?.note || '', ...deriveDefenseReadiness(s).map((r) => r.assess), ...crimeKindsShown(s, safety).map((k) => k.said),
     ...deriveSupportingCapabilities(s).map((c) => c.note), ...['a', 'b', 'c', 'd'].flatMap((p) => sentencesOf(defenseDeskRead({ ...s, id: `${s.id}-${p}` }, { tier: s.tier, crimStructure: crime?.key ?? null })))].join('\n');
 }
 /** The words a pool's lines keep around their slots. @param {ReadonlyArray<{ text: string }>} lines @returns {RegExp} */
@@ -66,11 +74,11 @@ function read(s) {
   const criminal = (s.powerStructure?.factions || []).filter((/** @type {any} */ f) => f.category === 'criminal');
   const gang = s.institutions.map((/** @type {any} */ i) => i.name).filter((/** @type {string} */ n) => /multiple criminal/i.test(n));
   const gangLines = s.institutions.filter((/** @type {any} */ i) => gang.includes(i.name)).flatMap((/** @type {any} */ i) => ['owner', 'reader'].map((audience) => institutionDescShown(i, s, { audience: /** @type {'owner' | 'reader'} */ (audience) })));
-  return { gangLines, curfew: (s.conflicts || []).some((/** @type {any} */ q) => /curfew/i.test(q?.issue ?? '')), defence: defenceOf(s), life, account: governanceAccountOf(s)?.text || '', order: foundationRowsShown(s).find((r) => r.key === 'faction_power')?.word ?? '', standing: s.powerStructure?.publicLegitimacy?.label,
+  return { gangLines, curfew: /curfew/i.test(JSON.stringify([s.conflicts, s.relationships, s.availableServices])) || ['wartime', 'occupied', 'monster_pressure'].some((t) => [s.stress].flat().some((x) => x?.type === t)), defence: defenceOf(s), life, account: governanceAccountOf(s)?.text || '', order: foundationRowsShown(s).find((r) => r.key === 'faction_power')?.word ?? '', standing: s.powerStructure?.publicLegitimacy?.label,
     quick: seatLensOf(s)?.rulingPower === 'autocrat', served: criminal.length === 1 && gang.length > 0 && gang.every((/** @type {string} */ n) => (houseBacksOnPageOf(s).get(n) || []).some((b) => b.faction === criminal[0].faction)) };
 }
 
-const STORED_FOOD = /granar|\bstores\b|\bin store\b|stored (?:food|grain)|food would not last|food runs down|put(?:ting)? by|provisions|long siege|less to hold out|share of what is left|eked out|rationed|what it stores/i;
+const STORED_FOOD = /granar|\bstores\b|\bin store\b|stored (?:food|grain)|food would not last|food runs down|put(?:ting)? by|provisions|long siege|what food there is|guarding the food|as long as food|less to hold out|share of what is left|eked out|rationed|what it stores/i;
 /** Each class, and what may not stand in one settlement. @type {Array<[string, (p: ReturnType<typeof read>) => boolean]>} */
 const CLASSES = [
   ['stored food: no sentence of the Defence page speaks of it but the Food endurance line', (p) => STORED_FOOD.test(p.defence.replace(/grain and provisions sold to the army|money it had put by/g, ''))],
@@ -78,7 +86,7 @@ const CLASSES = [
   ['1: a grievance is not hidden where Power prints that the rule is contested', (p) => ['Contested', 'Legitimacy Crisis'].includes(p.standing) && !GRIEVANCE.test(p.life)],
   ['1: visitors do not wait long where Power says that the hall is quick', (p) => p.quick && LONG_WAIT.test(p.life)],
   ['2: the order among the powers is not good where one of them takes no more orders', (p) => /no longer takes? the hall's orders|takes? no more orders from the hall/.test(p.account) && ['Adequate', 'Surplus', 'Strong'].includes(p.order)],
-  ['a curfew: nobody walks at any hour where a quarrel names one', (p) => p.curfew && /at any hour(?! is)|walk about after dark/.test(p.defence.replace(/Whoever walks out of [^.]*\./g, ''))],
+  ['a curfew: nobody walks at any hour where a quarrel, a tie, a service or a crisis names one', (p) => p.curfew && /at any hour|walk about after dark/.test(p.defence)],
   ['3: gangs that back the power at the head of the crime are not its rivals', (p) => p.gangLines.some((/** @type {string} */ l) => !/among themselves|one another/.test(l)) || p.served && /rival gangs contest|Rival gangs dispute|Rival crews|fighting over who runs/.test(p.defence)],
 ];
 
@@ -110,5 +118,21 @@ describe('round 2, defence: one page does not deny another, at a birth and after
     const at = (/** @type {string} */ x) => safetyLineAsPrinted(x, { institutions: [], stress: [{ type: 'under_siege' }] });
     for (const line of ['The garrison keeps order, and more harshly as the food runs down.', 'Those holding the place keep order, and more harshly as the food runs down.',
       'The military command has taken charge of the streets, and its rule grows harsher as the food runs down.', 'No one is set to keep order here, and it frays as the food runs down.']) expect(at(line)).toMatch(/^[^.]*(?:harshly|harsher|frays|worse)\.$/);
+    expect(at('People are hungry and stealing to eat. The garrison spends its days guarding the food.')).toBe('People are hungry and stealing to eat. The garrison spends its days on thefts of food.');
+    expect(crimeDescShown("What food there is goes to whoever can pay the holder's price.", { institutions: [] })).toBe('Food is sold to whoever can pay the most.');
+  });
+  test('the note of a siege ends before the food on the Defence page, in both its forms, and stands whole on the crisis page', () => {
+    for (const route of ['road', 'port']) {
+      const s = { name: 'Here', config: { tradeRouteAccess: route }, institutions: [] }; const note = crisisNoteFor(s, STRESS_TYPE_MAP.under_siege);
+      expect(note).toMatch(/ The settlement can hold out as long as food and water last\.$/);
+      expect(crisisNoteOnDefence(note)).toBe(note.replace(' The settlement can hold out as long as food and water last.', ''));
+    }
+  });
+  test('a curfew that a tie or a house names keeps visitors to the day, as a quarrel does', () => {
+    const line = 'Visitors can walk anywhere at any hour, and there is little crime.';
+    const said = (/** @type {object} */ more) => verySafeLineShown(line, { institutions: [], ...more }, { audience: 'owner' });
+    expect(said({})).toBe(line);
+    for (const more of [{ relationships: [{ description: 'Ada sets a curfew, and Bern enforces it or not. They have not agreed on one in a year.' }] }, { availableServices: { legal: [{ name: 'Curfew enforcement' }] } },
+      { conflicts: [{ issue: 'Exemption from the curfew' }] }, { stress: [{ type: 'wartime' }] }]) expect(said(more)).toBe('Visitors can walk anywhere by day, and there is little crime.');
   });
 });

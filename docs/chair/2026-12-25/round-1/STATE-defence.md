@@ -151,7 +151,7 @@ A sentence that names two things is said only where both stand. Each is held by 
 | "Nobody guards the way into {settlement}; only the toll is asked for." | A toll bridge, road, house or gate, or a customs house, and nobody on guard. A ferry's fare and a harbour master's dues still strike the lines that meet nobody |
 | "... nobody stands at it to count." (DS-DEF-5, walls, 5) | Nobody on guard |
 | "... they know how to slip past the toll." | The same toll, not a fare |
-| "A few people here deal in stolen or forbidden goods. ..." | Every crime house here deals in goods. Elsewhere the note that stood before |
+| "A few people here deal in stolen or forbidden goods. ..." | Every crime house here deals in goods. Elsewhere see "A third time" below |
 | "The country around is quiet, but an army could not be kept out." | No crisis of the threat family. Under a siege, an occupation or a war the row says "No walls, and no force that could keep an army out.", armed or not |
 | "The militia keeps no regular patrol." for "The militia keeps the peace." | A muster that thins, asked before the sentence of a militia alone, so neither overwrites the other |
 | "{settlement} has no money for paid defenders." and "{settlement} could keep soldiers and does not; ..." | Nobody is paid: no paid watch and no hired company |
@@ -163,6 +163,32 @@ New sentences:
 130. "Several gangs at odds with one another over ground." The same.
 
 R1 DEFENCE END A SECOND TIME: the cures of the chair's two readings are in, and nothing of them is open. The Food endurance line stays, and so does the word for criminal opportunity, by the chair's word.
+
+## A third time
+
+| Point | How it is closed |
+|---|---|
+| A strong place without walls | Lines 2 and 8 of the strong posture speak of what is built, so both are struck where no wall stands. postureLineDisqualifiers.js |
+| The note on loose crime | Where no gang stands the old note, with its gangs, routes and streets, never prints. Three notes take its place: people who deal in goods (a black market among them), people who live by gambling, and houses of another kind or of several. smallDealingKind |
+| A curfew | Read from the quarrels, the ties, the services and three crises. verySafeLineShown.js |
+| Beasts, the open country | The line names no hour |
+| Stored food | The famine's line in the crisis box, the garrison's line in a famine, and the small places' line on food sold in secret no longer speak of the food there is, at the forge and at the print. The siege's note ends before its last sentence on the Defence page (crisisNoteOnDefence); the crisis page and the Compendium keep it whole |
+| Tolls | The three lines of smuggling and the black market name no toll at all, so each is true with a toll house and without one. No twin was added: a crime pool takes no new line (samenessHideable.walker.test.js, RULE 1). Its bank holds the same three rows under the new words |
+| Poverty as a reason | ", but there is little here worth taking" prints at no birth now, for every land has something that others want. No true line is lost, and nothing is to be done |
+
+New sentences:
+
+131. "A few people here live by gambling and petty crime. They hold no ground, and nobody rules them." Defence, criminal structure.
+132. "No gang holds ground here, and nobody rules the crime." The same.
+133. "Whoever walks out of {settlement}, in any direction, is unlikely to meet a beast." Defence, Beasts and monsters.
+134. "Quarrels over food in {name} turn ugly fast, and everyone keeps watch on everyone else." Defence, the crisis box.
+135. "The garrison spends its days on thefts of food." Defence, safety in a famine.
+136. "Food is sold to whoever can pay the most." Defence, kinds of crime.
+137. "Nobody declares what is sold at {settlement}'s black market, so the town gets nothing from the trade in contraband and stolen goods." Defence, criminal structure.
+138. "Goods that are smuggled through {settlement} are never declared, and the town gets nothing from them." The same.
+139. "A smuggling network runs through {settlement}, and some of what is sold in the town came in that way." The same.
+
+R1 DEFENCE END A THIRD TIME: the seven points above are closed.
 
 ## What is left, and why
 

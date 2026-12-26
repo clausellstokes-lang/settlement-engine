@@ -2990,7 +2990,7 @@ supplies the ancestry.
 **`Beasts & Monsters`: `settled`, nothing organized** {crisis-scoped}
 1. `[ledger · no threat · crisis: any]` {settlement} has no wall against the country, and the settled heartland around it sends little that would call for one.
 2. `[street · no threat · crisis: any]` People at {settlement} seldom see a beast: the settled country around the town holds few of them.
-3. `[visitor · no threat · crisis: any]` Whoever walks out of {settlement}, in any direction and at any hour, is unlikely to meet a beast.
+3. `[visitor · no threat · crisis: any]` Whoever walks out of {settlement}, in any direction, is unlikely to meet a beast.
 4. `[street · threat · crisis: any · no crisis: under_siege · no crisis: occupied · no guardPresence]` {settlement} kept no defence because the country never called for one. Now it does, and the town is improvising.
 5. `[ledger · threat · crisis: any · no crisis: under_siege · no crisis: occupied · no guardPresence]` Nothing at {settlement} was organized against the country, and the threat now at hand has found the gap.
 6. `[visitor · threat · crisis: any · no crisis: under_siege · no crisis: occupied · no guardPresence]` With nothing organized against what has come out of the country, people at {settlement} are arming themselves with whatever is at hand.
@@ -3443,7 +3443,7 @@ order: the black market, the thieves' guild, the smuggling network, the gangs (`
 `multiple criminal factions`, `front business`). Description position: plain lines.
 
 **FIXTURE: black market** {colour}
-1. `[ledger]` Nothing sold at {settlement}'s black market reaches the toll book, so the town loses the dues on every load of contraband and stolen goods.
+1. `[ledger]` Nobody declares what is sold at {settlement}'s black market, so the town gets nothing from the trade in contraband and stolen goods.
 2. `[street]` Anyone at {settlement} who knows whom to ask can buy contraband or stolen goods at the black market.
 
 **FIXTURE: thieves' guild** {colour}
@@ -3451,8 +3451,8 @@ order: the black market, the thieves' guild, the smuggling network, the gangs (`
 2. `[street · tier: ≥ village]` The thieves at {settlement} answer to a guild, and the guild decides who works which streets.
 
 **FIXTURE: smuggling** {colour}
-1. `[ledger]` Goods moved by smuggling never pass through {settlement}'s toll book, and every load that slips past is a due the town does not collect.
-2. `[street]` A smuggling network runs through {settlement}, and some of what is sold in the town never paid a toll.
+1. `[ledger]` Goods that are smuggled through {settlement} are never declared, and the town gets nothing from them.
+2. `[street]` A smuggling network runs through {settlement}, and some of what is sold in the town came in that way.
 
 **FIXTURE: gangs** {colour}
 1. `[street · tier: ≥ village]` Criminal gangs keep a footing at {settlement}, through the streets they hold or the businesses they front.

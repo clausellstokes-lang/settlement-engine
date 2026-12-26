@@ -61,9 +61,10 @@ import { raidGetsThrough, raidSeenOff } from '../threatAssessment.js'; // SLIPS 
 export const POSTURE_LINE_DISQUALIFIERS = Object.freeze({
   'readiness STRONG': Object.freeze({
     1: Object.freeze({ opens: '{settlement} looks defended from the road in', falseWhere: /** @type {ReadonlyArray<PostureLineFact>} */ (Object.freeze(['under siege', 'no walls', 'no watch or garrison'])) }),
-    2: Object.freeze({ opens: 'What {settlement} can field and what {settlement} has built', falseWhere: 'at war' }),
+    2: Object.freeze({ opens: 'What {settlement} can field and what {settlement} has built', falseWhere: /** @type {ReadonlyArray<PostureLineFact>} */ (Object.freeze(['at war', 'no walls'])) }), // what is built is a wall
     3: Object.freeze({ opens: 'The town does not spend much time thinking about being attacked', falseWhere: 'at war' }),
     4: Object.freeze({ opens: 'Nothing presses {settlement} at present', falseWhere: 'at war' }),
+    8: Object.freeze({ opens: "With the war on, {settlement}'s people under arms and its works", falseWhere: 'no walls' }), // the twin of 2 in a war
   }),
   'readiness WEAK': Object.freeze({
     2: Object.freeze({ opens: "Much of {settlement}'s perimeter has nobody on it", falseWhere: 'a force stands' }),

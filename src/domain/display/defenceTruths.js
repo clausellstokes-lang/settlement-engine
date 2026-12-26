@@ -135,11 +135,17 @@ export function smallDealingOnly(r) {
 }
 
 /** A house, or a tie, that deals in goods. A smuggling house holds routes (`HOLDS_GROUND`), so it is none of these. */
-const DEALS_IN_GOODS = /\bfence\b|pawnbroker|bandit/i;
-/** Whether every crime house here deals in goods and nothing else; false where none stands. @param {Rec} r @returns {boolean} */
-export function dealersOnly(r) {
-  const houses = liveInstitutions(r).filter((i) => isCriminalInstitution(i) || DEALS_IN_GOODS.test(String(i?.name ?? '')) || /gambl/i.test(String(i?.name ?? '')));
-  return houses.length > 0 && houses.every((i) => DEALS_IN_GOODS.test(String(i?.name ?? '')));
+const DEALS_IN_GOODS = /\bfence\b|pawnbroker|bandit|black market/i;
+const GAMBLING = /gambl/i;
+/**
+ * What the few people of a small dealing (`smallDealingOnly`) do: they deal in goods, they live by gambling, or neither is all of it (houses of
+ * several kinds, or of another kind, or none by name). @param {Rec} r @returns {'goods' | 'gambling' | 'other'}
+ */
+export function smallDealingKind(r) {
+  const houses = liveInstitutions(r).map((i) => ({ name: String(i?.name ?? ''), crime: isCriminalInstitution(i) }))
+    .filter(({ name, crime }) => crime || DEALS_IN_GOODS.test(name) || GAMBLING.test(name));
+  if (!houses.length) return 'other';
+  return houses.every(({ name }) => DEALS_IN_GOODS.test(name)) ? 'goods' : houses.every(({ name }) => GAMBLING.test(name)) ? 'gambling' : 'other';
 }
 
 // ── 3: THE WAY IN BY WATER ──

@@ -113,13 +113,18 @@ export function crimeWaveOnTheFloor(record) {
 /** The crises under which a line of the Defence page speaks of a curfew. */
 const CURFEW_CRISES = Object.freeze(['occupied', 'wartime', 'monster_pressure']);
 /**
- * Whether the pages name a curfew here: a quarrel over it stands ("Exemption from the curfew"), or a crisis that brings one. Asked for the
+ * Whether the pages name a curfew here: a quarrel over it stands ("Exemption from the curfew"), a tie tells of one ("sets a curfew"), a house
+ * offers to enforce one, or a crisis brings one. Asked for the
  * owner's page alone: a reader's Very Safe sentence names no hour.
  * @param {unknown} record @returns {boolean}
  */
 function curfewNamed(record) {
-  const r = /** @type {{ conflicts?: unknown, powerStructure?: { conflicts?: unknown } | null, stress?: unknown }} */ (record);
+  const r = /** @type {{ conflicts?: unknown, powerStructure?: { conflicts?: unknown } | null, stress?: unknown, relationships?: unknown, availableServices?: unknown }} */ (record);
   const quarrels = [r.conflicts, r.powerStructure?.conflicts].flatMap((x) => (Array.isArray(x) ? x : []));
+  const ties = Array.isArray(r.relationships) ? r.relationships : [];
+  if (ties.some((/** @type {{ description?: unknown, tension?: unknown } | null} */ t) => /\bcurfew\b/i.test(`${t?.description ?? ''} ${t?.tension ?? ''}`))
+    || serviceRowsOf(r.availableServices).some(({ svc }) => /\bcurfew\b/i.test(String(svc.name)))) return true;
   return quarrels.some((/** @type {{ issue?: unknown } | null} */ q) => /\bcurfew\b/i.test(String(q?.issue ?? '')))
     || [r.stress].flat().some((x) => CURFEW_CRISES.includes(String(/** @type {{ type?: unknown } | null | undefined} */ (x)?.type ?? '')));
 }
+import { serviceRowsOf } from '../dossier/entityLinks.js';

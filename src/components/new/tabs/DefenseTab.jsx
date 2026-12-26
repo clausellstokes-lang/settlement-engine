@@ -8,7 +8,7 @@ import { SectionHead, SectionFold, Entry, GroupLabel, Rating, ClerksWord, Unfold
 import {buildThreatAssessment, disasterReadinessScore, threatLabelPrinted} from '../../../domain/display/threatAssessment.js';
 import { safetyShownOf, safetyAudienceOf } from '../../../domain/display/safetyShown.js'; // PAGE-1 SAFETY (F3a): the label, and the owner's line beside it
 import {NarrativeNote} from '../NarrativeNote';
-import { deriveArmedForces, blockListsCrime, criminalOpNote, deriveDefenseReadiness, deriveSupportingCapabilities, deriveGuardAssessment, deriveDefenseVulnerabilities, deriveSafetyLine, criminalOpMark, DEFENSE_STRESS_STATUS, crisisNameShown, FOOD_STORES_DOOR, foodEnduranceLine } from '../../../domain/display/defenseDisplay.js';
+import { deriveArmedForces, blockListsCrime, criminalOpNote, deriveDefenseReadiness, deriveSupportingCapabilities, deriveGuardAssessment, deriveDefenseVulnerabilities, deriveSafetyLine, criminalOpMark, DEFENSE_STRESS_STATUS, crisisNameShown, crisisNoteOnDefence, FOOD_STORES_DOOR, foodEnduranceLine } from '../../../domain/display/defenseDisplay.js';
 import { capabilityNameShown, capabilityStatusShown, crimeKindShown, criminalPowerNamed, organizedShown } from '../../../domain/display/defenceWordsShown.js';
 import { NO_FORCE_LEAD, NO_FORCE_REST } from '../../../domain/display/noForceLine.js';
 import EntityLink from '../../primitives/EntityLink.jsx';
@@ -373,7 +373,7 @@ export function DefenseTab({ settlement:r, narrativeNote, publicDossier: publicD
             Crisis tab, which the owner's own view registers (OutputContainer.jsx :: hasCrisisTab: not a player view, not a
             shared page); there this box leaves it to that tab. A player view and a shared page carry no Crisis tab, so they
             keep it here, exactly as before. */}
-        {stressObj?.viabilityNote&&(playerView||publicDossier)&&<p className="lk-i">{churchLineShown(crisisNoteFor(r, stressObj), r)}</p>}
+        {stressObj?.viabilityNote&&(playerView||publicDossier)&&<p className="lk-i">{churchLineShown(crisisNoteOnDefence(crisisNoteFor(r, stressObj)), r)}</p>}
         {/* DS-DEF-8: what the override means for this town, in its own voice. */}
         <SystemsLines lines={statusLines.map(organizedShown)} settlementName={r.name} tier={r.tier} className="lk-i"/>
       </Entry>}

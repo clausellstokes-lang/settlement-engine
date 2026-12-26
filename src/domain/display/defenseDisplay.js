@@ -1096,13 +1096,19 @@ function guardLineShippedOf(settlement, stored) {
 import { saidOfMany } from './oneHouseOrMany.js';
 
 // ── ROUND 1 (2026-12-25; docs/chair/2026-12-25/round-1/defence.md) ── at the END, so no cited line above moves.
-import { courtOfLaw, dealersOnly, judgesByNameOf, lawFearedHere, smallDealingOnly } from './defenceTruths.js';
+import { courtOfLaw, judgesByNameOf, lawFearedHere, smallDealingKind, smallDealingOnly } from './defenceTruths.js';
 import { gangsServeTheHead } from './gangsOfTheHead.js'; // ROUND 2 (3)
 import { decidesOnCrime } from '../facts/criminalStructureKey.js';
 /** (1) One ring where no law stands to be feared, or where violence is common all the same. */
 export const RING_WITH_NO_LAW_NOTE = 'One criminal ring decides what crime is allowed here. Its rules are predictable and it can be bargained with; it lives on protection money.';
 /** (2) A few people's dealing, and no gang. */
 export const SMALL_DEALING_NOTE = 'A few people here deal in stolen or forbidden goods. They hold no ground, and nobody rules them.';
+/** The three notes where no gang stands: people who deal in goods, people who live by gambling, and crime houses of another kind or of several. */
+export const SMALL_DEALING_NOTES = Object.freeze({
+  goods: SMALL_DEALING_NOTE,
+  gambling: 'A few people here live by gambling and petty crime. They hold no ground, and nobody rules them.',
+  other: 'No gang holds ground here, and nobody rules the crime.',
+});
 /**
  * The structure's note as the law and the size of the trade let it stand: every vantage of the one ring says that it keeps violence down
  * for fear of the law, and the loose structure's own note speaks of gangs, routes and streets.
@@ -1111,5 +1117,11 @@ export const SMALL_DEALING_NOTE = 'A few people here deal in stolen or forbidden
  */
 function ringNoteAsTheLawStands(row, settlement) {
   if (row.key === 'organized' && row.note !== RING_AMONG_RIVAL_GANGS_NOTE && /violence|streets quiet/i.test(row.note) && !lawFearedHere(settlement)) return Object.freeze({ ...row, note: RING_WITH_NO_LAW_NOTE });
-  return row.key === 'semi-organized' && row.note === CRIM_STRUCTURE_DATA['semi-organized'].note && smallDealingOnly(settlement) && dealersOnly(settlement) ? Object.freeze({ ...row, note: SMALL_DEALING_NOTE }) : row;
+  return row.key === 'semi-organized' && row.note === CRIM_STRUCTURE_DATA['semi-organized'].note && smallDealingOnly(settlement) ? Object.freeze({ ...row, note: SMALL_DEALING_NOTES[smallDealingKind(settlement)] }) : row;
 }
+
+/**
+ * A crisis's own note as the Defence page says it: without the sentence on how long the food lasts, which the Food endurance line alone
+ * says there. The Crisis page and the Compendium keep the whole note. @param {string} note @returns {string}
+ */
+export const crisisNoteOnDefence = (note) => String(note ?? '').replace(/ The [a-z]+ can hold out as long as food and water last\.$/, '');
