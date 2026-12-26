@@ -60,6 +60,12 @@ import { printedQuotesOf, rootsLineOf, bondLineOf } from '../domain/voices/voice
 import { withOwnWords } from '../domain/editKit/ownWords.js'; import { printRecordOf } from '../domain/display/printRecord.js'; // SURVEY S-A-2
 import { printedSaysOf } from '../lib/powerSays.js';
 import { saysOf } from '../lib/powerSaysRead.js';
+// THE SHEET, THE PICTURES AND THE TWO COMPOSED PAGES (2026-12-26): the choice kept on this device, read here so that no caller hands it
+// over; the pictures fetched on this thread, before the worker is asked; Magic and Traditions as the maker's own pages show them.
+import { useStore } from '../store/index.js';
+import { printSheetNow } from '../lib/printSheet.js';
+import { printArtFor } from '../lib/printArt.js';
+import { printedMagicOf, printedTraditionsOf } from '../lib/printedPages.js';
 import { governanceStressTypesOf } from '../domain/display/governanceAccount.js';
 import { resolvePrimaryStress } from '../generators/stressPriority.js';
 import { slugify } from '../kernel/slugify.js';
@@ -272,6 +278,13 @@ function printedCardLinesOf(s) {
   return out;
 }
 
+/** The sheet this device keeps, else the region's on vellum; a store that cannot be read is a device that keeps none. */
+function keptSheet() {
+  let prefs = null;
+  try { prefs = useStore.getState().displayPrefs; } catch { /* no store here */ }
+  return printSheetNow(prefs);
+}
+
 export async function generateSettlementPDF(settlement, options = {}) {
   const {
     aiSettlement = null,
@@ -324,9 +337,18 @@ export async function generateSettlementPDF(settlement, options = {}) {
     customTraditions = null,
     // row 1223: the maker's own words (the row's `dossier_edits`), laid last over the record and the narrated one, in plain words
     dossierEdits = null,
+    // THE SHEET: 'A4' or 'LETTER', 'vellum' or 'plain'. No caller hands either: without them the export takes what the panel
+    // "Export dossier" keeps on this device, and where nothing was chosen the size of the region on vellum (lib/printSheet.js).
+    sheetSize = null,
+    paper = null,
   } = options;
 
   const startedAt = Date.now();
+
+  const kept = keptSheet();
+  const sheet = { sheetSize: sheetSize || kept.sheetSize, paper: paper || kept.paper };
+  // asked for first, so that they come while the words are read; it never throws and gives null for a picture that does not come
+  const artComing = printArtFor({ paper: sheet.paper, tier: settlement?.tier });
 
   // Run the canonical-shape adapter at the export boundary. Saves loaded
   // from before Phase 6 don't yet carry version stamps; normalizing here
@@ -374,12 +396,34 @@ export async function generateSettlementPDF(settlement, options = {}) {
     townRumors = null;
   }
 
+  const printed = withOwnWords(normalizedSettlement, dossierEdits);
+  // the narrated copy goes through the same step (row 1454)
+  const printedNarrated = aiSettlement
+    ? withOwnWords(printRecordOf(foldSeat(aiSettlement, { twin: normalizedSettlement }), { audience: 'owner' }), dossierEdits)
+    : aiSettlement;
+  // THE PAGES "MAGIC" AND "TRADITIONS" (lib/printedPages.js), read off the record the site would show: the narrated copy where the export is
+  // narrated and the copy is a whole settlement (OutputContainer.jsx :: aiIsFullSettlement). A page that throws is not printed.
+  const shown = narrativeMode && (printedNarrated?.name || printedNarrated?.npcs || printedNarrated?.institutions) ? printedNarrated : printed;
+  let magic;
+  try {
+    magic = printedMagicOf(shown, { faithUnlocked });
+  } catch {
+    magic = null;
+  }
+  let traditions;
+  try {
+    traditions = printedTraditionsOf(shown, { customTraditions, nameById: campaign?.nameById });
+  } catch {
+    traditions = null;
+  }
+
   const props = {
-    settlement: withOwnWords(normalizedSettlement, dossierEdits),
-    // the narrated copy goes through the same step (row 1454)
-    aiSettlement: aiSettlement
-      ? withOwnWords(printRecordOf(foldSeat(aiSettlement, { twin: normalizedSettlement }), { audience: 'owner' }), dossierEdits)
-      : aiSettlement,
+    ...sheet,
+    art: await artComing,
+    magic,
+    traditions,
+    settlement: printed,
+    aiSettlement: printedNarrated,
     aiDailyLife,
     narrativeMode,
     systemState,
