@@ -38,10 +38,11 @@ import { DEFAULT_CONFIG } from '../../src/store/configSlice.js';
 const LABEL = 'Temple tithes and rents';
 /** SOUTH ASIAN BUILD 2, U1b (E-157 point 3, signed): the town is Arabic-inspired, one of the five cultures that are not
  * European, so the tab prints the culture's words for the same label, as U1's table prints them there
- * (`churchLinesElsewhere.js`); the seam's label and the journal's stand as written. */
+ * (`churchLinesElsewhere.js`); the seam's label stands as written.
+ * SET TO THE NEW TRUTH 2026-12-26 (round 3, copies, class 8): the journal says the page's own words for an income, so it prints the tab's label too. */
 // SET TO THE NEW TRUTH 2026-12-25 (a slip about the place): this town's houses of worship print "Prayer halls", so its offerings are said with no temple
 const TAB_LABEL = 'Offerings and rents';
-const LABEL_MD = esc(LABEL); // the journal is Foundry markdown: its "&" is written "&amp;" (renders as "&")
+const LABEL_MD = esc(TAB_LABEL); // the journal is Foundry markdown: its "&" is written "&amp;" (renders as "&")
 const RENTS = { source: 'Church Tithes & Rents', percentage: 14, desc: 'Mandatory tithes plus rent income dominating the local economy.' };
 const PLAIN = { source: 'Church Tithes', percentage: 11, desc: 'Tithes, offerings, and fees collected by resident clergy.' };
 
@@ -87,6 +88,7 @@ describe('127-6: "Temple Tithes & Rents" prints only where the income row stands
       const other = incomeDisplayName((t.economicState.incomeSources || []).find((/** @type {any} */ s) => !/Tithes/.test(String(s?.source))));
       expectAbsentWithAnchor(tabText(t), TAB_LABEL, other, `${name}: the tab`); // the anchor: another income row of the same tab
       expect(journalText(t), `${name}: the journal`).not.toContain(LABEL_MD); // anchored: journalText asserts this same text prints its "## Income" section
+      expect(journalText(t), `${name}: the journal, the tab's label raw`).not.toContain(TAB_LABEL); // anchored: likewise
       expect(journalText(t), `${name}: the journal, raw`).not.toContain(LABEL); // anchored: journalText asserts this same text prints its "## Income" section
     }
     // the control: the plain row prints its own label
