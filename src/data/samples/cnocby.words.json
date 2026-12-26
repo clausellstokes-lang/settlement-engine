@@ -1,12 +1,825 @@
 {
-  "words": [],
-  "thesis": "",
-  "notes": {},
-  "dailyLife": {},
-  "identityMarkers": [],
-  "frictionPoints": [],
-  "connectionsMap": [],
-  "dmCompass": {},
-  "powers": {},
-  "needs": {}
+  "words": [
+    {
+      "path": "settlementReason.0",
+      "was": "It stands beside the road. Carts come and go all day, and some stop for the night.",
+      "text": "It stands beside the road, but it was for safety that people settled here. The road is a dangerous one and few carts risk it. There is no inn, so a carter who means to stop for the night asks at a door."
+    },
+    {
+      "path": "arrivalScene",
+      "was": "There is nothing much to look at as you come into Cnocby: a mended fence, a painted door, a bench beside a house. Old round foundations and earth banks still show between the newer halls. Cnocby has one smithy, and its front is dark with soot. People call greetings across the lane and ask after each other's families. An old woman points out where the fire stopped.",
+      "text": "On the road up to Cnocby the smell of sulphur comes first, off the hot springs, and then a palisade with no gate in it, only gaps. The people who come and go through them carry a hoe on one shoulder and a weapon on the other. Inside, old earth banks still show between the round houses, and the yards are stacked with cut timber. There is hammering from the one smithy, its front dark with soot, and neighbours on either side of the lane shout over it to ask after each other’s families. An old woman on the bench beside her house points out where the fire stopped."
+    },
+    {
+      "path": "pressureSentence",
+      "was": "Monsters prowl near the outlying farms, and no one here can agree whether to raise a levy or pay others to drive them off.",
+      "text": "Monsters prowl near the outlying farms, and no one here can agree whether to raise a levy or pay others to drive them off. A levy would empty the fields, and there is nothing to pay others with but the little that is left over each year."
+    },
+    {
+      "path": "powerStructure.factions.0.desc",
+      "was": "Ordinary residents trusted with the common business; they rule for no lord, guild or temple.",
+      "text": "Heads of households, each with a living still to earn. They collect the taxes, find the money when the palisade wants mending, and say when the militia goes out. It is custom that keeps them there, but people still judge each decision as it comes, and the Elders like to know what is being said."
+    },
+    {
+      "path": "powerStructure.factions.1.desc",
+      "was": "Able-bodied residents who take up arms; they are the first to be called when a quarrel turns violent. They operate in the shadow of the Elders, close enough to matter and too far behind to lead. They and the religious authorities both keep people in line. The militia deals with bodies and the clergy with minds, and each wishes the other would keep quieter.",
+      "text": "Neighbours who come with their arms when Deòiridh Fharranta calls, and go back to their fields and trades when it is over. They are the first to be sent for when a quarrel turns violent, because there is no court to send it to. Their captain, who is second of the Elders, gives them a third of her time and the council the rest, and that keeps them close enough to matter and too far behind to lead."
+    },
+    {
+      "path": "powerStructure.factions.2.desc",
+      "was": "The faithful gather at their call. What is said to them there is still being repeated days later. They are always at the table, but cannot set their own terms.",
+      "text": "The midwife and the graveyard both stand behind them, so they see people into the world and out of it, and gather the tithe in between. What they tell the faithful is still being repeated days later. They are always at the table, but cannot set their own terms."
+    },
+    {
+      "path": "powerStructure.factions.3.desc",
+      "was": "The local lord's household; the land and the old duties owed on it give them a claim to rule, though other powers have more say day to day.",
+      "text": "The lord and his household. The land and the old duties owed on it give them a claim to rule and no great living. The mill that everybody has to use stands behind them, but other powers have more say from day to day."
+    },
+    {
+      "path": "powerStructure.factions.4.desc",
+      "was": "Those who make and mend things here; they are asked about work and prices, and seldom about anything else.",
+      "text": "The smith, the apothecary and the carpenter, who are asked what a thing will cost and when it will be ready, and seldom anything else."
+    },
+    {
+      "path": "powerStructure.recentConflict",
+      "was": "Monsters prowl near the outlying farms, and no one here can agree whether to raise a levy or pay others to drive them off.",
+      "text": "Nobody can agree whether to raise a levy against the monsters near the outlying farms or pay others to drive them off. For a levy the Elders would first have to come to terms with the Manor, and the pay would have to come out of the taxes."
+    },
+    {
+      "path": "powerStructure.conflicts.0.stakes",
+      "was": "Trust",
+      "text": "Trust, and with it whether the militia turns out the next time the Elders send for it."
+    },
+    {
+      "path": "history.founding.reason",
+      "was": "was established as a stronghold, and people settled round it for safety",
+      "text": "Established as a stronghold, and people settled round it for safety. The danger it was built against is long past, and the palisade is kept up now against beasts."
+    },
+    {
+      "path": "history.founding.foundedBy",
+      "was": "a noble given land by the crown on condition of settling it",
+      "text": "A noble, who was given the land by the crown on condition of settling it."
+    },
+    {
+      "path": "history.founding.initialChallenge",
+      "was": "local people who did not want them there",
+      "text": "Local people, who were there first and did not want them."
+    },
+    {
+      "path": "history.founding.overcoming",
+      "was": "by getting more things right than wrong",
+      "text": "By getting more things right than wrong."
+    },
+    {
+      "path": "history.historicalEvents.0.description",
+      "was": "The sickness lingered 2 seasons and took someone from most of the families it reached",
+      "text": "The noble who founded Cnocby had thirteen years to fill the place with people before the sickness began to empty it again. It lingered two seasons and took someone from most of the families it reached."
+    },
+    {
+      "path": "history.historicalEvents.1.description",
+      "was": "Rival faiths competed here for followers and a better standing",
+      "text": "Rival faiths competed here for followers and a better standing, until it came to unrest. There is one sacred enclosure in Cnocby now."
+    },
+    {
+      "path": "history.historicalEvents.2.description",
+      "was": "A fire that began in the low ground burned through the houses and their outbuildings before it could be checked",
+      "text": "The fire began in the low ground and burned through the houses and their outbuildings before it could be checked. Whatever stands where it burned was built afterwards."
+    },
+    {
+      "path": "history.currentTensions.0.description",
+      "was": "Strange flares of magic come without warning, and everyone argues about what causes them and what to do about the people they touch",
+      "text": "Strange flares of magic come without warning to a village where nobody is known to work any. Every household argues about what causes them and what to do about the people they touch, and none of them will do it in front of a stranger."
+    },
+    {
+      "path": "history.currentTensions.1.description",
+      "was": "An old charter grants land to one party that another now holds, and neither claim is easily dismissed",
+      "text": "An old charter grants land to one party that another now holds, and neither claim is easily dismissed. No court sits in Cnocby to settle it, so the ground stays unbuilt, and whoever is paid to argue it is in no hurry."
+    },
+    {
+      "path": "institutions.0.desc",
+      "was": "Farmed in open fields, the crops rotated.",
+      "text": "Open fields beyond the palisade, the crops rotated. Nearly everything Cnocby eats is grown here."
+    },
+    {
+      "path": "institutions.1.desc",
+      "was": "Pasture the whole village grazes in common, lying beside the open fields.",
+      "text": "Pasture beside the open fields, grazed by the whole village in common. Past it lies unworked ground, which goes to whoever clears it if the households agree."
+    },
+    {
+      "path": "institutions.2.desc",
+      "was": "Water or wind drives the grindstones, and with them goes the sole right to grind. Whoever keeps them tends to be the richest in the village, and is seldom liked.",
+      "text": "Nowhere else in Cnocby may grind, so everyone brings their grain here and pays the toll. Whoever keeps the mill is seldom liked, and the present miller asks whose grain it is before he names his price."
+    },
+    {
+      "path": "institutions.3.desc",
+      "was": "A full-time smith, for tools and shoeing.",
+      "text": "The one smithy in Cnocby, with enough work in it for a full-time smith: tools for the fields, and shoes for the cart horses."
+    },
+    {
+      "path": "institutions.4.desc",
+      "was": "Builds houses, carts, furniture.",
+      "text": "Builds houses and carts and makes furniture and barrels, all from the timber of the managed woodland."
+    },
+    {
+      "path": "institutions.5.desc",
+      "was": "Attends births, handles the hard labours, and gives what women's care there is.",
+      "text": "Attends births, handles the hard labours, and gives what women’s care there is. Mairenn Ní Coffey is counted with the clergy, so when she cleans a wound, sets a small fracture or brings down a fever it is put down to them."
+    },
+    {
+      "path": "institutions.6.desc",
+      "was": "Stone-built, and in the middle of everything. Tithing is not optional.",
+      "text": "Stone-built, and in the middle of everything. Births, marriages and funerals are marked inside, and much of Cnocby’s talk goes on under its walls. Tithing is not optional."
+    },
+    {
+      "path": "institutions.7.desc",
+      "was": "Hallowed ground about the church.",
+      "text": "Hallowed ground about the sacred enclosure, so that the dead of Cnocby lie in the middle of the village."
+    },
+    {
+      "path": "institutions.8.desc",
+      "was": "Administers the sacraments and gathers the tithe. Frequently the sole person here who can read.",
+      "text": "Síthmaith Ní Dwyer, the druid of the sacred enclosure, who administers the sacraments and gathers the tithe. She is one of the few here who can read."
+    },
+    {
+      "path": "institutions.10.desc",
+      "was": "Wells and springs throughout village.",
+      "text": "Wells and springs throughout the village. A siege would have Cnocby out of food long before it was out of water."
+    },
+    {
+      "path": "institutions.11.desc",
+      "was": "A palisade or an earthen berm around the edge. It governs the approaches and slows an attack.",
+      "text": "A palisade around the edge of the village. It slows an attack, and the militia needs the time to come in from the fields."
+    },
+    {
+      "path": "institutions.12.desc",
+      "was": "Local people, organized to defend the place. They muster against raiders and monsters.",
+      "text": "Local people, who muster under Deòiridh Fharranta against raiders and monsters. The iron they are armed with has to come in by the road."
+    },
+    {
+      "path": "institutions.13.desc",
+      "was": "Sells herbal medicines, poultices, common remedies, and herbalism supplies. There is nothing magical and no acid. The owner knows which roots treat fever and which mushrooms kill.",
+      "text": "Seachnall Caoch sells herbs, poultices and common remedies, most of them made from what grows here. He keeps nothing magical and no acid, but he knows which roots treat fever and which mushrooms kill."
+    },
+    {
+      "path": "npcs.0.goal.short",
+      "was": "See that no new rule from those who govern costs the citizen militia anything.",
+      "text": "Use her seat among the Elders to see that no new rule costs the citizen militia anything."
+    },
+    {
+      "path": "npcs.0.secret.what",
+      "was": "Their business partner did not die a natural death, whatever people were told",
+      "text": "Fearadhach O’Leary was not her only business partner. The other did not die a natural death, whatever people were told. An inquiry would find enough to ruin her, though perhaps not enough to convict."
+    },
+    {
+      "path": "npcs.1.secret.what",
+      "was": "Sets the mill's toll by who is asking, and charges the families who owe money far more than the rest",
+      "text": "Sets the mill’s toll by who is asking. The families who owe money pay far more than the rest, and they have nowhere else to grind."
+    },
+    {
+      "path": "npcs.2.secret.what",
+      "was": "Owes Riacán mac Fionnán a debt from before either of them held their present position. Riacán mac Fionnán has never called it in",
+      "text": "Owes Riacán mac Fionnán a debt from before she was priestess or he was smith. He has never called it in, and she does not mistake that for forgiveness."
+    },
+    {
+      "path": "npcs.3.goal.short",
+      "was": "Put someone who slighted them back in their place.",
+      "text": "See that somebody who slighted him is put back in their place."
+    },
+    {
+      "path": "npcs.3.secret.what",
+      "was": "Was born out of wedlock with a claim to a title. Its holder has never heard of them",
+      "text": "Was born out of wedlock with a claim to somebody else’s title. Its holder has never heard of him, and the people round the holder would count him a threat if they had."
+    },
+    {
+      "path": "npcs.4.goal.short",
+      "was": "Keep Seachnall Caoch too busy with work for the Artisans to gather friends of their own.",
+      "text": "Keep Seachnall Caoch too busy with the Artisans’ work to gather friends of his own."
+    },
+    {
+      "path": "npcs.4.secret.what",
+      "was": "Shoes horses with poor nails to bring their owners back for repairs",
+      "text": "Shoes horses with poor nails so that their owners have to come back for repairs. One of those horses has already gone lame on a long road."
+    },
+    {
+      "path": "npcs.5.secret.what",
+      "was": "Lost a mother and child through a mistake never admitted to anyone, and blamed it on a fever",
+      "text": "Lost a mother and child through a mistake she has never admitted to anyone, and blamed it on a fever. There is still nobody else in Cnocby to call to a birth."
+    },
+    {
+      "path": "npcs.6.goal.short",
+      "was": "Look for a way to do more at the carpenter's workshop with the same hands.",
+      "text": "Get more out of the carpenter’s workshop with the hands still left to her."
+    },
+    {
+      "path": "npcs.6.secret.what",
+      "was": "Built a neighbour's barn with the beams cut short, and props it up every spring so no one notices",
+      "text": "Built a neighbour’s barn with the beams cut short. Every spring she props it up again so that no one notices, and the props will not hold for ever."
+    },
+    {
+      "path": "npcs.7.secret.what",
+      "was": "Knows something about Síthmaith Ní Dwyer that Síthmaith Ní Dwyer believes no one else knows, and cannot decide whether to use it",
+      "text": "Knows something about Síthmaith Ní Dwyer that she believes no one else knows, and cannot decide whether to use it. She would turn on him at the first suspicion."
+    },
+    {
+      "path": "economicState.safetyProfile.safetyDesc",
+      "was": "Wrongs are done here as anywhere, and most are put right. The militia is present and responsive. Things do go missing; organized crime has found no foothold.",
+      "text": "Wrongs are done here as anywhere, and most are put right. There is no regular patrol, so that falls to the neighbours."
+    },
+    {
+      "path": "economicState.safetyProfile.guardEffectivenessDesc",
+      "was": "The citizen militia musters when it is needed but cannot patrol every day. Its volunteers have other work. They turn up in a crisis, but not for everyday crime. Without a court or a prison, wrongdoers are fined, driven out or beaten.",
+      "text": "The citizen militia musters when it is needed. It makes its rounds when it has the people to spare, which is not every day, because its volunteers have other work. It turns out for a crisis and not for a missing spade. Without a court or a prison, wrongdoers are fined, beaten or driven out among the beasts."
+    }
+  ],
+  "thesis": "Cnocby was founded as a stronghold, and its only garrison now is the eighty-two people who live there. The Elders decide when to call them out. The first two of those Elders are the miller, Fearadhach O’Leary, and the captain of the militia, Deòiridh Fharranta, who were partners until one of them emptied the account they shared.",
+  "notes": {
+    "economics": "Cnocby lives by its own harvest. The mineral salts, sulphur, timber and firewood it sells stand in the yards until a cart comes, and they earn too little to count beside the grain. The one thing the village cannot do without comes up the same road, and that is plain salt.",
+    "services": "Cnocby has no market and no merchants. The traders here are the people who make things, and each of them is found at home: Riacán mac Fionnán for iron, Cairistìona the Carpenter for wood, Seachnall Caoch for a fever.",
+    "power": "Custom gives Cnocby its Elders. It does not oblige anyone to like the two at the head of them now, a miller who is also the Manor’s man and a captain who came by road years ago.",
+    "defense": "Against raiders Cnocby could hold its palisade, so long as there were people to stand in the gaps. The monsters have no need to come that far, since the farms lie outside it.",
+    "npcs": "The traders Fearadhach O’Leary has to deal with are the three Artisans. Among them, as in Religion, the one who stands second would like to be first, and the one who stands first has noticed.",
+    "history": "Most of what Cnocby is careful about has already happened to it once: sickness, a quarrel over faith, and fire. Only the fire is within living memory.",
+    "resources": "The precious-metal veins are worked out. The mountain’s own timber was cut faster than it could grow back, and only a little of it is taken now. The wood Cnocby sells comes from the managed woodland, and goes down the road as timber and firewood for somebody else to make things of.",
+    "viability": "Shut the road and Cnocby would still have most of its bread, but the smithy would be out of ore and every house would be out of salt."
+  },
+  "dailyLife": {
+    "dawn": "At first light there is steam over the hot springs, and people are at the wells with their buckets. The hammering has mostly waited for daylight, now that the Elders have had a word with the Artisans. The animals are taken out to the common, and after them go the people who work the open fields, which is most of the village. If the militia is wanted that day it will have to be fetched back out of the furrows, for they are the same people.",
+    "morning": "In the morning there is grain to take to the mill. Fearadhach O’Leary does not raise his voice over the noise of the stones, so people lean in to hear what the toll will be. At the smithy Riacán mac Fionnán names a price and a day, and Cairistìona the Carpenter measures a job before she names hers. Síthmaith Ní Dwyer promises help to whoever asks for it, and by noon she is hard to find.",
+    "midday": "At midday people eat what the season and their own stores allow, and that is mostly bread. The meat, if there is any, came up the road, and so did the ale. A cart that has got through goes from house to house, for there is no market where it could stop. Once it is loaded again with mineral salts or firewood, the driver has to judge whether there is light enough left for the road.",
+    "evening": "In the evening the Elders may be sitting, and if they are it will be till all hours. What keeps them there is the quarrel over the old charter, and the monsters near the farms. Their neighbours go over the same matters out of doors and get through them faster, because they do not have to agree. If there is a stranger by, nobody mentions the flares.",
+    "night": "After dark there is no watch to go round, and but for a sentry at its post the militia is asleep like everyone else. What prowls near the outlying farms has the fields to itself, or nearly. Somebody has been out there moving the boundary stones. If anyone else is about before morning it is most likely Mairenn Ní Coffey, called to a birth."
+  },
+  "identityMarkers": [
+    "A traveller who asks gets a bed by the hearth and a place at the table for nothing, and pays a small fee for the horse on the common.",
+    "No cart brings good cloth to Cnocby, and the lord looks much like everybody else.",
+    "The people who run Cnocby want gold and silver torcs, and have to send away for every one.",
+    "Twice a year all Cnocby eats together, in Seedtime to remember the founding and in Deepwinter to bless the ground it stands on.",
+    "Two people with a quarrel look for somebody they will both listen to, since Cnocby has neither court nor gaol."
+  ],
+  "frictionPoints": [
+    {
+      "who": "Cairistìona the Carpenter and Síthmaith Ní Dwyer",
+      "what": "Each keeps count of what the other gets, yet the carpenter goes to the priestess for advice most weeks, or did until three weeks ago, and the priestess, who has hired away her best assistant, has not sent to ask why she stopped."
+    },
+    {
+      "who": "Mairenn Ní Coffey and Deòiridh Fharranta",
+      "what": "The midwife took the captain’s advice last season and it went badly, and neither of them has raised it."
+    },
+    {
+      "who": "Seachnall Caoch and Riacán mac Fionnán",
+      "what": "After years at the smith’s side the apothecary hears that the new pupil is being taught things he never was."
+    },
+    {
+      "who": "The Manor and the Military",
+      "what": "The lord’s household would like some of the militia at its door after dark, and however often it asks the answer is no."
+    },
+    {
+      "who": "Ragallach MacCarthy and Fearadhach O’Leary",
+      "what": "The lord wants the miller to speak for a friend as well as for him, and the miller thinks that one is enough."
+    }
+  ],
+  "connectionsMap": [
+    {
+      "from": "Ragallach MacCarthy",
+      "to": "the Elders",
+      "via": "Fearadhach O’Leary, who belongs to both",
+      "nature": "puts what the Manor wants before"
+    },
+    {
+      "from": "Deòiridh Fharranta",
+      "to": "the Elders",
+      "via": "her own seat among them",
+      "nature": "puts the militia’s requests to"
+    },
+    {
+      "from": "Síthmaith Ní Dwyer",
+      "to": "the Elders",
+      "via": "",
+      "nature": "tells the faithful at the sacred enclosure that it is right to obey"
+    },
+    {
+      "from": "Mairenn Ní Coffey",
+      "to": "Deòiridh Fharranta",
+      "via": "",
+      "nature": "takes advice, more often than not, from"
+    },
+    {
+      "from": "Deòiridh Fharranta",
+      "to": "Seachnall Caoch",
+      "via": "",
+      "nature": "wants, for reasons she has not given, the same thing for Cnocby as"
+    },
+    {
+      "from": "Seachnall Caoch",
+      "to": "Riacán mac Fionnán",
+      "via": "",
+      "nature": "has half of his custom from people who went first to"
+    },
+    {
+      "from": "The Artisans",
+      "to": "the Military",
+      "via": "",
+      "nature": "mend things on credit for"
+    },
+    {
+      "from": "Religion",
+      "to": "the Manor",
+      "via": "",
+      "nature": "leaves help it has not been asked for on the step of"
+    }
+  ],
+  "dmCompass": {
+    "hooks": [
+      "Cnocby has little money to pay for driving the monsters off, but it has unworked ground beyond the common, and if the households agree the characters can have as much of it as they can clear.",
+      "The boundary stones have been moving at night, and since there is no regular patrol the characters would have to lie out in the fields to see who does it, with the monsters not far off.",
+      "Somebody holds the paper on which the broken promise was written and wants a price for it, and the characters have until Fearadhach O’Leary and Deòiridh Fharranta meet next week to decide which of them to buy it for."
+    ],
+    "redFlags": [
+      "Magic is restricted here and nobody knows where the flares come from, so a character who casts a spell in the open is likely to be taken for the cause.",
+      "Characters who are thanked by Fearadhach O’Leary will be distrusted by Deòiridh Fharranta, and the other way about, and those two are the first and the second of the Elders."
+    ],
+    "twist": "A flare comes without warning, close by, and while everyone else is looking at it the characters see one person gather up a bundle of notes and put it out of sight."
+  },
+  "powers": {
+    "Elders": {
+      "Military": {
+        "was": "They'll stand there in the rain till we've finished talking.",
+        "text": "They’ll stand there in the rain till we’ve finished talking, and then one of them brings up the promise."
+      }
+    },
+    "Military": {
+      "place": {
+        "was": "We only go round in pairs now.",
+        "text": "When we’re called out we go in pairs now, and that’s twice as many gone from the fields."
+      },
+      "Elders": {
+        "was": "They always ask if we've eaten before they send us anywhere. Folk salute them with their mouths full.",
+        "text": "They always ask if we’ve eaten before they send us anywhere. They never ask about the promise."
+      },
+      "Religion": {
+        "was": "We're always on duty when it's time to go and hear them.",
+        "text": "Somehow there’s always a fence down when it’s time to go and hear them."
+      }
+    },
+    "Religion": {
+      "Elders": {
+        "was": "When two families aren't speaking they take one, we take the other, and then they settle it. People tell us they've forgiven them again. It's about once a month.",
+        "text": "When two families aren’t speaking, they take one and we take the other. About once a month somebody tells us they’ve forgiven the Elders again."
+      }
+    },
+    "Manor": {
+      "Elders": {
+        "was": "They've decided against us more than once. It was fair each time, and we said so. People wish them good health when they remember to.",
+        "text": "They’ve decided against us more than once. It was fair each time, and we said so, which took some doing."
+      },
+      "Military": {
+        "was": "It's their boots people listen for on the road now.",
+        "text": "They turn up with mud to the knee, and it’s still them people send for before us."
+      }
+    },
+    "Artisans": {
+      "Elders": {
+        "was": "When they send for you, you go and you sit. It takes as long as it takes. Nobody takes extra trouble over a chair for them, and nobody saws through a leg.",
+        "text": "When they send for you, you go, and it takes as long as it takes. Nobody takes extra trouble over a chair for them, and nobody saws through a leg."
+      },
+      "Religion": {
+        "was": "People take their troubles to them and their boots to us.",
+        "text": "People take their troubles to them and their broken hinges to us."
+      },
+      "Manor": {
+        "was": "There's always somebody who jumps up and wipes a chair for them.",
+        "text": "There’s always somebody who jumps up when they come in, and then the rest of us have to put our tools down as well."
+      }
+    }
+  },
+  "needs": {
+    "words.settlementReason.0": [],
+    "words.arrivalScene": [
+      "settlement:Cnocby",
+      "institution:Palisade or earthworks",
+      "resource:mountain_timber, depleted",
+      "resource:hot_springs_mineral, available",
+      "export:Sulfur",
+      "export:Timber"
+    ],
+    "words.pressureSentence": [],
+    "words.powerStructure.factions.0.desc": [
+      "institution:Palisade or earthworks",
+      "institution:Citizen militia",
+      "power:Elders",
+      "row:powerStructure.factions.0:Elders"
+    ],
+    "words.powerStructure.factions.1.desc": [
+      "person:Deòiridh Fharranta",
+      "power:Elders",
+      "row:powerStructure.factions.1:Military"
+    ],
+    "words.powerStructure.factions.2.desc": [
+      "institution:Midwife",
+      "institution:Graveyard",
+      "role:Mairenn Ní Coffey, the midwife",
+      "row:powerStructure.factions.2:Religion"
+    ],
+    "words.powerStructure.factions.3.desc": [
+      "institution:Mill",
+      "role:Ragallach MacCarthy, the lord",
+      "row:powerStructure.factions.3:Manor"
+    ],
+    "words.powerStructure.factions.4.desc": [
+      "institution:Carpenter",
+      "institution:Apothecary",
+      "role:Riacán mac Fionnán, the smith",
+      "person:Cairistìona the Carpenter",
+      "role:Cairistìona the Carpenter, the carpenter",
+      "role:Seachnall Caoch, the apothecary",
+      "row:powerStructure.factions.4:Artisans"
+    ],
+    "words.powerStructure.recentConflict": [
+      "power:Elders",
+      "power:Manor"
+    ],
+    "words.powerStructure.conflicts.0.stakes": [
+      "institution:Citizen militia",
+      "power:Elders"
+    ],
+    "words.history.founding.reason": [
+      "institution:Palisade or earthworks"
+    ],
+    "words.history.founding.foundedBy": [],
+    "words.history.founding.initialChallenge": [],
+    "words.history.founding.overcoming": [],
+    "words.history.historicalEvents.0.description": [
+      "settlement:Cnocby",
+      "row:history.historicalEvents.0:The Plague Years"
+    ],
+    "words.history.historicalEvents.1.description": [
+      "settlement:Cnocby",
+      "institution:Parish church",
+      "row:history.historicalEvents.1:The Religious Conflict"
+    ],
+    "words.history.historicalEvents.2.description": [
+      "row:history.historicalEvents.2:The Great Fire"
+    ],
+    "words.history.currentTensions.0.description": [
+      "tier:village"
+    ],
+    "words.history.currentTensions.1.description": [
+      "settlement:Cnocby"
+    ],
+    "words.institutions.0.desc": [
+      "settlement:Cnocby",
+      "institution:Palisade or earthworks",
+      "row:institutions.0:Farmland"
+    ],
+    "words.institutions.1.desc": [
+      "tier:village",
+      "row:institutions.1:Common grazing land"
+    ],
+    "words.institutions.2.desc": [
+      "settlement:Cnocby",
+      "institution:Mill",
+      "row:institutions.2:Mill"
+    ],
+    "words.institutions.3.desc": [
+      "settlement:Cnocby",
+      "row:institutions.3:Blacksmith"
+    ],
+    "words.institutions.4.desc": [
+      "resource:mountain_timber, depleted",
+      "resource:managed_forest, available",
+      "export:Timber",
+      "row:institutions.4:Carpenter"
+    ],
+    "words.institutions.5.desc": [
+      "person:Mairenn Ní Coffey",
+      "row:institutions.5:Midwife"
+    ],
+    "words.institutions.6.desc": [
+      "settlement:Cnocby",
+      "row:institutions.6:Parish church"
+    ],
+    "words.institutions.7.desc": [
+      "settlement:Cnocby",
+      "tier:village",
+      "institution:Parish church",
+      "row:institutions.7:Graveyard"
+    ],
+    "words.institutions.8.desc": [
+      "institution:Parish church",
+      "person:Síthmaith Ní Dwyer",
+      "row:institutions.8:Priest (resident)"
+    ],
+    "words.institutions.10.desc": [
+      "settlement:Cnocby",
+      "tier:village",
+      "institution:Multiple water sources",
+      "resource:hot_springs_mineral, available",
+      "row:institutions.10:Multiple water sources"
+    ],
+    "words.institutions.11.desc": [
+      "tier:village",
+      "institution:Palisade or earthworks",
+      "institution:Citizen militia",
+      "row:institutions.11:Palisade or earthworks"
+    ],
+    "words.institutions.12.desc": [
+      "person:Deòiridh Fharranta",
+      "row:institutions.12:Citizen militia"
+    ],
+    "words.institutions.13.desc": [
+      "person:Seachnall Caoch",
+      "row:institutions.13:Apothecary"
+    ],
+    "words.npcs.0.goal.short": [
+      "institution:Citizen militia",
+      "power:Elders",
+      "row:npcs.0:Deòiridh Fharranta"
+    ],
+    "words.npcs.0.secret.what": [
+      "person:Fearadhach O'Leary",
+      "row:npcs.0:Deòiridh Fharranta"
+    ],
+    "words.npcs.1.secret.what": [
+      "institution:Mill",
+      "row:npcs.1:Fearadhach O'Leary"
+    ],
+    "words.npcs.2.secret.what": [
+      "person:Riacán mac Fionnán",
+      "row:npcs.2:Síthmaith Ní Dwyer"
+    ],
+    "words.npcs.3.goal.short": [
+      "row:npcs.3:Ragallach MacCarthy"
+    ],
+    "words.npcs.3.secret.what": [
+      "row:npcs.3:Ragallach MacCarthy"
+    ],
+    "words.npcs.4.goal.short": [
+      "person:Seachnall Caoch",
+      "power:Artisans",
+      "row:npcs.4:Riacán mac Fionnán"
+    ],
+    "words.npcs.4.secret.what": [
+      "row:npcs.4:Riacán mac Fionnán"
+    ],
+    "words.npcs.5.secret.what": [
+      "settlement:Cnocby",
+      "row:npcs.5:Mairenn Ní Coffey"
+    ],
+    "words.npcs.6.goal.short": [
+      "institution:Carpenter",
+      "person:Cairistìona the Carpenter",
+      "role:Cairistìona the Carpenter, the carpenter",
+      "row:npcs.6:Cairistìona the Carpenter"
+    ],
+    "words.npcs.6.secret.what": [
+      "resource:hot_springs_mineral, available",
+      "row:npcs.6:Cairistìona the Carpenter"
+    ],
+    "words.npcs.7.secret.what": [
+      "person:Síthmaith Ní Dwyer",
+      "row:npcs.7:Seachnall Caoch"
+    ],
+    "words.economicState.safetyProfile.safetyDesc": [],
+    "words.economicState.safetyProfile.guardEffectivenessDesc": [
+      "institution:Citizen militia"
+    ],
+    "thesis": [
+      "settlement:Cnocby",
+      "population:82",
+      "institution:Citizen militia",
+      "person:Deòiridh Fharranta",
+      "person:Fearadhach O'Leary",
+      "role:Fearadhach O'Leary, the miller",
+      "power:Elders",
+      "tie:Fearadhach O'Leary and Deòiridh Fharranta, Unresolved History"
+    ],
+    "notes.economics": [
+      "settlement:Cnocby",
+      "tier:village",
+      "resource:mountain_timber, depleted",
+      "export:Mineral salts",
+      "export:Sulfur",
+      "export:Timber",
+      "export:Firewood",
+      "import:Salt"
+    ],
+    "notes.services": [
+      "settlement:Cnocby",
+      "institution:Carpenter",
+      "person:Riacán mac Fionnán",
+      "person:Cairistìona the Carpenter",
+      "role:Cairistìona the Carpenter, the carpenter",
+      "person:Seachnall Caoch",
+      "tie:Riacán mac Fionnán and Seachnall Caoch, Mentor and Successor"
+    ],
+    "notes.power": [
+      "settlement:Cnocby",
+      "power:Elders",
+      "power:Manor"
+    ],
+    "notes.defense": [
+      "settlement:Cnocby",
+      "institution:Palisade or earthworks"
+    ],
+    "notes.npcs": [
+      "person:Fearadhach O'Leary",
+      "power:Religion",
+      "power:Artisans"
+    ],
+    "notes.history": [
+      "settlement:Cnocby"
+    ],
+    "notes.resources": [
+      "settlement:Cnocby",
+      "resource:mountain_timber, depleted",
+      "resource:managed_forest, available",
+      "resource:precious_metals, depleted",
+      "export:Timber",
+      "export:Firewood"
+    ],
+    "notes.viability": [
+      "settlement:Cnocby",
+      "import:Salt"
+    ],
+    "dailyLife.dawn": [
+      "tier:village",
+      "institution:Citizen militia",
+      "power:Elders",
+      "power:Artisans",
+      "resource:hot_springs_mineral, available"
+    ],
+    "dailyLife.morning": [
+      "institution:Mill",
+      "institution:Carpenter",
+      "person:Fearadhach O'Leary",
+      "person:Síthmaith Ní Dwyer",
+      "person:Riacán mac Fionnán",
+      "person:Cairistìona the Carpenter",
+      "role:Cairistìona the Carpenter, the carpenter",
+      "tie:Síthmaith Ní Dwyer and Cairistìona the Carpenter, Professional Rivalry",
+      "tie:Cairistìona the Carpenter and Síthmaith Ní Dwyer, Trusted Counsel"
+    ],
+    "dailyLife.midday": [
+      "export:Mineral salts",
+      "export:Firewood",
+      "import:Salt",
+      "import:Ale",
+      "import:Meat"
+    ],
+    "dailyLife.evening": [
+      "power:Elders"
+    ],
+    "dailyLife.night": [
+      "institution:Citizen militia",
+      "person:Mairenn Ní Coffey"
+    ],
+    "identityMarkers.0": [],
+    "identityMarkers.1": [
+      "settlement:Cnocby",
+      "role:Ragallach MacCarthy, the lord"
+    ],
+    "identityMarkers.2": [
+      "settlement:Cnocby",
+      "import:Gold and silver torcs"
+    ],
+    "identityMarkers.3": [
+      "settlement:Cnocby"
+    ],
+    "identityMarkers.4": [
+      "settlement:Cnocby"
+    ],
+    "frictionPoints.0": [
+      "institution:Carpenter",
+      "person:Síthmaith Ní Dwyer",
+      "person:Cairistìona the Carpenter",
+      "role:Cairistìona the Carpenter, the carpenter",
+      "tie:Síthmaith Ní Dwyer and Cairistìona the Carpenter, Professional Rivalry",
+      "tie:Cairistìona the Carpenter and Síthmaith Ní Dwyer, Trusted Counsel"
+    ],
+    "frictionPoints.1": [
+      "institution:Midwife",
+      "person:Deòiridh Fharranta",
+      "person:Mairenn Ní Coffey",
+      "role:Mairenn Ní Coffey, the midwife",
+      "tie:Deòiridh Fharranta and Mairenn Ní Coffey, Trusted Counsel"
+    ],
+    "frictionPoints.2": [
+      "institution:Apothecary",
+      "person:Riacán mac Fionnán",
+      "role:Riacán mac Fionnán, the smith",
+      "person:Seachnall Caoch",
+      "role:Seachnall Caoch, the apothecary",
+      "tie:Riacán mac Fionnán and Seachnall Caoch, Mentor and Successor"
+    ],
+    "frictionPoints.3": [
+      "institution:Citizen militia",
+      "role:Ragallach MacCarthy, the lord",
+      "power:Military",
+      "power:Manor"
+    ],
+    "frictionPoints.4": [
+      "person:Fearadhach O'Leary",
+      "role:Fearadhach O'Leary, the miller",
+      "person:Ragallach MacCarthy",
+      "role:Ragallach MacCarthy, the lord",
+      "tie:Ragallach MacCarthy and Fearadhach O'Leary, Patron and Client"
+    ],
+    "connectionsMap.0": [
+      "person:Fearadhach O'Leary",
+      "person:Ragallach MacCarthy",
+      "power:Elders",
+      "power:Manor",
+      "tie:Ragallach MacCarthy and Fearadhach O'Leary, Patron and Client"
+    ],
+    "connectionsMap.1": [
+      "institution:Citizen militia",
+      "person:Deòiridh Fharranta",
+      "power:Elders"
+    ],
+    "connectionsMap.2": [
+      "institution:Parish church",
+      "person:Síthmaith Ní Dwyer",
+      "power:Elders"
+    ],
+    "connectionsMap.3": [
+      "person:Deòiridh Fharranta",
+      "person:Mairenn Ní Coffey",
+      "tie:Deòiridh Fharranta and Mairenn Ní Coffey, Trusted Counsel"
+    ],
+    "connectionsMap.4": [
+      "settlement:Cnocby",
+      "person:Deòiridh Fharranta",
+      "person:Seachnall Caoch",
+      "tie:Seachnall Caoch and Deòiridh Fharranta, Pragmatic Alliance"
+    ],
+    "connectionsMap.5": [
+      "person:Riacán mac Fionnán",
+      "person:Seachnall Caoch",
+      "tie:Riacán mac Fionnán and Seachnall Caoch, Mentor and Successor"
+    ],
+    "connectionsMap.6": [
+      "power:Military",
+      "power:Artisans"
+    ],
+    "connectionsMap.7": [
+      "power:Religion",
+      "power:Manor"
+    ],
+    "dmCompass.hooks.0": [
+      "settlement:Cnocby"
+    ],
+    "dmCompass.hooks.1": [],
+    "dmCompass.hooks.2": [
+      "person:Deòiridh Fharranta",
+      "person:Fearadhach O'Leary",
+      "tie:Fearadhach O'Leary and Deòiridh Fharranta, Unresolved History"
+    ],
+    "dmCompass.redFlags.0": [],
+    "dmCompass.redFlags.1": [
+      "person:Deòiridh Fharranta",
+      "person:Fearadhach O'Leary",
+      "power:Elders",
+      "tie:Fearadhach O'Leary and Deòiridh Fharranta, Unresolved History"
+    ],
+    "dmCompass.twist": [],
+    "powers.Elders.Military": [
+      "power:Elders",
+      "power:Military"
+    ],
+    "powers.Military.place": [
+      "power:Military"
+    ],
+    "powers.Military.Elders": [
+      "power:Elders",
+      "power:Military"
+    ],
+    "powers.Military.Religion": [
+      "power:Military",
+      "power:Religion"
+    ],
+    "powers.Religion.Elders": [
+      "power:Elders",
+      "power:Religion"
+    ],
+    "powers.Manor.Elders": [
+      "power:Elders",
+      "power:Manor"
+    ],
+    "powers.Manor.Military": [
+      "power:Military",
+      "power:Manor"
+    ],
+    "powers.Artisans.Elders": [
+      "power:Elders",
+      "power:Artisans"
+    ],
+    "powers.Artisans.Religion": [
+      "power:Religion",
+      "power:Artisans"
+    ],
+    "powers.Artisans.Manor": [
+      "power:Manor",
+      "power:Artisans"
+    ]
+  }
 }

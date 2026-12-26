@@ -77,15 +77,16 @@ export const fixture = {
     "population": 82,
     "tier": "village",
     "eyebrow": "road village · mountain",
-    "prose": "Cnocby has no one thing to look at as you come in, only a great many small ones: a mended fence, a painted door, a bench beside a house. Earth-banked enclosures and older rounded foundations remain visible between newer halls.",
-    "pressure": "Fearadhach O'Leary and Deòiridh Fharranta have been handed the same dispute to settle together. The first meeting is next week.",
+    "narrated": true,
+    "prose": "On the road up to Cnocby the smell of sulphur comes first, off the hot springs, and then a palisade with no gate in it, only gaps. The people who come and go through them carry a hoe on one shoulder and a weapon on the other.",
+    "pressure": "Monsters prowl near the outlying farms, and no one here can agree whether to raise a levy or pay others to drive them off. A levy would empty the fields, and there is nothing to pay others with but the little that is left over each year.",
     "hooks": [
       {
         "kind": "NPC",
         "tone": "success",
         "tag": "derived · npcs",
         "lead": "Deòiridh Fharranta, the militia captain",
-        "rest": " · goal: answer the next move by the Elders against the Military, quickly and in public."
+        "rest": " · goal: use her seat among the Elders to see that no new rule costs the citizen militia anything."
       },
       {
         "kind": "Hook",
@@ -132,14 +133,14 @@ export const fixture = {
         "from": "strained",
         "to": "adequate",
         "tone": "success",
-        "reason": "Vael (major) gives the priesthood its standing. No priesthood holds any power here."
+        "reason": "Vael (major) gives the priesthood its standing."
       },
       {
-        "axis": "Public legitimacy",
-        "from": "strained",
-        "to": "critical",
-        "tone": "danger",
-        "reason": "Monsters plague the region, and its defences are too weak to answer them. The crown cannot protect its people. Alliance burden erodes public legitimacy."
+        "axis": "Social trust",
+        "from": "adequate",
+        "to": "strained",
+        "tone": "warning",
+        "reason": "Criminal pressure erodes communal trust. Public legitimacy 35 colours trust."
       }
     ],
     "advance": [
@@ -150,34 +151,34 @@ export const fixture = {
         "text": "Cnocby has grown too small for so many powers. The Artisans are now part of the Elders, and their people answer to it."
       },
       {
+        "week": "Week 1",
+        "season": "the spring of year 1",
+        "headline": "Cnocby turns to the faith of Vael",
+        "text": "After a long contest of devotion, Vael has become the patron creed of Cnocby."
+      },
+      {
         "week": "Week 5",
         "season": "the spring of year 1",
         "headline": "Ragallach MacCarthy suppresses Deòiridh Fharranta",
         "text": "To settle an old rivalry, Ragallach MacCarthy has turned to moving against Deòiridh Fharranta."
       },
       {
-        "week": "Week 6",
+        "week": "Week 10",
         "season": "the spring of year 1",
-        "headline": "Síthmaith Ní Dwyer exposes Deòiridh Fharranta",
-        "text": "Exposing Deòiridh Fharranta is how Síthmaith Ní Dwyer means to restore order."
+        "headline": "Seachnall Caoch pushes through reforms",
+        "text": "To secure an office, Seachnall Caoch has turned to pushing through reforms."
       },
       {
         "week": "Week 10",
         "season": "the spring of year 1",
-        "headline": "Deòiridh Fharranta rallies supporters",
-        "text": "Rallying supporters is how Deòiridh Fharranta means to settle an old rivalry."
+        "headline": "Crime takes hold of Cnocby",
+        "text": "Thieves and racketeers are working Cnocby's streets in the open."
       },
       {
         "week": "Week 11",
         "season": "the spring of year 1",
-        "headline": "Relations between Ile-pupa and Cnocby are put to the test",
-        "text": "Cnocby is bound by its alliance to stand with Ile-pupa, which is under threat, and must decide how far to go."
-      },
-      {
-        "week": "Week 12",
-        "season": "the spring of year 1",
-        "headline": "Riacán mac Fionnán pushes through reforms",
-        "text": "Riacán mac Fionnán is pushing through reforms in a bid to win the public's trust."
+        "headline": "Relations between Ilu-iyanrin and Cnocby are put to the test",
+        "text": "Cnocby is bound by its alliance to stand with Ilu-iyanrin, which is under threat, and must decide how far to go."
       }
     ],
     "chronicle": [
@@ -191,13 +192,13 @@ export const fixture = {
         "kind": "war",
         "tone": "war",
         "week": "Week 7",
-        "text": "Ile-pupa is mustering its levies and doubling its watch."
+        "text": "Ilu-iyanrin is mustering its levies and doubling its watch."
       },
       {
         "kind": "crime",
         "tone": "danger",
-        "week": "Week 12",
-        "text": "Thieves and racketeers are working Cnocby's streets in the open."
+        "week": "Week 6",
+        "text": "Thieves and racketeers are working Ilu-iyanrin's streets in the open."
       }
     ],
     "relationships": [
@@ -220,7 +221,7 @@ export const fixture = {
         "dotTone": "gold"
       },
       {
-        "name": "Ile-pupa",
+        "name": "Ilu-iyanrin",
         "dotTone": "warning",
         "tag": "Criminal pressure",
         "tagTone": "warning"
@@ -240,7 +241,7 @@ export const fixture = {
         "tier": "town"
       },
       {
-        "name": "Ile-pupa",
+        "name": "Ilu-iyanrin",
         "tier": "village"
       }
     ]
