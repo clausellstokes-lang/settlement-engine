@@ -30,6 +30,11 @@ NEXT COMMAND
   /dev/null). It therefore read the nine files that no tool may open or search. Nothing of them was printed, seen or used, and none was
   run. Every other search went through a wrapper that leaves the nine out, and every later one does.
 
+- 2026-12-26, 12:40 to 12:53 UTC: a second breach. A push of mine had nothing to send (the one before it had taken the newer commit with it), so the hook
+  saw no lane branch and ran the whole check, with the whole test suite but tests/build. I stopped it when I saw it, after about twelve minutes. Some of
+  the nine files may have been run by it. Nothing of its output was read. Commit 19fc278bff went up with that earlier push, whose hook had begun before it
+  was made. Push only when `git ls-remote` shows an older commit, and make no commit while a push runs.
+
 ## TWO TRAILER LINES MISSING, FOR THE FIRST CHAIR TO KNOW
 - My commits from ebbc30717e to 4850565d21 (merges beside) end without the two trailer lines the order asks for: the small script I commit with left them
   out. They are pushed, and a cure would need a force push, so they stand as they are. Every commit since 355224a13a carries both.
