@@ -113,7 +113,8 @@ describe('the word for the size (class 3)', () => {
     const small = read.find((r) => r.town.tier === 'village')?.town, desc = 'Duties on goods sold in each district, one of the largest sources of public money.';
     const others = ['A', 'B', 'C'].map((source) => ({ source, percentage: 30, desc: '' }));
     const said = [[], others].map((before) => { const row = { source: 'Market Taxes', percentage: 10, desc }; return incomeDescShown({ ...small, economicState: { ...small.economicState, incomeSources: [...before, row] } }, row); });
-    for (const line of said) { expect(line).toMatch(/goods sold in each market square/); expect(line).not.toMatch(/district/); }
+    // 2026-12-26, the two joined: a village with one market hears of "the market" (round 2, trade 7); "each market square" is left to a small place whose roster names no market
+    for (const line of said) { expect(line).toMatch(/goods sold at the market/); expect(line).not.toMatch(/district|each market square/); }
     expect(said[0]).not.toBe(said[1]);
   });
 });
