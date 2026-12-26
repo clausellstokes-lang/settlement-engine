@@ -19,6 +19,8 @@ const FIRST_NAMES = Object.freeze([
 const HONEST_DOMINANT = Object.freeze(['diligent', 'earnest', 'principled', 'vigilant', 'dutiful', 'steadfast', 'plain-spoken']);
 const HONEST_FLAW = Object.freeze(['stubborn', 'proud', 'aloof', 'blunt', 'rigid', 'severe']);
 const SUCCESSOR_GOAL = 'Newly installed after a corruption scandal. Determined to stay above suspicion.';
+/** What that want is, as the forge says of each it deals (`generators/people/goals.js`): of nobody, and in no list, so nothing says it otherwise. */
+const SUCCESSOR_INTENT = Object.freeze({ family: 'SUCCESSION', kind: 'after_scandal', key: 'win_public_legitimacy', target: null });
 
 /**
  * Build a fresh successor for an ousted NPC, inheriting their seat.
@@ -28,6 +30,7 @@ const SUCCESSOR_GOAL = 'Newly installed after a corruption scandal. Determined t
 export function successorNpc(ousted = {}, rng) {
   /** @param {readonly any[]} arr */
   const pick = (arr) => (rng && rng.pick ? rng.pick(arr) : arr[0]);
+  const longIntent = /** @type {{ intent?: { long?: object } | null } | undefined} */ (ousted.goal)?.intent?.long;
   const num = rng && rng.randInt ? rng.randInt(100000, 999999) : 100000;
   return {
     id: `npc.successor_${num}`,
@@ -49,7 +52,8 @@ export function successorNpc(ousted = {}, rng) {
       tell: ousted.personality?.tell == null ? ousted.personality?.tell : heldCardLine(ousted.personality.tell), // E8b (G30): the held form, byte-equal to the base's
       speech: ousted.personality?.speech,
     },
-    goal: { short: SUCCESSOR_GOAL, long: heldCardLine(ousted.goal?.long || '') }, // E8b (G30): the held form
+    // the want in life is the ousted's own, and what it speaks of comes with it, so a step that takes that out of the settlement finds it
+    goal: { short: SUCCESSOR_GOAL, long: heldCardLine(ousted.goal?.long || ''), intent: { short: { ...SUCCESSOR_INTENT }, ...(longIntent ? { long: structuredClone(longIntent) } : {}) } }, // E8b (G30): the held form
     corrupt: false,
     timesExposed: 0,
     replacedNpc: ousted.name || null,

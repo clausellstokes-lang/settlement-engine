@@ -109,6 +109,11 @@ describe('D-3b: a saved town\'s goal line of a crossed pair is withheld where th
     // what its maker chose is theirs to say, though it holds the same name (R1 TIES)
     const own = { ...cast.crossed, _userEdits: { 'goal.short': {} } };
     expect(npcGoalShownOf(saved, own).goal.short).toBe(cast.crossed.goal.short);
+    // and typed before the mark was kept: words with no want of the forge's beside them
+    const { short: _dealt, ...others } = cast.crossed.goal.intent;
+    const older = { ...cast.crossed, goal: { ...cast.crossed.goal, intent: others } };
+    expect(npcGoalShownOf(saved, older).goal.short).toBe(cast.crossed.goal.short);
+    expect(npcGoalShownOf(saved, { ...older, replacedNpc: 'Ann Reed' }).goal.short).toBe('');
     // the record is untouched
     expect(cast.circleHead.goal.short).toBe(`Keep ${cast.crossed.name} from learning who really stands behind them.`);
   });

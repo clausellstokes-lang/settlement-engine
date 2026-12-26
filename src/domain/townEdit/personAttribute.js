@@ -1026,8 +1026,10 @@ export function typedWant(card, part) {
   const words = goal[part];
   if (typeof words !== 'string' || !words) return false;
   const intent = rec(rec(goal.intent)[part]);
-  if (!text(intent.family)) return true;
-  if (!isChosen(card, `goal.${part}`)) return false;
+  const marked = isChosen(card, `goal.${part}`);
+  // a successor the world's working made before their wants had an intent has none by either; those are its own words, not a maker's
+  if (!text(intent.family)) return marked || !card.replacedNpc;
+  if (!marked) return false;
   return !(isLineOfIntent(words, intent, part) || (intent.family === 'CRISIS' && [...Object.keys(STRESS_GOAL_OVERRIDES), 'under_siege'].some((type) => isWantOfCrisis(words, type))));
 }
 
@@ -1036,8 +1038,8 @@ export const makersWant = (card, part) => !!rec(card?.goal)[part] && (isChosen(c
 
 /**
  * MAY THIS WANT BE DEALT AGAIN? The one question of every step that would write another in its place (`tests/domain/townEdit/wantWriters.walker.test.js`
- * names them all). One of the forge's may. One its maker typed may not. One they picked may only where its own words name a person, a house or a
- * power that is no longer here, for then it would be untrue; that it fits its person no more is told, and it stands.
+ * names them all). One of the forge's may. One its maker typed may not. One they picked may only where its own words name a person, a house, a
+ * power or a dispute that is no longer here, for then it would be untrue; that it fits its person no more is told, and it stands.
  * @param {Rec} card @param {'short' | 'long'} part @param {(words: string, intent: Rec) => boolean} [gone] do these words name somebody or something that is gone?
  * @returns {boolean}
  */

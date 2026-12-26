@@ -1,7 +1,7 @@
 # STATE: ties, wants, votes and debts
 
-Lane lane/r1-ties-2026-12-25, cut from 686072c3. The joined copy is merged in at 4d0642eb again at 5a4a0a8f, at 666032f1, at d86fb4d2, at be706a27 and at 7f91d9aa. The lane
-r1-voices-2026-12-25 is merged in at c7cb07c2 and again at its newer heads, ed3dd0b0, 28e3f23a and 5442a76a, for its mark of what a maker chose. The lists are ties.md beside this file and
+Lane lane/r1-ties-2026-12-25, cut from 686072c3. The joined copy is merged in at 4d0642eb again at 5a4a0a8f, at 666032f1, at d86fb4d2, at be706a27, at 7f91d9aa and at 23da231a. The lane
+r1-voices-2026-12-25 is merged in at c7cb07c2 and again at its newer heads, ed3dd0b0, 28e3f23a, 5442a76a and 636b019f, for its mark of what a maker chose. The lists are ties.md beside this file and
 again-ties.md of round 2 (on lane/r2-after-2026-12-25).
 
 ## What stands
@@ -93,19 +93,18 @@ The mark is r1-voices' own, src/domain/people/chosenLines.js; this lane makes no
 ## The fourth order: one question for every step that deals a want again
 
 MAY THIS WANT BE DEALT AGAIN is mayDealAgain in src/domain/townEdit/personAttribute.js. One of the forge's may. One its maker typed may not. One they picked may only where its own words name a
-person, a house or a power that is no longer here. tests/domain/townEdit/wantWriters.walker.test.js names every file that writes a want, with the words by which it asks; a new one is red there
+person, a house, a power or a dispute that is no longer here. tests/domain/townEdit/wantWriters.walker.test.js names every file that writes a want, with the words by which it asks; a new one is red there
 until it is listed. Each point was seen as a fault first: its case is red without the cure (tests/domain/coherence/round1TiesChosenStand.test.js, but for point 6 and point 9).
 
 1. A chosen want in life stands when a want of now of its family is chosen after it. Two of one family contradict nothing, so nothing is told.
 2. A chosen want of a crisis stands when a crisis is lifted, that one or another, and when its person comes back with their house. Where it was the crisis of that want, the maker is told.
 3. Words with no want of the forge's beside them are typed words, marked or not, and the person's other want is judged for itself. The forge deals both wants with what they are beside
-   them, at a birth and in a crisis, so none of its own is taken for a typed one. A successor that the world's own working makes has none: their first wants count as typed, as in
-   crisisWants.js and setQuarrel.js before.
+   them, at a birth and in a crisis, so none of its own is taken for a typed one. A successor that the world's own working makes is the fifth order's first point.
 4. A chosen want stands below a change of the person's temperament, flaw, secret or tie, at both ends of a tie. Where it fits no more, the maker is told.
 5. What an institution remembers of a want holds the marks of that want, and the two come back together or not at all. The other marks of the card are kept, sealed and given back without
    them, so another line chosen meanwhile costs neither its mark (houseKept.js, marksOf and given).
 6. The maker's own words are printed where a line of the forge's that holds the same name is withheld (npcInteriorityRead.js; tests/components/goalNotCrossed.test.jsx).
-7. A chosen want that speaks of a conflict is not said over when the conflict gets another matter or another side. The maker is told. Where the power it names leaves the list, the rule above holds.
+7. A want in a maker's own words that speaks of a conflict is not said over when the conflict becomes another. One they picked: see the fifth order, point 7.
 8. The list of wants on People writes a want as the page of one person does, by one function, writeWant in chosenLines.js: the mark, and no want of the forge's left beside it.
 9. The case of the recast picks a want as well as typing one, for the people whom the recast gives a want of the crisis or takes one from, and counts them (round1TiesChosen.test.js).
 
@@ -114,9 +113,28 @@ want that went after all by the step's end is not told as standing, and none is 
 
 One finding of the house that leaves counts as naming it: where the record's own check finds that a want speaks of what the settlement no longer has, by another noun than the house's name.
 
-The joined copy at 483b509c is not merged in. It clashes with r1-voices, which this lane holds, in what a rumour's verdict says of a bad feeling told of the wrong two: r1-voices names nobody
-who is not in it, and the joined copy's new lines do. Keeping both sides would break r1-voices' own test. The files: gen-rumor-lines.mjs, R1-rumor-lines.tsv, rumorWords.js, cardsOf.js,
-linesThatFit.js, linesSaidBefore.js and one want of a dragon's tribute in goalFamilies.js. None of the nine points touches them. For the chair or r1-voices to settle.
+## The fifth order: the edges of the one question
+
+r1-voices' newest head came in first, which had settled the verdict on bad blood, then the joined copy's. Where the two met, both sides are kept: the rite of the dead and the new words of the
+wall, the past and the history; the want of the first of a trade is read with its row, but never over a want its maker chose.
+
+1. A successor whom the world's own working makes has the ousted's want in life with what it speaks of, and an intent for their own first want. One of an older save has none, and an unmarked
+   want of theirs is not taken for a typed one, here or where a line is withheld. A step that takes out whoever the want names deals it again (successorNpc.js, typedWant).
+2. A picked want that leans on a house without naming it stands when the house goes. The words are asked, for the house's own name and for what the forge calls it (houseFill), unless another
+   house that stands is called so. A dealt want goes by its aim, as before.
+3. A want in life picked from a crisis's own lines is told when that crisis is lifted, by its own part.
+4. Who comes back with their house and holds a picked want of a crisis that ended meanwhile keeps it, and is told under what is left (housePeopleBack hands on what is told; houseAdd.js adds it).
+5. Words with no want of the forge's beside them are printed where a line is withheld, marked or not (npcInteriorityRead.js).
+6. Where the two of a conflict only change places, nothing is told and nothing moves. The same holds for a typed want.
+7. A dispute counts among what can be gone. Once it is fought over another matter, a picked want becomes the same line of the new one; once it has ended in peace, or its maker has taken it out, the
+   want is dealt again. Its mark goes. A typed one stands and is told. A dispute that ended while a house was out is asked the same way when its people come back.
+   Taking a conflict out moved nobody's want before, not even a dealt one, which went on speaking of it. A dealt want cannot be better kept than a picked one, so both are dealt again now
+   (removeEntry.js, by goalsFollow).
+And the case that was to be put back stands in round1TiesChosen.test.js, counted: words typed over the crisis's own want, by one whom the recast leaves no part.
+
+FOUND BESIDE IT, NOT TOUCHED: a settlement can lose powers by steps that have nothing to do with them. Where an institution that weighs much backs them, the first step of any kind moves the
+powers' figures (cause maker_backs), and the second takes the smaller powers off the list, with the wants, the seats and the conflicts that hang on them. Setting one person's want twice is
+enough. It is so on the start commit of this lane and on the joined copy. The place to look is the door's end of a step, src/domain/townEdit/backsFeed.js. For the chair.
 
 ## Every new sentence
 
@@ -202,5 +220,3 @@ None. src/domain/rumors/townRumors.js, rumourEdits.js and src/domain/voices/pers
 - Class 5: the chair asked for the next of the ordinary list by a key made of the two people. Every kind of that list but one moves a conflict or an
   institution's bond to a power, which are figures of the page, so that one kind stands in all such places (or the secret it widens into).
 - Class 1: "or the stores are deep" is read of the granaries alone. A full granary says nothing of the smith's purse.
-
-R1 TIES END A FOURTH TIME: 957f94f65a holds the code and the cases; the commit after it adds this record alone.

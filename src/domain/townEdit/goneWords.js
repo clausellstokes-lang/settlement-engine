@@ -93,7 +93,7 @@ export function crisisWordsLeave(settlement, before, type, { first, second }) {
     (p, part) => ofThisCrisis(p.goal?.intent?.[part]) || (!!gone && gone.test(String(p.goal?.[part] ?? ''))),
     (secret) => [secret.what, secret.stakes].some((w) => table.some((re) => re.test(asThePoolsSpell(heldCardLine(w)))) || (!!gone && gone.test(String(w ?? '')))), stream, 'words_of_crisis', (words) => !!gone && gone.test(words));
   // a want of this crisis that its maker picked stands, and is told
-  left.push(...peopleOf(settlement).filter((/** @type {Rec} */ p) => makersWant(p, 'short') && !typedWant(p, 'short') && isWantOfCrisis(p.goal.short, type)).map((/** @type {Rec} */ p) => standsUnfit(String(p.id), 'short')));
+  left.push(...peopleOf(settlement).flatMap((/** @type {Rec} */ p) => PARTS.filter((part) => makersWant(p, part) && !typedWant(p, part) && isWantOfCrisis(p.goal[part], type)).map((part) => standsUnfit(String(p.id), part))));
 
   // the founding's one line about the crisis of today; the rest of the history is held
   const founding = settlement.history?.founding;

@@ -342,7 +342,9 @@ export function npcGoalShownOf(settlement, npc) {
   if (!withheld?.size && short === goal.short && long === goal.long) return npc;
   /** @type {Record<string, unknown>} */
   const shown = { ...goal, short, ...(long === goal.long ? {} : { long }) };
-  for (const k of withheld ?? []) if (!isChosen(/** @type {Record<string, unknown>} */ (card), `goal.${k}`)) shown[k] = ''; // what its maker chose is theirs to say
+  // what its maker chose is theirs to say, and so are the words of an older save with no want of the forge's beside them (a successor's are the forge's: successorNpc.js)
+  const makers = (/** @type {'short' | 'long'} */ k) => isChosen(/** @type {Record<string, unknown>} */ (card), `goal.${k}`) || (!!goal[k] && !/** @type {{ family?: unknown } | null | undefined} */ (intent?.[k])?.family && !card?.replacedNpc);
+  for (const k of withheld ?? []) if (!makers(k)) shown[k] = '';
   return /** @type {T} */ ({ ...card, goal: shown });
 }
 
