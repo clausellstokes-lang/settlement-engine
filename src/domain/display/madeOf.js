@@ -13,12 +13,15 @@ import { waresSold } from '../supply/waresSold.js';
 import { said, storedLackSaid } from './supplyLack.js';
 
 /** The wares themselves and what goes straight into them. @param {ReadonlyArray<string>} wares @returns {Set<string>} */
-const intoWares = (wares) => new Set(wares.flatMap((ware) => [ware, ...(/** @type {Record<string, { of?: ReadonlyArray<{ any: ReadonlyArray<string> }> }>} */ (GOODS_TABLE)[ware]?.of || []).flatMap(({ any }) => any)]));
+const intoWares = (wares) => new Set(wares.flatMap((ware) => [ware, ...(Object.hasOwn(GOODS_TABLE, ware) ? GOODS_TABLE[ware].of || [] : []).flatMap(({ any }) => any)]));
 
-/** The stored row of an institution. @param {any} s @param {string} house @returns {{ state?: unknown, wares?: unknown } | undefined} */
-const markOf = (s, house) => (Array.isArray(s?.economicState?.supplyMarks) ? s.economicState.supplyMarks : []).find((/** @type {any} */ m) => m?.house === house);
+/** @typedef {{ economicState?: { supplyMarks?: unknown } | null }} Town */
+/** @typedef {{ house?: unknown, state?: unknown, wares?: unknown }} Mark */
 
-/** @param {any} s @param {string} house @param {(ware: string, state: unknown) => boolean} counts @returns {import('./supplyLack.js').Supply | null} what of its stored lack counts, in the page's words */
+/** The stored row of an institution. @param {Town} s @param {string} house @returns {Mark | undefined} */
+const markOf = (s, house) => { const marks = s.economicState?.supplyMarks; return (Array.isArray(marks) ? /** @type {Mark[]} */ (marks) : []).find((m) => m?.house === house); };
+
+/** @param {Town} s @param {string} house @param {(ware: string, state: unknown) => boolean} counts @returns {import('./supplyLack.js').Supply | null} what of its stored lack counts, in the page's words */
 function lackThatCounts(s, house, counts) {
   const mark = markOf(s, house);
   const wares = (Array.isArray(mark?.wares) ? mark.wares : []).filter((ware) => counts(ware, mark?.state));
@@ -26,7 +29,7 @@ function lackThatCounts(s, house, counts) {
 }
 
 /**
- * What an institution that is short, or buys in, lacks for these goods. @param {any} s @param {string} house @param {ReadonlyArray<string>} goods names as a card prints them
+ * What an institution that is short, or buys in, lacks for these goods. @param {Town} s @param {string} house @param {ReadonlyArray<string>} goods names as a card prints them
  * @returns {import('./supplyLack.js').Supply | null | undefined} null where it lacks nothing that goes into them; undefined where the tables do not say of all of them what goes into them
  */
 export function lackForGoods(s, house, goods) {
@@ -39,7 +42,7 @@ export function lackForGoods(s, house, goods) {
 /**
  * Whether an institution lacks something for one of its services: the ware that the service sells or what that is made of; else, where it is short, what the service uses; and
  * the paper of whoever writes and prints, bought in or short.
- * @param {any} s @param {string} house @param {unknown} name the service's @returns {boolean} the service then carries its institution's mark, whole
+ * @param {Town} s @param {string} house @param {unknown} name the service's @returns {boolean} the service then carries its institution's mark, whole
  */
 export function lacksForService(s, house, name) {
   const row = serviceKindOf(name, house);

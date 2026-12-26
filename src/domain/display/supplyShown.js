@@ -47,6 +47,7 @@ import { chainCardUnderCrisis, chainCrisisKind, mildestKind } from './chainUnder
 import { STOPPED_WORD, crisisMarkText, crisisOfRow, rowMarkText, rowVentureMark, stoppingCrisesOf, supplyOfHouse, supplyOfRow } from './crisisStoppedRow.js';
 import { ONE_WORDS, SUPPLY_WORDS, cutOff, importsOf, lackOfNeeds, nounsOfNeed, said, storedLack, storedLackSaid } from './supplyLack.js';
 import { fedFromOutside } from './spentGroundSaid.js';
+import { NAMED } from './chainWorkers.js';
 import { lackForGoods } from './madeOf.js';
 import { chainOutputsShown, houseMakesGoodNamed } from './tradeListDisplay.js';
 import { wareNameOf } from './wareNames.js';
@@ -209,8 +210,6 @@ export const yieldLabelOf = (line) => (line.state === ONE_WORDS.stopped && chain
 const workersOf = (s, chain) => liveInstitutions(/** @type {Parameters<typeof liveInstitutions>[0]} */ (s))
   .filter((h) => !ACCESS_ONLY.test(String(h?.name ?? '')) && arr(chain.processingInstitutions).some((pattern) => institutionMatchesProcessor(h, pattern)));
 
-/** How many outputs a card names. */
-const NAMED = 3;
 /** The goods a chain's card names. @param {Rec} s @param {Rec} chain @returns {string[]} */
 const goodsNamed = (s, chain) => chainOutputsShown(chain, /** @type {Parameters<typeof chainOutputsShown>[1]} */ (/** @type {unknown} */ (s))).slice(0, NAMED);
 /**

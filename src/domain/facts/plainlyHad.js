@@ -13,7 +13,8 @@ import { liveInstitutions } from '../institutions/institutionRoster.js';
 import { availableNativeResourceKeys } from '../resourceSemantics.js';
 import { idOfHouse } from './supplyStory.js';
 
-/** @typedef {Record<string, any>} Rec */
+/** @typedef {{ config?: Record<string, unknown> | null, economicState?: { supplyMarks?: unknown } | null }} Rec */
+/** @typedef {{ state?: unknown, wares?: unknown } | null} Mark */
 
 /** Whether an institution takes ore. @param {string} id */
 const takesOre = (id) => !!SUPPLY_RECIPES[id]?.needs.some((line) => line.includes('iron_ore'));
@@ -36,7 +37,7 @@ export function plainlyHad(record) {
   const sound = availableNativeResourceKeys(s.config || {});
   const ids = liveInstitutions(/** @type {Parameters<typeof liveInstitutions>[0]} */ (s)).map((house) => idOfHouse(house));
   if (sound.includes('iron_deposits') && ids.some(takesOre)) had.add('iron_ore');
-  if (!ids.some(slaughters) && sound.some((key) => SUPPLY_GROUNDS[key]?.gives.includes('livestock')) && !marks.some((m) => m?.state !== 'bought' && m?.wares?.includes('livestock'))) had.add('meat');
+  if (!ids.some(slaughters) && sound.some((key) => SUPPLY_GROUNDS[key]?.gives.includes('livestock')) && !(/** @type {Mark[]} */ (marks)).some((m) => m?.state !== 'bought' && Array.isArray(m?.wares) && m.wares.includes('livestock'))) had.add('meat');
   KNOWN.set(marks, had);
   return had;
 }

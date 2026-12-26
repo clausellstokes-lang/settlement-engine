@@ -304,12 +304,12 @@ export function resourceWorkReading(s, rawResource) {
 export function exploitationCardShown(s, card, filed) {
   // V2 (TAIL-DISPLAY-CIVIC-3, the chair's ruling of 2026-11-15): the food a famine in force failed is not worked here now
   if (filed !== 'unexploited' && famineFailedResourceOf(s) === str(card?.rawResource).toLowerCase()) return { card, stage: 'failed', filed, moved: true };
-  const reading = resourceWorkReading(s, card?.rawResource);
+  const raw = card?.rawResource, reading = resourceWorkReading(s, raw);
   if (filed === 'unexploited' && reading.worked) return { card, stage: 'partial', filed, moved: true };
   // P1-a (the chair's second word): a modelled chain idle here, the leaf's house list included: the record bears the
   // leaf out, and the card reads Unexploited (an apothecary working herbs the town buys does not work its ground).
   if (filed !== 'unexploited' && reading.modelled && !reading.worked) return { card, stage: 'unexploited', filed, moved: true };
-  if (filed === 'partial' && dugByNobody(s, card?.rawResource)) return { card, stage: 'unexploited', filed, moved: true }; // R1 ECONOMY, 6
+  if (filed === 'partial' && dugByNobody(s, raw)) return { card, stage: 'unexploited', filed, moved: true }; // R1 ECONOMY, 6
   return { card, stage: filed, filed, moved: false };
 }
 

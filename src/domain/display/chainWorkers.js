@@ -76,7 +76,7 @@ const NOT_OF_THE_GROUND = /stores|remedies|healing|processed goods/i;
 /** The states of a chain at work. */
 const AT_WORK = new Set(['running', 'operational', 'entrepot', 'vulnerable']);
 /** How many outputs a card names. */
-const NAMED = 3;
+export const NAMED = 3;
 
 /** @param {unknown} v @returns {string[]} */
 const strings = (v) => (Array.isArray(v) ? v.filter((x) => typeof x === 'string') : []);

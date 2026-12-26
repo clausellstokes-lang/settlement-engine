@@ -11,6 +11,8 @@ import { liveInstitutions } from '../institutions/institutionRoster.js';
 import { accountMarksOf } from './accountMarks.js';
 import { idOfHouse } from './supplyStory.js';
 
+/** The trades of a good's workers, by the first word of their ids: an institution of no catalogue (a maker's own, "Salters' guild") is read by it. @param {ReadonlySet<string>} ids @param {unknown} name */
+const tradeInName = (ids, name) => { const words = String(name ?? '').toLowerCase().split(/[^a-z]+/); return [...ids].some((id) => { const [trade] = id.split('_'); return trade.length > 3 && words.some((word) => word.startsWith(trade)); }); };
 /** @type {ReadonlyMap<string, ReadonlySet<string>>} */
 const GATHERERS = new Map(Object.entries(GROUND_GATHERERS).map(([good, ids]) => [good.toLowerCase(), new Set(ids)]));
 
@@ -24,5 +26,5 @@ export function gatheredHere(settlement, good, { atWork = false } = {}) {
   const ids = GATHERERS.get(name);
   if (!ids) return true;
   const idle = atWork ? new Set((accountMarksOf(settlement) || []).filter(({ state }) => state === 'stopped').map(({ house }) => house)) : null;
-  return liveInstitutions(/** @type {Parameters<typeof liveInstitutions>[0]} */ (settlement)).some((house) => ids.has(idOfHouse(house)) && !idle?.has(String(house?.name)));
+  return liveInstitutions(/** @type {Parameters<typeof liveInstitutions>[0]} */ (settlement)).some((house) => { const id = idOfHouse(house); return (id ? ids.has(id) : tradeInName(ids, house?.name)) && !idle?.has(String(house?.name)); });
 }

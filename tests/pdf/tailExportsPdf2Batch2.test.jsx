@@ -109,7 +109,8 @@ const NOT = [
   ['E17/income', 'r2s-under_siege-town-2', 'economics', /^Local ore feeds the smithy, so metalwork here does not depend on the trade route/m, [/^Curtailed by the siege\. Local ore feeds the smithy, so metalwork here does not depend on the trade route/m, HEAD_SIEGE]], // the income row this town prints under the seat law 3; the magical trade's is drawn by none of the census's sieges
   // E1, RE-AIMED (row 1522): the page's card marks no output as exported, and neither does the print: no EXPORT anywhere,
   // each output on its chain's line of outputs
-  ['17065', 'r2s-mass_migration-hamlet-1', 'economics', /EXPORT/, /^(Outputs|Normally yields): .*Milled timber/m],
+  // RE-KEYED 2026-12-26: hamlet-1 has no sawmill, and planks are the sawmill's; the lowest of its family below a town that saws and sells none
+  ['17065', 'r2s-mass_migration-village-39', 'economics', /EXPORT/, /^(Outputs|Normally yields): .*Milled timber/m],
   ['10234', 'r2r-hamlet-16', 'economics', /EXPORT/, /^(Outputs|Normally yields): .*Fish oil/m],
   // RE-KEYED 2026-12-25 (the slips lanes): hamlet-2 yields charcoal and peat and no coal now; the lowest of its family that prints coal
   ['21452', 'r2s-religious_conversion-hamlet-82', 'economics', /EXPORT/, /^(Outputs|Normally yields): .*Coal/m],

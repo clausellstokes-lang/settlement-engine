@@ -786,6 +786,9 @@ function lackOfIncome(s, income, crises) {
   return said({ state: lacks.every((l) => l.state === 'stopped') ? 'stopped' : 'short', nouns: lacks.flatMap((l) => l.nouns) });
 }
 
+/** @param {Rec} s @returns {boolean} the settlement keeps an account of goods */
+const accountKept = (s) => hasGoodsAccount(/** @type {Parameters<typeof hasGoodsAccount>[0]} */ (s));
+
 /**
  * What a row lacks, or null; null where a crisis marks the row or its institution, which then says it alone.
  * @param {unknown} settlement @param {RowKind} kind @param {unknown} row the record's own row @param {string[]} [crises] @returns {Supply | null}
@@ -799,14 +802,14 @@ export function supplyOfRow(settlement, kind, row, crises) {
   if (crisisOfRow(s, kind, r, active)) return null;
   if (kind === 'income') return lackOfIncome(s, r, active);
   const lack = supplyOfHouse(s, r.institution);
-  if (r.name === 'Pasturage' && hasGoodsAccount(/** @type {any} */ (s)) && pastureSpent(s)) return said({ state: 'short', nouns: ['pasture'] }); // R2-4: a service of a ground, and of no ware
+  if (r.name === 'Pasturage' && accountKept(s) && pastureSpent(s)) return said({ state: 'short', nouns: ['pasture'] }); // R2-4: a service of a ground, and of no ware
   if (!lack) return null;
   // an institution of which nothing goes on sells nothing (supply/supplyMarks.js :: supplyMarksOf)
   if (lack.state === 'stopped') return lack;
   // all that a mine or a quarry sells is what it digs
   const depends = isDigging(s, r.institution) || serviceDepends(serviceRowDependence(s, r)) || (!hasGoodsAccount(/** @type {any} */ (s)) && supplyToldShort(s, r.institution));
   if (depends) return lack;
-  return hasGoodsAccount(/** @type {any} */ (s)) && lacksForService(s, String(r.institution ?? ''), r.name) ? lack : null; // R1 ECONOMY, 9: the dyer's cloth wants the dyer's dyes
+  return accountKept(s) && lacksForService(s, String(r.institution ?? ''), r.name) ? lack : null; // R1 ECONOMY, 9: the dyer's cloth wants the dyer's dyes
 }
 
 /** The one mark a row prints: a crisis's alone, else a failed venture's, else its lack's; null where it takes none.

@@ -14,7 +14,7 @@ import { idOfHouse } from '../facts/supplyStory.js';
 /** @param {unknown} settlement @returns {string[]} the ids of the chains it works, none that only pass wares through */
 export function chainsHeldOf(settlement) {
   const chains = /** @type {{ economicState?: { activeChains?: unknown } | null } | null | undefined} */ (settlement)?.economicState?.activeChains;
-  return (Array.isArray(chains) ? chains : []).filter((c) => c && c.entrepot !== true && c.custom !== true && c.source !== 'custom').map((c) => String(c.chainId ?? ''));
+  return (Array.isArray(chains) ? chains : []).filter((c) => c && c.entrepot !== true).map((c) => String(c.chainId ?? ''));
 }
 
 /** Whether a stored chain is one that went on after its ground was gone: the ground is not here, nothing stands in for it, and its raw good is had all the same. @param {unknown} chain @returns {boolean} */
@@ -28,13 +28,11 @@ const WORKSHOPS = new Set(['grain', 'brewing', 'food_processing', 'textiles', 't
   'desert_glasswork', 'glass_print', 'clay', 'ceramics_brick', 'timber', 'bowyer_fletcher', 'shipbuilding', 'coastal_shipbuilding']);
 /** What the makers of a good need, by their recipes (the table of the account of goods stays off the first page, and this file is on it). @type {ReadonlyMap<string, ReadonlyArray<string>>} */
 const FROM = new Map(Object.values(SUPPLY_RECIPES).flatMap((recipe) => recipe.makes).map((good) => [good, [...new Set(Object.values(SUPPLY_RECIPES).filter((recipe) => recipe.makes.includes(good)).flatMap((recipe) => recipe.needs.flat()))]]));
-/** How many steps of the making are followed: a coat, cloth, wool. */
-const STEPS = 3;
-/** @param {ReadonlyArray<string>} goods @returns {Set<string>} the goods and what goes into them */
+/** @param {ReadonlyArray<string>} goods @returns {Set<string>} the goods and what goes into them, step by step: a coat, cloth, wool */
 function madeFrom(goods) {
   const seen = new Set(goods);
   let edge = [...seen];
-  for (let step = 0; step < STEPS; step++) {
+  while (edge.length > 0) {
     edge = edge.flatMap((good) => FROM.get(good) ?? []).filter((good) => !seen.has(good));
     for (const good of edge) seen.add(good);
   }

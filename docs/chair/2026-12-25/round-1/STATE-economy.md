@@ -2,7 +2,7 @@
 
 Lane: lane/slips-economy-2026-12-25. The lists: economy.md beside this file (fourteen classes) and docs/chair/2026-12-25/round-2/again-economy.md on
 lane/r2-after-2026-12-25 (nine classes). What came before stands in docs/chair/2026-12-25/slips/STATE-economy.md. No pull request, by the order.
-The joined copy is merged in at 666032f1.
+The joined copy is merged in at 666032f1 and once more at be706a27f1.
 
 ## What stands
 - THE WORKED-OUT GROUND: commit 3b53585ab7, by itself, so that it can be taken out alone. For lane/r2-trade-2026-12-25: this is the commit to wait for.
@@ -11,7 +11,7 @@ The joined copy is merged in at 666032f1.
   want and never makes a surplus, in the price or for sale (goodsAccount.js, workGoods).
   Proof: tests/domain/coherence/round1EconomySpentGround.test.js, at a birth, after a ground is worked out by hand, and after the import of salt is taken off; red without the cure.
   The bound: 360 births laid beside the joined copy. Only settlements with worked-out ground differ, and there only marks, prices, the exports, the shares of two incomes, the lines that read these, and the aims that are
-  dealt anew. No name, person, institution, power, number of people or rank moved, and no list of imports.
+  dealt anew. No name, person, institution, power, number of people or rank moved, and no list of imports. (Among births outside these 360, one is known whose rank is a step lower by it.)
   Left as it is: a salt works lives on bought salt where its flats are gone, by the table of the owner's (houseInputAtHand.js, RUNS_ON_BOUGHT), and bears a mark once too little comes.
 
 - THE FIRST BATCH OF BOTH LISTS (commit 920f1f764f). "R1" is economy.md, "R2" is again-economy.md. The sweep of all of them: tests/domain/coherence/round1EconomyMusts.test.js.
@@ -91,16 +91,24 @@ None of incomeShares.js, goodsAccount.js's sale of goods, crisisDependence.js, c
 - tests/components/crisisStoppedRows.test.jsx: the brick is told in the brickmaker's own words.
 - tests/components/economicsChainYieldLabel.test.jsx: one settlement joins the sample; the one card that stood still named planks and barrels that nobody there makes.
 - tests/components/pdfCureRoutes3.test.jsx: the same question asked of a town with weavers and no dyer.
+- tests/domain/corpusEcoTailGuards.test.js: one row stands at another city; the worked-out ground made the first a step poorer.
+- tests/domain/display/exportedRawGoodIsWorked.test.js: the wood of a grove is laid on the exports by hand, since a birth without keepers sells none.
+- tests/generators/foundryExportsFishTrade.test.js and tests/pdf/tailExportsPdf2Batch2.test.jsx: one settlement each, for goods that nobody made there.
 - tests/design/organicSectionList.test.jsx: the thorp of the drawings sold only relics that nobody digs, so its page has one section less.
 
 ## What this lane moves in the chair's own registers
 - The register of presumed things and the third phase of the sameness test: the new lines, and the lines that moved house, stand in them with other words. Both were red on the joined copy, and only their lists differ.
+- The register of the classes of presumption, for the same lines; the ratchet of the observed shapes: two new files read economicState.supplyMarks, which the forge does write; the count of the estate's files. All red on the joined copy too.
 - src/domain/goods.schema.js: two rows for two new files that read the resources.
 - The register of the annex's wiring (docs/content/wiring-census.json) is made anew.
 
 ## What is next
-The joined copy once more, the wide run by name, build and start; then the end of both lists.
+Both lists are done. Nothing is open on this lane but what "Left" names above.
 
 ## What is red, and why
-Beside the joined copy, no test is newly red. tests/lint/factLayers.walker.test.js is red with the same lines on the joined copy.
-Green: the sweeps, tests/domain/coherence, tests/domain/supply, the riders' fence (its number did not move), types, strict types, build and start.
+The wide run by name, over the joined copy as it is merged in here: no test is red here that is green there. What is red here is red there too; the last runs went over every file that was red, and over tests/domain/coherence,
+tests/domain/supply, tests/domain/display, tests/domain/townEdit and the riders' fence, whose number did not move. The registers and goldens that are red on both and hold other lines or another sum here:
+- tests/lint: presumedThings, presumptionClasses, samenessHideable, observedShapeReaders, sovereigntyLightingContract (the count of files).
+- tests/property/espionageDormancyFence.test.js: the driven golden of births (not the riders' fence).
+- tests/ui/aboutTown.test.jsx: the drawing of the Economics page.
+Green: the two sweeps, types, strict types, build and start.

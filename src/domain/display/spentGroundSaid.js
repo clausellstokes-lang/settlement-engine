@@ -15,20 +15,18 @@ import { waresOfLabel } from '../supply/goodsTownInputs.js';
 import { nativeResourceConditionRecords } from '../resourceSemantics.js';
 import { magicNoteStanding } from './magicProvisionShown.js';
 
-/** @typedef {Record<string, any>} Rec */
+/** @typedef {Record<string, unknown> & { magicNote?: unknown, status?: unknown, config?: Record<string, unknown> | null, economicState?: { activeChains?: unknown } | null }} Rec */
 
 /** What a card's name for the fruit of a field or a palm stands for, where the account has no such ware. @type {Readonly<Record<string, ReadonlyArray<string>>>} */
 const FRUIT_OF = Object.freeze({ 'Agricultural produce': ['grain'], 'Surplus food': ['grain'], 'Palm sugar': ['dates'], 'Preserved fruit': ['dates'] });
 /** What comes of a beast that is slaughtered. */
 const OF_BEASTS = Object.freeze(['raw_hides', 'meat', 'tallow']);
 
-/** How many steps of the making are followed: boots, leather, hides. */
-const STEPS = 3;
-/** The wares and what goes into them, step by step. @param {ReadonlyArray<string>} wares @returns {Set<string>} */
+/** The wares and what goes into them, step by step: boots, leather, hides. @param {ReadonlyArray<string>} wares @returns {Set<string>} */
 function madeFrom(wares) {
   const seen = new Set(wares);
   let edge = [...wares];
-  for (let step = 0; step < STEPS && edge.length > 0; step++) {
+  while (edge.length > 0) {
     edge = edge.flatMap((ware) => (Object.hasOwn(GOODS_TABLE, ware) ? GOODS_TABLE[ware].of || [] : []).flatMap(({ any }) => any)).filter((ware) => !seen.has(ware));
     for (const ware of edge) seen.add(ware);
   }

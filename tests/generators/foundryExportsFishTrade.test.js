@@ -28,7 +28,7 @@ const journalText = (s) => buildFoundryModuleFiles({ settlement: s, vm: buildVie
 beforeAll(async () => { await ensureLaws(); }, 120_000);
 
 describe('F11 · the Foundry Exports row reads as the screen reads', () => {
-  for (const i of [9764, 2277, 6525]) {
+  for (const i of [9766, 2277, 6525]) { // 9764 -> 9766, 2026-12-26: nobody there bottles its healing waters, so its row has nothing to escape
     it(`soak1k-${i}: the journal's Exports row is goods, not a sentence about the table`, () => {
       const s = birth(i).settlement;
       const row = journalText(s).split('\n').find((line) => line.startsWith('- **Exports:**'));

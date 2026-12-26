@@ -51,7 +51,8 @@ describe('an export of the resource\'s own raw good is worked (P1-b)', () => {
     expect(t52.economicState.primaryExports, 'anchored').toEqual(expect.arrayContaining(['Raw wool']));
     expect((t52.resourceAnalysis.exploitation.unexploited || []).map((/** @type {any} */ c) => c.rawResource), 'anchored: filed Unexploited').toContain('wool');
     expect(gradeOf(t52, 'wool')).toBe('partial');
-    const t22 = birthCensus('r2r-thorp-22');
+    // the grove's wood is laid on the exports, as an older settlement holds it: nobody there works the grove, so a birth sells none (2026-12-26)
+    const born22 = birthCensus('r2r-thorp-22'), t22 = { ...born22, economicState: { ...born22.economicState, primaryExports: [...born22.economicState.primaryExports, 'Sacred wood'] } };
     expect(t22.economicState.primaryExports, 'anchored').toEqual(expect.arrayContaining(['Sacred wood']));
     expect(gradeOf(t22, 'timber')).toBe('unexploited');
     expect(resourceGapLines(t22).map((g) => g.impact)).toContain(`No one here works the timber near ${t22.name}.`);
