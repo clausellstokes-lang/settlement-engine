@@ -23,13 +23,13 @@ import { HISTORICAL_EVENTS_DATA } from '../../data/historyData.js';
 import { HISTORY_DESC_VARIANTS, SMALL_PLACE_CRIME_WAVE } from '../../data/historyDescVariants.js';
 import { historyDescsBefore } from '../../data/historyDescBefore.js';
 import { eventIdFor } from '../dossier/entityLinks.js';
-import { characterBeside, effectBeside, eventAtItsMoment, eventHookBeside, eventLineBeside, legacyNoteBeside, occupiersBeside, officerBeside, trialBeside } from './historyBesideItself.js'; import { standsToday } from './standsToday.js';
+import { characterBeside, characterToday, effectBeside, eventAtItsMoment, eventHookBeside, eventLineBeside, legacyNoteBeside, occupiersBeside, officerBeside, trialBeside } from './historyBesideItself.js'; import { standsToday } from './standsToday.js';
 import { placeLineShown } from './churchLinesElsewhere.js';
 import { historyLineToday } from './historySiblingsShown.js';
 import { founderBeside, originBeside } from './foundingBesideItself.js';
 import { dangerBeside, sidesBeside, tensionHookBeside } from './tensionOfToday.js';
 import { effectOfToday } from './effectsOfToday.js';
-import { stressTypesOf } from '../people/stressPowerFaces.js';
+import { stressTypesOf } from '../people/stressPowerFaces.js'; import { governingFactionOf } from '../rulingPower.js'; import { factionArchetype, FACTION_ARCHETYPES } from '../factionArchetypes.js';
 import { effectHere, sidesHere } from './tensionSidesHere.js'; import { crisisLineHere } from './crisisLinesHere.js';
 import { isEdited } from '../userEdits.js'; import { isMakersWords } from './makersWords.js'; import { asThePoolsSpell } from './poolSpelling.js';
 
@@ -239,6 +239,12 @@ function originShown(s, founding) {
   return Array.isArray(next) ? (next.some((line, i) => line !== /** @type {unknown[]} */ (lines)[i]) ? { settlementReason: next } : null) : next !== lines ? { settlementReason: next } : null;
 }
 
+/** What the sentence of character is said beside: the place's years, a rising, and a clergy that governs. @param {unknown} s the settlement @param {Row} h its history */
+function todayOf(s, h) {
+  const seat = governingFactionOf(/** @type {never} */ (s)), crises = stressTypesOf(s);
+  return { age: h.age, rising: crises.has('slave_revolt') || crises.has('insurgency'), clergyGovern: !!seat && factionArchetype(/** @type {never} */ (seat)) === FACTION_ARCHETYPES.RELIGIOUS };
+}
+
 /** @type {WeakMap<object, unknown>} */
 const MEMO = new WeakMap();
 
@@ -252,7 +258,7 @@ export function withHistoryShown(settlement) {
   const held = MEMO.get(s);
   if (held) return /** @type {T} */ (held);
   const mine = (/** @type {string} */ path) => isEdited(/** @type {never} */ (s), `history.${path}`);
-  const own = turned(h, (line, key) => (key === 'historicalCharacter' && !isMakersWords(s, line) ? characterBeside(spelled(line), h, standsToday(s)) : spelled(line)), mine);
+  const own = turned(h, (line, key) => (key === 'historicalCharacter' && !isMakersWords(s, line) ? characterToday(characterBeside(spelled(line), h, standsToday(s)), todayOf(s, h)) : spelled(line)), mine);
   const each = (/** @type {Row} */ event) => eventShown(event, h, s);
   const history = {
     ...own,

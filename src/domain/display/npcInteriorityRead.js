@@ -332,14 +332,19 @@ export function npcGoalShownOf(settlement, npc) {
   const goal = card && card.goal && typeof card.goal === 'object' ? /** @type {Record<string, unknown>} */ (card.goal) : null;
   if (!goal) return npc;
   const withheld = crossedGoalHalvesOf(settlement).get(String(card?.id ?? ''));
-  const short = houseWordsPrinted(wantOnPrices(/** @type {string} */ (cardRowShown(card, settlement).want), settlement)); // with the place and the limit of the same row
-  const long = houseWordsPrinted(wantOnPrices(goal.long, settlement));
+  const short = wantWithItsStop(houseWordsPrinted(wantOnPrices(/** @type {string} */ (cardRowShown(card, settlement).want), settlement))); // with the place and the limit of the same row
+  const long = wantWithItsStop(houseWordsPrinted(wantOnPrices(goal.long, settlement)));
   if (!withheld?.size && short === goal.short && long === goal.long) return npc;
   /** @type {Record<string, unknown>} */
   const shown = { ...goal, short, ...(long === goal.long ? {} : { long }) };
   for (const k of withheld ?? []) shown[k] = '';
   return /** @type {T} */ ({ ...card, goal: shown });
 }
+
+/** The wants a siege gives (`generators/npcGenerator.js :: SIEGE_GOALS`), stored without the stop that every other want ends in (ROUND 3, crises, 34). */
+const SIEGE_WANTS = /^(?:Make the .+ last until the siege ends|Come through the siege alive|Decide whether to ask for terms or hold out for relief|Keep the settlement intact whatever the cost to themselves|Find out who here is sending word to the besiegers|End this siege in a way the settlement can recover from)$/;
+/** @template T @param {T} want @returns {T} */
+const wantWithItsStop = (want) => (typeof want === 'string' && SIEGE_WANTS.test(want) ? /** @type {T} */ (/** @type {unknown} */ (`${want}.`)) : want);
 
 /** The constraints that name a good which must be bought in, and the half of a position that does (data/npcStructureVariants.js); beside today's words the older ones, which a saved settlement still holds. */
 const BUYS_IN = /^Must (?:still )?buy in (.+?)(?:(?:, and that comes first,)? before any repair or relief|(?: like everyone else,)? at prices set somewhere else)\.$/;

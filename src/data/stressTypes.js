@@ -278,6 +278,8 @@ export const STRESS_TYPE_SIBLINGS = Object.freeze({
  * (`institution: temple`, true to its words). The twin is NOT in the birth set: there it would move births (the late re-read
  * of `generators/steps/assembleSettlement.js` would draw it). Read at print only; the stored record is untouched.
  */
+/** The note of a migration's arrivals, as an entry stores it. */
+const MIGRATION_ARRIVALS_NOTE = sentenceOf(MIGRATION_VIABILITY_NOTE.slice(MIGRATION_ARRIVE.length, MIGRATION_NOTE_CUT));
 export const STRESS_TYPE_PRINT_SIBLINGS = Object.freeze({
   ...STRESS_TYPE_SIBLINGS,
   // the port's own line as it was stored before: a port with no gate reads the line that names none
@@ -288,6 +290,24 @@ export const STRESS_TYPE_PRINT_SIBLINGS = Object.freeze({
   [STRESS_TYPE_MAP.religious_conversion.crisisHook]: Object.freeze([
     ...STRESS_TYPE_SIBLINGS[STRESS_TYPE_MAP.religious_conversion.crisisHook],
     Object.freeze({ text: 'With the faith in dispute, nobody here is sure any more whose word settles a burial, an oath or a marriage. Someone is about to exploit that.', twinOf: STRESS_TYPE_MAP.religious_conversion.crisisHook, excludes: ['institution: temple'] }),
+  ]),
+  // ROUND 3, crises (4, 5, 6): two crises on one page do not say two things of one fact. Newcomers do not make food short where it is short already;
+  // not every coin goes on food where a war, a creditor or an occupier takes most of them; and no cart is missed where a siege lets none through.
+  [MIGRATION_ARRIVALS_NOTE]: Object.freeze([
+    Object.freeze({ text: MIGRATION_ARRIVALS_NOTE, excludes: ['crisis: hunger'] }),
+    Object.freeze({ text: 'Food is short already, and every newcomer has to be fed. There will not be work for everyone, and some newcomers will steal.', twinOf: MIGRATION_ARRIVALS_NOTE }),
+  ]),
+  [STRESS_TYPE_MAP.famine.viabilityNote]: Object.freeze([
+    Object.freeze({ text: STRESS_TYPE_MAP.famine.viabilityNote, excludes: ['crisis: wartime', 'crisis: indebted', 'crisis: occupied'] }),
+    Object.freeze({ text: 'No one can earn a normal living while the famine lasts, and what coin people still have goes on food.', twinOf: STRESS_TYPE_MAP.famine.viabilityNote }),
+  ]),
+  [STRESS_TYPE_MAP.insurgency.viabilityNote]: Object.freeze([
+    Object.freeze({ text: STRESS_TYPE_MAP.insurgency.viabilityNote, excludes: ['crisis: occupied'] }),
+    Object.freeze({ text: 'Taxes are disputed, and some households no longer pay at all. Only force keeps the government going.', twinOf: STRESS_TYPE_MAP.insurgency.viabilityNote }),
+  ]),
+  [STRESS_TYPE_MAP.monster_pressure.viabilityNote]: Object.freeze([
+    Object.freeze({ text: STRESS_TYPE_MAP.monster_pressure.viabilityNote, excludes: ['crisis: under_siege'] }),
+    Object.freeze({ text: 'People are afraid, and more is spent on defence.', twinOf: STRESS_TYPE_MAP.monster_pressure.viabilityNote }),
   ]),
 });
 

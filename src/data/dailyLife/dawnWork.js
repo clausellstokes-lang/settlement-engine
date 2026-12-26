@@ -77,7 +77,7 @@ export const DAWN_WORK = Object.freeze({
     { id: 'W4', text: 'The gates stay shut until it is fully light.', needs: ['gate'], excludes: ['crisis: under_siege'] },
     { id: 'W5', text: 'Each household checks its own door before anyone goes out to work.', needs: ['institution: dwellings'], excludes: ['crisis: under_siege'] },
     { id: 'W6', text: 'Someone walks the edges of the fields before the ordinary work begins.', needs: ['institution: farmland'], excludes: ['crisis: under_siege'] },
-    { id: 'W7', text: 'Water is fetched first thing, in company and never alone.', needs: ['institution: waterSource'] },
+    { id: 'W7', text: 'Water is fetched first thing, in company and never alone.', needs: ['institution: waterSource'], excludes: ['crisis: plague_onset'] },
     { id: 'W8', text: 'People go out to their work together at dawn, and no one strays far from the houses alone.', needs: ['institution: dwellings'], excludes: ['crisis: under_siege'] },
     { id: 'W9', text: 'The first hour is spent seeing whether anything was disturbed in the night.', needs: [] },
     { id: 'W10', text: 'Work far from the houses waits until later in the day. In the first hours everyone keeps within call.', needs: ['institution: dwellings'], excludes: ['crisis: under_siege'] },

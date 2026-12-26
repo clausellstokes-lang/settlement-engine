@@ -28,6 +28,13 @@ export const DEFENCE_LINE_FACTS = Object.freeze({
   // R1 CRISIS (the chair's round 2, class 1)
   'short of arms': (/** @type {Truths} */ f) => f.armsShort,
   'the works want repair': (/** @type {Truths} */ f) => f.worksWant,
+  // ROUND 3, crises
+  'another crisis too': (/** @type {Truths} */ f) => f.otherCrisis,
+  'a harm nobody knows of': (/** @type {Truths} */ f) => f.unknown,
+  'some still come and go': (/** @type {Truths} */ f) => !f.sealed,
+  'the occupiers keep order': (/** @type {Truths} */ f) => f.occupierKeepsOrder,
+  'nobody keeps the peace now': (/** @type {Truths} */ f) => f.nobodyKeepsOrder,
+  'the patrols have stopped': (/** @type {Truths} */ f) => f.patrolsStopped,
 });
 
 /** @typedef {keyof typeof DEFENCE_LINE_FACTS} LineFact */
@@ -95,6 +102,24 @@ export const DEFENCE_LINE_DISQUALIFIERS = Object.freeze({
   }),
   'DS-DEF-11::WALLED-QUIET': Object.freeze({
     1: line('{settlement} keeps its {defwork} in repair', 'the works want repair'),
+  }),
+  // ROUND 3, crises: a place that goes about its work as before, beside a crisis that has stopped it (7); guards who know of a spy, where nobody does
+  // (8); a place shut to everyone, where the ferry, the inn or the food from outside is only curtailed (26); a night watch that no longer goes out (17)
+  'DS-DEF-8::override active, viability intact': Object.freeze({
+    4: line('{settlement} goes about its work as before', 'another crisis too'),
+  }),
+  'DS-DEF-8::override: INFILTRATION ACTIVE': Object.freeze({
+    4: line('The guards at {settlement} have started keeping secrets', 'a harm nobody knows of'),
+  }),
+  'DS-DEF-8::override: QUARANTINE ACTIVE': Object.freeze({
+    2: line('Nobody comes into {settlement} and nobody leaves', 'some still come and go'),
+  }),
+  // the place settles its wrongs itself, under occupiers who keep order, or where nobody does
+  'DS-DEF-2::Internal Security: no legal infrastructure': Object.freeze({
+    2: line('The town settles things itself, quickly', 'the occupiers keep order', 'nobody keeps the peace now'),
+  }),
+  'DS-DEF-5::watch PRESENT': Object.freeze({
+    2: line('At night there are people out keeping watch', 'the patrols have stopped'),
   }),
   'DS-DEF-5::walls PRESENT': Object.freeze({
     1: line('{settlement} keeps the line around it in repair', 'the works want repair'),

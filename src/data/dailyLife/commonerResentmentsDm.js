@@ -50,8 +50,8 @@ export const COMMONER_RESENTMENTS_DM = Object.freeze({
     { id: 'K55_2', text: 'People grumble that smuggled goods undercut honest sellers at the market.', needs: ['house: smuggling', 'market'], excludes: ['crisis: under_siege'] },
     { id: 'K55_3', text: 'Honest carriers have to wait their turn while smugglers come and go as they please.', needs: ['house: smuggling', 'route open'], excludes: ['crisis: under_siege'] },
     { id: 'K55_4', text: 'People grumble that those who break the rules do better here than those who keep them.', needs: [] },
-    { id: 'K55_5', text: 'Crime pays better here than work, honest folk will tell you.', needs: [] },
-    { id: 'K55_6', text: 'Everyone knows of the wrongdoing here, and very little is done about it.', needs: [] },
+    { id: 'K55_5', text: 'Crime pays better here than work, honest folk will tell you.', needs: [], excludes: ['crisis: infiltrated'] },
+    { id: 'K55_6', text: 'Everyone knows of the wrongdoing here, and very little is done about it.', needs: [], excludes: ['crisis: infiltrated'] },
   ]),
 });
 

@@ -28,6 +28,11 @@
  * memory of one is not; the rewording the chair's): occupation_legacy #0 to #2. That wound has no line: it says nothing.
  */
 
+/*
+ * ROUND 3, crises (15, 28): the tension on the right to rule says that it is questioned openly, so its three lines keep the quarrel from outsiders
+ * alone; and the line on a shortage names none, for the tension's good is seldom food.
+ */
+
 /** @typedef {{ readonly id: string, readonly text: string, readonly needs: ReadonlyArray<string>, readonly excludes?: ReadonlyArray<string> }} UnspokenLine */
 
 /** @param {ReadonlyArray<{ id: string, text: string, needs: string[], excludes?: string[] }>} lines @returns {ReadonlyArray<UnspokenLine>} */
@@ -59,15 +64,16 @@ export const UNSPOKEN_TOPICS = Object.freeze({
     { id: 'W5', text: 'Ask a trader here who may sell what, and the conversation goes quiet.', needs: [] },
   ]),
   'wound.external_threat': frozen([
-    { id: 'W0', text: 'The place has been warned of a danger, and people argue in private over how to answer it.', needs: [], excludes: ['crisis: threat'] },
-    { id: 'W1', text: 'Nobody here talks openly about whether to stand, bargain or leave if the danger comes.', needs: [], excludes: ['crisis: threat'] },
-    { id: 'W2', text: 'People are divided over the warning of danger, and they keep it among themselves.', needs: [], excludes: ['crisis: threat'] },
+    { id: 'W0', text: 'The place has been warned of a danger, and people argue in private over how to answer it.', needs: [], excludes: ['crisis: threat', 'crisis: wartime'] },
+    { id: 'W1', text: 'Nobody here talks openly about whether to stand, bargain or leave if the danger comes.', needs: [], excludes: ['crisis: threat', 'crisis: wartime'] },
+    { id: 'W2', text: 'People are divided over the warning of danger, and they keep it among themselves.', needs: [], excludes: ['crisis: threat', 'crisis: wartime'] },
+    { id: 'W5', text: 'People argue in private over what to do if the war reaches them.', needs: ['crisis: wartime'], excludes: ['crisis: threat'] },
     { id: 'W3', text: 'People argue in private over what to do about the danger.', needs: ['crisis: threat'] },
     { id: 'W4', text: 'Nobody here talks openly about whether to hold on or to give in.', needs: ['crisis: under_siege'] },
   ]),
   'wound.resource_scarcity': frozen([
     { id: 'W0', text: 'What the place is short of, and who is to blame for it, is not discussed with strangers.', needs: [] },
-    { id: 'W1', text: 'People do not talk openly about the shortage, least of all with outsiders.', needs: [] },
+    { id: 'W1', text: 'People do not talk openly about what the place is short of, least of all with outsiders.', needs: [] },
     { id: 'W3', text: 'It is rude to ask a neighbour how they are managing for supplies.', needs: [] },
     { id: 'W4', text: 'Visitors who ask what is running short find it a sore subject.', needs: [] },
   ]),
@@ -151,9 +157,9 @@ export const UNSPOKEN_TOPICS = Object.freeze({
     { id: 'W2', text: 'Tyranny is a word people here use only among friends.', needs: [] },
   ]),
   'wound.legitimacy_crisis': frozen([
-    { id: 'W0', text: 'Whether those in charge have any right to rule is not argued in front of outsiders.', needs: [] },
-    { id: 'W1', text: 'People keep their doubts about the present rulers to themselves when strangers are near.', needs: [] },
-    { id: 'W2', text: 'The question of who has the right to rule here is not one to put to a local.', needs: [] },
+    { id: 'W0', text: 'Whether those in charge have any right to rule is argued openly here, but never with outsiders.', needs: [] },
+    { id: 'W1', text: 'People argue about the present rulers among themselves, and change the subject when an outsider joins in.', needs: [] },
+    { id: 'W2', text: 'An outsider who takes a side over who has the right to rule here is not thanked for it.', needs: [] },
   ]),
   'wound.demographic_pressure': frozen([
     { id: 'W0', text: 'The newcomers, and the work and housing they compete for, are not discussed in front of them.', needs: [] },

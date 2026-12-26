@@ -18,7 +18,7 @@
  */
 
 /** @typedef {{ faction?: string, name?: string, power?: number, isGoverning?: boolean, of?: string, hidden?: boolean }} PowerRow */
-/** @typedef {{ way: string, kind: string, standing: 'ahead' | 'level' | 'behind' | null, outweighed: boolean, bargains: boolean, defied: boolean, successionOpen: boolean, questioned: boolean, crooked: boolean, stable: boolean }} SeatState */
+/** @typedef {{ way: string, kind: string, standing: 'ahead' | 'level' | 'behind' | null, outweighed: boolean, bargains: boolean, defied: boolean, successionOpen: boolean, questioned: boolean, crooked: boolean, stable: boolean, resisted: boolean }} SeatState */
 
 /** @param {unknown} v @returns {any[]} */
 const listOf = (v) => (Array.isArray(v) ? v.filter((x) => x && typeof x === 'object') : []);
@@ -70,6 +70,7 @@ export function seatStateOf(s) {
     successionOpen: successionArgued(s),
     questioned: liveTension(s, QUESTIONS_THE_RULE),
     crooked: liveTension(s, CROOKED),
+    resisted: ties.some((t) => /\bworks in secret against the occupation\b/.test(String(t.narrative ?? ''))), // ROUND 3, crises
     stable: /^stable\b/i.test(String(ps?.stability ?? '').trim()),
   };
 }

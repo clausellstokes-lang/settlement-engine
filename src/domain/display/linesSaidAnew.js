@@ -81,6 +81,8 @@ export const LINES_SAID_ANEW = Object.freeze(/** @type {Array<[string, string]>}
   ['A guard captain is on the payroll of the criminal network', 'One of the watch is on the payroll of the criminal network'],
   // ROUND 2, force (2): "a quarrel goes to whoever can hit harder", beside those who settle quarrels
   ['The law here is slow and easily outbid. A quarrel goes to whoever can hit harder or pay more for protection.', 'The law here is slow and easily outbid. Whoever pays for protection gets a quicker answer.'],
+  // ROUND 3, crises: no decision needs a reversal
+  ['all significant decisions require approval or reversal', 'they approve every decision of weight, or undo it'],
   // R1 CRISIS (9, 13): nobody over them, beside a first and a second of their own; no place in politics, beside a say that nobody can pass over
   ['Small groups of people who already knew one another, with nobody over them all.', 'Small groups of people who already knew one another, each knowing little of the rest.'],
   ['They have no place in politics yet, but they stick together', 'They hold no office yet, but they stick together'],

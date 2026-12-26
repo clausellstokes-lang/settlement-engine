@@ -29,7 +29,7 @@ import { prosperityLabelOf } from '../prosperityRank.js';
 import { KIND_OF_POWER } from '../../data/governmentGrid.js';
 import { eventOfReason } from './pastReasons.js';
 import { oldOrderOf, whyOnTheList } from './seatContest.js';
-import { sharesOf } from './seatState.js';
+import { sharesOf } from './seatState.js'; import { isSeatVacant } from '../people/seatKeeper.js';
 import { MAKEUP_BOUNDS } from './wayOfRuling.js'; // the rule's own bounds, so that the reason a page gives never drifts from it
 
 /** A reason is named only where it added at least this much to the odds of the way that was drawn. */
@@ -218,9 +218,13 @@ export function whyLineOf(settlement, { audience = 'owner' } = {}) {
   const reasons = held.length ? reasonWords(settlement, held) : '';
   const favourite = !reasons && FAVOURITE_WAY[/** @type {keyof typeof FAVOURITE_WAY} */ (words)] === seat.way;
   // the page has said how this government rules in the line above: the bare way is not said a second time
-  const second = first && !reasons && !favourite ? '' : `${plain}${reasons ? ` because ${reasons}` : favourite ? `, ${WAY_WHY_LINES[words].like}` : ''}.`;
+  const now = isSeatVacant(settlement) ? OF_A_HOLDER.reduce((said, [is, was]) => said.replace(is, was), plain) : plain; // ROUND 3, crises (27): nobody holds an empty seat
+  const second = first && !reasons && !favourite ? '' : `${now}${reasons ? ` because ${reasons}` : favourite ? `, ${WAY_WHY_LINES[words].like}` : ''}.`;
   return [first, second].filter(Boolean).join(' ');
 }
+
+/** What the lines say of whoever holds the seat, and of whoever held it. @type {ReadonlyArray<readonly [string, string]>} */
+const OF_A_HOLDER = Object.freeze([['holds the seat', 'held the seat'], ['keeps the seat', 'kept the seat'], ['is appointed to the seat', 'was appointed to the seat'], ['is trusted to decide', 'was trusted to decide'], ['One old family leads', 'One old family led']]);
 
 /**
  * WHY THE SEAT IS HELD, ASKED AGAIN ON THE FINISHED RECORD (the chair, 2026-12-23): after the last power has joined the list, the last share

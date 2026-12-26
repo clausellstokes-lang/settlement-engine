@@ -2,7 +2,7 @@
  * domain/display/stabilityWords.js: THE WORDS AFTER "STABILITY" AS THEY ARE PRINTED (row 1100 of sheet 10, approved by the
  * owner's word of 2026-12-22). A made settlement stores nine of them with their reason after a long dash, and one with a second
  * capital; every other stands with its reason in brackets. Here each is printed the one way. Nothing stored moves: readers of
- * the stored word go by its start (governanceNarrative.js). Pure.
+ * the stored word go by its start (governanceNarrative.js). A crisis is called as the pages call it, not as the machine does (ROUND 3, crises, 29). Pure.
  * @enforced-by tests/domain/display/stabilityWords.test.js
  */
 
@@ -19,7 +19,7 @@ const DASHED = /^([^\u2014();]+?) \u2014 ([^\u2014();]+)(;.*)?$/;
  */
 export function stabilityPrinted(stored) {
   if (typeof stored !== 'string') return stored;
-  return stored.replace(DASHED, (_whole, word, reason, rest = '') => `${word} (${reason})${rest}`).replace(/^Enforced Order\b/, 'Enforced order');
+  return stored.replace(' (monster pressure from surrounding region)', ' (beasts and raiders in the country around)').replace(DASHED, (_whole, word, reason, rest = '') => `${word} (${reason})${rest}`).replace(/^Enforced Order\b/, 'Enforced order');
 }
 
 /** The word of a strong armed force, whole or with its reason taken off for a reader, and what country with many creatures puts after it. */

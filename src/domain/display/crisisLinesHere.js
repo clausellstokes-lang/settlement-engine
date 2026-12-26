@@ -75,6 +75,15 @@ const oneFaithAhead = (s) => faithOrderedHere(s) || faithThatLeads(s) !== null;
 /** Has the new faith taken the holy places: by the order, or by a clear lead? @param {unknown} s */
 const newFaithAhead = (s) => faithOrderedHere(s) || faithThatLeads(s) === 'risen';
 
+/** @param {unknown} s @param {string} type */
+const inCrisis = (s, type) => activeCrisisTypes(/** @type {never} */ (s)).some((t) => String(t) === type);
+/** For a line that another page always denies. */
+const never = () => false;
+/** Is a slave market among the houses here? @param {unknown} s */
+const slavesSoldHere = (s) => rowsIn(/** @type {{ institutions?: unknown } | null | undefined} */ (s)?.institutions).some((i) => /\bslave/i.test(String(i.name ?? '')));
+/** Does a crisis's own account hold these words? @param {unknown} s @param {string} type @param {RegExp} said */
+const accountSays = (s, type, said) => rowsIn(/** @type {{ stress?: unknown } | null | undefined} */ (s)?.stress).some((e) => e.type === type && said.test(String(e.summary ?? '')));
+
 /** The armed power that is stronger than the seat, as a sentence names it; '' for none. @param {unknown} s */
 function strongerArms(s) {
   const { seat, others } = sharesOf(s);
@@ -125,6 +134,24 @@ export const CRISIS_LINES_HERE = Object.freeze(/** @type {LineHere[]} */ ([
     is: 'The seat stands empty, and nobody has the right to fill it yet. Everyone who did well under the old order is' },
   { was: words("take the dead leader's seat"), stands: seatIsACrown, is: 'take the empty seat' },
   { was: words('With the old leader dead and no one in their place, people'), stands: seatIsACrown, is: 'With the seat empty, people' },
+  // ROUND 3, crises: the raids beside a siege, which lets no caravan through (6)
+  { was: words('has grown bolder: caravans go missing, and'), stands: (s) => !inCrisis(s, 'under_siege'), is: 'has grown bolder: beasts go missing from the fields, and' },
+  // a rising told one way (12): those who defy the government keep to its rules where they can, and some of them are armed
+  { was: /There is no marching in (.+?)\. The opposition to (.+?) is patient and does everything by the book, and it means to take the settlement over whole, without a fight\./, stands: never,
+    is: ([, place, seat]) => `The opposition to ${seat} in ${place} is patient. It keeps to the rules where it can, and it means to take the settlement over whole.` },
+  { was: words('Armed rebels are active. Patrols have changed their routes, some districts are closed off, and nobody is sure whose side a neighbour is on.'), stands: never,
+    is: 'Some of those who defy the government are armed. Patrols have changed their routes, and nobody is sure whose side a neighbour is on.' },
+  { was: words('Armed rebels are active, and nobody is sure whose side a neighbour is on.'), stands: never, is: 'Some of those who defy the government are armed, and nobody is sure whose side a neighbour is on.' },
+  // a gate that a guard keeps (13), and a slave market that stands nowhere (14)
+  { was: words("'s gate stands open and unmanned. Further in"), stands: (s) => !holds('guardPresence', s), is: "'s gate stands open. Further in" },
+  { was: /(From the gate of .+? you can see the) slave market, deserted and ringed by guards, and the empty auction platform\. The chains are still there, but nobody is in them\./, stands: slavesSoldHere,
+    is: ([, gate]) => `${gate} market, deserted and ringed by guards. Chains lie on the ground, but nobody is in them.` },
+  // the call-up, by the crisis's own account (32)
+  { was: /^(.+?)(['\u2019]s) young men have left\. The stalls and the fields of .+? are worked by the old, the very young and the women, and/, stands: (s) => !accountSays(s, 'wartime', /\ba third of the working-age men\b/),
+    is: ([, place, of]) => `Many of ${place}${of} young men have left. Much of the work at the stalls and in the fields falls to the old, the very young and the women, and` },
+  // the revolt's leaders have demands, some of them open to talk, and say so; and the say a store of food gives is not the seat's
+  { was: words('Sooner or later they will have to bargain, and neither of them wants to.'), stands: never, is: 'Sooner or later they will have to bargain, and neither will say so first.' },
+  { was: words('Whoever controls the food now has the say.'), stands: never, is: 'Whoever has food is listened to now.' },
   // who holds the rationing and the gates, where the seat is not obeyed or an armed power is stronger (class 4)
   { was: /^The siege has entered its second week, and .+? controls? the rationing and the gates, and through them nearly everything else\./, stands: (s) => obeyedHere(s) && !strongerArms(s),
     is: (_m, s) => { const arms = strongerArms(s);
@@ -133,7 +160,7 @@ export const CRISIS_LINES_HERE = Object.freeze(/** @type {LineHere[]} */ ([
 ]).map((row) => Object.freeze(row)));
 
 /** The crises these lines are told in: a settlement in none of them has none of the lines. */
-const TOLD_IN = Object.freeze(['religious_conversion', 'mass_migration', 'plague_onset', 'slave_revolt', 'wartime', 'succession_void', 'under_siege']);
+const TOLD_IN = Object.freeze(['religious_conversion', 'mass_migration', 'plague_onset', 'slave_revolt', 'wartime', 'succession_void', 'under_siege', 'insurgency', 'famine']);
 
 /** @template T @param {T} line a stored line, or anything else, which comes back as it is @param {unknown} settlement the record it stands in @returns {T} */
 export function crisisLineHere(line, settlement) {

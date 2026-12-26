@@ -1459,11 +1459,11 @@ export function defenseMilitaryStatusProse(settlement, options = {}) {
   // F10 + F12: the walls and the five crisis dimensions answered once, from the defence and crisis readers (stateProseKernel law 5).
   options = factsAnswered(settlement, crisisAnswered(settlement, wallsAnswered(settlement, options)));
   const slots = { settlement: properFill(text(settlement?.name)) };
-  const stress = settlement?.stress;
+  const stress = settlement?.stress, corpus8 = corpusAdmittingDefenceLines(CORPUS, 'DS-DEF-8', settlement); // ROUND 3, crises
 
   /** @param {string|null} poolKey */
   const rung = (poolKey) => (poolKey
-    ? legibilityRung('', composeStateProse(CORPUS, 'DS-DEF-8', {
+    ? legibilityRung('', composeStateProse(corpus8, 'DS-DEF-8', {
       ...options,
       slots,
       spineKey: poolKey,

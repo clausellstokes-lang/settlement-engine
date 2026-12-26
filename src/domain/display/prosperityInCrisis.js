@@ -44,6 +44,8 @@ const PLURAL_NOUNS = Object.freeze(new Set(['raids']));
  * or a conversion happened and does not last, so where every crisis named is one, the clause reads "since".
  */
 const EVENT_KINDS = Object.freeze(new Set(['recently_betrayed', 'religious_conversion']));
+/** ROUND 3, crises (8): the crisis that takes no step off the word (`generators/economy/prosperity.js`, its stress penalties), and that nobody here knows of: it is no cause of a poorer place. */
+const LOWERS_NOTHING = Object.freeze(new Set(['infiltrated']));
 /** The word the sentence explains, which leads it where it sits apart from its word (the PDF; ruling D(iii)). */
 const LEAD_WORD = 'Prosperity';
 
@@ -70,6 +72,7 @@ function crisisApartOf(settlement) {
   let events = true;
   for (const type of activeCrisisTypes(settlement)) {
     const kind = crisisKindOf(type);
+    if (kind && LOWERS_NOTHING.has(kind)) continue;
     const noun = (kind && CRISIS_NOUN[kind]) || PLAIN_NOUN;
     if (!nouns.includes(noun)) nouns.push(noun);
     if (!kind || !EVENT_KINDS.has(kind)) events = false;

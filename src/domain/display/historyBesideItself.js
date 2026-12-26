@@ -10,6 +10,7 @@
  *
  * @enforced-by tests/domain/display/historyBesideItself.test.js, tests/domain/display/historyOfToday.test.js
  */
+import { isOrAre } from '../facts/shapingEvent.js';
 import { EVENTS_RETOLD, FOR_A_GENERATION, RESIDUES, RESIDUE_SENTENCE, STANDING_EFFECTS } from '../../data/historySaidOfToday.js';
 /** @typedef {{ name?: unknown, type?: unknown, templateType?: unknown, yearsAgo?: unknown, lastingEffects?: unknown }} EventRow */
 /** @typedef {{ age?: unknown, historicalEvents?: unknown, founding?: unknown }} HistoryRow */
@@ -148,6 +149,20 @@ export function characterBeside(line, history, holds = () => false) {
     if (m && eventsOf(history).some((e) => [m[2], `${m[2]} Years`, `${m[2]}s`].includes(String(e.name ?? '').replace(/^The /, '')) && years(e.yearsAgo) >= TWO_GENERATIONS)) out = out.replace(re, said);
   }
   return out.replace(/^People here are careful not to show off their money\./, 'People here think badly of anyone who shows off their money.');
+}
+
+/** A past is long from so many years on. */
+const LONG = 100;
+/**
+ * The sentence of character beside today (ROUND 3, crises): no long and steady past in a young place or under a rising (16), and no civic authority
+ * beside the clergy where the clergy govern (35). @param {string} line @param {{ age: unknown, rising: boolean, clergyGovern: boolean }} today @returns {string}
+ */
+export function characterToday(line, { age, rising, clergyGovern }) {
+  let out = line;
+  if (rising || (typeof age === 'number' && age < LONG)) {
+    out = out.replace(/^The (.+?) aside, the history here is long and steady, and travellers remember the place kindly/, (_, name) => `The ${name} ${isOrAre(String(name))} the one great event in its past, and travellers remember the place kindly`);
+  }
+  return clergyGovern ? out.replace(/\bthe local clergy and the civic authority have been polite to each other and put everything in writing/, 'the local clergy have been careful to put everything in writing') : out;
 }
 
 /** Slip 216: the hook's charter lies in an archive, the lasting effect's two charters lie with the court. @param {string} words @param {EventRow[]} events @returns {string} */

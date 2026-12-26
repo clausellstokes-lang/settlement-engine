@@ -502,6 +502,11 @@ export function governanceAccountOf(settlement, opts = {}) {
     `The hall has to bargain with ${lowerFirst(trade.names)} over taxes.`,
   ][pick('trade', 2)]);
   const gravest = estranged[0]?.tie;
+  // ROUND 3, crises (30): nobody bargains with a power that works in secret; the ones at odds in the open are named alone
+  const tied = /** @type {{ factionRelationships?: Array<{ narrative?: unknown, pair?: unknown[] } | null> } | null | undefined} */ (/** @type {{ powerStructure?: unknown }} */ (s).powerStructure)?.factionRelationships;
+  const secret = new Set((Array.isArray(tied) ? tied : []).flatMap((r) => (/\bworks in secret against the occupation\b/.test(String(r?.narrative ?? '')) && Array.isArray(r?.pair) ? r.pair.map(String) : [])));
+  const openOnes = estranged.filter((e) => lineOf(e) === 'tense' && !secret.has(e.name));
+  const openly = openOnes.length ? capFirst(listOf(openOnes.map((e) => powerNameInProse(e.name)))) : '';
   // where the merchants' taxes stand between, "them" would be read as the merchants: the power is named again
   const withWhom = tense && trade ? lowerFirst(tense.names) : 'them';
   /** @type {Record<string, string[]>} */
@@ -536,9 +541,9 @@ export function governanceAccountOf(settlement, opts = {}) {
   // "gives them still": the orders are named in the sentence just before, or the line that names them itself is said
   const drawn = gravest ? pick(`consequence:${gravest}`, CONSEQUENCE[gravest].length) : 0;
   if (gravest && !(gravest === 'trade' && occupied)) sentences.push(occupiedHall
-    ? (isOccupierNamed(s, estranged[0]?.name) || !tense
+    ? (isOccupierNamed(s, estranged[0]?.name) || !tense || !openly
       ? 'Nothing large is settled in the hall until the occupiers have approved it.'
-      : `Even what the occupiers leave to the hall is not settled without bargaining with ${lowerFirst(tense.names)} first.`)
+      : `Even what the occupiers leave to the hall is not settled without bargaining with ${lowerFirst(openly)} first.`)
     : CONSEQUENCE[gravest][gravest === 'competitive' && drawn === 1 && (tense || trade) ? 0 : drawn]);
 
   // 4b. A FRACTURE'S BLOCS, NAMED (condition (c)): where the town is politically fractured and the

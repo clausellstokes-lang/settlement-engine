@@ -49,6 +49,14 @@ Sixteen settlements in states nobody had read (the five crises, eight pairs and 
 35. (should) THE CLERGY AND THE CIVIC AUTHORITY WRITE TO EACH OTHER, WHERE THE CLERGY GOVERN. The headline. Root: narrativeText.js. Cure at the print.
 36. (small) A SPY CRISIS MAKES CRIME PAY BETTER THAN WORK. Daily life. Root: src/domain/conditionPromotion.js turns an infiltration into a pressure of crime. The figure stays; the line asks for a gang.
 
+37. (must) THE PLACE SETTLES ITS OWN WRONGS, WHERE OCCUPIERS KEEP ORDER OR NOBODY DOES ANY MORE. Defence against itself. Root: DS-DEF-2, a line for no court. Cure: struck in either state (defenceLineDisqualifiers.js).
+38. (should) A SECRET ABOUT THE STORES OR THE SEAT, OF SOMEBODY WHO ANSWERS FOR NEITHER. A boatwright under-declares the stores; a peacemaker hands over an authority they have not. People. Root: src/domain/people/linesThatFit.js, the secrets that rest on public office. Cure: two more of them.
+39. (must) NOBODY HAS MOVED AGAINST AN OCCUPIER WHOM A RESISTANCE FIGHTS. Power against Defence. Root: DS-POW-4, a line on the hold of the seat. Cure: struck (seatLineDisqualifiers.js).
+40. (must) A RISING BESIDE AN OCCUPATION KEEPS "THE GOVERNMENT" GOING OUT OF HABIT, where occupiers rule by force. Crisis. Root and cure as 4.
+41. (should) WHOEVER CONTROLS THE FOOD "NOW HAS THE SAY", where the holders of the food are the weakest power; AND NEITHER SIDE OF A REVOLT WANTS TO BARGAIN, where both look for talks. Defence, Overview. Cure at the print, worded so that both hold.
+42. (must) PEOPLE MAY FLEE THROUGH A SIEGE, AND ARE WARNED OF A WAR THAT HAS COME. History, Overview, Daily life. Root: src/domain/display/tensionOfToday.js, one line for a war, a siege and an occupation; unspokenTopics.js. Cure: one line each.
+43. (must) SOMEBODY HOLDS THE SEAT, AND NO ONE DOES. The line that says why this government, over an empty seat. Power. Root: src/domain/seat/whyThisGovernment.js. Cure: told as past while the seat is empty.
+
 ## After the join, or not this lane's
 
 - A lane at work cures it already: a card that says the seat fails after it holds again, or that an unseated ruler holds it still; hooks that need a road the siege has shut; "nobody keeps order" beside an occupier's checkpoints; households that get by where most go short; houses counted behind the Rebels; who keeps the stores in a famine; the watch sergeant where there is no watch; the rumour that all are worse off "except" one.

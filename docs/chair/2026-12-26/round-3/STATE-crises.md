@@ -6,16 +6,31 @@ Field: the five crises no round had read (recently_betrayed, infiltrated, insurg
 ## What stands
 - crises.mjs beside this file forges sixteen settlements of the field and changes twelve of them. Their pages were read, one reader each.
 - crises.md beside this file: the classes, their roots, the cures meant.
-- tests/helpers/round3CrisesFaults.js: a question for most classes, asked of one settlement's page.
+- THE CURES of classes 1 to 43 are laid, but for the ones named under "Left".
+- THE SWEEPS: tests/domain/coherence/round3Crises.test.js (births under each of the five and under eight pairs) and round3CrisesChanged.test.js (a crisis laid on, a second one, and the first or the second of two taken away). The questions, one a class, stand in tests/helpers/round3CrisesFaults.js; their numbers are the helper's own, not the list's. Red on 9211ccf9, green here. The helper also counts six classes that a lane still at work cures (THEIRS), which the sweeps leave to that lane.
+
+## Where each cure stands
+- The crisis page, its cast and its hooks: src/domain/crisis/{crisisCast,crisisPage,crisisHooks}.js. The record's words stay the keys; what is printed for them stands beside them.
+- The notes of two crises: src/data/stressTypes.js :: STRESS_TYPE_PRINT_SIBLINGS, read at the print alone.
+- The arrival, the pressure and the order line: src/domain/display/crisisLinesHere.js, asked where the pages print them.
+- The defence lines: src/domain/display/stateProse/defenceLineDisqualifiers.js, its facts in src/domain/display/defenceTruths.js. The rounds after a betrayal: src/generators/safetyLineTruth.js.
+- The seat: src/domain/seat/{whyThisGovernment,seatState}.js, seatLineDisqualifiers.js, governanceAccount.js, stabilityWords.js, tieLineShown.js.
+- History: historyBesideItself.js, historyShown.js, tensionOfToday.js. Daily life: src/data/dailyLife/{unspokenTopics,gatheringPlaces,dawnWork,commonerResentmentsDm}.js.
+- People: src/domain/people/linesThatFit.js, src/domain/voices/roots.js, npcInteriorityRead.js.
+- A crisis taken away: src/domain/townEdit/{houseCrisis,goneWords}.js.
 
 ## What is next
-- The cures, by docs/chair/2026-12-25/round-2/ORDER.md, musts first; then their sweeps, tests/domain/coherence/round3Crises*.test.js.
+- The named tests against the start commit; the newest head of the joined copy; the last run.
+
+## Left
+- Whatever stands under "After the join, or not this lane's" in crises.md.
 
 ## New words
-None yet.
+PENDING
 
 ## For the owner
-Nothing yet.
+1. Who stirs a crisis, who gains by it and who wavers may be another person than before, in a settlement forged from now on: whoever holds the seat gains nothing by the seat's weakness, and neither the ruler nor an occupier's officer wavers. No draw moves.
+2. The hidden person whom an infiltration brings leaves with it, as the inquiry's leader and the newcomers' speaker already do. Two more kinds stay as they were, by the rule that a member of a standing power is that power's own: the claimants whom an empty seat brings stay as lords, and the creditor's agent as a merchant. If they too should leave when the crisis is taken away, say so.
 
 ## Red, and why
-Nothing run yet.
+Being read.

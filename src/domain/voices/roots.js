@@ -198,8 +198,17 @@ function composeRoots(s) {
         : { kind: old ? 'old-family' : 'born-here', years: null, why: null, how: null });
     }
   }
+  // ROUND 3, crises (25): whoever speaks for the newcomers is one of them, and came not long ago
+  for (const npc of npcs) {
+    const said = out.get(str(npc.id)), lower = ageLowerOf(npc.physical?.age);
+    if (!said || said.kind === 'withheld' || lower === null || !(Array.isArray(npc.memberships) ? npc.memberships : []).some((/** @type {any} */ m) => m?.rank === 1 && NEWCOMERS.includes(String(bornNameOf(str(m.power)))))) continue;
+    if (said.years !== null && said.years <= 2 && /^came-/.test(said.kind)) continue;
+    out.set(str(npc.id), lower - 1 >= GROWN_AT ? { kind: 'came-grown', years: 1, why: 'fresh-start', how } : { kind: 'came-young', years: 1, why: null, how: null });
+  }
   return out;
 }
+/** The power that people who are arriving have of their own, by the names it is born with. */
+const NEWCOMERS = Object.freeze(["Newcomers' Settlement", "Newcomers' Committee", 'The Newcomers']);
 
 /**
  * How long ago a person came, without a count (RANKS A: a count of the years of a person's own life tells their age).
@@ -282,5 +291,6 @@ export function rootsLineOf(settlement, npc) {
   if (!settlement || !npc) return null;
   return linesOf(settlement).get(str(npc.id)) ?? null;
 }
+import { bornNameOf } from '../../data/basePowerNames.js';
 import { readNameParts } from '../../data/people/nameParts.js'; // NAME FORMS BUILD 6: familyNameOf reads a name's parts through the one reader; at the end of the file, so no cited line moves
 import { bornToTheTitle } from '../seat/rulerTitleShown.js'; // the one who wears a crown, at the end for the same reason

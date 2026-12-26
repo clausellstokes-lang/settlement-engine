@@ -18,7 +18,7 @@
  */
 
 import { crisisNamePrinted } from '../display/crisisNamePrinted.js';
-import { castReasonShown, crisisHookFor, crisisNoteFor } from './crisisHooks.js'; import { churchLineShown } from '../display/churchLinesElsewhere.js'; // SOUTH ASIAN BUILD 1, U1
+import { castReasonSaid, crisisHookFor, crisisNoteFor } from './crisisHooks.js'; import { churchLineShown } from '../display/churchLinesElsewhere.js'; // SOUTH ASIAN BUILD 1, U1
 import { crisisContainer } from '../facts/crisisKind.js';
 import { CAST_ABSENCES, CRISIS_ROLE_LABEL, STAKE_REASONS, effectiveCastOf } from './crisisCast.js';
 import { composeTonightSheet } from '../summary/tonightSheet.js';
@@ -232,8 +232,8 @@ export function stakeWordOf(name, stake) {
  * A reason that names no "it" and no verb of the power is not here. @type {Readonly<Record<string, string>>}
  */
 export const STAKE_REASONS_MANY = Object.freeze({
-  [STAKE_REASONS.gainsRival]: 'already carry more weight than whoever holds the seat',
-  [STAKE_REASONS.gainsHolds]: 'hold what the crisis makes scarce',
+  [STAKE_REASONS.gainsRival]: 'they already carry more weight than whoever holds the seat',
+  [STAKE_REASONS.gainsHolds]: 'they hold what the crisis makes scarce',
   [STAKE_REASONS.loses]: 'their own people feel the crisis first',
   [STAKE_REASONS.split]: 'they gain and lose by it at once',
   [STAKE_REASONS.leadsRevolt]: 'they lead the revolt, and rise or fall with it',
@@ -263,10 +263,22 @@ export const STAKE_REASONS_MANY = Object.freeze({
   [STAKE_REASONS.pressedToJudge]: 'both sides press them to call the revolt just or sacrilegious',
 });
 
+/** The reasons that are a verb alone in the record, each with its subject (ROUND 3, crises, 21). @type {Readonly<Record<string, string>>} */
+const REASONS_WITH_THEIR_SUBJECT = Object.freeze({
+  [STAKE_REASONS.split]: 'it gains and loses by it at once',
+  [STAKE_REASONS.gainsRival]: 'it already carries more weight than whoever holds the seat',
+  [STAKE_REASONS.gainsHolds]: 'it holds what the crisis makes scarce',
+});
+/** Why a power loses by an infiltration, which nobody knows of: nobody feels it yet (ROUND 3, crises, 20). */
+const USED_BY_OUTSIDERS = 'the outsiders are using it';
+const USED_BY_OUTSIDERS_MANY = 'the outsiders are using them';
+/** What a weak seat gives to others, never to whoever holds it: a settlement saved before may hold it so (ROUND 3, crises, 9). */
+/** @type {ReadonlyArray<string>} */ const GAINS_OF_A_WEAK_SEAT = Object.freeze([STAKE_REASONS.gainsVacuum, STAKE_REASONS.gainsChurch]);
+
 /** A stored stake reason as a row prints it, in the power's number. @param {unknown} name @param {string} reason @returns {string} */
 export function stakeReasonShown(name, reason) {
   if (pluralPowerName(String(name))) return Object.hasOwn(STAKE_REASONS_MANY, reason) ? STAKE_REASONS_MANY[reason] : reason;
-  return reason === STAKE_REASONS.split ? 'it gains and loses by it at once' : reason;
+  return Object.hasOwn(REASONS_WITH_THEIR_SUBJECT, reason) ? REASONS_WITH_THEIR_SUBJECT[reason] : reason;
 }
 
 /**
@@ -279,7 +291,7 @@ export function stakeReasonShown(name, reason) {
  *   as the row prints them, the first with its capital
  */
 export function stakeRowsOf(stakes) {
-  const many = (/** @type {string} */ reason) => (reason === 'it gains and loses by it at once' ? STAKE_REASONS_MANY[STAKE_REASONS.split] : STAKE_REASONS_MANY[reason] ?? reason);
+  const many = (/** @type {string} */ reason) => { const stored = Object.keys(REASONS_WITH_THEIR_SUBJECT).find((k) => REASONS_WITH_THEIR_SUBJECT[k] === reason) ?? reason; return stored === USED_BY_OUTSIDERS ? USED_BY_OUTSIDERS_MANY : STAKE_REASONS_MANY[stored] ?? stored; };
   /** @type {K[][]} */
   const runs = [];
   for (const k of orderByName(stakes, (/** @type {K} */ x) => powerNameInSentence(x.factionId, true))) {
@@ -325,9 +337,12 @@ export const andList = (names) => (names.length < 2 ? names.join('') : `${names.
  * them fed"); a power the record's quarrels name is already at odds, with whom. Display only: no record moves, no draw.
  * @param {PageSettlement} s @param {string} govName the governing power's name, or ''
  * @param {{ factionId: string, stake: 'gains' | 'loses' | 'split', reason: string }} k
+ * @param {string} [type] the crisis
  * @returns {{ stake: StakeShown, reason: string }}
  */
-function stakeShown(s, govName, k) {
+function stakeShown(s, govName, k, type) {
+  if (type === 'infiltrated' && k.stake === 'loses' && k.reason === STAKE_REASONS.loses) return { stake: 'loses', reason: pluralPowerName(k.factionId) ? USED_BY_OUTSIDERS_MANY : USED_BY_OUTSIDERS };
+  if (govName && k.factionId === govName && k.stake === 'gains' && GAINS_OF_A_WEAK_SEAT.includes(k.reason)) return stakeShown(s, govName, { ...k, stake: 'split', reason: STAKE_REASONS.untouched }, type);
   if (!(k.stake === 'split' && k.reason === STAKE_REASONS.untouched)) return { stake: stakePrinted(k), reason: STAKE_PRINTED[k.reason] ?? churchLineShown(stakeReasonShown(k.factionId, k.reason), /** @type {never} */ (s)) }; // SOUTH ASIAN BUILD 1, U1: the culture's words
   const many = pluralPowerName(k.factionId);
   if (govName && k.factionId === govName) return { stake: 'answers', reason: many ? 'they govern here' : 'it governs here' };
@@ -358,6 +373,8 @@ export function composeCrisisPage(settlement) {
   const govName = governing ? str(governing.faction) || str(governing.name) : '';
   /** @template T @param {T} text @returns {T} a non-string passes through untouched */
   const speak = (text) => /** @type {T} */ (typeof text === 'string' ? thorpePrinted(speakTierNoun(text, noun)) : text);
+  // ROUND 3, crises (10): whom a crisis is aimed at, or who speaks for an occupier, has a side; a settlement saved before may cast them as the waverer too
+  const takenSides = new Set(entries.flatMap(({ entry }) => (effectiveCastOf(/** @type {Parameters<typeof effectiveCastOf>[0]} */ (s), entry).cast?.roles || []).filter((r) => r.role === 'target' || r.role === 'face').map((r) => r.id)));
   const sections = entries.map(({ entry, index }) => {
     const type = str(entry.type);
     const label = crisisNamePrinted(str(entry.label) || type);
@@ -373,14 +390,14 @@ export function composeCrisisPage(settlement) {
       line: eventLine(label, entry, noun),
       summary: crisisStoryOf(s, entry),
       hook: thorpePrinted(crisisHookFor(s, entry)),
-      cast: (cast?.roles || []).map((r) => ({
+      cast: (cast?.roles || []).filter((r) => edited || !(r.role === 'waverer' && takenSides.has(r.id))).map((r) => ({
         role: r.role,
         roleLabel: CRISIS_ROLE_LABEL[r.role] || r.role,
         kind: r.kind,
         id: r.id,
         doorId: castDoorId(s, r.kind, r.id),
         name: r.name,
-        reason: speak(castReasonShown(r.reason)), // R1: the next-in-line note is the builder's, not printed
+        reason: speak(castReasonSaid(r.reason)), // R1: the next-in-line note is the builder's, not printed
         temporary: !!r.temporary,
       })),
       // Row 639: the line of a part nobody has is left out where the crisis can do without the part; a needed part keeps it.
@@ -391,7 +408,7 @@ export function composeCrisisPage(settlement) {
       // touched (no stake of its own, no quarrel the record names, not the governing power) takes NO ROW: "has no stake yet"
       // claims a future nobody knows, and silence is true. Its record keeps its `split` for the waverer's rule.
       stakes: (entry.cast?.stakes || []).flatMap((k) => {
-        const shown = stakeShown(s, govName, k);
+        const shown = stakeShown(s, govName, k, type);
         if (UNTOUCHED_SHOWN.has(shown.stake)) return [];
         return [{ factionId: k.factionId, doorId: castDoorId(s, 'faction', k.factionId), stake: shown.stake, reason: speak(shown.reason) }];
       }),

@@ -28,7 +28,10 @@ const oldEventOf = (tension, history) => eventsOf(history).find((e) => e.templat
 const DANGER_FORETOLD = /^There is news of approaching danger, and people disagree about what to do(?=\.?$)/;
 /** @type {ReadonlyArray<readonly [ReadonlyArray<string>, string]>} */
 const DANGER_HERE = Object.freeze([
-  [['wartime', 'under_siege', 'occupied'], 'The war has come close, and the people are divided over whether to fight, bargain or flee'],
+  // ROUND 3, crises: nobody flees through a siege, and an occupier has come already
+  [['under_siege'], 'The enemy stands outside, and the people are divided over whether to hold out, bargain or give in'],
+  [['occupied'], 'What was feared has happened, and the people are divided over whether to resist, bargain or lie low'],
+  [['wartime'], 'The war has come close, and the people are divided over whether to fight, bargain or flee'],
   [['monster_pressure'], 'Beasts and raiders are pressing on the place, and the people cannot agree on how to answer them'],
 ]);
 

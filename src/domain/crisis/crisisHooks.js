@@ -128,6 +128,24 @@ export function castReasonShown(reason) {
 }
 
 /**
+ * ROUND 3, crises (3, 31): what a cast reason says where it is read, its stored words staying the key. A power that gains and loses at once is
+ * hit by the crisis and does not simply lose by it; and doubt about the right to the seat is no dispute over the seat itself.
+ * @type {Readonly<Record<string, string>>}
+ */
+const CAST_REASONS_SAID = Object.freeze({
+  [CAST_REASONS.bruntLeast]: 'the one with the least say in a power that the crisis hits',
+  [CAST_REASONS.bruntOnly]: 'the only one named here of their own power, which the crisis hits',
+  [CAST_REASONS.bruntMember]: 'one of a power that the crisis hits',
+  [CAST_REASONS.treaterMerchant]: 'a merchant, while the right to the seat is in dispute',
+  [CAST_REASONS.treaterMerchantMember]: 'a member of a power that lives by trade, while the right to the seat is in dispute',
+});
+/** A stored cast reason in the words a page prints. @template T @param {T} reason @returns {T} */
+export function castReasonSaid(reason) {
+  const shown = castReasonShown(reason);
+  return /** @type {T} */ (typeof shown === 'string' && Object.hasOwn(CAST_REASONS_SAID, shown) ? CAST_REASONS_SAID[shown] : shown);
+}
+
+/**
  * @typedef {Object} HookSettlement
  * @property {Array<{ id?: unknown, name?: unknown, memberships?: unknown }>=} npcs
  * @property {unknown=} powerStructure
@@ -176,8 +194,11 @@ const HOLDER_REASON_VERBS = Object.freeze([['which already carries', 'which alre
  * @param {CastRow} row @param {HookSettlement} s the record the hooks are composed for @returns {boolean}
  */
 function pluralHouseHolder(row, s) {
-  if (row.kind !== 'institution') return false;
-  const head = houseInProse(row.name, s).split(/\s+of\s+/i)[0];
+  return row.kind === 'institution' && houseIsMany(houseInProse(row.name, s));
+}
+/** Is a house's name in a sentence a plural? @param {string} place @returns {boolean} */
+function houseIsMany(place) {
+  const head = place.split(/\s+of\s+/i)[0];
   return /\sand\s/i.test(head) || pluralPowerName(head);
 }
 
@@ -196,6 +217,13 @@ export function lineRoleHolderOf(kind, cast) {
   return rows.find((r) => r.kind === 'npc') || rows[0] || null;
 }
 
+/** Has a house stopped its work, by the mark that its own entry prints? @param {unknown} settlement @param {string} name @returns {boolean} */
+function hasStopped(settlement, name) {
+  const houses = /** @type {{ institutions?: unknown } | null | undefined} */ (settlement)?.institutions;
+  const row = (Array.isArray(houses) ? houses : []).find((i) => i?.name === name);
+  return !!row && /^Stopped\b/.test(rowMarkText(settlement, 'house', row) || '');
+}
+
 /**
  * The cast's lever a hook is bound to — the first house the crisis turns on that has a holder,
  * else the first house — and the power that would lose by its giving way (R1 CRISIS, class 6): one
@@ -206,7 +234,8 @@ export function lineRoleHolderOf(kind, cast) {
  * @returns {{ lever: import('./crisisCast.js').CastLever | null, loser: import('./crisisCast.js').CastStake | null, alone: boolean }}
  */
 export function leverAndLoserOf(cast, settlement) {
-  const levers = (Array.isArray(cast?.levers) ? cast.levers : []).filter((l) => !!str(l.institution));
+  // ROUND 3, crises (11): a house that a crisis has stopped has given way already
+  const levers = (Array.isArray(cast?.levers) ? cast.levers : []).filter((l) => !!str(l.institution) && !hasStopped(settlement, l.institution));
   const lever = levers.find((l) => !!str(l.holderName)) || levers[0] || null;
   const losers = (Array.isArray(cast?.stakes) ? cast.stakes : []).filter((k) => k.stake === 'loses' && !!str(k.factionId));
   const backed = lever && losers.length && settlement && typeof settlement === 'object' ? institutionBackers(/** @type {never} */ (settlement)).get(lever.institution) || [] : [];
@@ -237,12 +266,15 @@ const PREDICATE_REASONS = new Set(['leverRuns', 'instigatorRival', 'instigatorBa
  */
 function castSentenceOf(noun, clauseOf, words, holder) {
   const reason = str(castReasonShown(holder.reason));
-  if (CLAUSE_SAYS.has(reason) || !PREDICATE_REASONS.has(reason)) return castSentence(noun, clauseOf(words), reason);
+  if (reason === CAST_REASONS.defenderInstitution || reason === CAST_REASONS.defenderInstitutionPlace) return `In the ${noun}, the defence rests on ${words}, and no one is named to lead it.`; // ROUND 3, crises (24): a wall leads nobody
+  if (CLAUSE_SAYS.has(reason) || !PREDICATE_REASONS.has(reason)) return aimedAt(castSentence(noun, clauseOf(words), castReasonSaid(reason)), noun);
   // TAIL-CRISIS-3 (batch 3's inheritors read): the rival's reason is its POWER's standing ("already carries more weight than
   // whoever holds the seat", "stands to gain from the crisis"), never the person's, so the clause is said of the person's power
   const who = holder.kind !== 'npc' ? 'which' : reason === CAST_REASONS.instigatorRival || reason === CAST_REASONS.instigatorGains ? 'whose power' : 'who';
-  return `In the ${noun}, ${clauseOf(`${words}, ${who} ${reason},`)}.`.replace(/,\.$/, '.');
+  return aimedAt(`In the ${noun}, ${clauseOf(`${words}, ${who} ${reason},`)}.`.replace(/,\.$/, '.'), noun);
 }
+/** ROUND 3, crises (22): what is aimed at somebody is the crisis, and the sentence says so. @param {string} said @param {string} noun @returns {string} */
+const aimedAt = (said, noun) => said.replace(`In the ${noun}, it is aimed at `, () => `The ${noun} ${PLURAL_NOUNS.has(noun) ? 'are' : 'is'} aimed at `);
 
 /**
  * The lever hook's sentence for a noun. PROPOSAL L1 (with a loser) and L2 (none loses).
@@ -257,7 +289,7 @@ function leverSentence(noun, house, holder, loser, s, alone) {
   // W7 HOOKS (rows 263, 271): what the crisis turns on and who loses, in plain words; "the players can push
   // on" was machinery (the DM decides what the players push on).
   return loser
-    ? `The ${noun} ${turns} on the ${place}${run}: if it gives way, ${loserClause(loser, alone)}.`
+    ? `The ${noun} ${turns} on the ${place}${run}: if ${houseIsMany(place) ? 'they give' : 'it gives'} way, ${loserClause(loser, alone)}.`
     : `The ${noun} ${turns} on the ${place}${run}. Whoever wins it over decides how the ${noun} ${goes}.`;
 }
 
@@ -458,4 +490,5 @@ function foodStillGrown(settlement, note) {
   const grown = /** @type {{ economicState?: { foodSecurity?: { foodRecord?: { grownPct?: unknown } | null } | null } | null }} */ (settlement).economicState?.foodSecurity?.foodRecord?.grownPct;
   return grown === 0 ? note.replace('only part of the usual food is still produced here', 'no food is produced here') : note;
 }
+import { rowMarkText } from '../display/crisisStoppedRow.js';
 import { institutionBackers } from '../dossier/powerSupport.js'; // R1 CRISIS, class 6: whom a house stands behind

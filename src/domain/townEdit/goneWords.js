@@ -35,8 +35,11 @@ export function powerNamesOf(settlement) {
 /** A test for any of the names as whole words ("The Occupiers" also as "the Occupiers"), or null for none. @param {string[]} names @returns {RegExp | null} */
 const anyOf = (names) => (names.length ? new RegExp(`(?<![\\p{L}\\p{N}])(?:${names.map((n) => escaped(n.replace(/^The /, ''))).join('|')})(?![\\p{L}\\p{N}])`, 'u') : null);
 
-/** The lines a crisis's table can have written, each slot any words. @param {string} type @returns {RegExp[]} */
-const linesOfCrisis = (type) => (/** @type {Record<string, Rec[]>} */ (STRESS_INSTITUTION_EFFECTS)[type] || []).flatMap((e) => [e.secret, e.stakes]).filter(Boolean)
+/** The rows that say something only this crisis can bear, whichever crisis's table they stand in: a famine's secret under a siege (ROUND 3, crises, 2). @param {string} type @returns {Rec[]} */
+const rowsOnlyUnder = (type) => Object.entries(/** @type {Record<string, Rec[]>} */ (STRESS_INSTITUTION_EFFECTS)).flatMap(([of, rows]) => (of === type ? [] : rows.filter((e) => Array.isArray(e.needs) && e.needs.includes(`crisis: ${type}`))));
+
+/** The lines a crisis's table can have written, and the secrets that only it can bear, each slot any words. @param {string} type @returns {RegExp[]} */
+const linesOfCrisis = (type) => [...(/** @type {Record<string, Rec[]>} */ (STRESS_INSTITUTION_EFFECTS)[type] || []).flatMap((e) => [e.secret, e.stakes]), ...rowsOnlyUnder(type).map((e) => e.secret)].filter(Boolean)
   .map((line) => new RegExp(`^${String(line).split(/\{[^}]*\}/).map(escaped).join('.*')}$`, 'u'));
 
 /**

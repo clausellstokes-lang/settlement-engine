@@ -668,15 +668,14 @@ export function deriveStakes(s, kind, entry) {
     const name = factionName(f);
     const arch = factionArchetype(f);
     const isGov = name === govName;
-    /** @type {string | null} */
-    let gains = null;
+    let gains = /** @type {string | null} */ (null); // ROUND 3, crises (9): whoever holds the seat gains nothing by its weakness
     if (isOccupier(f) && kind === 'occupied') gains = STAKE_REASONS.gainsOccupier;
     else if (scarce && scarce.test(name) && holdsScarce(name)) gains = STAKE_REASONS.gainsHolds;
     else if ((nature === 'social' || nature === 'engineered') && name === rival) gains = seatEmpty ? STAKE_REASONS.gainsClaim : STAKE_REASONS.gainsRival;
     else if (nature === 'social' && !isGov && arch === A.GOVERNMENT) gains = STAKE_REASONS.gainsClaim;
     else if (arch === A.CRIMINAL && (systems.includes('criminal_opportunity') || numOf(/** @type {{ crimMultiplier?: unknown }} */ (pl).crimMultiplier) > 1)) gains = STAKE_REASONS.gainsCrime;
-    else if (arch === A.MILITARY && pl.isLegitimacyCrisis) gains = STAKE_REASONS.gainsVacuum;
-    else if (arch === A.RELIGIOUS && (pl.isContested || pl.isLegitimacyCrisis)) gains = STAKE_REASONS.gainsChurch;
+    else if (arch === A.MILITARY && !isGov && pl.isLegitimacyCrisis) gains = STAKE_REASONS.gainsVacuum;
+    else if (arch === A.RELIGIOUS && !isGov && (pl.isContested || pl.isLegitimacyCrisis)) gains = STAKE_REASONS.gainsChurch;
     else if (arch === A.MERCHANT && /** @type {{ isEndorsed?: boolean }} */ (pl).isEndorsed) gains = STAKE_REASONS.gainsMerchants;
 
     let loses = false;
@@ -1069,9 +1068,9 @@ export function wavererCandidates(s, stakes) {
   /** @type {CastRow[]} */
   const out = [];
   const chosen = (/** @type {CastStake} */ k) => SIDE_CHOSEN.includes(k.reason) && namesBlocsAnew(s);
-  for (const k of stakes.filter((x) => x.stake === 'split' && !chosen(x))) {
-    for (const n of membersOf(s, k.factionId)) out.push(npcRow(n, 'waverer', CAST_REASONS.waverer));
-  }
+  // ROUND 3, crises (10): neither whoever holds the seat, at whom the crisis is aimed, nor an occupier could go either way
+  const seated = rulingChainOf(/** @type {never} */ (s)).npc?.name, occupiers = new Set(factionsOf(s).filter(isOccupier).map(factionName));
+  for (const k of stakes.filter((x) => x.stake === 'split' && !chosen(x) && !occupiers.has(x.factionId))) for (const n of membersOf(s, k.factionId)) if (!seated || str(n.name) !== seated) out.push(npcRow(n, 'waverer', CAST_REASONS.waverer));
   return { candidates: out, absent: CAST_ABSENCES.noSplit };
 }
 

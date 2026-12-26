@@ -72,12 +72,16 @@ function readersOf(s) {
   /** @type {Map<string, number>} the ties between each two */ const tiesOfPair = new Map();
   const pairOf = (/** @type {unknown} */ a, /** @type {unknown} */ b) => [String(a), String(b)].sort().join('\u0000');
   for (const t of list(s.relationships)) tiesOfPair.set(pairOf(t.from, t.to), (tiesOfPair.get(pairOf(t.from, t.to)) || 0) + 1);
+  /** who stirs a crisis beside whom it is aimed at, two ids a row */
+  const opposites = new Set(list([s.stress].flat()).flatMap((e) => { const by = (/** @type {string} */ role) => list(e.cast?.roles).filter((r) => r.role === role).map((r) => String(r.id)); return by('instigator').flatMap((a) => by('target').map((b) => `${a}\u0000${b}`)); }));
   return {
     rules,
     /** sits where votes are cast: of the power in the seat, and the seat a council or an assembly; null where the card names no power of its own */
     castsVote: (/** @type {Rec} */ c) => (Array.isArray(c?.memberships) && governing !== '' ? votesHere && memberships(c).some((m) => m.power === governing) : null),
     /** spends the place's own money; null where the card names no power of its own */
     holdsPurse: (/** @type {Rec} */ c) => (Array.isArray(c?.memberships) && governing !== '' ? rules(c) : null),
+    /** one stirs a crisis that is aimed at the other */
+    opposed: (/** @type {Rec} */ a, /** @type {Rec} */ b) => { const [x, y] = [String(a?.id), String(b?.id)]; return opposites.has(`${x}\u0000${y}`) || opposites.has(`${y}\u0000${x}`); },
     /** the two have no other tie */
     loneTie: (/** @type {Rec} */ a, /** @type {Rec} */ b) => (tiesOfPair.get(pairOf(a?.id, b?.id)) || 0) <= 1,
     /** of one power, or of one house */
@@ -158,7 +162,7 @@ export const TIE_LINE_ASKS = Object.freeze({
     0: all(bothLongHere, (r, s, f) => f.aged(r, 24) && f.aged(s, 24)), 1: bothLongHere, 2: all(bothLongHere, (r, s, f) => f.aged(r, 40) && f.aged(s, 40)), 5: bothLongHere,
   }),
   mutual_leverage: Object.freeze({ 5: all((r, s) => keepsWord(r) && keepsWord(s)) }),
-  wary_alliance: Object.freeze({ 1: loneTie, 9: loneTie, 2: bothLongHere, 5: bothLongHere, 6: all((r, s, f) => !f.rules(r) && !f.rules(s) && r.category !== 'criminal' && s.category !== 'criminal') }),
+  wary_alliance: Object.freeze({ 1: loneTie, 9: loneTie, 2: bothLongHere, 5: bothLongHere, 6: all((r, s, f) => !f.rules(r) && !f.rules(s) && r.category !== 'criminal' && s.category !== 'criminal'), 8: (r, s, f) => !f.opposed(r, s) }), // 8, ROUND 3, crises (19): who stirs a crisis and whom it is aimed at want no same thing
   genuine_respect: Object.freeze({ 2: all((r, s) => keepsWord(r) && keepsWord(s)), 4: bothLongHere, 7: all((_r, s) => keepsWord(s)) }),
   patron_favour: Object.freeze({ 1: all(bothLongHere, elder(0), (_r, s, f) => !f.bornToIt(s)), 5: bothLongHere }),
   elder_counsel: Object.freeze({ 0: all((r) => keepsWord(r)), 1: all(elder(4), bothLongHere), 3: all((r) => keepsWord(r)), 4: all((r, _s, f) => !f.isNew(r)), 7: all((r, s, f) => f.bestPlace(r) < f.bestPlace(s)) }),
@@ -338,6 +342,9 @@ const SECRET_ASKS = Object.freeze([
   [OF_THE_FAITH, (c) => isOfWork(c, 'faith')],
   [/^Is themselves a newcomer/, (c, f) => f.aged(c, 26)],
   [/for decades$/, (c, f) => f.aged(c, 40)],
+  [/^Is the infiltrator, placed here by outsiders before/, (c, f) => !f.rules(c) && f.fromHere(c) !== true],
+  [/^Has been under-declaring the settlement's stores to the requisition officers|^Has agreed to hand over authority to an outside power/, (c, f) => f.inPublicOffice(c)], // only who answers for the stores or the seat can do either
+  // ROUND 3, crises (18): whoever leads today came to power after the one who was placed here
   [/^Has a gift for magic that they have always hidden/, (c) => !isPractisingNpc(c) && !(c.institution?.kind === 'house' && isArcaneInstitution({ name: c.institution.key }))], // who lives by magic hides no gift for it
 ]);
 /** A secret told with the name of a power that its person is not of: which power is it? */

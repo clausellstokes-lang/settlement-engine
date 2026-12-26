@@ -64,7 +64,7 @@ import { BACKING_ARCHETYPES } from '../../data/institutionBacking.js';
 import { familyOfInstitution, isNoPowerInstitution } from '../../data/institutionalCatalog.js';
 import { mintedFaceOf, NOBLE_BODY_FACE } from '../../generators/people/castPowers.js';
 import { layCrisisWants } from '../../generators/people/crisisWants.js';
-import { isVeiledPower } from '../people/cardVeil.js';
+import { isVeiledPower, veiledCardIdFor } from '../people/cardVeil.js';
 import { isCriminalPower } from '../people/allegiance.js';
 import { ownLeaderlessLineOf, stressPowerRowOf } from '../people/stressPowerFaces.js';
 import removePersonKind from './removePerson.js';
@@ -420,12 +420,15 @@ function applyCrisis(add, settlement, change, saved = settlement) {
   const seatThen = rec(rec(before.powerStructure).seat);
   const occupier = seatThen.kind === 'occupation' ? seatPowerOf(/** @type {any} */ (before)) : null;
   const brought = (/** @type {string} */ name) => name === occupier || isPowerOfACrisis(String(bornNameOf(name))) || (!seatThen.kind && CRISIS_ROWS.stays.includes(String(bornNameOf(name))));
+  // ROUND 3, crises (1): the one an infiltration brings carries no mark of the crisis, which a reader's copy would tell; the forge's own id says who it is (crisisPeople.js)
+  const unseen = add ? '' : veiledCardIdFor(String(settlement._seed ?? ''), `crisis_${type}_1`);
   /** @type {Array<[string, string]>} */
   const leaving = [];
   for (const p of list(settlement.npcs)) {
     const inst = rec(p.institution);
     const key = String(inst.key ?? '');
     if (inst.kind === 'power' && powersThen.has(key) && !powersNow.has(key) && brought(key)) leaving.push([String(p.id), 'power_dropped']);
+    else if (unseen && String(p.id) === unseen && !list(p.memberships).length) leaving.push([unseen, 'crisis_removed']);
     else if (!add && p.temporary === true && Array.isArray(p.crisisIds) && p.crisisIds.includes(type)) {
       const rest = p.crisisIds.filter((c) => c !== type);
       if (rest.length) {

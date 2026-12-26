@@ -160,14 +160,15 @@ export function patrolTruth(text, read, frames) {
  * Power tab's stability says each state in the same order (`power/governanceNarrative.js :: applyStressStability`:
  * "Critical (under siege)", "Suppressed (under occupation …)", "Desperate — hunger is eroding order"); in it the slot
  * keeps its draw and prints its twin, true in that state. None outside the three.
- * @param {(type: string) => boolean} hasStress @returns {'siege' | 'occupied' | 'famine' | 'unrest' | null}
+ * ROUND 3, crises (17): after a betrayal the rounds were changed, as the defence page says.
+ * @param {(type: string) => boolean} hasStress @returns {'siege' | 'occupied' | 'famine' | 'unrest' | 'betrayed' | null}
  */
 export function patrolCrisisOf(hasStress) {
-  return hasStress('under_siege') ? 'siege' : hasStress('occupied') ? 'occupied' : hasStress('famine') ? 'famine' : hasStress('slave_revolt') || hasStress('insurgency') ? 'unrest' : null;
+  return hasStress('under_siege') ? 'siege' : hasStress('occupied') ? 'occupied' : hasStress('famine') ? 'famine' : hasStress('slave_revolt') || hasStress('insurgency') ? 'unrest' : hasStress('recently_betrayed') ? 'betrayed' : null;
 }
 
 /**
- * @param {string} lawRef the force's noun @param {'siege' | 'occupied' | 'famine' | 'unrest' | null} crisis
+ * @param {string} lawRef the force's noun @param {'siege' | 'occupied' | 'famine' | 'unrest' | 'betrayed' | null} crisis
  * @param {boolean} [paid] the well-paid line's twin (its pay and kit stand) @returns {string | null}
  */
 export function patrolTwin(lawRef, crisis, paid = false) {
@@ -177,6 +178,7 @@ export function patrolTwin(lawRef, crisis, paid = false) {
   if (crisis === 'siege') return `${head}${many ? 'are' : 'is'} held for the defence, and few patrols can be spared from it.`;
   if (crisis === 'occupied') return lineText({ text: `${head}${many ? 'walk' : 'walks'} only the rounds the occupiers allow.`, needs: ['crisis: occupation'] });
   if (crisis === 'unrest') return `${head}${many ? 'are' : 'is'} kept busy by the unrest, and the old rounds are no longer walked.`;
+  if (crisis === 'betrayed') return `${head}${many ? 'have' : 'has'} changed ${many ? 'their' : 'its'} rounds since the betrayal.`;
   return paid ? `${head}hunger is eroding the order ${many ? 'they keep' : 'it keeps'}.`
     : `${head}still ${many ? 'walk' : 'walks'} the rounds, but hunger is eroding the order ${many ? 'they keep' : 'it keeps'}.`;
 }

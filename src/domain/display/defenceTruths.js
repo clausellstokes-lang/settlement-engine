@@ -10,7 +10,8 @@
  * @enforced-by tests/domain/coherence/round1Defence.test.js
  */
 import { courtHoldersOf, defenceOf } from '../facts/defence.js';
-import { crimeWaveStands } from '../facts/lawBand.js';
+import { activeCrisisTypes } from '../facts/crisisKind.js';
+import { crimeWaveStands, lawCollapsedOf } from '../facts/lawBand.js';
 import { tradeRouteOf } from '../facts/terrain.js';
 import { atomHolds } from '../facts/factVocabulary.js';
 import { factsOf } from '../facts/factsOf.js';
@@ -242,4 +243,8 @@ export const defenceTruthsOf = (r) => ({
   lawFeared: lawFearedHere(r), smallDealing: smallDealingOnly(r), byWater: comesByWater(r), openHarbour: openHarbour(r),
   toll: tollTakenHere(r), met: someoneMetHere(r), armed: someoneArmed(r), prize: !noPrizeHere(r) || groundWanted(r), poor: poorHere(r), paidForce: orderForceOf(r).paid,
   armsShort: armsShortHere(r), worksWant: worksWantRepair(r),
+  // ROUND 3, crises (7, 17, 26): what a crisis has done to the place, by the pages' own words
+  otherCrisis: activeCrisisTypes(r).length > 1, unknown: holds(r, 'crisis: infiltrated'), sealed: holds(r, 'crisis: under_siege') || tradeRouteOf(r) === 'isolated',
+  occupierKeepsOrder: holds(r, 'crisis: occupied'), nobodyKeepsOrder: lawCollapsedOf(r),
+  patrolsStopped: /\bthe regular patrols have stopped\b/.test(String(r?.economicState?.safetyProfile?.safetyDesc ?? '')),
 });
