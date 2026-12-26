@@ -124,6 +124,13 @@ const MEDIA_ROOTS = [
 ];
 
 /**
+ * A painting that ships outside those roots: the card of a link to the site. It stands at the root of
+ * public/ because every app that has shown a link to the site knows it there, and since 2026-12-26 it
+ * shows the Realm's table, so it is held to the same rules as the paintings.
+ */
+const MEDIA_FILES = ['public/og-craft.png'];
+
+/**
  * The ceiling on unmarked AI files. SHRINK-ONLY: when a restore lands, flip the
  * rows to "present" in the register and LOWER this number in the same change.
  * Never raise it — a raise is the regression this whole file exists to refuse.
@@ -147,9 +154,10 @@ const COHORT_A_COUNT = 23;
  * of the shut rail's ribbon, the owner's picture, AI-made, credited by the committed injector on 2026-12-12 (LOOK FRAME 7,
  * unit G) + the house seal in hot wax on the forging screen, the owner's picture, made with ChatGPT (the owner's word of 2026-12-22),
  * credited by the committed injector the same day + the arrow by night, its strip and its filler, worked out from the credited
- * arrow by day and credited the same way on 2026-12-26 (the owner's order of that day; scripts/derive-night-arrow.mjs).
+ * arrow by day and credited the same way on 2026-12-26 (the owner's order of that day; scripts/derive-night-arrow.mjs)
+ * + the card of a link, which shows the Realm's table since the same day (scripts/derive-brand-marks.mjs).
  */
-const PRESENT_COUNT = 73;
+const PRESENT_COUNT = 74;
 
 /**
  * The six that never lost their marking. They are called out separately because
@@ -213,10 +221,10 @@ const SHARP_SCRIPTS = {
   'derive-brand-marks.mjs': {
     mode: 'reencode',
     reason:
-      'cuts the wax seal and the plaque out of the painted arrow header and builds the icon '
-      + 'set and the share cards from them, so it reads shipped AI art and its outputs carry '
-      + 'the credit (the two painted crops are registered rows; sharp cannot write XMP into a '
-      + 'PNG, so the script stamps them with the committed injector instead)',
+      'cuts the wax seal and the plaque out of the paintings, builds the icon set from the seal '
+      + 'and lays the card of a link over the Realm\'s table, so it reads shipped AI art and its '
+      + 'outputs carry the credit (the two crops and the card are registered rows; sharp cannot '
+      + 'write XMP into a PNG, so the script stamps them with the committed injector instead)',
   },
   'derive-night-arrow.mjs': {
     mode: 'reencode',
@@ -253,6 +261,7 @@ function filesOnDisk() {
       out.push(relative(ROOT, abs).split(/[\\/]/).join(posix.sep));
     }
   }
+  out.push(...MEDIA_FILES.filter((rel) => existsSync(join(ROOT, rel))));
   return out.sort();
 }
 

@@ -22,13 +22,13 @@
   },
   "_indemnity_standing_risk": "NOBODY INDEMNIFIES THE ESTATE. Higgsfield offers IP indemnification on the Enterprise plan only and the account was a paid consumer subscription; BytePlus's indemnity runs one way, toward BytePlus, and its section 7.5(c) voids protection where output was 'modified, transformed, or combined with products or services not provided by BytePlus' - which describes every file listed here. Not curable by any change in this repository; recorded so it is not re-found as a bug.",
   "_counts": {
-    "present": 73,
+    "present": 74,
     "absent": 0,
     "n/a": 23,
-    "total": 96
+    "total": 97
   },
   "_derived_marks": {
-    "what": "The brand derivatives the estate ships at the root of public/ are COMPOSITIONS: an estate-authored parchment ground, ink band, gold rule and Lora type, with a painted crop of the arrow header laid into them. The painted crops themselves are rows in `assets` above and carry the credit; these compositions embed those crops and are named here so no shipped pixel of the master's art is unrecorded, even where the walker's roots (directories of shipped art) do not reach.",
+    "what": "The icons the estate ships at the root of public/ are COMPOSITIONS: the painted seal on clear ground, the touch icon's on an estate-authored parchment. The painted crops themselves are rows in `assets` above and carry the credit; these compositions embed the seal and are named here so no shipped pixel of the master's art is unrecorded, even where the walker's roots (directories of shipped art) do not reach. The card of a link (public/og-craft.png) shows most of a painting, so it is a row of its own.",
     "cut_by": "scripts/derive-brand-marks.mjs, from public/brand/arrow/arrow-strip.webp and public/brand/seal-hot-wax.png, deterministic and re-runnable (tests/build/brandDerivatives.test.js re-runs it and diffs).",
     "from public/brand/seal-hot-wax.png": [
       "public/favicon.ico",
@@ -36,10 +36,6 @@
       "public/favicon-192.png",
       "public/favicon-512.png",
       "public/apple-touch-icon.png"
-    ],
-    "from public/brand/plaque.png": [
-      "public/og-default.png",
-      "public/og-craft.png"
     ],
     "why no packet": "An ICO has no metadata slot at all, and a 1.7 KB XMP packet on a 16 px tab icon is several times the icon. The origin is recorded here and in the two rows these descend from; the estate asserts nothing about these files that those rows do not already carry.",
     "from public/brand/ribbon/ribbon-body.png and ribbon-shadow.png": [
@@ -1402,8 +1398,8 @@
     "public/backgrounds/compendium/powers.webp": {
       "origin": "higgsfield:google-image@2026-07-18",
       "markers": "present",
-      "master": "references/site-plates/founders-charter.png",
-      "job": "9d74fc5a-2777-4d38-be28-d0a6d7e43b33",
+      "master": "references/site-plates/gallery-crier-alive.png",
+      "job": "01fe11c3-486c-41c2-9532-c6a3a188fa6e",
       "model": "Google (model not named by the master)",
       "agent": "Higgsfield",
       "generated": "2026-07-18",
@@ -1413,13 +1409,13 @@
         "trainedAlgorithmicMedia",
         "NOT a C2PA manifest",
         "Made with Google AI",
-        "9d74fc5a-2777-4d38-be28-d0a6d7e43b33"
+        "01fe11c3-486c-41c2-9532-c6a3a188fa6e"
       ],
       "forbid": [
         "urn:c2pa"
       ],
-      "derived_from": "public/backgrounds/founders-charter.jpg",
-      "derived_by": "COMPENDIUM-HUB 2026-11-10: a crop for the compendium landing tile, 800 x 320 webp q60, sharp .keepMetadata()"
+      "derived_from": "public/backgrounds/gallery.jpg",
+      "derived_by": "2026-12-26, the owner's order: another painting for this tile, the people in the square, 800 x 320 webp q60, sharp .keepMetadata()"
     },
     "public/backgrounds/compendium/institutions.webp": {
       "origin": "higgsfield:google-image@2026-07-18",
@@ -1446,8 +1442,8 @@
     "public/backgrounds/compendium/magic-and-religion.webp": {
       "origin": "higgsfield:google-image@2026-07-18",
       "markers": "present",
-      "master": "references/site-plates/dim-desk.png",
-      "job": "8c18ae5d-2072-40be-acd7-800bc412c8b2",
+      "master": "references/site-plates/evolution-4-town.png",
+      "job": "c4a06873-ecc2-45aa-b483-77daef5a1a48",
       "model": "Google (model not named by the master)",
       "agent": "Higgsfield",
       "generated": "2026-07-18",
@@ -1457,13 +1453,13 @@
         "trainedAlgorithmicMedia",
         "NOT a C2PA manifest",
         "Made with Google AI",
-        "8c18ae5d-2072-40be-acd7-800bc412c8b2"
+        "c4a06873-ecc2-45aa-b483-77daef5a1a48"
       ],
       "forbid": [
         "urn:c2pa"
       ],
-      "derived_from": "public/backgrounds/dim-desk.jpg",
-      "derived_by": "COMPENDIUM-HUB 2026-11-10: a crop for the compendium landing tile, 800 x 320 webp q60, sharp .keepMetadata()"
+      "derived_from": "public/backgrounds/evolution-4-town.jpg",
+      "derived_by": "2026-12-26, the owner's order: another painting for this tile, the standing stone beside the church, 800 x 320 webp q60, sharp .keepMetadata()"
     },
     "public/backgrounds/compendium/stress.webp": {
       "origin": "higgsfield:google-image@2026-07-18",
@@ -1664,6 +1660,29 @@
         "Made with Google AI"
       ],
       "restored": "2026-12-12"
+    },
+    "public/og-craft.png": {
+      "origin": "higgsfield:google-image@2026-07-18",
+      "markers": "present",
+      "master": "references/site-plates/realm-table.png; by way of public/backgrounds/realm-table.jpg",
+      "job": "e07cddd5-2880-4ebb-9b36-e05a4fc0daaf",
+      "model": "Google (model not named by the master)",
+      "agent": "Higgsfield",
+      "generated": "2026-07-18",
+      "credit": "Made with Google AI",
+      "mapped_by": "put together by scripts/derive-brand-marks.mjs on 2026-12-26 at the owner's order: the piece of public/backgrounds/realm-table.jpg at columns [329, 1647) and rows [9, 701), scaled to 1200x630 with lanczos3, under a veil of the paper's tone and with the grain of the site's own vellum; on it a sheet of that vellum, the name and the motto in Lora, and public/brand/seal-hot-wax.png (openai:chatgpt) whole at 134x168; one encode at 256 colours",
+      "require": [
+        "<x:xmpmeta",
+        "trainedAlgorithmicMedia",
+        "NOT a C2PA manifest",
+        "Made with Google AI",
+        "e07cddd5-2880-4ebb-9b36-e05a4fc0daaf",
+        "sfp:restoredOn=\"2026-12-26\""
+      ],
+      "forbid": [
+        "urn:c2pa"
+      ],
+      "restored": "2026-12-26"
     }
   },
   "_originals": {

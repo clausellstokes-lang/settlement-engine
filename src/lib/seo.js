@@ -34,9 +34,9 @@ export const DEFAULT_DESCRIPTION = doorClosed(DOOR.REALM) ? 'Living tabletop-RPG
 
 // The site-default unfurl card (1200×630 PNG). Raster, because Facebook, X,
 // LinkedIn, Slack, Discord et al. do not rasterize SVG.
-// The PAINTED share card (ODQ §934.17): the arrow header's plaque — wordmark and
-// wax seal together — under Lora type, matching the static og:image in index.html.
-// It kept this path through the re-cut on purpose: og-craft.png is the URL every
+// The card of a link (scripts/derive-brand-marks.mjs, THE CARD): the name, the motto and
+// the seal on a sheet of the site's paper, matching the static og:image in index.html.
+// It kept this path through every new look on purpose: og-craft.png is the URL every
 // unfurl cache in the wild already holds, and moving it would blank them.
 export const OG_IMAGE_DEFAULT = `${ORIGIN}/og-craft.png`;
 export const OG_IMAGE_ALT_DEFAULT = 'SettlementForge: living settlements for game masters';

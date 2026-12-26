@@ -21,13 +21,17 @@
     "vips": "8.18.3"
   },
   "inputs": {
-    "scripts/derive-brand-marks.mjs": "37587202f48414ec1db0929dcae8bf5577776ba626eb45502d0672a54e9e4c59",
+    "scripts/derive-brand-marks.mjs": "14d55ca9151e7d11947768215ca9cfc4c4d02ea3760b41a36cea543e1ec477a7",
     "scripts/inject-ai-provenance.mjs": "0a903b70bec3bc4f4ad8891b3da74c3d42b42fb5f0fd1c6e9456454458c34c08",
-    "scripts/ai-media-provenance.json": "4f27b37bae295ef79348457088061ebab1b5b188ff889cac6e71f5b06075e970",
+    "scripts/ai-media-provenance.json": "cf6f4ffa3a2beeeb355e8d10e96643728908e96ae2f58c2beab54f27a943f931",
     "public/brand/arrow/arrow-strip.webp": "d97914cebe2d37368e71e199f34c514da07ccb3c2ae3d12ad2cf05a44763dfb1",
     "public/brand/seal-hot-wax.png": "19449d00e7e21645d16706a3ab398ce1ce89593a002806334366447a104e02c2",
     "public/fonts/Lora-Bold.ttf": "87946e964402ff5a5b1d7eeb09f9a99dda71635a2667d07a5f17af61dc03fb31",
-    "public/fonts/Lora-Regular.ttf": "e23dd6917ca78f061c94c8b304c9338cff32b5bb8d00694e58bb3c4f4bdcd9e5"
+    "scripts/lib/skinNoise.mjs": "b066daee5be38d4c1c0579163e096779d111436defa583fb1e5127a76a0b325e",
+    "public/backgrounds/realm-table.jpg": "530e68d2f12bd4caf12aafdfbbbf16d28fdb15dbca8e87ba109abca71a4d0c01",
+    "public/textures/vellum-tone.png": "1204a31ee344ef49f75947143dff8f5d3307a7e86a49cfe555f6836fceb1def7",
+    "public/textures/vellum-hair.png": "eb1764fdca82c253f33245062ce529f36d57138e7b8c22b9ce3c25130154191c",
+    "public/textures/vellum-tooth.png": "b1507ce3b289d872ee326e9b3ed66212511118baf00419e15e81b595fc40a8c1"
   },
   "outputs": {
     "public/brand/seal.png": {
@@ -62,13 +66,9 @@
       "sha256": "eed64c92eff05cffd3e20b7e51e7abc95e959adb8f9c813585864bc9439eb4df",
       "bytes": 34213
     },
-    "public/og-default.png": {
-      "sha256": "0dee5a1bb4f12329b9b7ce7ae5561e363b40ca54fd189d2b15e348e45906fa5d",
-      "bytes": 76387
-    },
     "public/og-craft.png": {
-      "sha256": "ea48ab4d82811a01641c028c512061c539eef722e5d1e302bbf3422bff480414",
-      "bytes": 72348
+      "sha256": "5aeb91e8f32a98a33c56d34cf70d2b930409df6ba1ca55f84d36eaf2e4b3c844",
+      "bytes": 567276
     }
   }
 }

@@ -80,7 +80,8 @@ import sharp from 'sharp';
 import HouseDevice, { HOUSE_SEAL_SRC } from '../../src/components/brand/HouseDevice.jsx';
 import { BRAND_SEAL_PNG } from '../../src/pdf/assets/brandSeal.js';
 import {
-  CARD, DERIVATION_INPUTS, HOT_WAX, MINT_MODES, MINT_RECORD, PDF_SEAL_MODULE, PLAQUE_CROP, PLAQUE_PLATE,
+  CARD, CARD_MOTTO, CARD_NAME, CARD_SEAL, CARD_SKIN, CARD_TABLE, CARD_VEIL, DERIVATION_INPUTS, HOT_WAX, MINT_MODES,
+  MINT_RECORD, PDF_SEAL_MODULE, PLAQUE_CROP, PLAQUE_PLATE, cardSheet,
   SEAL, SIGNATURE_FIELDS, STRIP, WAX, WORDMARK,
   foreignStackLine, mintComparisonMode, runningSignature,
 } from '../../scripts/derive-brand-marks.mjs';
@@ -109,7 +110,6 @@ const DERIVED = Object.freeze([
   'public/apple-touch-icon.png',
   'public/favicon.ico',
   PDF_SEAL_MODULE,
-  'public/og-default.png',
   'public/og-craft.png',
 ]);
 
@@ -519,7 +519,7 @@ describe('the derivation is deterministic and the committed bytes are its output
   });
 
   it('the run really produced files (the comparison is not comparing nothing)', () => {
-    expect(DERIVED.length).toBe(10);
+    expect(DERIVED.length).toBe(9);
     for (const rel of DERIVED) {
       expect(readFileSync(join(outA, rel)).length, `${rel} is empty`).toBeGreaterThan(1000);
     }
@@ -694,10 +694,10 @@ describe('every icon the page declares is the file it says it is', () => {
     }
   });
 
-  it('the retired icons are gone, links and files together', () => {
+  it('the retired icons and cards are gone, links and files together', () => {
     // A dead <link> is a 404 on every page load, and a dead file is dead weight a
     // reader will later mistake for the live mark.
-    const dead = ['public/favicon.svg', 'public/favicon-dark.png', 'public/og-default.svg']
+    const dead = ['public/favicon.svg', 'public/favicon-dark.png', 'public/og-default.svg', 'public/og-default.png']
       .filter((rel) => existsSync(join(ROOT, rel)));
     expect(dead, `retired brand assets are still on disk:\n  ${dead.join('\n  ')}`).toEqual([]);
     const pointing = links.filter((l) => /favicon\.svg|favicon-dark\.png/.test(l.href)).map((l) => l.href);
@@ -705,7 +705,7 @@ describe('every icon the page declares is the file it says it is', () => {
   });
 });
 
-describe('the share card is the painted plaque, at the size the meta declares', () => {
+describe('the card of a link is a page of the site made small, at the size the meta declares', () => {
   const ogImage = metaContent(INDEX_HTML, 'property', 'og:image');
 
   it('og:image and twitter:image name the same shipped card', () => {
@@ -715,32 +715,77 @@ describe('the share card is the painted plaque, at the size the meta declares', 
     expect(existsSync(publicFile(path)), `${path} is not in public/`).toBe(true);
   });
 
-  it('both cards are the declared 1200x630 raster', () => {
+  it('the card is the declared 1200x630 raster, and light enough for a chat', () => {
     const declared = { w: Number(metaContent(INDEX_HTML, 'property', 'og:image:width')), h: Number(metaContent(INDEX_HTML, 'property', 'og:image:height')) };
     expect(declared).toEqual({ w: CARD.w, h: CARD.h });
-    for (const name of ['og-craft.png', 'og-default.png']) {
-      const buf = readFileSync(join(ROOT, 'public', name));
-      expect(isPng(buf), `${name} is not a PNG`).toBe(true);
-      expect(pngDims(buf), `${name} is not the declared card size`).toEqual({ w: CARD.w, h: CARD.h });
-    }
+    const buf = readFileSync(join(ROOT, 'public', 'og-craft.png'));
+    expect(isPng(buf), 'og-craft.png is not a PNG').toBe(true);
+    expect(pngDims(buf), 'og-craft.png is not the declared card size').toEqual({ w: CARD.w, h: CARD.h });
+    expect(buf.length, 'over 600 KB some chats show a link without its picture').toBeLessThan(600_000);
   });
 
-  it('the card carries the painted plaque, not a flat wordmark', () => {
-    // The plaque's brass is the one thing a re-render in the wrong face or with a
-    // missing crop would lose. Sample the band the plaque occupies and require real
-    // painted colour there: parchment is near-neutral, brass is not.
-    const buf = readFileSync(join(ROOT, 'public', 'og-craft.png'));
-    return sharp(buf).raw().toBuffer({ resolveWithObject: true }).then(({ data, info }) => {
-      let painted = 0;
-      for (let y = Math.round(CARD.h * 0.33); y < Math.round(CARD.h * 0.45); y += 1) {
-        for (let x = Math.round(CARD.w * 0.3); x < Math.round(CARD.w * 0.7); x += 2) {
-          const i = (y * info.width + x) * info.channels;
-          const [r, g, b] = [data[i], data[i + 1], data[i + 2]];
-          if (r - b > 60 && g > b) painted += 1;
-        }
-      }
-      expect(painted, 'the card band where the plaque sits carries no painted brass').toBeGreaterThan(500);
-    });
+  it('the sheet is whole behind every word and the seal, gone at the rim, and nowhere ends in a line', () => {
+    const strength = cardSheet();
+    const at = (x, y) => strength[y * CARD.w + x];
+    const lines = [CARD_NAME.top, ...CARD_MOTTO.lines.map((_, i) => CARD_MOTTO.top + i * CARD_MOTTO.step)];
+    let words = 1;
+    for (let y = CARD_NAME.top; y < CARD_SEAL.top; y += 1) for (let x = 310; x < 892; x += 1) words = Math.min(words, at(x, y));
+    for (let y = CARD_SEAL.top; y < CARD_SEAL.top + CARD_SEAL.height; y += 1) for (let x = 530; x < 670; x += 1) words = Math.min(words, at(x, y));
+    expect(lines).toEqual([...lines].sort((a, b) => a - b));
+    expect(words, 'a word or the seal stands on the fading part').toBeGreaterThan(0.99);
+    let rim = 0;
+    for (let x = 0; x < CARD.w; x += 1) rim = Math.max(rim, at(x, 0), at(x, CARD.h - 1));
+    for (let y = 0; y < CARD.h; y += 1) rim = Math.max(rim, at(0, y), at(CARD.w - 1, y));
+    expect(rim, 'the sheet reaches the rim of the card').toBe(0);
+    let step = 0;
+    for (let y = 1; y < CARD.h; y += 1) for (let x = 1; x < CARD.w; x += 1) step = Math.max(step, Math.abs(at(x, y) - at(x - 1, y)), Math.abs(at(x, y) - at(x, y - 1)));
+    expect(step, 'the edge does not fade, it ends').toBeLessThan(0.12);
+  });
+
+  it('the shipped card shows the skin, the name in red, the seal with both its drips and the painting round them', async () => {
+    const { data, info } = await sharp(readFileSync(join(ROOT, 'public', 'og-craft.png'))).raw().toBuffer({ resolveWithObject: true });
+    const at = (x, y) => [0, 1, 2].map((c) => data[(y * info.width + x) * info.channels + c]);
+    const count = (x0, x1, y0, y1, is) => {
+      let n = 0;
+      for (let y = y0; y < y1; y += 1) for (let x = x0; x < x1; x += 1) if (is(at(x, y))) n += 1;
+      return n;
+    };
+    const mean = (x0, x1, y0, y1) => {
+      const sum = [0, 0, 0];
+      for (let y = y0; y < y1; y += 1) for (let x = x0; x < x1; x += 1) at(x, y).forEach((v, c) => { sum[c] += v; });
+      return sum.map((v) => v / ((x1 - x0) * (y1 - y0)));
+    };
+    // the bare sheet beside the seal keeps the skin's own colour, within what its grain moves
+    const skin = [1, 3, 5].map((i) => parseInt(CARD_SKIN.tone.slice(i, i + 2), 16));
+    mean(360, 500, 370, 480).forEach((v, c) => expect(Math.abs(v - skin[c]), `the sheet's colour, channel ${c}`).toBeLessThan(10));
+    const red = ([r, g, b]) => r > 110 && g < 80 && b < 80;
+    const ink = ([r, g, b]) => r < 60 && g < 55 && b < 45;
+    expect(count(430, 770, CARD_NAME.top, CARD_NAME.top + 50, red), 'the name is not in the site\'s red').toBeGreaterThan(2500);
+    expect(count(310, 892, CARD_MOTTO.top, CARD_MOTTO.top + CARD_MOTTO.step * 2, ink), 'the motto is not in ink').toBeGreaterThan(15000);
+    // the wax: its disc, and under the disc the two drips the owner asked for
+    const wax = ([r, g, b]) => r > 70 && r > 2.2 * g && r > 2.2 * b;
+    const foot = CARD_SEAL.top + CARD_SEAL.height;
+    expect(count(533, 667, CARD_SEAL.top, CARD_SEAL.top + 130, wax), 'the seal is not on the card').toBeGreaterThan(7000);
+    expect(count(533, 600, foot - 32, foot - 6, wax), 'the long drip is gone').toBeGreaterThan(80);
+    expect(count(612, 660, foot - 46, foot - 28, wax), 'the short drip is gone').toBeGreaterThan(40);
+    // and the painting, under a veil: darker than the sheet in the corner where the table's wood is, never black
+    const wood = mean(0, 160, 0, 12);
+    expect(wood[0]).toBeLessThan(skin[0] - 60);
+    expect(wood[0]).toBeGreaterThan(90);
+    // the skin's grain runs under the painting too (the owner: "the full card has to have the vellum grain, the picture as
+    // well"): the card is rougher there than the table under the same veil without it, and rough on the sheet as well
+    const bare = await sharp(readFileSync(join(ROOT, CARD_TABLE.file))).extract({ left: CARD_TABLE.left, top: CARD_TABLE.top, width: CARD_TABLE.width, height: CARD_TABLE.height })
+      .resize(CARD.w, CARD.h, { kernel: 'lanczos3' }).removeAlpha().raw().toBuffer();
+    const rough = (px) => {
+      let sum = 0, n = 0;
+      for (let y = 545; y < 610; y += 1) for (let x = 330; x < 560; x += 1, n += 1) sum += Math.abs(2 * px(x, y) - px(x - 1, y) - px(x + 1, y));
+      return sum / n;
+    };
+    const veiled = rough((x, y) => bare[(y * CARD.w + x) * 3] * (1 - CARD_VEIL));
+    expect(rough((x, y) => at(x, y)[0]) / veiled, 'the painting shows no grain of the skin').toBeGreaterThan(1.5);
+    let sheet = 0, seen = 0;
+    for (let y = 360; y < 480; y += 1) for (let x = 340; x < 500; x += 1, seen += 1) sheet += Math.abs(2 * at(x, y)[0] - at(x - 1, y)[0] - at(x + 1, y)[0]);
+    expect(sheet / seen, 'the sheet shows no grain').toBeGreaterThan(3);
   });
 });
 
@@ -786,15 +831,12 @@ describe('the eager mark and the dossier cover draw the same seal', () => {
 });
 
 describe('the register names every file the derivation ships', () => {
-  it('the two painted crops are registered rows, and the compositions are declared', () => {
-    for (const rel of ['public/brand/seal.png', 'public/brand/plaque.png']) {
+  it('the two painted crops and the card are registered rows, and the compositions are declared', () => {
+    for (const rel of ['public/brand/seal.png', 'public/brand/plaque.png', 'public/og-craft.png']) {
       expect(register.assets[rel], `${rel} is not a register row`).toBeTruthy();
       expect(register.assets[rel].markers).toBe('present');
     }
-    const declared = [
-      ...register._derived_marks['from public/brand/seal-hot-wax.png'],
-      ...register._derived_marks['from public/brand/plaque.png'],
-    ].sort();
+    const declared = [...register._derived_marks['from public/brand/seal-hot-wax.png']].sort();
     const composed = DERIVED
       .filter((rel) => rel.startsWith('public/'))
       .filter((rel) => register.assets[rel] === undefined)
@@ -820,5 +862,14 @@ describe('the register names every file the derivation ships', () => {
     expect(mapped.includes(`radius ${WAX.r.toFixed(1)}`), 'the register names a different radius').toBe(true);
     expect(mapped.includes(`columns [${WAX.left}, ${WAX.left + WAX.width})`), 'the register names a different crop').toBe(true);
     expect(mapped.includes(`rows [${WAX.top}, ${WAX.top + WAX.height})`), 'the register names a different crop').toBe(true);
+  });
+
+  it('the card is what the register says of it', () => {
+    const { mapped_by: mapped, credit } = register.assets['public/og-craft.png'];
+    const { left, top, width, height, file } = CARD_TABLE;
+    for (const said of [file, `columns [${left}, ${left + width})`, `rows [${top}, ${top + height})`, `${CARD.w}x${CARD.h}`, HOT_WAX, `${CARD_SEAL.width}x${CARD_SEAL.height}`]) {
+      expect(mapped.includes(said), `the register does not say ${said}`).toBe(true);
+    }
+    expect(credit, 'the painting\'s credit').toBe(register.assets[file].credit);
   });
 });
