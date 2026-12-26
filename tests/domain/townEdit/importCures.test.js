@@ -21,7 +21,7 @@ import { pricesSaidOf } from '../../../src/domain/display/priceShown.js';
 import { chainLineShown, rowMarkText, supplyOfHouse } from '../../../src/domain/display/supplyShown.js';
 import { servicesShownOf } from '../../../src/domain/display/townOffers.js';
 import { PRICE_STEPS } from '../../../src/domain/display/priceWords.js';
-import { goodsPlanOf, bringsWareOf, namesTakenOff, struckLines, waresOfLabel } from '../../../src/domain/supply/goodsTownInputs.js';
+import { goodsPlanOf, bringsWareOf, namesTakenOff, struckLines, waresBroughtBy, waresOfLabel } from '../../../src/domain/supply/goodsTownInputs.js';
 import { goesOnWithout, storedPriceOf } from '../../../src/domain/supply/servicePrices.js';
 import { supplyMarksOf } from '../../../src/domain/supply/supplyMarks.js';
 import { applyTownChange } from '../../../src/domain/townEdit/door.js';
@@ -209,7 +209,7 @@ describe('two lines that name one ware', () => {
     }
   }, 120_000);
   it('a line that cuts nothing moves nothing at all but itself: a twin, or words that name no ware', () => {
-    for (const [size, seed, culture, tradeRouteAccess, names] of [['village', 'tw18', 'west_african', 'crossroads', ['Salt', 'Salt slabs']], ['metropolis', 'tw19', 'east_asian', 'port', ['Luxury materials']]]) {
+    for (const [size, seed, culture, tradeRouteAccess, names] of [['village', 'tw18', 'west_african', 'crossroads', ['Salt', 'Salt slabs']], ['metropolis', 'tw19', 'east_asian', 'port', ['Paper', 'Paper materials']]]) {
       const s = born(size, seed, { culture, tradeRouteAccess });
       const inert = s.economicState.primaryImports.filter((l) => !struckLines({ customTradeGoods: { removed: [l], removedImports: [l] } }, s.economicState.primaryImports).length);
       expect(inert).toEqual(expect.arrayContaining(names));
@@ -230,7 +230,11 @@ describe('two lines that name one ware', () => {
       expect(waresOfLabel(own)).toEqual([]);
       expect([lines([plain], [own]), lines([own], [plain]), lines([plain, own], [])]).toEqual([[], [], [ware, ware]]);
     }
-    expect(lines(['Preserved provisions', 'Luxury materials'], [])).toEqual([]);
+    // words that name no ware say what is missing once they are taken off, and nothing before
+    for (const [label, ware] of [['Preserved provisions', 'salted_fish'], ['Luxury materials', 'gems'], ['Spices and rare aromatics', 'incense'], ['Lead and tin', 'copper'], ['Tin and copper ingots', 'copper']]) {
+      expect([label, waresBroughtBy(label), lines([label], [])]).toEqual([label, [], [ware]]);
+    }
+    expect(lines(['Capital', 'Warehousing and logistics services'], [])).toEqual([]);
     // a line of the exports is no line that comes in
     expect(struckLines({ customTradeGoods: { removed: ['Salt'], removedExports: ['Salt'] } }, ['Salt slabs'])).toEqual([{ wares: ['salt'], side: 'exports' }]);
   });

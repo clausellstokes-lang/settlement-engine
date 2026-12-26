@@ -232,7 +232,7 @@ const FOOD_SOURCE_ATOMS = Object.freeze(['fish', 'grain', 'game', 'livestock']);
 export const PRICE_WARE_WORDS = Object.freeze([
   'grain', 'livestock', 'wool', 'flax', 'hops', 'animal_feed', 'raw_hides', 'tallow', 'beeswax', 'honey', 'furs', 'feathers',
   'fish', 'herbs', 'dates', 'camels', 'pack_animals', 'timber', 'firewood', 'peat', 'coal', 'charcoal', 'clay', 'stone',
-  'glass_sand', 'iron_ore', 'precious_ore', 'gems', 'salt', 'yew_wood', 'reeds', 'sacred_wood', 'ritual_components',
+  'glass_sand', 'iron_ore', 'precious_ore', 'copper', 'gems', 'salt', 'yew_wood', 'reeds', 'sacred_wood', 'ritual_components',
   'recovered_artefacts', 'rare_texts', 'healing_waters', 'mineral_salts', 'alum', 'sulfur', 'hunting_trophies', 'dyes',
   'paper', 'incense', 'precious_metals', 'bar_iron', 'leather', 'linen', 'cloth', 'sawn_timber', 'cut_stone',
   'finished_cloth', 'rope', 'malt', 'flour', 'bread', 'ale', 'meat', 'cheese', 'salted_fish', 'wine', 'vinegar', 'tools',

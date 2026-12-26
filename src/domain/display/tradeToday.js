@@ -3,7 +3,8 @@
  * and brought in as a rule. One word after a name says what is so today, as the Institutions page says it of a service ("Armed escort (stopped)"):
  *
  *   exportToday(town, raw)    'stopped' where a siege shuts the trade in (but for what still leaves by sea), and for a service that leaves the place where
- *                             every such service its institutions sell here bears a crisis's mark: that mark's own word ('stopped', 'curtailed')
+ *                             every such service its institutions sell here bears a crisis's mark: that mark's own word ('stopped', 'curtailed').
+ *                             A good that only passes through is stopped where its maker took that very good off the imports
  *   importsTooFew(town, list) the imports of which too little comes: a ware that an institution here is marked short of, or stopped for
  *
  * No list is changed, and no figure. Pure: no draw, no write.
@@ -11,7 +12,7 @@
  */
 import { OFFER_FAMILIES } from '../../data/townOffers.js';
 import { serviceRowsOf } from '../dossier/entityLinks.js';
-import { waresBroughtBy } from '../supply/goodsTownInputs.js';
+import { namesTakenOff, waresBroughtBy } from '../supply/goodsTownInputs.js';
 import { mildestKind } from './chainUnderCrisis.js';
 import { tradeStoppedHere } from './chainStateShown.js';
 import { rowStoppedBy, STOPPED_WORD, stoppingCrisesOf } from './crisisStoppedRow.js';
@@ -38,6 +39,7 @@ export function exportToday(town, raw) {
   if (!town || typeof town !== 'object') return null;
   const { label, kinds } = tradeMarkOf(raw);
   if (tradeStoppedHere(town) && !kinds.includes('naval')) return STOPPED_WORD.under_siege;
+  if (kinds.includes('transit') && namesTakenOff(label, rec(town).config, rec(rec(town).economicState).primaryImports)) return STOPPED_WORD.under_siege;
   const services = SERVICES_OF.get(fold(label)), crises = services ? stoppingCrisesOf(town) : [];
   if (!services || !crises.length) return null;
   const rows = serviceRowsOf(/** @type {any} */ (rec(town).availableServices)).map(({ svc }) => /** @type {Rec} */ (svc)).filter((row) => services.has(fold(row.name)));

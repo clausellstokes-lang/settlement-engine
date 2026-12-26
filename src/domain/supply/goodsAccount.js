@@ -16,7 +16,8 @@
  * not quietly brought instead: such a ware comes from outside only as far as it came with every ware on the lists, for which the same plan is worked
  * once without the bar. So the want goes down the whole line, as in a siege, and only what the place itself still has of a ware makes it less than that.
  * An institution that is stopped for it doesn't make the things either that this account counts as made of nothing: butchers without livestock have no
- * hides and no tallow.
+ * hides and no tallow. Nor does a household make what it has nothing to make of: looms without wool or flax give no cloth, and what grows on no ground here is
+ * gathered nowhere. What still came of such a ware before is dearer afterwards by a word at least, unless the place has most of what it uses without it.
  * Where the line it left is one of the exports nobody carries the ware away any more: whatever is made or won here stays here, what is over makes it as
  * cheap as where no road is open, and none of it counts as sold. What was bought of it comes on.
  *
@@ -118,6 +119,12 @@ export function workGoods(plan, { before, calm, lost } = {}) {
   const road = open > 0;
   /** Whether a road carries off what is over. @param {string} w */
   const carried = (w) => road && !plan.stays?.has(w);
+  /** What is dear for being taken off: it came before, and what is here without it is too little. Nothing is cheaper for it. @param {string} w @param {number} local @param {number} price */
+  const dearerCut = (w, local, price) => {
+    if (!before || !plan.barred?.has(w)) return price;
+    const was = before.goods[w];
+    return Math.max(price, barred(w) && local < NUM.scant && was.brought > NOTHING ? oneWordUp(was.price) : was.price);
+  };
   /** What a ware of the middle place costs for the part of it that is usually bought. @param {string} w */
   const usualOf = (w) => 1 + NUM.usuallyBought * (plan.usual[w] || 0);
   /** The part of a gap that comes in from outside. @param {string} w */
@@ -258,10 +265,11 @@ export function workGoods(plan, { before, calm, lost } = {}) {
     // Its makers here lost what they work, and nothing replaces it: no more of the ware itself is brought than before.
     // Of a harvest that nothing adds to any more they mill, bake and brew less, and what came in as flour, bread or ale comes no further for it either.
     const starved = GOODS_TABLE[w].crop === true && plan.barred?.has('grain') === true && !!before && gets < before.plan.grainFor(w) - NOTHING;
-    const was = before && (lost?.[w] || starved || (work[w] > NOTHING && part < before.goods[w].part - NOTHING)) ? before.goods[w] : null;
+    const was = before && (lost?.[w] || starved || plan.unmade?.has(w) || (work[w] > NOTHING && part < before.goods[w].part - NOTHING)) ? before.goods[w] : null;
     const came = was ? Math.min(was.brought, was.there * was.from) : 1;
     const cut = barred(w) || !!was;
-    const local = W > NOTHING ? Math.min(1, here / W) : 1;
+    const nowhere = barred(w) && W <= NOTHING && made <= NOTHING; // whoever comes to ask for it finds none
+    const local = W > NOTHING ? Math.min(1, here / W) : nowhere ? 0 : 1;
     const brought = Math.min((1 - local) * arrives(w), came);
     const over = W > NOTHING ? Math.max(0, here / W - 1) : made > NOTHING ? 1 : 0;
     const kept = GOODS_TABLE[w].crop === true && !plan.surplus; // no more of the harvest is sold than is left over
@@ -277,12 +285,15 @@ export function workGoods(plan, { before, calm, lost } = {}) {
       taken = { local: Math.min(1, local + store), brought: 0, over: 0 };
       price = priceOfWare(w, taken, usual, carriage, road);
     }
+    const worth = within(price);
+    price = dearerCut(w, taken.local, worth);
     const inYears = plan.homeWhole[w] + Math.min(Math.max(makes[w] || 0, toOrder[w] || 0), Math.max(0, demand[w] - plan.homeWhole[w])); // where the harvest is enough
-    const holds = heldBackBy({ missing: W - here, harvest: GOODS_TABLE[w].crop ? inYears - home[w] - work[w] : 0, input: work[w] * (1 - part), tightest });
+    const holds = heldBackBy({ missing: W - here, harvest: GOODS_TABLE[w].crop ? inYears - home[w] - work[w] : 0, input: work[w] * (1 - part), tightest })
+      ?? (plan.unmade?.has(w) && !barred(w) ? GOODS_TABLE[w].of?.[0].any.find((i) => plan.barred?.has(i) || plan.unmade?.has(i)) : null);
     const root = holds ? goods[holds].root : w;
 
     // The real flow.
-    const met = D > NOTHING ? Math.min(1, here / D) : 1;
+    const met = D > NOTHING ? Math.min(1, here / D) : nowhere ? 0 : 1;
     const outside = Math.max(Math.min((1 - met) * arrives(w), came), (1 - met) * store);
     const there = met + outside;
     const others = D - first[w];
@@ -291,8 +302,8 @@ export function workGoods(plan, { before, calm, lost } = {}) {
     left[w] = Math.max(0, here - D - (plan.thin[w] || 0));
     goods[w] = {
       wish: W, demand: D, made, home: home[w], local, brought, over: kept ? 0 : over, there, given: D > NOTHING || given[w] === 0 ? given[w] : Math.min(1, taken.local + taken.brought), from: there > NOTHING ? outside / there : 0,
-      sold: 0, bought: outside * D, lacking: (1 - met) * D, price: within(price), plain: within(price), step: stepOfPrice(within(price)), unknown: (W <= NOTHING && made <= NOTHING) || GOODS_TABLE[w].beneath === true, cut, part,
-      root, pushes: pushesOfWare(w, root, taken, { usual, carriage, road: carried(w), unmade: barred(w) && made <= NOTHING }, brings && brings.ware, input),
+      sold: 0, bought: outside * D, lacking: (1 - met) * D, price, plain: price, step: stepOfPrice(price), unknown: (W <= NOTHING && made <= NOTHING && !nowhere) || GOODS_TABLE[w].beneath === true, cut, part,
+      root, pushes: pushesOfWare(w, root, taken, { usual, carriage, road: carried(w), unmade: barred(w) && made <= NOTHING, lift: price / worth }, brings && brings.ware, input),
     };
   }
   for (const w of WARES) if (w !== 'grain') goods[w].sold = plan.stays?.has(w) || (GOODS_TABLE[w].crop && !plan.surplus) ? 0 : left[w];
@@ -328,15 +339,15 @@ function heldBackBy({ missing, harvest, input, tightest }) {
 /**
  * What pushes the price of a ware, before a crisis' own step (priceOfWare's factors, and its inputs').
  * @param {string} w @param {string} root @param {{ local: number, brought: number, over: number }} parts as the price took them
- * @param {{ usual: number, carriage: number, road: boolean, unmade?: boolean }} at `unmade`: nothing brings it any more and nobody here makes it @param {string | null} brings the input that adds most for being brought
+ * @param {{ usual: number, carriage: number, road: boolean, unmade?: boolean, lift?: number }} at `unmade`: nothing brings it any more and nobody here makes it; `lift`: what its being taken off adds @param {string | null} brings the input that adds most for being brought
  * @param {number} input what the inputs brought make of the price
  */
-function pushesOfWare(w, root, { local, brought, over }, { usual, carriage, road, unmade }, brings, input) {
+function pushesOfWare(w, root, { local, brought, over }, { usual, carriage, road, unmade, lift = 1 }, brings, input) {
   const there = local + brought;
   const short = root !== w ? `short:${root}` : GOODS_TABLE[w].of && !unmade ? 'makers' : 'short';
   if (there <= NOTHING) return pushesOf([[short, NUM.dearest]]);
   return pushesOf([
-    [short, detPow(1 / there, GOODS_TABLE[w].wait ? NUM.waits : 1)],
+    [short, lift * detPow(1 / there, GOODS_TABLE[w].wait ? NUM.waits : 1)],
     ['much', over > 0 ? 1 / (1 + (road ? NUM.surplusOnRoad : 1) * Math.min(1, over)) : 1],
     ['outside', (local + carriage * brought / usual) / there],
     [brings && `outside:${brings}`, input],
@@ -379,7 +390,8 @@ function workLeftovers(hands, lines, left) {
  * What a place that struck lines off its trade lists gets no more, and what it sells no more. Where the settings don't say which list a line left, one of
  * which the place has something to sell left the exports, and what it buys comes on; nothing of any other is brought.
  * A ware that no line of the imports names, that no ground here gives and nobody here makes of what is here or is brought is no stand-in for one that was taken off.
- * @param {import('./goodsTownInputs.js').GoodsTown} town @returns {{ barred: Set<string>, stays: Set<string>, absent: Set<string> }}
+ * What households make for themselves goes the same way: only of a stuff that is here or comes. A fire they gather anywhere.
+ * @param {import('./goodsTownInputs.js').GoodsTown} town @returns {{ barred: Set<string>, stays: Set<string>, absent: Set<string>, unmade: Set<string> }}
  */
 function sidesOf(town) {
   const plan = goodsPlanOf(withFoodAsItCame(town), { calm: true });
@@ -390,14 +402,24 @@ function sidesOf(town) {
   const comes = new Set((town.named || []).filter((w) => !barred.has(w)));
   /** @type {Set<string>} */ const here = new Set();
   // every input stands above what is made of it; a fire is found anywhere
-  const has = (/** @type {string} */ w) => (w === 'grain' ? town.quietFood.grown > 0 : (plan.land[w] || 0) + plan.home[w] > 0
+  /** What no household makes any more. @type {Set<string>} */ const unmade = new Set();
+  /** Of what a ware is made, or, where it grows, the harvest or a ground. @param {string} w */
+  const without = (w) => {
+    const [stuff] = GOODS_TABLE[w].of || (w === 'animal_feed' ? [{ any: ['grain'] }] : []);
+    if (!plan.home[w] || GOODS_TABLE[w].fuel && !stuff || !(barred.has(w) || stuff?.any.some((i) => barred.has(i) || unmade.has(i)))) return false;
+    return (plan.land[w] || 0) <= 0 && !stuff?.any.some((i) => here.has(i) || comes.has(i));
+  };
+  const has = (/** @type {string} */ w) => (w === 'grain' ? town.quietFood.grown > 0 : (plan.land[w] || 0) + (unmade.has(w) ? 0 : plan.home[w]) > 0
     || ((plan.makes[w] || 0) + (plan.toOrder[w] || 0) > 0 && takenInto(w, barred).every(({ any }) => any.some((i) => here.has(i) || comes.has(i) || GOODS_TABLE[i].fuel))));
-  for (const w of WARES) if (has(w)) here.add(w);
+  for (const w of WARES) {
+    if (without(w)) unmade.add(w);
+    if (has(w)) here.add(w);
+  }
   const absent = new Set(WARES.filter((w) => !here.has(w) && !comes.has(w)));
   // the same stuff a step on goes with it: where a smith takes iron or its ore, no iron comes for the ore that was taken off
   const steps = (/** @type {string} */ one, /** @type {string} */ other) => (GOODS_TABLE[one].of || []).some(({ any }) => any.includes(other));
   const along = town.houses.flatMap(({ id }) => makesOf(id).needs).flatMap((any) => any.filter((w) => absent.has(w) && any.some((off) => barred.has(off) && !here.has(off) && (steps(w, off) || steps(off, w)))));
-  return { barred: new Set([...barred, ...along]), stays: of(true), absent };
+  return { barred: new Set([...barred, ...along]), stays: of(true), absent, unmade };
 }
 
 /**
@@ -433,7 +455,9 @@ function withFoodAsItCame(town) {
 function workedPlan(town, how, calm) {
   const plan = goodsPlanOf(town, how);
   if (!town.struck?.length) return workGoods(plan);
-  const cut = { ...plan, ...sidesOf(town) };
+  const sides = sidesOf(town);
+  const kept = (/** @type {Points} */ home) => Object.fromEntries(Object.entries(home).map(([w, points]) => [w, sides.unmade.has(w) ? 0 : points]));
+  const cut = { ...plan, ...sides, home: kept(plan.home), homeWhole: kept(plan.homeWhole) };
   const before = workGoods(goodsPlanOf(withFoodAsItCame(town), how));
   let account = workGoods(cut, { before, calm });
   // What one house no longer makes can stop the next; the line is a few houses long.
