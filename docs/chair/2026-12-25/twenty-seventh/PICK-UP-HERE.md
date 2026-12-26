@@ -9,6 +9,9 @@ On the owner's word of 07:21 UTC all work stopped. Every builder saved what it h
 nothing of the work: what is finished and proved, what is half done, what comes next, what is red and why, the open questions with advice. Nothing stands outside the lanes. Fetch them first: a head
 that is newer than this table means that somebody works there again.
 
+THE OWNER'S WORDS AFTER THE STOP (07:47 UTC): the work goes on in the next chair's account. The readings for contradictions do NOT end with round 3: fresh settlements are read round after round, every fault
+first taken as a kind, until a round finds nothing that matters at a table or the owner ends it.
+
 ## Where everything stands
 
 THE JOINED COPY: `lane/join-7-2026-12-25`, b2d019e56c. Its own page `docs/chair/2026-12-25/join-7/STATE.md` says what is in, what clashed, how it was settled, what is red and why. The tip the older lanes
@@ -48,7 +51,8 @@ Waiting for the forge's last change: `lane/dial-5-2026-12-23`, `lane/dial-6-2026
 1. READING COMES FIRST: finished work waited longest there. The order of the readings and of the merges stands on the board and in AD-9, point 5. A lane is joined when the board says CLEARED, at that id.
 2. At the same time: the three lanes of the print come together in `pdf-frame` (their STATE files say what is left), and round 3 is cured to its end.
 3. On `front`: the card of a shared settlement on the model of the site's own card, and the dark card for a link that somebody shares in the dark look (AD-9, point 3).
-4. `front` goes into the joined copy last of all the lanes on the site, in place of `dark`, `edges` and `seal`; the print's lane after it, by hand. Then fresh births are read page against page once more.
+4. `front` goes into the joined copy last of all the lanes on the site, in place of `dark`, `edges` and `seal`; the print's lane after it, by hand. Then fresh births are read page against page again, round
+   after round ("The stop", above); steps 5 to 8 wait for the last of these rounds, steps 2 and 3 do not.
 5. The ranks of the powers are measured once more on the joined forge. Then the three example settlements and the film's village are forged again, their prose enhanced without changing a fact, and the
    home page's record with them.
 6. Nothing new is built. The server's bundles, the example settlements, the landing fixture, the goldens, the closed lists and the size ceilings are made once (`scripts/close/oldRedsLists.sh`, the
