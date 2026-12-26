@@ -17,7 +17,7 @@ const SLOTS = ['campaigns', 'savedSettlements', 'aiDailyLife'];
 
 /** What reads a slot itself, how many times, and why a past page prints nothing of it. */
 const ALLOWED = Object.freeze({
-  'src/components/new/tabs/NotesTab.jsx': { savedSettlements: 1, why: 'the Notes page does not stand on a past page' },
+  'src/components/new/tabs/useSettlementNotes.js': { savedSettlements: 1, why: 'the notes of the GM\'s Tab (moved whole out of NotesTab.jsx, 2026-12-26), which does not stand on a past page' },
   'src/components/new/tabs/RumorsTab.jsx': { savedSettlements: 1, why: 'the eyes of the maker\'s live page, found by its save id; a past page hands none' },
   'src/components/dossier/NotesLeaveGuard.jsx': { savedSettlements: 1, why: 'the question before leaving unsaved notes; not mounted on a past page' },
   'src/components/dossier/CascadePreviewPanel.jsx': { savedSettlements: 1, why: 'the pending changes; not mounted on a past page' },
