@@ -90,11 +90,12 @@ export function printedTraditionsOf(record, { customTraditions = null, nameById 
   const set = descriptionSetOf(record, 'owner', customTraditions);
   return rows.map((/** @type {any} */ rec) => {
     const { owner, outcome, provenance, motifChip, when } = traditionRowOf(rec, preview, weeksAsOf.get(rec.id) ?? null, null, (id) => nameById?.[id]);
+    const described = describeTradition(rec, record, { audience: 'owner', set });
     return {
       name: String(rec.name || 'An observance'),
       word: [motifChip, rec.suppressedBy ? 'set aside under an overlord' : ''].filter(Boolean).join(' · '),
       when,
-      text: thorpePrinted(describeTradition(rec, record, { audience: 'owner', set })?.text ?? ''),
+      text: thorpePrinted(described ? described.text : ''),
       card: traditionCardId(rec, !preview),
       keptBy: !preview && (rec.ownerLabel || rec.ownerKey) ? thorpePrinted(String(owner)) : null,
       lastHeld: !preview && rec.lastOutcome ? String(outcome) : null,
