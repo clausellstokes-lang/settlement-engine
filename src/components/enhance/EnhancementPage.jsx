@@ -6,12 +6,13 @@ import { Surface } from '../organic/Manuscript.jsx';
 import { DeviceRule, FeintField, Verb } from '../organic/Devices.jsx';
 import { useStore } from '../../store/index.js';
 import useIsMobile from '../../hooks/useIsMobile.js';
-import { useCreditsOpen, useEnhanceDesk, askPrice, chooseCare, chooseFrom, closeSheet, costOf, openCredits, openExportsPage, openOrder, pressEnhance, readKept, rememberFrom, tellLine } from '../../store/enhanceDesk.js';
+import { useCreditsOpen, useEnhanceDesk, askPrice, chooseCare, chooseFrom, closeSheet, costOf, openCredits, openExportsPage, openOrder, pressEnhance, readKept, rememberFrom, takeUpRun, tellLine } from '../../store/enhanceDesk.js';
 import { ENHANCE, creditsWords } from '../../copy/enhance.js';
 import { formatCount } from '../../domain/formatNumber.js';
 import { enhanceChoiceOf } from '../../config/enhanceChoices.js';
 import { waitingOrder, dropOrder } from '../../lib/enhanceReturn.js';
 import { CREDITS_UNREAD } from '../../store/creditsSlice.js';
+import { plainAgain } from '../../domain/enhancement/enhancedRecord.js';
 import { formatTs } from '../settlement/versionsView.js';
 import { tierNounFor } from '../../domain/display/stateProse/weaveBlock.js';
 import { thorpePrinted } from '../../domain/display/thorpePrinted.js';
@@ -48,11 +49,13 @@ export default function EnhancementPage({ note, max }) {
   const balance = useStore((s) => s.creditBalance ?? null);
   const unread = useStore((s) => !!s.creditReadFailed && s.creditBalance == null);
   const unlimited = useStore((s) => typeof s.isElevated === 'function' && s.isElevated());
-  const running = useStore((s) => !!s.aiLoading);
+  const receiving = useStore((s) => !!s.aiLoading);
   const progress = useStore((s) => s.aiProgress);
   const error = useStore((s) => s.aiError);
 
   const choice = useEnhanceDesk((s) => s.choice);
+  const away = useEnhanceDesk((s) => !!(saveId && s.away[saveId]));
+  const running = receiving || away;
   const price = useEnhanceDesk((s) => (saveId ? s.prices[saveId] : undefined));
   const kept = useEnhanceDesk((s) => (saveId ? s.kept[saveId] : undefined));
   const loose = useEnhanceDesk((s) => (saveId ? s.loose[saveId] : undefined));
@@ -65,7 +68,7 @@ export default function EnhancementPage({ note, max }) {
   const stands = signedIn && !!saveId && !!settlement;
 
   const listed = kept !== undefined;
-  useEffect(() => { if (stands) { readKept(/** @type {string} */ (saveId)); rememberFrom(/** @type {string} */ (saveId)); } }, [stands, saveId]);
+  useEffect(() => { if (stands) { readKept(/** @type {string} */ (saveId)); rememberFrom(/** @type {string} */ (saveId)); void takeUpRun(/** @type {string} */ (saveId)); } }, [stands, saveId]);
   // an enhancement remembered here and gone from the list is chosen no more
   const lost = !!from && kept?.status === 'ready' && !rows.some((r) => r.id === from);
   useEffect(() => { if (lost) chooseFrom(/** @type {string} */ (saveId), null); }, [lost, saveId]);
@@ -96,6 +99,8 @@ export default function EnhancementPage({ note, max }) {
     return () => { window.removeEventListener('pagehide', leaveField); leaveField(); };
   }, [leaveField, saveId]);
 
+  const enhancement = useStore((s) => (saveId ? s.savedSettlements?.find((/** @type {any} */ r) => String(r.id) === saveId)?.aiData?.enhancement : null) ?? null);
+  const plain = useMemo(() => plainAgain(settlement, enhancement), [settlement, enhancement]);
   const credits = costOf(price, choice);
   const working = !price || price.status === 'working';
   const ready = stands && credits != null && !running;
@@ -114,12 +119,13 @@ export default function EnhancementPage({ note, max }) {
   const again = () => askPrice(/** @type {string} */ (saveId), settlement, { anew: true });
 
   const state = stands && running ? (
-    <><p role="status">{progress || ENHANCE.starts}</p><p className="enh-sum__with">{ENHANCE.leave}</p></>
+    <><p role="status">{progress || (away ? ENHANCE.writing : ENHANCE.starts)}</p><p className="enh-sum__with">{ENHANCE.leave}</p></>
   ) : (
     <>
       {stands && !phone && price?.status === 'failed' && <p role="alert" className="enh-row__error">{ENHANCE.priceFailed} <Verb onAction={again}>{ENHANCE.again}</Verb></p>}
       {stands && finished && !loose ? <p role="status">{ENHANCE.done} <Verb onAction={openExportsPage}>{ENHANCE.exports}</Verb>.</p>
         : stands && last && <p>{ENHANCE.last(last.when)}</p>}
+      {stands && plain > 0 && <p>{ENHANCE.plainAgain(plain)}</p>}
       {stands && loose && <p>{ENHANCE.notKept} <PdfLink id="enh-loose" words={ENHANCE.full} of={formatTs(loose.madeAt)} make={() => import('../../utils/enhancementPdf.js').then((pdf) => pdf.saveFullPdf(loose.copy, loose.madeAt))} /></p>}
       {stands && error && <p role="alert" className="enh-row__error">{error}</p>}
       {signedIn && !saveId && <p>{ENHANCE.saveFirst}</p>}

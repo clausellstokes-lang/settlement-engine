@@ -18,6 +18,7 @@ import { createContext, useContext } from 'react';
  *   failedEye    (address) => 'hide' or 'show' where that part's eye was just pressed and its write failed, else null
  *   toggleHide   (address) => closes or opens that part's eye, written where hides are kept (THE EYE'S ONE DOOR)
  *   openPart     (address) => THE EDITING PAGE'S DOOR (Z-5): opens the editing page on that part (K5)
+ *   enhancedAt   the text an enhancement wrote for a field of a part, where it stands and the enhanced view is open; else null
  *   laid         the saved record with the maker's words laid in it, or null where there are none: a line that says a reworded text again
  *                is not in it, so the maker's page leaves it out as a readers' page does (QUILLS 1)
  *   openField    the field the editing page opens at, or null for its first
@@ -44,6 +45,7 @@ export const INERT_KIT = Object.freeze({
   openPart: () => {},
   record: null,
   laid: null,
+  enhancedAt: () => null,
   openField: null,
   openAddress: null,
   closePart: () => {},

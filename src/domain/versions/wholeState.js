@@ -2,7 +2,7 @@
  * domain/versions/wholeState.js: ONE WHOLE STATE OF A SETTLEMENT, AND WHETHER TWO ARE THE SAME (VERSIONS, 2026-12-24). It imports nothing, so
  * the page may read it at once; what opens a version stands in layVersion.js.
  *
- * @typedef {{ aiSettlement: any, aiDailyLife: any, narrativeMode: string, narrativeGeneratedAt: any, narrativeSourceFingerprint: any }} Narration
+ * @typedef {{ aiSettlement: any, aiDailyLife: any, narrativeMode: string, narrativeGeneratedAt: any, narrativeSourceFingerprint: any, enhancement?: any }} Narration
  * @typedef {{ settlement: any, dossierEdits: any[], aiData: Narration | null, name: string, tier: string | null, closed: string[] | null,
  *   closings: number | null, eyes: any, over?: any }} Whole
  *   as the past page draws it (components/dossier/PastDossier.jsx). `aiData` null: it held no narration. What was
@@ -35,6 +35,7 @@ export function narrationOf(aiData) {
     narrativeMode: aiData.narrativeMode === 'narrated' ? 'narrated' : 'raw',
     narrativeGeneratedAt: aiData.narrativeGeneratedAt ?? null,
     narrativeSourceFingerprint: aiData.narrativeSourceFingerprint ?? null,
+    ...(isRecord(aiData.enhancement) ? { enhancement: aiData.enhancement } : null),
   };
 }
 
@@ -61,7 +62,7 @@ function lettersOf(record) {
   return text;
 }
 /** @param {Narration | null} n */
-const narrationLetters = (n) => (n ? JSON.stringify([lettersOf(n.aiSettlement), ordered(n.aiDailyLife), n.narrativeMode, n.narrativeGeneratedAt, n.narrativeSourceFingerprint]) : '');
+const narrationLetters = (n) => (n ? JSON.stringify([lettersOf(n.aiSettlement), ordered(n.aiDailyLife), n.narrativeMode, n.narrativeGeneratedAt, n.narrativeSourceFingerprint, ...(n.enhancement ? [ordered(n.enhancement)] : [])]) : '');
 
 /**
  * A state that had no narration deletes none: the row keeps the one it has, put away, and stands in that state all the same.

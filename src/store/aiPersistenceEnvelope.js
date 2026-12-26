@@ -29,6 +29,8 @@ export function buildAiDataBlob(existing, patch) {
     narrativeSourceFingerprint: patch.narrativeSourceFingerprint !== undefined
       ? patch.narrativeSourceFingerprint
       : (previous.narrativeSourceFingerprint || null),
+    // the texts of the enhancement this narration came with (domain/enhancement/enhancedRecord.js)
+    enhancement: patch.enhancement !== undefined ? patch.enhancement : (previous.enhancement || null),
     chronicle: Array.isArray(previous.chronicle)
       ? previous.chronicle
       : [],

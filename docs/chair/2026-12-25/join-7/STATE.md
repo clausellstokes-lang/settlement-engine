@@ -19,13 +19,16 @@
   the newer r2-force, slips-power, slips-people, slips-economy, r3-crises, r3-lands, r3-copies, r2-after). BIRTHS ARE FROZEN AT THIS HEAD: no draw, no table of a birth and no seeded text is changed, unless a red
   test proves a real fault and the first chair is asked first.
 - THE HEAD THAT STANDS, each lane a true merge: front ddcceed445, links 3e19b4caf8, the print pdf-frame 4fea7c78ef, front again 101e42a20d, read-print 889ab8929e, face be8e882126 (database change 272), front-2 4c435c4b26,
-  the Enhancement's engine a1b332ae44 (database change 271), the four example settlements 947a80fd26, the page Enhancement fd70e3cd85, the signature 08b166c7a4 (database change 273).
+  the Enhancement's engine a1b332ae44 (database change 271), the four example settlements 947a80fd26, the page Enhancement fd70e3cd85, the signature 08b166c7a4 (database change 273),
+  the Enhancement's engine again 1a06eb9334 (271 has changed) and its page again 355224a13a.
   Green after each: the build, the boot check (847 chunks now, no ring), the spies' fence with its number unmoved, validate:packets, validate:edge; types, strict types and lint with the push. The Deno tests of
   og-image were not run here, for no Deno stands on this machine; the lane ran them.
 - BIRTHS: no draw moves. face be8e882126 lets the pressing line of a birth be another one now and then (one line in one metropolis of the births read before and after it); the three example settlements on the
   tree are the same to the letter.
-- STILL TO COME, in this order: lane/enhance-engine-2026-12-26 at 1a06eb9334 and lane/enhance-page-2026-12-26 at 355224a13a (both read by the first chair; 271 has changed in them); then, each at the commit the
-  first chair names, lane/run-cures-2026-12-26, the players' PDF (lane/pdf-players-2026-12-26), what only the GM sees with 274, and the last words of the four example settlements.
+- STILL TO COME, each at the commit the first chair names: lane/run-cures-2026-12-26, the players' PDF (lane/pdf-players-2026-12-26), what only the GM sees with 274, later heads of the Enhancement's engine and
+  page, and the last words of the four example settlements.
+- THE NEXT COMMAND: `git fetch origin <lane>`, `git merge --no-ff --no-commit <id>`, the generators and checks under "The rules for clashes", the build, the boot check, the spies' fence, the nearest tests, then
+  `git push -u origin lane/join-7-2026-12-25` with the hook.
 - THE CHAIN OF DATABASE CHANGES IS WHOLE TO 273. Once, after 274: the wave and the head in scripts/ops/migrationRehearsalCore.mjs with tests/ops/migrationRehearsal.test.js, the head line of docs/DEPLOY.md,
   scripts/check-migration-head.mjs. Until then deployRunbookFreshness, testRatchet and migrationRehearsal are red.
 - NO WIDE LIST OF TESTS HERE any more, by the first chair's word: the full run on GitHub is read by the first chair. The frozen lists of tests/lint are closed once, after the last lane, for every lane moves them.
@@ -218,6 +221,8 @@ Heads before, each with a green hook: 4c59e06211 (with sample-words), 94e40af359
 | samples | 947a80fd26 | nothing | |
 | enhance-page | fd70e3cd85 | nothing by hand | the search's text and the record of the made pictures made anew |
 | own-mark (273) | 08b166c7a4 | nothing | |
+| enhance-engine, again | 1a06eb9334 | nothing | |
+| enhance-page, again | 355224a13a | SettlementDetail.jsx, editKitState.js, with own-mark | both stand: the page draws the maker's entries that no new text took the place of, and the signature is asked of those entries alone, held against the enhanced text that is printed |
 
 ## Cures that are the join's own
 

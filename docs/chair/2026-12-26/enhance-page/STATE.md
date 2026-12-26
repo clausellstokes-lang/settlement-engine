@@ -16,15 +16,20 @@
 - The page Exports: the two PDFs of each enhancement. The players' one is made from the server's own reader's copy or not at all.
 - Versions: "Before enhancing" and "Enhanced" with the scribe's name; on a phone these two may be restored. The Chronicle tells an enhancement in one line.
 - Credits are open unless VITE_CREDITS_OPEN is "false" (src/lib/launchGate.js). THE OWNER SHOULD KNOW: with the merge of this lane the site offers the
-  packs at once; the server refuses them until its own switch is set. Closed, neither page stands, no "Enhance", no pop-up; Exports stays where a
+  packs at once, and the server's switch is open too unless it is set to "false". Closed, neither page stands, no "Enhance", no pop-up; Exports stays where a
   settlement has an enhancement; the maker's own GM's Tab asks once whether credits are open to that account.
 - Size and paper of both PDFs on the page Exports (lane/front-2-2026-12-26 is merged into this lane for them).
 - Nothing free anywhere, the single PDF off sale, the money and legal words of the other pages, "Return this pack". See LEGAL AND MONEY.
+- (a) THE TEXTS ON THE LIVING SETTLEMENT: src/domain/enhancement/enhancedRecord.js (the rule), src/store/enhancedFollows.js (one listener: whichever road
+  writes a record, its enhancement is laid again). A text stands while its place says what it was written from, takes a new name with it, and gives way
+  to plain words where a fact has changed; taken back, the text is there again. The page says how many are plain again. A maker's own words from
+  before are not laid over the new text, those written since are.
+- (b) A RUN WITHOUT ITS READER: src/store/enhanceRun.js and enhanceDesk.js (takeUpRun, layMissed). At work it shows as working; finished it is laid once
+  (mark_enhancement_laid); given back it is said once. A broken connection is no failure. Nothing of a run is laid but its finished whole.
 - "Export dossier" is no line of any bookmark and "Export PDF" no press of a Library card (EXPORT_LINE_SHOWN in src/config/bookmarkLines.js).
   A settlement put aside for want of a plan had that one press as its only way to a PDF.
 
 ## NOT BUILT YET
-- The texts on the living settlement (words, over), and a run that goes on without its reader.
 - The events of telemetry. The Admin page and the dictionary's companions wait until after the opening.
 - The tests of the old shape are still red; they follow the new one next.
 
@@ -80,7 +85,7 @@ Terms
      arrived, or if the narration reached its end with at least half of it written. If credits that should come back do not, write to Support and we
      will correct the charge.
      NEW: An enhancement is paid in credits, and each is paid in full. The price depends on the length of the settlement and on the scribe you choose, and
-     stands before you order. The credits are taken when you press "Enhance", and given back if the enhancement fails. The work starts at once, so a
+     you see it before you order. The credits are taken when you press "Enhance", and given back if the enhancement fails. The work starts at once, so a
      finished enhancement cannot be returned. It goes on if you leave the page, and the text is kept when it is done. When you change what a text
      tells of, that text goes back to plain words. If credits that should come back do not, write to Support and we will correct the charge.
      GONE WITH IT: the free first one, and the text that a broken run had left (a broken run is given back whole).
@@ -95,7 +100,7 @@ Terms
 Pricing
 - "One-time purchases" is "Credits". Gone: the lane "Dossier PDF" with its price, its row in the table, "Larger packs cost less per credit".
 - NEW: Credits pay for enhancements: a scribe, an AI, writes a settlement's dossier anew. The price depends on the settlement's length and on the
-  scribe, and stands before you order. Three scribes to choose from: ... Every enhancement comes with two PDFs, a full one and one for your players.
+  scribe, and you see it before you order. Three scribes to choose from: ... Every enhancement comes with two PDFs, a full one and one for your players.
 - OLD: Credits bought in a pack do not expire. Monthly Cartographer credits last until the end of the billing period they came with.
   NEW: Credits you buy never expire and add up. One payment, no subscription. The monthly plan is not open yet. It will bring 30 credits a month, which
   last until the end of the billing period they came with. And the return of a pack, as T2.

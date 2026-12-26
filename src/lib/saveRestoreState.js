@@ -23,7 +23,7 @@ const STATE_KEYS = ['name', 'tier', 'timestamp', 'savedAt', 'settlement', 'aiDat
 export const stateOfRow = (entry) => Object.fromEntries(STATE_KEYS.filter((k) => entry[k] !== undefined).map((k) => [k, entry[k]]));
 
 /** A state in which the settlement had no narration: its own fields empty, and nothing else of the row's touched. */
-const NO_NARRATION = Object.freeze({ aiSettlement: null, aiDailyLife: null, narrativeMode: 'raw', narrativeGeneratedAt: null, narrativeSourceFingerprint: null });
+const NO_NARRATION = Object.freeze({ aiSettlement: null, aiDailyLife: null, narrativeMode: 'raw', narrativeGeneratedAt: null, narrativeSourceFingerprint: null, enhancement: null });
 
 /**
  * @param {Road} road @param {string} id @param {string} seen @param {Whole} state @param {With} with_

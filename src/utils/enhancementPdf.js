@@ -4,6 +4,7 @@
  */
 import { printedDay } from '../domain/display/printedDay.js';
 import { heldStore } from '../store/heldStore.js';
+import { editsOverEnhanced } from '../domain/enhancement/enhancedRecord.js';
 import { shownCustomTraditions } from '../lib/customContentDraw.js';
 
 const two = (/** @type {number} */ n) => String(n).padStart(2, '0');
@@ -22,6 +23,7 @@ export const enhancementFileName = (name, kind, day) => `${fileWords(String(name
 export async function saveFullPdf(copy, madeAt) {
   const { generateSettlementPDF } = await import('./generateSettlementPDF.js');
   const day = new Date(madeAt);
+  const edits = editsOverEnhanced(copy.dossier_edits, copy.narration?.enhancement);
   const live = heldStore()?.getState?.();
   await generateSettlementPDF(copy.data, {
     aiSettlement: copy.narration?.aiSettlement ?? null,
@@ -32,7 +34,7 @@ export async function saveFullPdf(copy, madeAt) {
     creationDate: day,
     isFounder: live?.isFounder?.() ?? false,
     customTraditions: (live && shownCustomTraditions(live)) ?? null,
-    ...(copy.dossier_edits?.length ? { dossierEdits: copy.dossier_edits } : {}),
+    ...(edits.length ? { dossierEdits: edits } : {}),
     fileName: enhancementFileName(copy.name || copy.data?.name, 'full', day),
   });
 }

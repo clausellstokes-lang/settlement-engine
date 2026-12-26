@@ -96,7 +96,7 @@ export default function DossierSessionNotices({
           simulated page alone, and this line says where, in the page's own ink. */}
       {hasAddedSince && (
         <p data-added-since-narration="" style={{ margin: 0, padding: '6px 0 6px 13px', fontSize: LABEL_SIZE, color: OINK.body, fontFamily: 'Nunito, sans-serif' }}>
-          What you added since the enhancement stands under “Simulated” only. “Enhance again” brings it in.
+          What you added since the enhancement stands under “Simulated” only. A new enhancement brings it in.
         </p>
       )}
       {/* What changed in the most recent regenerate — visible regardless of

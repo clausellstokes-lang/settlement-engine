@@ -8,10 +8,11 @@
  */
 import { create } from 'zustand';
 import { heldStore, whenStoreHeld } from './heldStore.js';
-import { settlementFingerprint } from '../lib/settlementFingerprint.js';
+import { standOf } from '../lib/settlementStand.js';
 import { withoutAges } from '../domain/people/ageStaysHere.js';
 import { FIRST_CHOICE, enhanceChoiceOf } from '../config/enhanceChoices.js';
 import { creditsOpen } from '../lib/launchGate.js';
+import './enhancedFollows.js';
 
 const CHOICE_KEY = 'sf:enhance:choice';
 const rememberedChoice = () => {
@@ -36,6 +37,7 @@ const EMPTY = Object.freeze({
   /** the earlier one was gone when it was asked for: the order says so once */ fromGone: false,
   /** what the last press was refused with, in the page's words @type {string | null} */ refusal: null,
   /** this account may buy and enhance before everybody else (the server's word in the quote) */ openToMe: false,
+  /** @type {Record<string, boolean>} a run that goes on with the server while no page here receives it */ away: {},
   /** @type {null | DeskLine} */ line: null,
 });
 
@@ -53,14 +55,6 @@ export function chooseCare(key) {
 }
 
 // ── THE PRICE ────────────────────────────────────────────────────────────────
-/** A settlement as it stands, in a few letters: its record is far too long to be kept as a key. @param {any} settlement */
-export function standOf(settlement) {
-  const text = settlementFingerprint(settlement) || '';
-  let hash = 0x811c9dc5;
-  for (let i = 0; i < text.length; i += 1) hash = Math.imul(hash ^ text.charCodeAt(i), 0x01000193);
-  return `${text.length.toString(36)}.${(hash >>> 0).toString(36)}`;
-}
-
 /** The earlier enhancement this settlement's next one goes on from, or null. @param {string} saveId @returns {string | null} */
 export const continuesFrom = (saveId) => desk().from[saveId] ?? null;
 const FROM_KEY = 'sf:enhance:from:';
@@ -110,14 +104,89 @@ export const costOf = (price, choice) => (price?.status === 'ready' ? price.choi
 export function readKept(saveId, { anew = false } = {}) {
   if (desk().kept[saveId] && !anew) return;
   import('../lib/enhanceServer.js').then((server) => server.listEnhancements(saveId))
-    .then((rows) => lay((/** @type {any} */ s) => {
-      const newer = (s.kept[saveId]?.rows || []).filter((/** @type {KeptRow} */ r) => !rows.some((o) => o.id === r.id)); // one that landed while the list was read
-      return { kept: { ...s.kept, [saveId]: { status: 'ready', rows: [...newer, ...rows] } } };
-    }))
+    .then((rows) => {
+      lay((/** @type {any} */ s) => {
+        const newer = (s.kept[saveId]?.rows || []).filter((/** @type {KeptRow} */ r) => !rows.some((o) => o.id === r.id)); // one that landed while the list was read
+        return { kept: { ...s.kept, [saveId]: { status: 'ready', rows: [...newer, ...rows] } } };
+      });
+      if (rows[0]?.laid === false) void layMissed(saveId, rows[0]);
+    })
     .catch((error) => {
       console.warn('[enhancement] the kept dossiers', error);
       lay((/** @type {any} */ s) => ({ kept: { ...s.kept, [saveId]: { status: 'failed', rows: s.kept[saveId]?.rows || [] } } }));
     });
+}
+
+// ── A RUN WHOSE READER WAS NOT THERE ─────────────────────────────────────────
+const RUN_KEY = 'sf:enhance:run:';
+/** This browser remembers that a run was begun here, until its end is known. @param {string} saveId @param {boolean} on */
+const remembersRun = (saveId, on) => { try { if (on) window.localStorage.setItem(RUN_KEY + saveId, '1'); else window.localStorage.removeItem(RUN_KEY + saveId); } catch { /* the server knows */ } };
+const beganHere = (/** @type {string} */ saveId) => { try { return window.localStorage.getItem(RUN_KEY + saveId) === '1'; } catch { return false; } };
+/** How often the server is asked how a run goes. */
+const ASK_MS = 5000;
+/** @type {Set<string>} being laid now */
+const laying = new Set();
+
+/** A finished text that no page received, laid by itself, once. @param {string} saveId @param {KeptRow} row */
+async function layMissed(saveId, row) {
+  const store = heldStore();
+  const saved = store?.getState().savedSettlements?.find((/** @type {any} */ s) => String(s.id) === saveId);
+  if (!store || !saved || laying.has(row.id) || store.getState().aiLoading) return;
+  laying.add(row.id);
+  try {
+    const [server, run] = await Promise.all([import('../lib/enhanceServer.js'), import('./enhanceRun.js')]);
+    const held = saved.aiData?.enhancement;
+    if (held?.id === row.id || (held && String(held.made_at) > row.madeAt)) { await server.markLaid(row.id); return; }
+    const { narration } = await server.readEnhancementCopy(row.id);
+    if (!narration?.aiSettlement) return;
+    await run.layEnhancement(store.getState, /** @type {any} */ (store.setState), saveId, { result: narration.aiSettlement, enhancement: narration.enhancement, madeAt: row.madeAt });
+    lay((/** @type {any} */ s) => ({ finished: { ...s.finished, [saveId]: { choice: row.choice, madeAt: row.madeAt } } }));
+  } catch (error) {
+    console.warn('[enhancement] the finished text was not laid', error);
+  } finally { laying.delete(row.id); }
+}
+
+/** @type {Set<string>} asked for now */
+const asking = new Set();
+/**
+ * How a run of this settlement stands with the server: one at work is shown as working, one that finished is laid, one given back is said once.
+ * @param {string} saveId
+ */
+export async function takeUpRun(saveId) {
+  const store = heldStore();
+  if (!store || asking.has(saveId) || store.getState().aiLoading) return;
+  asking.add(saveId);
+  const away = (/** @type {boolean} */ on) => { if (!!desk().away[saveId] !== on) lay((/** @type {any} */ s) => ({ away: { ...s.away, [saveId]: on } })); };
+  try {
+    const server = await import('../lib/enhanceServer.js');
+    for (;;) {
+      const watched = !!desk().away[saveId] || beganHere(saveId);
+      const { state, enhancement } = await server.askRun(saveId);
+      if (state === 'working') {
+        away(true);
+        await new Promise((resolve) => { setTimeout(resolve, ASK_MS); });
+        if (String(store.getState().activeSaveId) !== saveId) return; // nobody looks: the next visit asks again
+        continue;
+      }
+      away(false);
+      remembersRun(saveId, false);
+      if (!watched) return;
+      if (state === 'finished' && enhancement) readKept(saveId, { anew: true });
+      if (state === 'given_back') {
+        const [{ NOT_FINISHED }, { rereadCreditBalance }] = await Promise.all([import('../lib/narrationWords.js'), import('./aiRequestLifecycle.js')]);
+        store.getState().setAiError(NOT_FINISHED);
+        rereadCreditBalance(store.getState);
+      }
+      return;
+    }
+  } catch (error) {
+    console.warn('[enhancement] how the run stands', error);
+  } finally { asking.delete(saveId); }
+}
+/** A saved settlement is opened by its maker: what finished while they were away is laid, and a run begun here is looked after. @param {string} saveId */
+export function lookAfterRun(saveId) {
+  readKept(saveId);
+  if (beganHere(saveId)) void takeUpRun(saveId);
 }
 
 /** Whether the page "Exports" stands: wherever credits are open, and otherwise where an enhancement was made, whose PDFs stay its maker's. @param {string | null} saveId */
@@ -169,7 +238,7 @@ export async function pressEnhance(saveId) {
   /** @type {any} */
   let end = null;
   try {
-    end = await store.getState().requestNarrative(row?.id ?? saveId, { choice, quotedCredits: credits, ...(from ? { continuesFrom: from } : {}), onBegun: () => { begun(); if (from && continuesFrom(saveId) === from) chooseFrom(saveId, null); } });
+    end = await store.getState().requestNarrative(row?.id ?? saveId, { choice, quotedCredits: credits, ...(from ? { continuesFrom: from } : {}), onBegun: () => { begun(); remembersRun(saveId, true); if (from && continuesFrom(saveId) === from) chooseFrom(saveId, null); } });
   } finally {
     if (end?.priceNow == null && !end?.fromGone) begun();
   }
@@ -181,9 +250,11 @@ export async function pressEnhance(saveId) {
     }));
     return;
   }
+  if (end?.away) { lay((/** @type {any} */ s) => ({ away: { ...s.away, [saveId]: true } })); void takeUpRun(saveId); return; }
+  remembersRun(saveId, false);
   if (!end) return;
   if (end.enhancement?.id != null) {
-    const kept = { id: String(end.enhancement.id), madeAt: String(end.enhancement.made_at), choice: String(end.enhancement.choice ?? choice), credits: Number(end.enhancement.credits) || 0 };
+    const kept = { id: String(end.enhancement.id), madeAt: String(end.enhancement.made_at), choice: String(end.enhancement.choice ?? choice), credits: Number(end.enhancement.credits) || 0, laid: true };
     lay((/** @type {any} */ s) => ({
       kept: { ...s.kept, [saveId]: { status: s.kept[saveId]?.status ?? 'ready', rows: [kept, ...(s.kept[saveId]?.rows || []).filter((/** @type {KeptRow} */ r) => r.id !== kept.id)] } },
       ...(end.result ? { finished: { ...s.finished, [saveId]: { choice: kept.choice, madeAt: kept.madeAt } } } : null),

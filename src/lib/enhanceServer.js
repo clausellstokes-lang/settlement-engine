@@ -8,7 +8,7 @@ import { withoutAges } from '../domain/people/ageStaysHere.js';
 import { enhanceChoiceOf } from '../config/enhanceChoices.js';
 
 /** @typedef {{ choices: Record<string, number>, open: boolean }} Quote `open`: this account may buy and enhance although the site's switch is closed */
-/** @typedef {{ id: string, madeAt: string, choice: string, credits: number }} KeptRow */
+/** @typedef {{ id: string, madeAt: string, choice: string, credits: number, laid?: boolean }} KeptRow `laid`: it was laid on its settlement, by whichever page */
 
 /** The enhancement a run was to go on from is gone. */
 export const CONTINUES_UNKNOWN = 'continues_unknown';
@@ -38,14 +38,14 @@ export async function quoteEnhancement(saveId, settlement, continuesFrom = null)
 const NO_TABLE = new Set(['42P01', 'PGRST205', 'PGRST204']);
 
 /** @param {any} row @returns {KeptRow} */
-export const keptRowOf = (row) => ({ id: String(row.id), madeAt: String(row.made_at), choice: String(row.choice ?? ''), credits: Number(row.credits) || 0 });
+export const keptRowOf = (row) => ({ id: String(row.id), madeAt: String(row.made_at), choice: String(row.choice ?? ''), credits: Number(row.credits) || 0, laid: row.laid !== false });
 
 /**
  * The enhancements of one settlement, the newest first, without their copies. @param {string | number} saveId @returns {Promise<KeptRow[]>}
  */
 export async function listEnhancements(saveId) {
   if (!isConfigured) return [];
-  const { data, error } = await supabase.from('settlement_enhancements').select('id, made_at, choice, credits')
+  const { data, error } = await supabase.from('settlement_enhancements').select('id, made_at, choice, credits, laid')
     .eq('settlement_id', String(saveId)).order('made_at', { ascending: false });
   if (error) {
     if (NO_TABLE.has(error.code)) return [];
@@ -75,4 +75,19 @@ export async function readPlayersCopy(id) {
   const row = Array.isArray(data) ? data[0] : data;
   if (!row) throw new Error('No copy for the players came.');
   return row;
+}
+
+/** The server's word on a settlement's newest run. @param {string} saveId @returns {Promise<{ state: 'working' | 'finished' | 'given_back' | 'unknown', enhancement: any }>} */
+export async function askRun(saveId) {
+  if (!isConfigured) return { state: 'unknown', enhancement: null };
+  const { data, error } = await supabase.functions.invoke('generate-narrative', { body: { type: 'run', settlementId: saveId } });
+  if (error) throw error;
+  return { state: data?.state ?? 'unknown', enhancement: data?.enhancement ?? null };
+}
+
+/** An enhancement that stands on its settlement is not laid again by itself. @param {string} id */
+export async function markLaid(id) {
+  if (!isConfigured) return;
+  const { error } = await supabase.rpc('mark_enhancement_laid', { p_enhancement: id });
+  if (error) throw error;
 }

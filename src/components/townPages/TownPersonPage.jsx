@@ -252,6 +252,9 @@ export default function TownPersonPage({ kind, saveId, onClose, summarize }) {
     const goalPart = GOAL_PART[/** @type {keyof typeof GOAL_PART} */ (key)];
     const goal = goalPart && npcGoalShownOf(shownTown, card).goal?.[goalPart];
     if (goalPart) return String((goal && goal === card.goal?.[goalPart] && writtenFor(card.goal, goalPart)) || goal || '');
+    const line = PERSON_LINES.find((l) => l.line === key);
+    const told = line && writtenField(card, line.field);
+    if (told) return told; // the enhanced view: the text that is printed there
     if (key === 'secret') return withStop(secretWordsOf(card)); // stored without its full stop, printed with it, as on their entry
     if (key === 'constraint' && older !== null) return older;
     if (key === 'presentation') return dealingShown(card, shownTown);
@@ -697,4 +700,4 @@ export default function TownPersonPage({ kind, saveId, onClose, summarize }) {
     </Surface>
   );
 }
-import { toldOf as writtenOrStored, writtenFor } from '../../domain/display/writtenWords.js'; import { useTelling } from '../dossier/useSampleWords.js';
+import { PERSON_LINES } from '../../domain/editKit/personLines.js'; import { toldOf as writtenOrStored, writtenField, writtenFor } from '../../domain/display/writtenWords.js'; import { useTelling } from '../dossier/useSampleWords.js';

@@ -8,7 +8,7 @@ import FeatureErrorBoundary from './FeatureErrorBoundary.jsx';
 import { LAUNCH_TONE } from '../domain/dossier/launchTeasers.js';
 import useLaunchTones from './dossier/useLaunchTones.js';
 import { WAR_TAB_SHOWN, FAITH_TAB_SHOWN } from '../config/dossierWorldTabs.js'; import { SESSION_VIEW_SHOWN } from '../config/sessionView.js';
-import { askWhileClosed, holdEnhancementPage, openEnhancementPage, useCreditsOpen, useExportsStand } from '../store/enhanceDesk.js';
+import { askWhileClosed, holdEnhancementPage, lookAfterRun, openEnhancementPage, useCreditsOpen, useExportsStand } from '../store/enhanceDesk.js';
 import { navigate } from '../hooks/useRoute.js';
 import DossierSessionNotices from './dossier/DossierSessionNotices.jsx';
 import DossierActionBand from './dossier/DossierActionBand.jsx';
@@ -351,6 +351,7 @@ export default function OutputContainer({ settlement: propSettlement, readOnly =
   const showNarrative = (past ? past.narrated : storeShowNarrative) && aiIsFullSettlement;
   const sample = useSampleWords(rawSettlement, past || playerView ? null : sampleShared ? (rawSettlement?.aiSettlement || rawSettlement?.thesis ? null : 'shared') : !storeAi && !storeAiDay && saveId != null ? 'mine' : null); const tellSample = sample.tell; // SAMPLE WORDS: what is written for a sample settlement, on the maker's own page of it and on the Gallery's of one shared with its secrets shown
   const activeSettlementShown = withPeopleShown(withHistoryShown(showNarrative ? aiSettlement : rawSettlement), { narrated: showNarrative }); const activeSettlement = React.useMemo(() => withVeilMarksOf(rawSettlement, playerView ? recordWithRoleTitlesFollowed(activeSettlementShown) : tellSample(rawSettlement, activeSettlementShown)), [playerView, rawSettlement, activeSettlementShown, tellSample]); // D-10a: the owner's preview of the players' page reads its cards' title homes as the projection serves them
+  const enhancement = showNarrative && !past && !playerView ? liveSaveEntry?.aiData?.enhancement ?? null : null; const tellEnhanced = React.useMemo(() => (enhancement ? (/** @type {any} */ record) => withPeopleTold(record, enhancement) : null), [enhancement]); // Edit mode opens with the words that are printed
   const dossierNotes = liveSaveEntry?.aiData?.dossierNotes || null;
   const chronicle = React.useMemo(
     () => (liveSaveEntry && !playerView ? collectChronicle(liveSaveEntry, rawSettlement, owningWorldState, allSavedSettlements) : []),
@@ -576,6 +577,7 @@ export default function OutputContainer({ settlement: propSettlement, readOnly =
     ? desiredGroup
     : (visibleGroupEntries[0]?.[0] || 'summary');
   const askClosed = selectedGroup === 'notes' && liveSaveEntry && !playerView ? rawSettlement : null; useEffect(() => { if (askClosed) askWhileClosed(String(saveId), askClosed); }, [askClosed, saveId]);
+  const looksAfter = creditsAreOpen && !!liveSaveEntry && !playerView && isConfigured; useEffect(() => { if (looksAfter) lookAfterRun(String(saveId)); }, [looksAfter, saveId]);
   const handleGroupClick = (gid) => {
     setActiveGroup(gid);
     const group = tabGroups[gid];
@@ -811,7 +813,7 @@ export default function OutputContainer({ settlement: propSettlement, readOnly =
   if (past?.bare) return <BarePage links={entityNav} realm={realmNav} voices={voicesAudience} page={activeTab} pages={pageIds} seed={rawSettlement._seed}>{narrationBanner}{renderTab()}</BarePage>;
 
   return (
-    <DossierEntityContext.Provider value={entityNav}><TellingContext.Provider value={tellSample}>
+    <DossierEntityContext.Provider value={entityNav}><TellingContext.Provider value={tellEnhanced ?? tellSample}>
      <RealmEntityContext.Provider value={realmNav}>
       {/* The "How this was simulated" metadata lives behind the SimulationDrawer
           trigger in the action band below, not as a top-of-page rail — so the
@@ -969,7 +971,7 @@ export default function OutputContainer({ settlement: propSettlement, readOnly =
 }
 import { withHistoryShown } from '../domain/display/historyShown.js'; // the history's stored lines as every page prints them; at the end of the file, so no cited line moves
 import { keepAsTyped, letPageGo } from '../domain/display/townPrinted.js'; import { screenHere } from '../hooks/useScreenSteps.js'; import { useDossierScreens } from './dossier/useDossierScreens.js'; import useTownPlace from '../hooks/useTownPlace.js'; import useStaysOpen from '../hooks/useStaysOpen.js'; import { useStandsOnCreate, useSavedOnCreateId } from './settlementDetail/savedPlace.js'; import { isOut, onOut, outWhile } from '../store/saveUnderWay.js'; import { carried, carry, carrying, useCarriedState } from './dossier/carriedOver.js'; // at the end of the file, so no cited line moves
-import { useSampleWords, TellingContext } from './dossier/useSampleWords.js'; import SampleTextPair from './dossier/SampleTextPair.jsx'; // SAMPLE WORDS; at the end of the file, so no cited line moves
+import { withPeopleTold } from '../domain/enhancement/enhancedRecord.js'; import { useSampleWords, TellingContext } from './dossier/useSampleWords.js'; import SampleTextPair from './dossier/SampleTextPair.jsx'; // SAMPLE WORDS; at the end of the file, so no cited line moves
 import { leadingCrisisOf } from '../domain/display/crisesShown.js';
 import { withVeilMarksOf } from '../domain/display/galleryVeil.js'; // what a page prints of a served record keeps that record's marks
 import { withPeopleShown } from '../domain/people/linesThatFit.js'; // the people's stored lines as every page prints them; at the end of the file, so no cited line moves
