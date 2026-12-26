@@ -37,6 +37,7 @@ import {
   ARROW_CLEAR, BODY, CHROME, FS, SP, bottomClearance, sans,
 } from '../theme.js';
 import { flag } from '../../lib/flags.js';
+import { publicAddress } from '../../lib/publicAddress.js';
 import { realmHasAdvanced } from '../../lib/realmHeraldGate.js';
 import DesktopOnlyGate from '../primitives/DesktopOnlyGate.jsx';
 import Button from '../primitives/Button.jsx';
@@ -71,7 +72,7 @@ function CopyRealmLink() {
     try {
       const writeText = navigator.clipboard?.writeText;
       if (typeof writeText !== 'function') throw new Error('Clipboard unavailable');
-      await writeText.call(navigator.clipboard, new URL('/realm', window.location.origin).href);
+      await writeText.call(navigator.clipboard, publicAddress('/realm'));
       setCopyState('copied');
     } catch {
       setCopyState('error');

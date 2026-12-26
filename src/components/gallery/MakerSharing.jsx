@@ -52,12 +52,13 @@ import { useStore } from '../../store/index.js';
 import useIsMobile from '../../hooks/useIsMobile.js';
 import { switchDrawn, overridesAfterSwitch, secretsSwitchOf } from '../editKit/editKitState.js';
 import { t } from '../../copy/index.js'; import { purchasesOpen } from '../../lib/launchGate.js'; import { isOwnGalleryUpload } from '../../lib/imageUpload.js';
+import { sharedAddress } from '../../lib/publicAddress.js';
 import { sanitizeGalleryHtml } from '../../lib/sanitizeGalleryHtml.js';
 import './makerSharing.css';
 import { liftedRumorIdsOf, keepRowHides } from '../../domain/display/rumorLift.js';
 import { saves as savesService, readRowOverrides } from '../../lib/saves.js';
 
-/** The address a reader opens, for a slug (the share settings' own form). @param {string} slug */
+/** The address a reader opens, for a slug (the share settings' own form), as the page shows it; the copy mark's is `sharedAddress`. @param {string} slug */
 export function addressFor(slug) {
   const path = `/gallery?slug=${encodeURIComponent(slug)}`;
   if (typeof window === 'undefined') return path;
@@ -443,7 +444,7 @@ export default function MakerSharing({ saveId, save, settlement = null, auth = n
       if (how === 'yes') setTimeout(() => { if (live.current) setCopied((c) => (c === 'yes' ? null : c)); }, 2000);
     };
     if (typeof navigator === 'undefined' || !navigator.clipboard) { say('no'); return; }
-    navigator.clipboard.writeText(address).then(() => say('yes')).catch(() => say('no'));
+    navigator.clipboard.writeText(sharedAddress(/** @type {string} */ (slug))).then(() => say('yes')).catch(() => say('no'));
   };
   const copyWord = copied === 'yes' ? <span className="ms-hint" role="status" data-sharing-copied="">{W.copied}</span>
     : copied === 'no' ? <span className="ms-error" role="alert" data-sharing-copied="">{W.copyFailed}</span> : null;

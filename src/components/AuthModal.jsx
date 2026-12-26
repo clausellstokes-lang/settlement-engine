@@ -22,6 +22,7 @@ import { SheetRefusal, SheetAlert } from './auth/sheetControls.jsx';
 import { passwordSetNoticePending, clearPasswordSetNotice } from './auth/passwordSetNotice.js';
 import { guardedNextRefusal, signInNext } from '../lib/signinAddress.js';
 import { navigate, navigatePath } from '../hooks/useRoute.js';
+import { withoutCardMark } from '../lib/cardMark.js';
 import { routeLabelForView, SIGNIN_ADDRESS_MODE } from '../lib/routes.js';
 import { useDialogFocusTrap } from './primitives/useDialogFocusTrap.js';
 import { useStore } from '../store/index.js';
@@ -61,7 +62,8 @@ const HEADING = Object.freeze({
 // Forward) counts as a showing, so the pop-up is drawn afresh for each address and reads its form and its return again.
 // The shell renders this on every move of the address (its router hears each one), so reading the address here is live.
 export default function AuthModal(props) {
-  const at = typeof window === 'undefined' ? '' : window.location.pathname + window.location.search;
+  // the mark of the dark look comes and goes in the address bar and names no other address: what is typed here stands
+  const at = typeof window === 'undefined' ? '' : withoutCardMark(window.location.pathname + window.location.search);
   return <AuthModalShowing key={at} {...props} />;
 }
 
