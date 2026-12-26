@@ -214,6 +214,11 @@ institutions as they stand at rest, pixel for pixel; once the Forge page has its
 - institutionsInverted: "Trade dependent" stands only where the imports name the ware (slips-economy), so its settlement brings grain in.
 - tests/generators/selfVouchReceipt.test.js: no settlement read is asked to review any more, so the test writes a contradiction into a born one, a hamlet that calls itself a town, and asks the
   forge's own check of it.
+- Beside the wider list, the reds that the reports lane listed as older than itself were run by name. Those that are not old (green over the start commit, or red there for another cause) are
+  cured, each a test behind the page: generateWizardFocus, settlementsPanelLibraryLoad (a sample is a link to its page in the Gallery), savesColumnParity (the examples' file reads an id of the
+  table and writes nothing), veilMarksPerProducer (two call sites named: the server's own read, the copy the page shows), voicesSharedWhole (two titles claimed "every"), phoneChromeFloor.census
+  (seven floored lines left: they stand at 14 px at every width), the grid of cultures (two allowances no page needs left the list, 6 to 4).
+  servedStaleAddresses and servedVeilAddresses compared a page still opening, and React's own numbers differ between two draws; they compare the opened page now, and it is the same.
 - THE CHAIR'S: tests/components/pageCensus.walker.test.jsx. Its grid lost P16three for r2s-succession_void-city-0 (lowered here); r2r-metropolis-0 gained P18 and is red, over the start commit too.
   old-reds STATE-pages.md read it already: the instrument reads a stored count the page does not print, and a row that rises goes in with the chair's word.
 
@@ -325,3 +330,5 @@ It happened again on the same day: some searches for a sentence or a module's na
 the reading. Again nothing of them was printed, run or changed. Every search of the join goes through one command now that leaves the nine out by name.
 A third time, after the audit lane: a lint run by hand over the folder tests/lint read negativeAssertionAnchor.walker.test.js with the rest. It printed nothing of it, ran none of its cases and
 changed nothing. The lint by hand names src and single files since; the push hook's own lint is as it always was.
+A fourth, of another kind, on 2026-12-26: a script emptied its own list of tests, and the runner, handed no name, started the whole suite twice in a side tree (25 minutes, then a few) before it was seen.
+The nine closed files were in its reach and may have been run. It was stopped without a result, its log was empty, and nothing of it was read. The runner refuses an empty list and the nine now.
