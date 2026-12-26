@@ -3,16 +3,16 @@
 Lane: lane/r3-crises-2026-12-26, cut from the joined copy at 9211ccf9. No pull request, by the order.
 Field: the five crises no round had read (recently_betrayed, infiltrated, insurgency, slave_revolt, wartime), two crises at once, and a crisis taken away again.
 
-## STOPPED 08:32 UTC, 2026-12-26, at commit 9bacc8db43
+## STOPPED 08:32 UTC, 2026-12-26, at commit 9bacc8dbf2
 
 The chair paused all work on contradictions until the site is open. The lane has NOT ended and is not proved; nothing of it goes into the release. The commit that adds this section changes this page alone. Whoever goes on needs this file, crises.md beside it, and docs/chair/2026-12-25/round-2/ORDER.md.
 The owner's line binds this lane: what somebody meets who forges with the button, reads and makes one change or two is cured; the rest stands under "Left for after the opening". No new search.
 
 ### Done and proved
 - The cures of classes 1 to 43. The newest head of the joined copy, b2d019e5, is merged in.
-- The three sweep files are green at 9bacc8db43. On 9211ccf979 each of the forty questions they hold is red in at least one of the three. Run them: `npx vitest run --maxWorkers=2 tests/domain/coherence/round3Crises`. Each file takes under a minute.
+- The three sweep files are green at 9bacc8dbf2. On 9211ccf979 each of the forty questions they hold is red in at least one of the three. Run them: `npx vitest run --maxWorkers=2 tests/domain/coherence/round3Crises`. Each file takes under a minute.
 - Question 18 was asked too widely and is set right: rounds that were changed are walked still, so a night watch stands beside them; it is denied only by patrols that have stopped. The sweep of changed settlements is two files now, round3CrisesChanged.test.js (a crisis laid on) and round3CrisesTaken.test.js (one taken away); no birth and no question was dropped.
-- Types, strict types and lint: green at 9bacc8db43 (the push hook).
+- Types, strict types and lint: green at 9bacc8dbf2 (the push hook).
 - The two finds of other readers were asked in a run and fall outside the owner's line (see "Left for after the opening", 1 and 2).
 
 ### Half done: the named tests
