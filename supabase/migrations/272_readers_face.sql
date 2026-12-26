@@ -8,7 +8,7 @@
 -- -- WHAT THIS DOES
 --   Each line is served as the page's own code has it:
 --   1. one line of the economy desk's stamped prose (publicProseCompose.js, ECONOMY_MAKERS_RUNGS; galleryVeil.js, VEILED_PUBLIC_PROSE);
---   2. the pressing line of the Overview (publicSafe.js :: withoutPressingTie);
+--   2. the pressing line of the Overview (publicSafe.js :: pressesATie);
 --   3. the two texts on the guard and on public order, and each stamped copy of them (hiddenHouseClauses.js); the page then says them in its own
 --      last words. A text that is the maker's own is served as written.
 --

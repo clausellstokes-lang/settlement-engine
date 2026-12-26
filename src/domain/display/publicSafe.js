@@ -441,7 +441,7 @@ function publicVeilPass(pub, hiddenNames, veiledIds, ties = pub.relationships) {
   const veiled = new Set(veiledIds);
   if (veiled.size && Array.isArray(pub.relationships)) {
     // 217 (20; ROW T): a tie with a withheld end is withheld whole (CL-5 cut its sentences here); every other tie as before
-    pub = withoutPressingTie(pub, veiled, ties); pub.relationships = pub.relationships.filter((tie) => !(tie && typeof tie === 'object' && !Array.isArray(tie) && (veiled.has(String(/** @type {Record<string, unknown>} */ (tie).from)) || veiled.has(String(/** @type {Record<string, unknown>} */ (tie).to)))));
+    if (pressesATie(pub.pressureSentence, veiled, ties)) delete pub.pressureSentence; pub.relationships = pub.relationships.filter((tie) => !(tie && typeof tie === 'object' && !Array.isArray(tie) && (veiled.has(String(/** @type {Record<string, unknown>} */ (tie).from)) || veiled.has(String(/** @type {Record<string, unknown>} */ (tie).to)))));
   }
   /** @param {unknown} v @returns {v is Record<string, unknown>} */
   const isRow = (v) => !!v && typeof v === 'object' && !Array.isArray(v); const lead = pub.prominentRelationship; if (veiled.size && isRow(lead)) { const withheld = new Set(arrayOf(pub.npcs).filter((c) => isRow(c) && veiled.has(String(c.id)) && typeof c.name === 'string').map((c) => /** @type {Record<string, unknown>} */ (c).name)); if (withheld.has(lead.npc1) || withheld.has(lead.npc2)) delete pub.prominentRelationship; } // CL-5b, 217 (20; ROW T): the relationship the page leads with, where it has a withheld end, is withheld whole (217's twin)
@@ -1139,10 +1139,9 @@ import { saysAgain } from '../editKit/saysAgain.js'; // at the end, so no cited 
 
 /**
  * The reader's face, for the pressing line of the Overview (272's `_pressing_line_faced` on the server).
- * @param {Record<string, unknown>} pub the projection @param {ReadonlySet<string>} veiled @param {unknown} ties the ties as stored @returns {Record<string, unknown>}
+ * @param {unknown} line @param {ReadonlySet<string>} veiled @param {unknown} ties the ties as stored @returns {boolean}
  */
-function withoutPressingTie(pub, veiled, ties) {
-  if (!/** @type {Array<Record<string, unknown>>} */ (arrayOf(ties).filter(isPlainRow)).some((tie) => (veiled.has(String(tie.from)) || veiled.has(String(tie.to))) && (saysAgain(pub.pressureSentence, tie.tension) || saysAgain(pub.pressureSentence, tie.description)))) return pub;
-  const { pressureSentence: _gone, ...rest } = pub;
-  return rest;
+function pressesATie(line, veiled, ties) {
+  return /** @type {Array<Record<string, unknown>>} */ (arrayOf(ties).filter(isPlainRow))
+    .some((tie) => (veiled.has(String(tie.from)) || veiled.has(String(tie.to))) && (saysAgain(line, tie.tension) || saysAgain(line, tie.description)));
 }
