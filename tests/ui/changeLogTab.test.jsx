@@ -168,17 +168,27 @@ describe('what stands beneath a sentence, and what "Show" opens', () => {
     const was = state({ economicState: { primaryExports: ['Barley'], primaryImports: ['Timber'] } });
     const now = state({ npcs: [{ id: 'n1', name: 'Ada Kern' }], institutions: [{ name: 'Mill' }], powerStructure: { factions: [{ faction: 'Gentry' }] }, economicState: { primaryExports: ['Timber', 'Fish oil'], primaryImports: ['Barley'] } });
     const { added, removed, kinds } = cameAndWent(was, now, [], []);
-    expect([added, removed]).toEqual([['Mill', 'Ada Kern', 'Power: Gentry', 'Exports: Timber', 'Fish oil', 'Import: Barley'], ['Export: Barley', 'Import: Timber']]);
-    expect(kinds).toEqual(['institutions', 'people', 'powers', 'goods']);
+    // 2026-12-26 (round 2, road): the resources are named as the Resources page prints them, and a mill proves the grain it grinds
+    const grain = resourceDisplayName('grain_fields');
+    expect([added, removed]).toEqual([['Mill', 'Ada Kern', grain, 'Power: Gentry', 'Exports: Timber', 'Fish oil', 'Import: Barley'], ['Export: Barley', 'Import: Timber']]);
+    expect(kinds).toEqual(['institutions', 'people', 'powers', 'goods', 'settlement']);
     await draw({ save: save() }, [entry(at(5, 15, 45), [add('institution', 'Smith')], { more: { added, removed } })]);
     expect([...document.querySelectorAll('.lk-changes-short')].map((el) => el.textContent)).toEqual(
-      ['Also added: Mill, Ada Kern; Power: Gentry; Exports: Timber, Fish oil; Import: Barley.', 'Also removed: Export: Barley; Import: Timber.']);
+      [`Also added: Mill, Ada Kern, ${grain}; Power: Gentry; Exports: Timber, Fish oil; Import: Barley.`, 'Also removed: Export: Barley; Import: Timber.']);
   });
   it('a ground that goes with the road is told as gone, and as come where the road comes back', () => {
     const at = (/** @type {string} */ tradeRouteAccess) => /** @type {any} */ ({ settlement: { name: 'Cnocmor', tier: 'town', institutions: [], npcs: [], config: { terrainType: 'plains', tradeRouteAccess, nearbyResources: ['grain_fields', 'crossroads_position'] } } });
     const crossroads = resourceDisplayName('crossroads_position');
     expect(cameAndWent(at('crossroads'), at('isolated'), [], [])).toMatchObject({ added: [], removed: [crossroads] });
     expect(cameAndWent(at('isolated'), at('crossroads'), [], [])).toMatchObject({ added: [crossroads], removed: [] });
+  });
+  it('a river that a landing still fishes is no resource gone, whatever the land beside it; where the river goes it is named', () => {
+    const at = (/** @type {string} */ terrainType, /** @type {string} */ tradeRouteAccess, more = {}) => /** @type {any} */ ({ settlement: { name: 'Cnocmor', tier: 'village', institutions: [{ name: "Fisher's landing" }], npcs: [],
+      config: { terrainType, tradeRouteAccess, nearbyResources: ['grain_fields', 'river_fish'], ...more } } });
+    const [river, plains, dry] = [at('riverside', 'river'), at('plains', 'river'), at('plains', 'road')], fish = resourceDisplayName('river_fish'), spent = { nearbyResourcesDepleted: ['river_fish'] };
+    for (const [was, now] of [[river, plains], [plains, river], [at('riverside', 'river', spent), at('plains', 'river', spent)], [river, at('riverside', 'river', spent)]]) expect(cameAndWent(was, now, [], [])).toMatchObject({ added: [], removed: [] });
+    expect(cameAndWent(plains, dry, [], [])).toMatchObject({ added: [], removed: [fish] });
+    expect(cameAndWent(dry, plains, [], [])).toMatchObject({ added: [fish], removed: [] });
   });
   it('a power that another size calls by another name is told once, by its two names, and is no power that came or went', () => {
     const at = (/** @type {string} */ tier, /** @type {string[]} */ names) => ({ settlement: { name: 'Cnocmor', tier, institutions: [], npcs: [], powerStructure: { factions: names.map((faction) => ({ faction, power: 9 })) }, economicState: { primaryExports: [], primaryImports: [] } }, dossierEdits: [] });

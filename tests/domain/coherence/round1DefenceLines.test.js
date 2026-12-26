@@ -103,7 +103,8 @@ describe('a line is drawn only where both things it speaks of stand', () => {
     const under = (/** @type {string} */ type) => place([], { stress: [{ type }], defenseProfile: { scores: { military: 45 } }, config: { monsterThreat: 'heartland', tradeRouteAccess: 'road' } });
     expect(may('DS-DEF-2', 'Beasts & Monsters: settled, defenses beyond the need', { ...under('under_siege'), institutions: [{ name: 'Palisade' }] })).not.toContain(7);
     const said = (/** @type {any} */ r) => deriveDefenseReadiness(r).find((x) => x.label === 'Invasion & War')?.assess;
-    expect(['under_siege', 'occupied', 'wartime'].map((t) => said(under(t)))).toEqual(Array(3).fill('No walls, and no force that could keep an army out.'));
+    expect(['under_siege', 'wartime'].map((t) => said(under(t)))).toEqual(Array(2).fill('No walls, and no force that could keep an army out.'));
+    expect(said(under('occupied'))).toBe('The occupiers already hold the place.'); // 2026-12-26, the two joined (round 2, force, class 4): the army is inside already
     expect(said(under('monster_pressure'))).toBe('No walls, and nobody under arms. An army could not be kept out.');
     expect(said({ ...under(''), stress: [] })).toBe('No walls, and nobody under arms. The country around is quiet, but an army could not be kept out.');
   });

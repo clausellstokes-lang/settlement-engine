@@ -26,3 +26,6 @@ export function resourcesByState(settlement) {
     depleted: [...depleted],
   };
 }
+
+/** Every resource that the Resources page prints, in any state: what a change is said to add or to remove is read here. @param {any} settlement @returns {string[]} */
+export const resourcesPrinted = (settlement) => { const said = resourcesByState(settlement); return [...new Set([...said.abundant, ...said.available, ...said.depleted])]; };

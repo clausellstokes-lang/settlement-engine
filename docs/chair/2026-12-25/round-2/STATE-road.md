@@ -44,8 +44,10 @@ The question stands in `institutionDescShown.js`, through `src/domain/display/de
 5. Cured by the one reader (above). The pages read it, a stored toll chain and "Central trade hub" leave the page with the road (`chainStandingOf`,
    `strengthsShown.js`), and a landing proves the river's fish on any river, the sea's fishing grounds at the sea, and none where the water is gone (`houseInputAtHand.js`).
    River fish and sea fishing stand by the land alone (the chair's ruling of 2026-12-25): no road that is cut takes them away, uses them up or heals them.
-   A ground that the record holds as used up stays so through every change that leaves it standing, also beside a landing. "What changes" and the log of
-   changes read the grounds that stand, before and after, so that a crossroads is named as gone with its road and as come back with it.
+   A fish ground that the record holds as used up stands wherever its water still is, a river through any land or the sea at a port (`groundsStanding.js`), so the
+   resources, the landing's story and mark and the income line say the same. "What changes" and the log of changes name what the Resources page prints
+   (`resourcesSaid.js :: resourcesPrinted`), before and after: a crossroads goes with its road, a river that a landing fishes stays, and a house put in that proves a
+   ground (a mill its grain) brings that ground's name with it.
 6. Cured (`tollTaken.js`, asked by the income, by the chain and by the page). A hub where nobody takes a toll runs no toll chain. The row opens on a river, at a port
    and over a pass wherever a toll is taken, with the figure the toll row had. Rows at docks stand as they were on a river or port route.
    No toll and no dues stand where no road reaches (`tollTaken.js :: passedHere`): the rows of the docks, the river, the crossroads and the pass close by the test
@@ -209,6 +211,9 @@ and `src/data/placeLines.js`:
   toll and the chain asks for a house of its own list as well: no page contradicts another, and the chair may want the row to wait for the chain.
 - `tests/components/crisisStoppedRows.test.jsx`: one town re-keyed, since nobody takes a toll in the old one.
 - `tests/domain/facts/groundsStanding.test.js`: the two grounds of the fish stand by the land alone.
+- `tests/ui/changeLogTab.test.jsx`: a mill that came names the grain fields it proves, as the Resources page prints them.
+- `tests/generators/foodDiversity.test.js`, `tests/domain/supply/supplyTownInputs.test.js`: the made places with the sea's fishing grounds lie by the sea. Every test file that names a ground of the
+  road, the water or the land was read for this.
 - `tests/lint/legacyFactionReaders/noLegacyFactionReaders.core.mjs`: one line number in a citation.
 
 ## The built site
@@ -216,6 +221,8 @@ and `src/data/placeLines.js`:
 Without the three pins two chunks import each other and the built site does not start; no unit test sees it, `node scripts/boot-smoke.mjs --dist dist` does.
 
 ## What is red, and why
+After the third reading, with join-7 at 7f91d9aa15: the same proof again, and every test file that names one of the seven grounds. Red beside the registers below, and red on join-7 alone too:
+`personRenameReachesSentences` (K12-S10) and `aboutTown` (the drawing of Economics).
 After the second reading: types, strict types, lint, build, boot smoke of both built sites, the spies' fence, `tests/domain/coherence`, `tests/domain/townEdit`, `tests/domain/facts` and the tests
 that name a touched file (all but the long goldens of a birth) are green on the tree with join-7 at 38c6c9e79d, but for the registers named below. The older part of this section is from before.
 Read against a copy of the start commit with r1-wealth (1bb1b79ff2) and join-7 (666032f135) merged in and nothing of this lane. After the last join the sweeps, `tests/domain/coherence`,

@@ -43,7 +43,8 @@ describe('the grounds', () => {
       { chainId: 'grain', resourceKey: 'grain_fields', status: 'magically_sustained', magicNote: 'n' },
       { chainId: 'hunting', resourceKey: 'hunting_grounds', status: 'vulnerable', magicNote: 'n' },
     ];
-    const { input } = supplyTownInputs(rec({ native: ['stone_quarry', 'grain_fields', 'hunting_grounds', 'fishing_grounds'], depleted: ['grain_fields', 'hunting_grounds', 'fishing_grounds'], lines }));
+    // 2026-12-26 (round 2, road, class 5): by the sea, since the sea's fishing grounds count there alone
+    const { input } = supplyTownInputs(rec({ terrain: 'coastal', native: ['stone_quarry', 'grain_fields', 'hunting_grounds', 'fishing_grounds'], depleted: ['grain_fields', 'hunting_grounds', 'fishing_grounds'], lines }));
     expect(input.grounds).toEqual([
       { key: 'fishing_grounds', state: 'spent' }, { key: 'grain_fields', state: 'lifted' },
       { key: 'hunting_grounds', state: 'liftedInPart' }, { key: 'stone_quarry', state: 'sound' },
