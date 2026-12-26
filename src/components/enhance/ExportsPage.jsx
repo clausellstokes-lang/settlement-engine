@@ -3,6 +3,9 @@ import '../../styles/organicDevices.css';
 import '../../styles/enhancePage.css';
 import { Surface } from '../organic/Manuscript.jsx';
 import { Verb } from '../organic/Devices.jsx';
+import Button from '../primitives/Button.jsx';
+import { useStore } from '../../store/index.js';
+import { printSheetNow } from '../../lib/printSheet.js';
 import { useEnhanceDesk, readKept } from '../../store/enhanceDesk.js';
 import { ENHANCE } from '../../copy/enhance.js';
 import { enhanceChoiceOf } from '../../config/enhanceChoices.js';
@@ -48,6 +51,16 @@ export function PdfLink({ id, words, of, make }) {
   );
 }
 
+/** One choice of the printed sheet, kept on this device; both PDFs follow it. @param {{ label: string, options: ReadonlyArray<{ id: string, name: string }>, picked: string, onPick: (id: any) => void }} props */
+const SheetChoice = ({ label, options, picked, onPick }) => (
+  <div className="enh-sheet-row" role="group" aria-label={label} data-blot-set="">
+    <span className="enh-ask">{label}</span>
+    <span className="enh-sheet-row__set">
+      {options.map((o) => <Button key={o.id} variant={picked === o.id ? 'secondary' : 'ghost'} size="sm" aria-pressed={picked === o.id} onClick={() => onPick(o.id)}>{o.name}</Button>)}
+    </span>
+  </div>
+);
+
 const full = (/** @type {{ id: string, madeAt: string }} */ r) => async () => {
   const [server, pdf] = await Promise.all([import('../../lib/enhanceServer.js'), import('../../utils/enhancementPdf.js')]);
   await pdf.saveFullPdf(await server.readEnhancementCopy(r.id), r.madeAt);
@@ -67,6 +80,9 @@ export default function ExportsPage({ saveId }) {
   const kept = useEnhanceDesk((s) => s.kept[saveId]);
   useEffect(() => { readKept(saveId); }, [saveId]);
   const rows = rowsAsDrawn(kept?.rows ?? []);
+  const { sheetSize, paper } = printSheetNow(useStore((s) => s.displayPrefs));
+  const setPrintSize = useStore((s) => s.setPrintSize);
+  const setPrintPaper = useStore((s) => s.setPrintPaper);
   return (
     <Surface as="article" className="lk-page enh-page enh-exports">
       <h2 className="lk-visually-hidden">{ENHANCE.exports}</h2>
@@ -74,6 +90,8 @@ export default function ExportsPage({ saveId }) {
       {rows.length > 0 ? (
         <>
           <p>{ENHANCE.keeps}</p>
+          <SheetChoice label={ENHANCE.size} options={ENHANCE.sizes} picked={sheetSize} onPick={setPrintSize} />
+          <SheetChoice label={ENHANCE.paper} options={ENHANCE.papers} picked={paper} onPick={setPrintPaper} />
           <ul className="enh-exports__rows">
             {rows.map((r) => (
               <li key={r.id} className="enh-exports__row">

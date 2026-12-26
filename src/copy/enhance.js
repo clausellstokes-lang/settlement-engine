@@ -47,6 +47,10 @@ export const ENHANCE = Object.freeze({
   unread: 'Your PDFs did not load.',
   full: 'Full PDF',
   players: 'Players’ PDF',
+  size: 'Size',
+  sizes: Object.freeze([Object.freeze({ id: 'A4', name: 'A4' }), Object.freeze({ id: 'LETTER', name: 'US Letter' })]),
+  paper: 'Paper',
+  papers: Object.freeze([Object.freeze({ id: 'vellum', name: 'Vellum' }), Object.freeze({ id: 'plain', name: 'Plain' })]),
   makingPdf: 'Making the PDF…',
   pdfFailed: 'The PDF was not made. Try again.',
 

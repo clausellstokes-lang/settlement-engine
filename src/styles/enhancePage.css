@@ -22,7 +22,7 @@
 .enh-dollars { display: block; font-weight: 400; font-size: max(var(--lk-t5), 0.875rem); line-height: 1.45; color: var(--_ink-secondary); }
 .enh-quiet { font-weight: 400; font-size: max(var(--lk-t5), 0.875rem); color: var(--_ink-secondary); }
 /* the blot stays off the line under its name */
-.enh-choices .sf-blot { --blot-ry: 1px; }
+.enh-choices .sf-blot, .enh-sheet-row .sf-blot { --blot-ry: 1px; }
 /* on a phone, to read */
 .enh-choices--read { margin-top: 0; border-bottom: 1px solid var(--_hairline); }
 .enh-choices--read .enh-choice { cursor: auto; }
@@ -52,6 +52,11 @@
 /* the page "Exports": a row for each enhancement, its two PDFs at the row's end */
 .enh-links { display: inline-flex; flex-wrap: wrap; column-gap: 1.75rem; }
 .enh-link { display: inline-flex; flex-direction: column; align-items: flex-start; }
+/* the printed sheet's two choices, kept on the device */
+.enh-sheet-row { display: flex; align-items: center; min-height: 2.75rem; }
+.lk-page p + .enh-sheet-row { margin-top: 0.75rem; }
+.enh-sheet-row > .enh-ask { width: 4.5rem; }
+.enh-sheet-row__set { display: flex; gap: 0.75rem; }
 .enh-exports__rows { list-style: none; margin: 0.9rem 0 0; padding: 0; border-bottom: 1px solid var(--_hairline); }
 .enh-exports__row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; column-gap: 1.5rem; padding: 0.35rem 0; border-top: 1px solid var(--_hairline); }
 .enh-exports__day { font-family: var(--_serif); font-size: var(--lk-t3); font-weight: 700; color: var(--_ink); }

@@ -90,7 +90,7 @@ function durationBand(ms) {
 // renderer's fonts remember what the first document drew: after a short document the next one lost full stops from its text and broke
 // lines inside a word. So each export takes a worker that has drawn nothing, and ends it when its file, its failure or its deadline
 // has come. The bundle and the font files come from the browser's own cache the second time.
-// While the panel "Export dossier" is open one worker may stand ready, started and idle, so that a press does not wait for the start
+// While the page Exports is open one worker may stand ready, started and idle, so that a press does not wait for the start
 // (`readyPdfWorker`, `dropIdlePdfWorker`); there is never more than that one.
 // `workerBroken` latches construction/script-level failure so we don't re-pay a doomed construction attempt on every export.
 let idleWorker = null;
@@ -338,8 +338,8 @@ export async function generateSettlementPDF(settlement, options = {}) {
     dossierEdits = null,
     // the whole name of the file, where the caller has one (the two PDFs of an enhancement, utils/enhancementPdf.js)
     fileName = null,
-    // THE SHEET: 'A4' or 'LETTER', 'vellum' or 'plain'. No caller hands either: without them the export takes what the panel
-    // "Export dossier" keeps on this device, and where nothing was chosen the size of the region on vellum (lib/printSheet.js).
+    // THE SHEET: 'A4' or 'LETTER', 'vellum' or 'plain'. No caller hands either: without them the export takes what the page
+    // Exports keeps on this device, and where nothing was chosen the size of the region on vellum (lib/printSheet.js).
     sheetSize = null,
     paper = null,
   } = options;
