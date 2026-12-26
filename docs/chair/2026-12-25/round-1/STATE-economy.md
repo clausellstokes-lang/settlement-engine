@@ -1,8 +1,39 @@
 # Rounds 1 and 2, the economy lists: the state of the lane
 
+## STOPPED 2026-12-26 07:24 UTC
+The owner stopped all work. Everything of this lane is committed; there is no patch and no half-made merge. The last commit of the work itself is f3468513d8.
+
+MERGED IN: lane/r1-wealth-2026-12-25 at 828e802fb3; lane/r2-trade-2026-12-25 at eb4fe3ee; lane/join-7-2026-12-25 at 9211ccf979. How their conflicts were settled stands under WHERE THE LANES MEET.
+STILL TO COME: lane/join-7-2026-12-25 has moved on since (it stood at 096f81229c when this was written). A trial merge shows no conflict; it was not made.
+
+FINISHED AND PROVED:
+- The eleven points of the second reading, commit 85853c18: every new case was red on f313491ff7 and is green; types, strict types and lint were green in the push hook.
+- The three merges (3e3e4c01, 268c56a5, 7e387287) and one cure after them (f3468513): types, strict types, lint, build and the start of the built site are green. All of tests/domain/coherence ran after the merges: two files were red,
+  round2TradeGoods and round2WealthChanges, and both are green since f3468513.
+
+HALF DONE: only the last wide run by name. Three of its six parts ended, over a little more than half of the named files (architecture, build, data, components, and a part of domain); the rest of domain, and generators, lint, pdf, property, security
+and ui were not run after the merges. No red below was compared with the joined copy yet, so none may be called old or new.
+- Red and not compared: tests/architecture/powerKindNameReads, tests/build/generationWorkerLazy (the size of the worker), tests/data/dossierStateProseProjection.contract, tests/data/sampleRecords (red on this lane before the merges too),
+  tests/components/ crisisStoppedRows, dossierPhoneFloorAllViews, economicsFoodSentenceTrue, groveCircleSixSurfaces, magicAudience, magicMeasuresApart, pageCensus.walker, pdfCureIncomeMixServed,
+  tests/domain/ bar3CorpusGuards, bar5SafetyLawBand, personRenameReachesSentences (red on this lane before the merges too), stateProseKernel, titleKeyDoor127, worldFactRederive, facts/finalRecordCensus, seat/ownLineHolds.
+- tests/lint/factLayers.walker.test.js is red in four cases after the merges. It was red before them; whether the same rows are red was not looked at. tests/lib/suggestionWords is red on this lane before the merges too.
+- A guess, not a finding: most of these hold counts or samples that move with the words and figures of the merged lanes. crisisStoppedRows is the one to look at first, since this lane set it to a new truth before.
+
+NEXT, IN ORDER:
+1. Run the red files above over the joined copy at 9211ccf979 in a second worktree and compare the failing names; then over the two lanes' ends for what the joined copy does not hold yet. Cure what is red here alone.
+2. Run the named files that were not run: tests/generators, tests/lint, tests/pdf, tests/property, tests/security, tests/ui, tests/lib, and the rest of tests/domain. The riders' fence among them was unmoved before the merges and has not run since.
+3. Bring in the newest joined copy. If docs/content/wiring-census.json is in conflict, take either side and make it anew: node scripts/wiring-census.mjs, then node scripts/generate-dossier-state-prose.mjs.
+4. End with a commit "R1 ECONOMY END A SECOND TIME: ...".
+
+OPEN QUESTIONS, with advice:
+- The mood of the Overview reads the way in as it was dealt, not as the page says it today, so it may lean on a forge that stands still. Advice: leave it; a cure through moodOfPlace.js pulls the page's tables into the first page.
+- An older save may still print "A few finished spearheads lie unsold on a workshop bench.", which the scene now says without "unsold". Advice: one row in linesResaid.js.
+- A chain card that names no service keeps the crisis's mark of its institutions. Advice: keep it so.
+THE CHAIR'S WORDS NOT ON THE LANE YET: none but the end commit's name above.
+
 Lane: lane/slips-economy-2026-12-25. The lists: economy.md beside this file (fourteen classes) and docs/chair/2026-12-25/round-2/again-economy.md on
 lane/r2-after-2026-12-25 (nine classes). What came before stands in docs/chair/2026-12-25/slips/STATE-economy.md. No pull request, by the order.
-The joined copy is merged in at 666032f1 and once more at be706a27f1.
+The joined copy is merged in at 666032f1, at be706a27f1 and once more at 9211ccf979, after lane/r1-wealth-2026-12-25 (828e802fb3) and lane/r2-trade-2026-12-25 (eb4fe3ee).
 
 ## What stands
 - THE WORKED-OUT GROUND: commit 3b53585ab7, by itself, so that it can be taken out alone. For lane/r2-trade-2026-12-25: this is the commit to wait for.
@@ -28,6 +59,16 @@ The joined copy is merged in at 666032f1 and once more at be706a27f1.
   - 8: a good is gone only where nobody works on with a little of it (wantingLines.js).
   - 10 (R1-3, R1-7): an institution of the maker's own is known by the word of its trade, wherever that stands in its name (GATHERER_WORDS in groundGatherers.js). A first word like "public" or "great" opens nothing any more.
   - 11 (R1-3): where nothing else is sold, a person's line is said without the good (saleNamed.js).
+- WHERE THE LANES MEET (2026-12-26), each settled by the chair's word:
+  - The imports of which too little comes are asked of the one reader of the marks (tradeToday.js, importsTooFew; facts/accountMarks.js), so a good that the place plainly has is lacked by nobody.
+  - An income's line asks the exports first (incomeSoldAway.js) and the goods after (incomeLinesHad.js). Raw wool sold is not cloth sold. The constants stand in incomeOrdinaryLines.js alone; the lines on the sale of grain and on
+    potions stay in incomeSoldAway.js.
+  - A ground that a famine failed gives no meat and no ore for the marks (facts/plainlyHad.js). The table of the foods' grounds moved to a leaf of its own, data/foodSourceGrounds.js, for the marks' reader may not import the trades.
+  - The price of a room: food is never its reason (lane/r2-trade), and what the ground plainly gives is none either (this lane). In a ware's price both stand: what its makers here lack, and what an import taken off adds.
+  - linesResaid.js: the test before the table carries the words of every lane; each row of the table was asked against it.
+  - A brewery with one tavern and no ale among the exports said "here" twice where two cures met: cured in data/placeLines.js. "To be drunk here" is the word of lane/slips-place, and no sentence is new.
+  - Work held up (facts/workHeldUp.js) counts a mine or a quarry with nothing left to dig, as its page tells it.
+  - The spearheads on the bench are no longer "unsold", by the word of lane/r1-wealth; the page's table follows it.
 - THE FIRST BATCH OF BOTH LISTS (commit 920f1f764f). "R1" is economy.md, "R2" is again-economy.md. The sweep of all of them: tests/domain/coherence/round1EconomyMusts.test.js.
   - R2-1, incomes that say the work needs no trade: cured. A line that calls a good local asks for each good the work needs, by the marks of the account; coal is local only where a mine digs it
     (facts/hadHere.js, display/incomeLinesHad.js, read by economicsCrisisMarks.js). Else the plain line of the same income stands. No new words. Four plain lines moved house, from incomeLineSiblings.js to incomeOrdinaryLines.js.
@@ -102,6 +143,8 @@ None of incomeShares.js, goodsAccount.js's sale of goods, crisisDependence.js, c
 
 ## Tests set to the new truth
 - tests/domain/facts/textOf.test.js: as on the joined copy again, for the twins are no beats of the draw.
+- tests/domain/coherence/round2TradeGoods.test.js (of lane/r2-trade): the smiths of the example stand in the settlement, since a mark speaks for an institution that stands.
+- tests/ui/oneWordEverywhere.test.jsx: the brewery's line with one tavern and no ale sold, by both lanes' rules.
 - tests/domain/bar5ChainsLaw3.test.js: a card whose every named service goes on bears no crisis mark, whichever institution sells it (the second reading, 3).
 - tests/domain/coherence/round1EconomyMusts.test.js: iron or timber is gone only where nobody works on with a little (the second reading, 8).
 - tests/generators/bar4ScenePresumption.test.js: two keys more of the trade at work, for mills and for ovens.
@@ -126,7 +169,7 @@ None of incomeShares.js, goodsAccount.js's sale of goods, crisisDependence.js, c
 - The register of the annex's wiring (docs/content/wiring-census.json) is made anew.
 
 ## What is next
-The eleven points of the second reading are done. Next: lane/r1-wealth-2026-12-25 and lane/r2-trade-2026-12-25 are merged in, with what the chair said of their meeting points; then the wide run once more.
+The eleven points of the second reading are done. The two lanes and the joined copy are in. Nothing is open on this lane but what "Left" names above.
 
 ## What is red, and why
 The wide run by name, over the joined copy as it is merged in here: no test is red here that is green there. What is red here is red there too; the last runs went over every file that was red, and over tests/domain/coherence,
