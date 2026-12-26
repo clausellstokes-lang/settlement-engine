@@ -11,20 +11,25 @@
   c. words alone: wants for now and wants in life of the same kind said otherwise, two first looks, one import's name.
   ASKED FURTHER, by giving r2-trade's births each of the three back as it was before, one at a time: with the old temperaments the twenty years are again what they were at 7f91d9aa15, to the last scandal and the
   last mobilization; with the old good, or the old words, nothing comes back. So a. alone moved the test, and a. was meant. The years add up the temperaments of a court's people into its will to make war (src/domain/worldPulse/disposition.js :: personalityDrive).
-  WHAT IS LEFT IS YOURS: the bounds are measurements of these four courts, and the test's own note says how they are measured anew (live, the head dark, the mutant).
-  THE FLOORS ARE NOT TOUCHED.
+  DECIDED BY THE FIRST CHAIR, 08:20 UTC: the move is meant, and the bounds are measured anew ONCE, by the test's own note and nothing else, after the last of the builders' lanes that move a birth is in (the front
+  lane and the print's move none). Until then it stays red and holds no merge back. How: the test's own seeded run at three settings on the joined tree, live (EXPOSE_BASE 0.01), the head dark
+  (infoStatecraftEnabled false), the mutant (0.06 planted, run, taken out, the file proved unchanged by git diff). The ceiling two under the mutant's scandals; the floor at live x 5/7, rounded as before; the
+  mobilization floor the dark twin less 10; the headless pace is not touched. ONLY IF the mutant is still caught by the ceiling and the live figure lies at least 10 below it; else nothing is touched and it is
+  written here. One more paragraph in the test's note (date, cause, the figures of each setting, the relations used). The commit says "measured anew".
 
 ## WHERE THE JOIN STANDS
 
 - THE HEAD THAT STANDS: the source of 808e90240b and the tests after it; nothing was merged since. No lane is cleared at the time of this line.
 - IN: the list under "In the join" below. OUT: conflict-people, r2-persons, slips-defence, r2-force, slips-power, slips-people, slips-economy, r3-crises, r3-lands, r3-copies; then, at the first chair's word alone, the front lane and the print's.
 - RED ON THIS HEAD: "Red on this head, and why" below still holds. The test above is explained and stays red.
-- TRIED DRY, one after the other, as the lanes stood at 08:05 UTC. conflict-people meets nothing. r2-persons meets one test (both rows stand). slips-defence and r2-force meet the census alone.
+- TRIED DRY, one after the other, as the lanes stood at 08:05 UTC; conflict-people to slips-people together pass both type checks with no cure. conflict-people meets nothing. r2-persons meets one test (both rows stand). slips-defence and r2-force meet the census alone.
   slips-power meets three files: a crime's line (its one more sentence, with the older reading of a toll), the plural names of old events (its reader, which knows "were" and "have" too) and two imports.
   slips-people meets twelve files, all settled dry: peaceEnds.js and crisisQuarrels.js are conflict-people's newer form; a card's line is its maker's by the one mark OR by the words laid in the record; the keeper
   of a house whose trade is at a stand is asked by its waysStillBorne alone; the dawn lines ask the trade at work and the occupation both.
   slips-economy was still being written. It meets slips-people over one thing of weight: the arrival scenes of smiths, mills and ovens have two cures, twins dealt at the birth and a table asked at the page.
-  Both can stand: the twins at the birth, and slips-economy's fuller table at the page.
+  Both can stand: the twins at the birth, and slips-economy's fuller table at the page. In the files of incomes (economicsCrisisMarks, incomeSoldAway, incomeLinesHad, incomeLineSiblings, linesResaid)
+  slips-people holds an older copy of the same cures: slips-economy's form is the one to take.
+  r2-after's raisedUnderAnother (a quarrel raised under another ruler goes when the first is seated again) is asked first in peaceEnds.js :: endAtPeace, before what comes back, in conflict-people's form of it.
 - FOR THE NEXT HAND: git's memory of settled clashes (rerere) is on in the checkout of the session at work and is not on GitHub; the lines above say how each was settled.
 
 ## Left for after the opening
