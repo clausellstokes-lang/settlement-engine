@@ -4,6 +4,7 @@
  * the code it watches.
  */
 import { debtorFirst } from '../../../src/data/people/debtorOf.js';
+import { collectSeedFailures, expectNoSeedFailures } from '../../helpers/seedFailures.js';
 import { beforeAll, describe, expect, test } from 'vitest';
 import { townRumorsOf } from '../../../src/domain/rumors/townRumors.js';
 import { readyRumoursOf, townRumorWordsOf } from '../../../src/domain/rumors/rumorWords.js';
@@ -125,13 +126,13 @@ describe('what is called false is false beside the card', () => {
       ['v-hamlet-1', 'rumor.3.8a46606f'], ['v-hamlet-5', 'rumor.2.ff113793'], ['v-hamlet-5', 'rumor.3.469da64e'], ['v-hamlet-8', 'rumor.1.79da49ac'], ['v-hamlet-9', 'rumor.1.3db39c66'],
       ['v-hamlet-9', 'rumor.3.373665dd'], ['v-hamlet-12', 'rumor.2.b2c984d4'], ['v-town-9', 'rumor.2.5ed771fd'], ['v-town-9', 'rumor.4.58e412b9'], ['v-town-14', 'rumor.1.04fb842c'],
     ]);
-    for (const [seed, id] of before) {
+    expectNoSeedFailures(collectSeedFailures(before, ([seed, id]) => {
       const s = /** @type {any} */ (births.find((b) => b._seed === seed));
       const ids = (/** @type {any} */ rumours) => townRumorsOf({ ...s, dmNotes: { rumours } }).map((r) => r.id);
       expect(ids({ edits: {}, added: [] }), `${seed} ${id}`).not.toContain(id);
       expect(ids({ edits: { [id]: { words: 'The maker\'s own.' } }, added: [] }), `${seed} ${id}`).toContain(id);
       expect(ids({ edits: {}, removed: [id], added: [] }), `${seed} ${id}`).toContain(id);
-    }
+    }), 'a passed-over tale stands where its maker wrote on it');
   });
 });
 

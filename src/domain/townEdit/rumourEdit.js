@@ -84,7 +84,8 @@ function apply(settlement, change) {
   if (!edits || !Array.isArray(added) || added.length > ADDED_MAX) return { ok: false, code: 'bad_change' };
   const asked = [...Object.keys(edits), ...(Array.isArray(next.removed) ? next.removed : [])];
   // one that today's reading passes over stands while its maker holds it: the page hands its id back
-  const view = withRumoursKept(settlement, asked);
+  // of a copy: what is remembered of a record must not be remembered of the one this step still writes on
+  const view = withRumoursKept({ ...settlement }, asked);
   const made = new Map(townRumorsOf(view).map((r) => [r.id, r]));
   // THE MADE RUMOURS THE MAKER DELETED (REMOVING 1): each one the town makes, once; an edit of one leaves with it
   const removed = next.removed === undefined ? [] : next.removed;

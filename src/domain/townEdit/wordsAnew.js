@@ -40,12 +40,12 @@ const unchosen = (card, paths) => { const own = { ...card }; for (const path of 
  * @param {Rec} settlement @returns {Rec} the same object where every conflict stands between powers of the list
  */
 function onWhoStands(settlement) {
-  const powers = rec(settlement.powerStructure);
-  const here = new Set(list(powers.factions).map((row) => String(nameOf(row))));
+  const powerStructure = rec(settlement.powerStructure);
+  const here = new Set(list(powerStructure.factions).map((row) => String(nameOf(row))));
   const stands = (/** @type {Rec} */ quarrel) => !Array.isArray(quarrel.parties) || quarrel.parties.every((party) => here.has(String(party)));
-  if (list(settlement.conflicts).every(stands) && list(powers.conflicts).every(stands)) return settlement;
+  if (list(settlement.conflicts).every(stands) && list(powerStructure.conflicts).every(stands)) return settlement;
   const between = (/** @type {unknown} */ quarrels) => (Array.isArray(quarrels) ? list(quarrels).filter(stands) : quarrels);
-  return { ...settlement, conflicts: between(settlement.conflicts), powerStructure: { ...powers, conflicts: between(powers.conflicts) } };
+  return { ...settlement, conflicts: between(settlement.conflicts), powerStructure: { ...powerStructure, conflicts: between(powerStructure.conflicts) } };
 }
 
 /**

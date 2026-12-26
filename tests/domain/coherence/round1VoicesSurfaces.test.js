@@ -21,6 +21,8 @@ import { withRumoursKept } from '../../../src/domain/rumors/rumoursKept.js';
 import { townRumorsOf } from '../../../src/domain/rumors/townRumors.js';
 import { writeShareVeil } from '../../../src/domain/display/galleryVeil.js';
 import { applyTownChange } from '../../../src/domain/townEdit/door.js';
+import { collectSeedFailures, expectNoSeedFailures } from '../../helpers/seedFailures.js';
+import { poolMemberTexts } from '../../helpers/drawnProse.js';
 import { bornAs, birthsOfEverySize } from '../../helpers/round1Births.js';
 
 /** @type {any[]} */ let births = [];
@@ -61,7 +63,7 @@ describe('the rumours are drawn from the record as it is stored', () => {
   test('a tale that today\'s reading passes over stays where its maker wrote on it, took it off or shows it to readers', () => {
     // each was dealt before the other pages were asked: half right ones and false ones
     const before = /** @type {Array<[string, string]>} */ ([['v-hamlet-1', 'rumor.3.8a46606f'], ['v-hamlet-5', 'rumor.2.ff113793'], ['v-hamlet-8', 'rumor.1.79da49ac'], ['v-hamlet-9', 'rumor.1.3db39c66'], ['v-hamlet-9', 'rumor.3.373665dd']]);
-    for (const [seed, id] of before) {
+    expectNoSeedFailures(collectSeedFailures(before, ([seed, id]) => {
       const s = births.find((b) => b._seed === seed);
       expect(ids(s), `${seed} ${id}: passed over`).not.toContain(id);
       const kept = withRumoursKept(s, [id]);
@@ -74,12 +76,35 @@ describe('the rumours are drawn from the record as it is stored', () => {
       expect(gone.ok, gone.code).toBe(true);
       expect(townRumorWordsOf(gone.town.settlement).map((w) => w.id), 'taken off').not.toContain(id);
       expect(gone.town.settlement.dmNotes.rumours, 'and nothing but the maker\'s choices is stored').toEqual({ edits: {}, added: [], removed: [id] });
-    }
+    }), 'a passed-over tale stays with its maker');
   });
   test('"True" is said of a tale told of somebody the maker chose only where the record holds the thing itself', () => {
     const facts = births.flatMap((s) => s.npcs.flatMap((/** @type {any} */ n) => ['short-weight', 'night-goods', 'favour-bought'].map((matter) => rumourTruthOf(s, matter, { target: n.id }))));
     expect(facts.length).toBeGreaterThan(1000);
     expect(facts.filter((f) => f?.kind === 'true')).toEqual([]);
+  });
+  test('and so does every one dealt round it, with the first beside it and once the first is let go', () => {
+    let round = 0;
+    expectNoSeedFailures(collectSeedFailures(/** @type {Array<[string, string]>} */ ([['v-hamlet-1', 'rumor.3.8a46606f'], ['v-hamlet-5', 'rumor.2.ff113793'], ['v-hamlet-8', 'rumor.1.79da49ac'], ['v-hamlet-9', 'rumor.1.3db39c66'], ['v-hamlet-9', 'rumor.3.373665dd']]), ([seed, id]) => {
+      const s = births.find((b) => b._seed === seed);
+      const held = (/** @type {string[]} */ removed) => ids({ ...s, dmNotes: { rumours: { edits: {}, added: [], removed } } });
+      for (const other of held([id]).filter((/** @type {string} */ x) => x !== id)) {
+        expect(held([id, other]), `${seed} ${id} ${other}`).toEqual(expect.arrayContaining([id, other]));
+        expect(held([other]), `${seed} ${other} alone`).toContain(other);
+        if (!ids(s).includes(other)) round += 1;
+      }
+    }), 'the ones dealt round a kept tale stay with it');
+    expect(round, 'one met only beside the kept').toBeGreaterThan(0);
+  });
+  test('and a rumour its maker removes stays removed on the page of the next one, the first being shown to readers still', () => {
+    let asked = 0;
+    for (const s of births.slice(0, 12)) for (const { id } of townRumorsOf(s)) {
+      const done = /** @type {any} */ (applyTownChange({ id: 'save-1', settlement: s }, { kind: 'edit-rumours', rumours: { edits: {}, added: [], removed: [id] } }));
+      expect(done.ok, `${s._seed} ${id}`).toBe(true);
+      expect(/** @type {any} */ (withRumoursKept(done.town.settlement, [id])).dmNotes.rumours.removed, `${s._seed} ${id}`).toEqual([id]);
+      asked += 1;
+    }
+    expect(asked).toBeGreaterThan(20);
   });
 });
 
@@ -134,7 +159,9 @@ describe('where the dead are burned', () => {
     expect(s.conflicts[0].issue).toBe('A burial ground that is nearly full');
   });
   test('the desk\'s finished sentences pass the door', () => {
-    expect(riteLineShown('More were buried here in the last two years than born.', burning)).toBe('More died here in the last two years than were born.');
+    const told = poolMemberTexts({ leaf: 'general', blockId: 'DS-POP-1', poolKey: 'HERALD KIND: hungry_gap', slots: { settlement: 'Brindle' } }).filter((l) => GRAVE.test(l));
+    expect(told.length).toBeGreaterThan(0);
+    for (const line of told) expect(riteLineShown(line, burning), line).not.toMatch(GRAVE);
     for (const s of [burning, ...births.filter((x) => x.config.culture === 'south_asian')]) expect(JSON.stringify(generalDeskLines(s))).not.toMatch(/burials|more .{0,20}buried/i);
   });
   test('what a maker typed is no line of a list', () => {

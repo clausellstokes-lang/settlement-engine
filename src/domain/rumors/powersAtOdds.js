@@ -32,10 +32,10 @@ function faithIsHostile(s) {
 
 /** @param {Rec} s the settlement @param {string} p @param {string} q two of its powers, by name @param {boolean} [magicPage] whether the page Magic is asked @returns {boolean} */
 export function coldBetween(s, p, q, magicPage = true) {
-  const seat = /** @type {Rec} */ (s.powerStructure && typeof s.powerStructure === 'object' ? s.powerStructure : {});
-  if (recordsOf(seat.factionRelationships).some((r) => FAVOUR_OF[str(r.type)] === 'cold' && both(r.pair, p, q))) return true;
-  if ([...recordsOf(s.conflicts), ...recordsOf(seat.conflicts)].some((c) => both(c.parties, p, q))) return true;
+  const powerStructure = /** @type {Rec} */ (s.powerStructure && typeof s.powerStructure === 'object' ? s.powerStructure : {});
+  if (recordsOf(powerStructure.factionRelationships).some((r) => FAVOUR_OF[str(r.type)] === 'cold' && both(r.pair, p, q))) return true;
+  if ([...recordsOf(s.conflicts), ...recordsOf(powerStructure.conflicts)].some((c) => both(c.parties, p, q))) return true;
   if (!magicPage) return false;
-  const kinds = recordsOf(seat.factions).filter((f) => [p, q].includes(str(f.faction))).map((f) => str(f.category));
+  const kinds = recordsOf(powerStructure.factions).filter((f) => [p, q].includes(str(f.faction))).map((f) => str(f.category));
   return kinds.includes('religious') && kinds.includes('magic') && faithIsHostile(s);
 }

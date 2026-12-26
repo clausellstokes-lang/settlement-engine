@@ -16,6 +16,7 @@ import { createPRNG } from '../../src/kernel/prng.js';
 import { STRESS_ECONOMIC_EFFECTS } from '../../src/data/npcData.js';
 import { drawTies } from '../../src/generators/people/ties.js';
 import { CARD_KINDS, isHideableTie, projectShareVeil, writeShareVeil } from '../../src/domain/display/galleryVeil.js';
+import { withTiesLaid } from '../../src/domain/people/linesThatFit.js';
 import { toPublicSafe } from '../../src/domain/display/publicSafe.js';
 import { playersRecordAtRest } from '../../src/domain/display/playersRecordAtRest.js';
 
@@ -58,12 +59,14 @@ describe('THE TWO NEW KINDS OF THE HIDDEN CLASS', () => {
       for (const { town, tie } of tiesOf(key)) {
         const rec = playersRecordAtRest(town);
         const all = text(rec);
+        // R1 VOICES: a tie is said as the maker's page says it before the veil cuts, so its words there are looked for too
+        const laid = withTiesLaid(town).relationships.find((/** @type {any} */ t) => t.id === tie.id);
         if (servedTies(rec).some((/** @type {any} */ t) => t.archetypeKey === key || t.typeName === tie.typeName)
-          || all.includes(tie.description) || all.includes(tie.tension)) served.push(`${town.name} ${key} ${tie.id}`);
+          || [tie, laid].some((x) => all.includes(x.description) || all.includes(x.tension))) served.push(`${town.name} ${key} ${tie.id}`);
       }
     }
     for (const town of TOWNS) {
-      const shownTie = town.relationships.find((/** @type {any} */ t) => !isHideableTie(t));
+      const shownTie = withTiesLaid(town).relationships.find((/** @type {any} */ t) => !isHideableTie(t));
       if (shownTie && !text(playersRecordAtRest(town)).includes(shownTie.description)) control.push(`${town.name} ${shownTie.id}`);
     }
     expect(served, 'served at rest').toEqual([]);
