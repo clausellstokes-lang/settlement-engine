@@ -5,7 +5,7 @@
  */
 import { printedName, terrainPrinted } from '../../domain/display/printedNames.js';
 import { View } from '@react-pdf/renderer'; import { Text } from '../primitives/PrintText.jsx';
-import { PageChrome } from '../primitives/PageChrome.jsx';
+import { PageChrome, Again, Continued } from '../primitives/PageChrome.jsx';
 import { ChapterBand, ChapterHeadline, LabelBlock, WordColumns } from '../primitives/Dense.jsx';
 import { resourcesHeadline } from '../lib/headlines.js';
 import { EditableProse } from '../primitives/Editable.jsx';
@@ -151,10 +151,10 @@ export function ResourcesProduction({ settlement, chapter = null, narrativeMode,
       {/* ── Gaps & opportunities ──────────────────────────────── */}
       {(r.priorityNotes?.length > 0 || r.structuralGaps?.length > 0) && (
         <ChapterPart title="Gaps and opportunities">
-          {r.priorityNotes?.length > 0 && r.priorityNotes.map((note, i) => <GapEntry key={`pn-${i}`} first={i === 0} words={typeof note === 'string' ? note : (note?.text || label(note))} />)}
+          {r.priorityNotes?.length > 0 && r.priorityNotes.map((note, i) => <GapEntry key={`pn-${i}`} first={i === 0} stood={chapter?.stood} k={i} words={typeof note === 'string' ? note : (note?.text || label(note))} />)}
           {(r.structuralGaps || []).map((g, i) => (
             <GapEntry
-              key={`gap-${i}`} first={i === 0 && !r.priorityNotes?.length} name={g && typeof g === 'object' && g.chain ? humanize(g.chain) : ''}
+              key={`gap-${i}`} stood={chapter?.stood} k={(r.priorityNotes?.length || 0) + i} first={i === 0 && !r.priorityNotes?.length} name={g && typeof g === 'object' && g.chain ? humanize(g.chain) : ''}
               words={g && typeof g === 'object' ? (g.impact || (g.missing || []).map(humanize).join(', ')) : String(g)}
             />
           ))}
@@ -165,12 +165,15 @@ export function ResourcesProduction({ settlement, chapter = null, narrativeMode,
 }
 
 /** One gap: the chain it breaks, where it names one, and its words; a hairline between two. */
-function GapEntry({ name = '', words, first = false }) {
+function GapEntry({ name = '', words, first = false, stood = null, k = 0 }) {
   if (!name && !words) return null;
   return (
-    <View wrap={false} style={{ paddingVertical: 2.6, borderTop: first ? 'none' : `0.5pt solid ${palette.border}` }}>
-      {name ? <Text style={type.body_em}>{name}</Text> : null}
-      {words ? <Text style={type.body}>{words}</Text> : null}
+    <View wrap={false}>
+      <Again stood={stood} of="gaps" k={k}><View style={{ marginBottom: 3 }}><Continued>Gaps and opportunities</Continued></View></Again>
+      <View style={{ paddingVertical: 2.6, borderTop: first ? 'none' : `0.5pt solid ${palette.border}` }}>
+        {name ? <Text style={type.body_em}>{name}</Text> : null}
+        {words ? <Text style={type.body}>{words}</Text> : null}
+      </View>
     </View>
   );
 }
