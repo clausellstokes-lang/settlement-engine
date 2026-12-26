@@ -2,15 +2,10 @@
 
 ## FOR THE FIRST CHAIR
 
-- A QUESTION: THE BAND OF THE SPIES (tests/property/statecraftExposureBand.test.js, the seeded run). Measured as you decided, on a3f2e27b3f (births frozen), and NOTHING IS TOUCHED, for one of the relations cannot
-  be keyed. Scandals and mobilizations: live 46 and 172; the head dark, none and 369; the mutant 117 and 435 (planted in a tree of its own, taken out, the file proved unchanged by git diff).
-  THE SCANDALS KEY AS DECIDED: the ceiling 115 (117 - 2), which the mutant still breaks and under which live lies far; the floor 33 (46 x 5/7).
-  THE MOBILIZATIONS DO NOT: the dark twin less 10 is 359, and live is 172, so the test would be red as soon as it is keyed. No figure in the test's note has live so far under its twin.
-  Asked further. Before r2-trade it was 306 beside the same 369, so live lay under its twin then too. With the head dark the twenty years are the same, kind of news by kind of news, before r2-trade and now: the
-  temperaments reach this realm through the statecraft alone. The same four courts, their years dealt on three other seeds (the campaign's rngSeed), live beside dark: 27 and 27; 377 and 114; 65 and 59.
-  So the statecraft holds no wars back as a rule; this one realm swings, as the note says of it.
-  ADVICE: key the scandals as decided, and the mobilization floor at live x 5/7 (122), the relation the scandal floor has; the dark twin's figure and the three seeds go into the note as recorded, not pinned.
-  Say which, and it is done in one commit, "measured anew".
+- NOTHING IS ASKED at this line.
+- THE BAND OF THE SPIES (tests/property/statecraftExposureBand.test.js, the seeded run) is measured anew by your word: the scandals between 33 and 115, the mobilizations from 122 up (live x 5/7, rounded down, by
+  a ruling, since the dark twin less ten no longer describes this one realm). The note in the test holds every figure, the three other seeds, and the better arm for after the opening: a relation pooled over the
+  four seeds.
 - ANSWERED BEFORE: what moved the test. r2-trade (483b509c11) did, r2-force moved nothing there. In the four courts no power's share or name, no government, no institution, no purse and no tie moved. The
   temperament of a few people of one court did, none of them its ruler, whose flaw denied it (src/data/people/contraryTraits.js, the one table that births ask now as the editor does). MEANT, and allowed by the
   rulings. The one import and the words that moved beside it have no part in it: each was given back alone, and only the old temperaments brought the old years back.
@@ -28,7 +23,6 @@
 - THE FILES OF property, simulation AND soak-harness THAT NO LIST HAD NAMED: all run. Nothing of theirs is red that was not red at 7f91d9aa15. Red there and here, all of them recorded settlements or figures
   counted over them, for the close: dmLayerGoldenIsolation, dossierProseManifest, editCorpusRatchet (six counts; its two promises hold), espionageDormancyFence, generatorGoldenMaster, generatorGoldenMasterLit,
   heraldKnowledgeDeskGolden, presetLightingWitness, and tierInertiaEnvelope (villages answer trouble a little less often than the floor asks; older than the round, not read further).
-- THE SERVER'S BUNDLE: supabase/functions/engine-generate does not build with the bundle in the record, which lacks applyTownChange; it must be built anew (npm run build:edge-shared) before any deploy.
 - RED ON THIS HEAD: "Red on this head, and why" below still holds.
 
 FOR AFTER THE OPENING, WHEN THE LANES OF THE CONTRADICTIONS COME IN:
@@ -42,6 +36,17 @@ FOR AFTER THE OPENING, WHEN THE LANES OF THE CONTRADICTIONS COME IN:
   slips-people holds an older copy of the same cures: slips-economy's form is the one to take.
   r2-after's raisedUnderAnother (a quarrel raised under another ruler goes when the first is seated again) is asked first in peaceEnds.js :: endAtPeace, before what comes back, in conflict-people's form of it.
 - FOR THE NEXT HAND: git's memory of settled clashes (rerere) is on in the checkout of the session at work and is not on GitHub; the lines above say how each was settled.
+
+## WHAT THE CLOSE OWES, once, on the last joined commit
+
+1. THE SERVER'S BUNDLES: `npm run build:edge-shared`, then commit what it writes. Files, all under supabase/functions/_shared: engineBundle.js and engineBundle.meta.json; the same pair for aiGroundingBundle,
+   analyticsEventsBundle, aiCharterBundle, intentAtlasBundle and aiOutputSchemaBundle. Until then supabase/functions/engine-generate does not build (the bundle in the record has no applyTownChange), so NO DEPLOY
+   BEFORE IT. It turns green: tests/build/engineBundleReplay, engineGenerateBodyCap, engineGenerateRecordOpsRest, engineServiceStoreParity; tests/edgeFunctions/aiGroundingBundle.freshness.
+2. THE LANDING SETTLEMENT: `node scripts/generate-landing-fixture.mjs` writes src/components/home/landingFixture.js. It turns green: tests/build/landingFixtureFreshness, landingChronicleTagCategory;
+   tests/ui/homeLanding.test.jsx.
+3. THE RECORDED EXAMPLES: `node scripts/sample-records.mjs` writes src/data/samples/*.record.json; lane/samples-2026-12-26 brings the words of the four.
+4. THE RECORDED SETTLEMENTS AND WHAT IS COUNTED OVER THEM, and the lists that only shrink: under "Red on this head, and why" and "What is red and why" below, with the files of property named above.
+5. The page census: tests/components/pageCensus.walker (r2r-metropolis-0 gains P18).
 
 ## Left for after the opening
 
