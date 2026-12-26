@@ -12,16 +12,17 @@ const HAIR = `0.5pt solid ${palette.border}`;
 /**
  * One row of a list sorted by its kinds. The first row of a kind stands under a black rule with the kind in the margin; a row that
  * opens a new sheet says the kind again.
- * @param {{ stood?: Map<string, number[]>|null, of: string, k: number, kind: string, sub?: string, width?: number, id?: string, wrap?: boolean, children: any }} props
- *   `stood` the page's `chapter.stood`, `of` the list's own name, `k` the row's place in its kind, `sub` a smaller line under the kind
+ * @param {{ stood?: Map<string, number[]>|null, of: string, k: number, kind: string, sub?: string, count?: number, width?: number, id?: string, wrap?: boolean, children: any }} props
+ *   `stood` the page's `chapter.stood`, `of` the list's own name, `k` the row's place in its kind, `count` how many
+ *   the kind holds, `sub` a smaller line under it
  */
-export function KindRow({ stood = null, of, k, kind, sub = '', width = 104, id = undefined, wrap = false, children }) {
+export function KindRow({ stood = null, of, k, kind, sub = '', count = 0, width = 104, id = undefined, wrap = false, children }) {
   const first = k === 0;
   const label = { ...type.label, letterSpacing: 0.6 };
   return (
     <View id={id} wrap={wrap} style={{ flexDirection: 'row', borderTop: first ? `0.75pt solid ${palette.ink}` : 'none' }}>
       <View style={{ width, paddingRight: 10, paddingTop: 5 }}>
-        {first ? <Text style={label}>{kind}</Text> : <Text style={label} render={({ pageNumber }) => (movedOn(stood, of, k, pageNumber) ? kind : '')} />}
+        {first ? <Text style={label}>{count ? `${kind} (${count})` : kind}</Text> : <Text style={label} render={({ pageNumber }) => (movedOn(stood, of, k, pageNumber) ? kind : '')} />}
         {first && sub ? <Text style={{ ...type.label_plain, marginTop: 1.5 }}>{sub}</Text> : null}
       </View>
       <View style={{ flex: 1, paddingTop: 2.8, paddingBottom: 3.6, borderTop: first ? 'none' : HAIR }}>{children}</View>

@@ -35,7 +35,7 @@ export function ViabilityAssessment({ settlement, chapter = null, narrativeMode,
   const warnings = (v.warnings || []).filter(Boolean);
   const violations = v.structuralViolations || [];
   const stressCons = v.stressConsequences || [];
-  const contradictions = v.byDesignContradictions || [];
+  const unusual = (v.byDesignContradictions || []).map((c) => String(noteText(c) || '')).filter(Boolean);
   const { 'viability.magicDependency': relianceProse = null, ...proseHere } = stateProse?.viability || {};
   const magicProse = magicPrinted ? null : relianceProse; // one home: the page Magic says it where that page prints (ORDER.md, ruling 6)
   const magicChains = orderByName((v.activeMagicChains || []).map((ch) => statusCase(String(printedName(label(ch) || humanize(String(ch)))))).filter(Boolean), (w) => w).join(', ');
@@ -89,11 +89,11 @@ export function ViabilityAssessment({ settlement, chapter = null, narrativeMode,
       )}
 
       {/* ── By-design contradictions ───────────────────────── */}
-      {contradictions.length > 0 && (
+      {unusual.length > 0 && (
         <>
           <Heading level={3}>Unusual by choice</Heading>
           {/* T2-16: the coaching intro is cut in print as on screen. */}
-          <PlainLines lines={contradictions.map((c) => String(noteText(c) || ''))} />
+          <PlainLines lines={unusual} />
         </>
       )}
 

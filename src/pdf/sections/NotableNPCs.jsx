@@ -2,13 +2,9 @@
  * NotableNPCs — chapter 09. Full NPC sheets with motivation and secrets; their plot hooks
  * print in the Plot Hooks chapter (X-2, VERIFIER N6).
  *
- * The groups follow the place each card prints (`influenceGroups`), never a number:
- *   - The most influential: whoever stands first of a power, and at least the first three people → full card, all fields
- *   - Others with influence: the seconds and thirds of a power → compact card
- *   - Everyone else: the members and those in no power → a line of who they are
- *
- * Every content text field is editable so the DM can adjust personalities,
- * and motivations per session.
+ * The people stand under the power each is first of or belongs to, as the tab groups them; inside a power A to Z. How much an entry says
+ * follows the place each card prints (`influenceGroups`), never a number: the members and those in no power get a line of who they are,
+ * what they want, how they deal and their secret; everyone above them all their fields.
  */
 import CardVoice, { CardRoots } from '../primitives/CardVoice.jsx'; import { houseNameShownIn, titleShownIn } from '../../domain/display/churchLinesElsewhere.js'; // SOUTH ASIAN BUILD 1, U1
 import { influenceGroups, groupCardsByFirstPower, UNRANKED_GROUP, NO_POWER_GROUP } from '../../domain/people/cardPowers.js';
@@ -21,7 +17,7 @@ import { ChapterBand, ChapterHeadline } from '../primitives/Dense.jsx';
 import { npcsHeadline } from '../lib/headlines.js'; import { BORN_OPENS_LINE } from '../../domain/seat/rulerTitleShown.js';
 import { type, palette, SIZE } from '../theme.js';
 import { humanize, safe } from '../lib/format.js';
-import { anchorTarget } from '../primitives/EntityRef.jsx';
+import { EntityRef, anchorTarget } from '../primitives/EntityRef.jsx';
 import { ProseText, proseToPlainText } from '../primitives/ProseText.jsx';
 import { secretPrinted } from '../../domain/people/secretSentence.js';
 import { institutionHouseLabel, nameMarkPrinted } from '../../domain/display/institutionDisplayName.js';
@@ -55,9 +51,8 @@ export function NotableNPCs({ settlement, chapter = null, narrativeMode, vm, voi
   const index = vm.entityIndex; // Phase-D: id»card resolver (anchors + links)
   const { rest: other } = influenceGroups(all);
 
-  const byId = new Map(all.map((n) => [n.id, n]));
-  const less = new Set(other.map((n) => n.id));
-  const groups = orderByGroup(groupCardsByFirstPower(settlement?.npcs || [], settlement).flatMap(({ key, cards }) => cards.map((c) => ({ n: byId.get(c.id || entityIdFor('npc', c)), label: key }))).filter((x) => x.n),
+  const less = new Set(other);
+  const groups = orderByGroup(peopleWithTheirPower(settlement, all),
     { nameOf: (k) => k.n.name, groupOf: (k) => k.label, catchAll: [UNRANKED_GROUP, NO_POWER_GROUP] });
   return (
     <PageChrome settlement={settlement} chapter={chapter} narrativeMode={narrativeMode}>
@@ -65,32 +60,56 @@ export function NotableNPCs({ settlement, chapter = null, narrativeMode, vm, voi
       <ChapterHeadline tone="gold">{npcsHeadline(vm.npcs)}</ChapterHeadline>
       {all.length === 0 && <Text style={{ ...type.body, fontStyle: 'italic' }}>No NPCs recorded.</Text>}
       {groups.map(({ label: name, members }) => members.map(({ n }, k) => (
-        <Person key={n.id} chapter={chapter} npc={n} group={name} at={k} last={k === members.length - 1} opens={k === 0 ? `${name}` : ''} count={members.length} index={index} voices={voices} lines={lines} town={settlement} brief={less.has(n.id)} />
+        <Person key={`${n.id}-${k}`} chapter={chapter} npc={n} group={name} at={k} last={k === members.length - 1} opens={k === 0 ? `${name}` : ''} count={members.length} index={index} voices={voices} lines={lines} town={settlement} brief={less.has(n)} />
       )))}
     </PageChrome>
   );
 }
 
+/**
+ * Every person of the view with the power they are listed under: grouped by the record's own cards, in the record's order, and one the
+ * record does not hold (or a second under the same id) by the memberships the view carries. Nobody is left out in silence.
+ * @param {any} settlement @param {any[]} people the view's rows @returns {Array<{ n: any, label: string }>}
+ */
+function peopleWithTheirPower(settlement, people) {
+  /** @type {Map<string, any[]>} */
+  const waiting = new Map();
+  for (const n of people) waiting.set(n.id, [...(waiting.get(n.id) || []), n]);
+  const listed = groupCardsByFirstPower(settlement?.npcs || [], settlement)
+    .flatMap(({ key, cards }) => cards.map((c) => ({ n: waiting.get(/** @type {any} */ (c).id || entityIdFor('npc', c))?.shift(), label: key }))).filter((x) => x.n);
+  const rest = [...waiting.values()].flat();
+  return [...listed, ...groupCardsByFirstPower(rest.map((n) => ({ ...n, memberships: n.powers || [], of: n })), settlement)
+    .flatMap(({ key, cards }) => cards.map((c) => ({ n: /** @type {any} */ (c).of, label: key })))];
+}
+
+/** An entry with more letters than this may run over a sheet's foot; every shorter one stands whole. Half a sheet holds about so many. */
+const LONGEST_WHOLE = 2200;
+const lettersOf = (npc) => [npc.blurb, npc.personality, npc.motivation, npc.dealing, ...(npc.secrets || []).map(secretPrinted), ...(npc.relationships || []).map((r) => r?.words)].filter((v) => typeof v === 'string').join('').length;
+
 /** One person, as the page's entry reads: the name and where they stand on one line, then their smaller lines. */
 function Person({ chapter = null, npc, group = '', at = 0, last = false, opens = '', count = 0, index, voices, lines, town, brief = false }) {
   const house = npc.born && !npc.powerLine ? npc.born : [npc.born ? BORN_OPENS_LINE : npc.house ? nameMarkPrinted(institutionHouseLabel(npc.house)) : '', npc.powerLine].filter(Boolean).join(' · ');
+  // the power beside the name, where the line of standing does not name it already
+  const power = npc.factionLabel && !house.includes(npc.factionLabel) ? npc.factionLabel : '';
+  const grouped = group !== UNRANKED_GROUP && group !== NO_POWER_GROUP;
   const row = (name, value) => (value ? <Field key={name} name={name}>{value}</Field> : null);
   return (
     <>
       {opens ? (
         <GroupHead ahead={96} style={{ marginTop: 12, marginBottom: 2, borderTop: `0.75pt solid ${palette.ink}`, borderBottom: `0.5pt solid ${palette.border}`, paddingVertical: 4 }}>
-          <Text style={type.label}>{opens}<Text style={{ color: palette.faint, letterSpacing: 0 }}>{`  (${count})`}</Text></Text>
+          <Text style={type.label}>{grouped && npc.factionLink ? <EntityRef id={npc.factionLink} index={index} type="faction" fallback={opens} verbatim style={{ fontWeight: 700 }} /> : opens}<Text style={{ color: palette.faint, letterSpacing: 0 }}>{`  (${count})`}</Text></Text>
         </GroupHead>
       ) : null}
-      <View id={anchorTarget(index, npc.id)} wrap={false} style={{ paddingTop: 4, paddingBottom: 4.6, borderBottom: last ? 'none' : `0.5pt solid ${palette.border}` }}>
+      <View id={anchorTarget(index, npc.id)} wrap={lettersOf(npc) > LONGEST_WHOLE} style={{ paddingTop: 4, paddingBottom: 4.6, borderBottom: last ? 'none' : `0.5pt solid ${palette.border}` }}>
         <View render={({ pageNumber }) => { chapter?.personPage?.set(npc.id, pageNumber); return null; }} />
         <Again stood={chapter?.stood} of={`people-${group}`} k={at}><View style={{ borderBottom: `0.5pt solid ${palette.border}`, paddingBottom: 4, marginBottom: 5 }}><Text style={type.label}>{group}<Text style={{ color: palette.faint, letterSpacing: 0, textTransform: 'none' }}>, continued</Text></Text></View></Again>
-        <Text style={{ ...type.body, fontSize: SIZE.body }}><Text style={{ fontWeight: 700, fontSize: SIZE.entry, color: palette.ink }}>{safe(npc.name || 'Unnamed')}</Text>{npc.title ? `, ${safe(npc.title)}` : ''}{house ? <Text style={{ color: palette.muted }}>{` · ${safe(house)}`}</Text> : null}</Text>
+        <Text minPresenceAhead={40} style={{ ...type.body, fontSize: SIZE.body }}><Text style={{ fontWeight: 700, fontSize: SIZE.entry, color: palette.ink }}>{safe(npc.name || 'Unnamed')}</Text>{npc.title ? `, ${safe(npc.title)}` : ''}{house ? <Text style={{ color: palette.muted }}>{` · ${safe(house)}`}</Text> : null}{power ? <Text style={{ color: palette.muted }}>{' · '}<EntityRef id={npc.factionLink} index={index} type="faction" fallback={power} style={{ color: palette.muted, fontWeight: 400 }} /></Text> : null}</Text>
         {!brief && <CardRoots lines={lines} id={personCardId(npc)} />}
         {!brief && <CardVoice quotes={voices} kind="person" id={personCardId(npc)} byline={false} />}
         {!brief && npc.houseMark && <Text style={{ ...type.small, fontStyle: 'italic' }}>{safe(npc.houseMark)}</Text>}
         {!brief && npc.blurb && <Text style={type.small}>{safe(npc.blurb)}</Text>}
         {!brief && <EntryFacts pairs={[npc.race ? { label: 'Race', value: humanize(npc.race) } : null, npc.gender ? { label: 'Sex', value: humanize(npc.gender) } : null, npc.temperament ? { label: 'Temperament', value: npc.temperament } : null, npc.flaw ? { label: 'Flaw', value: npc.flaw } : null, npc.standingLine ? { label: 'Standing', value: npc.standingLine } : null].filter(Boolean)} />}
+        {!brief && !npc.temperament && !npc.flaw && <PersonLine label="Personality" value={npc.personality} />}
         <PersonLines npc={npc} index={index} record={town} />
         {!brief && npc.relationships?.length > 0 && row('Relationships', npc.relationships.map((r) => safe(r?.words)).filter(Boolean).join(' · '))}
       </View>
