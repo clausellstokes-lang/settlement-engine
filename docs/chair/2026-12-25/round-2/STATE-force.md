@@ -78,7 +78,7 @@ new words stand, with this lane's marks on them. Since that merge the Defence pa
   kept when an occupation is laid on it later. Four of the siege's scenes had the place's own people on the walls, at the gate, behind the barricades or at the lookout; crisisLinesHere.js answers each where it is printed.
 - What the sweep found besides, and is cured: the cards of the militia, the levy, the watch, the garrison, the citadel and a rough charter hall (institutionDescNeeds.js, which no draw reads); the siege's pressure line on
   who asks for terms and on the people on the walls; the powers under arms that keep the order or take up arms (powerStrata.js); the weaknesses that name who would hold the works (guardLineUnderTheLaw.js ::
-  fundingReasonAsPrinted); the one who leads the defence, on the crisis page, in its hook and on tonight's sheet (crisis/defenderUnderOccupiers.js), and what that person wants; the first work of the day and a
+  fundingReasonAsPrinted); the one who leads the defence, on the crisis page, in its hook and on tonight's sheet (crisisHooks.js), and what that person wants; the first work of the day and a
   visitor's word on order (dawnWork.js, outsiderImpressions.js).
 
 THE SWEEP. Real births as the button sends them, of all six sizes, several seeds a size and the cultures they fell to, some with two crises chosen at the forge; on each, by the door, no force, a militia, a watch, a garrison, a

@@ -46,7 +46,7 @@ import { STRESS_INSTITUTION_EFFECTS } from '../../data/stressInstitutionEffects.
 import { CRISIS_ROLE_LABEL, effectiveCastOf } from '../crisis/crisisCast.js';
 import { crisisSummaryForSurface } from '../crisis/crisisSummaryVantage.js'; import { pickKeyOf } from '../display/pickKey.js';
 import { factsOf } from '../facts/factsOf.js';
-import { CRISIS_NOUN, LINE_ROLE_CLAUSE } from '../crisis/crisisHooks.js';
+import { CRISIS_NOUN, LINE_ROLE_CLAUSE, occupiersHold, wouldLeadIn, wouldLeadTheDefence } from '../crisis/crisisHooks.js';
 import { CAST_WANTS, castWantFactsOf, castWantOf } from '../crisis/castWants.js';
 export { CAST_WANTS, castWantFactsOf, castWantOf };
 import { firstRankMembershipOf, powerOrderOf, rankIn } from '../people/membership.js';
@@ -932,4 +932,3 @@ import { personShownOf } from '../../domain/seat/rulerTitleShown.js'; // R90: th
 import { STRESS_TYPE_MAP } from '../../data/stressTypes.js'; import { thorpePrinted } from '../display/thorpePrinted.js'; import { crisisNamePrinted } from '../display/crisisNamePrinted.js'; import { statusCase } from '../display/labelCase.js'; // rows 1497, 1463
 import { toldOf, writtenFor } from '../display/writtenWords.js'; // SAMPLE WORDS
 import { hireStoppedBy } from '../display/hiredAtWork.js'; import { standingDefenseForces } from '../institutions/defenseInstitutionBuckets.js'; // R1 CRISIS
-import { occupiersHold, wouldLeadIn, wouldLeadTheDefence } from '../crisis/defenderUnderOccupiers.js'; // ROUND 2 (force, 4)

@@ -18,7 +18,7 @@
  */
 
 import { crisisNamePrinted } from '../display/crisisNamePrinted.js';
-import { castReasonShown, crisisHookFor, crisisNoteFor } from './crisisHooks.js'; import { churchLineShown } from '../display/churchLinesElsewhere.js'; // SOUTH ASIAN BUILD 1, U1
+import { castReasonShown, crisisHookFor, crisisNoteFor, roleLabelHere } from './crisisHooks.js'; import { churchLineShown } from '../display/churchLinesElsewhere.js'; // SOUTH ASIAN BUILD 1, U1
 import { crisisContainer } from '../facts/crisisKind.js';
 import { CAST_ABSENCES, STAKE_REASONS, effectiveCastOf } from './crisisCast.js';
 import { composeTonightSheet } from '../summary/tonightSheet.js';
@@ -415,4 +415,3 @@ export function composeCrisisPage(settlement) {
 import { thorpePrinted } from '../display/thorpePrinted.js'; // row 1463: the smallest size's word as printed
 import { orderByName } from '../display/nameOrder.js';
 import { crisisStoryOf } from './crisisStory.js'; // at the end, so no cited line moves
-import { roleLabelHere } from './defenderUnderOccupiers.js'; // ROUND 2 (force, 4)
