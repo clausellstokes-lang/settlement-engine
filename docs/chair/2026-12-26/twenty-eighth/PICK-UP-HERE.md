@@ -1,6 +1,6 @@
 # Pick up here: the twenty-eighth chair's page for whoever comes next
 
-Written 10:52 UTC on 2026-12-26. Read `docs/OPERATING_STANDARD.md` on master, then the last entry of `CHAIR-HANDOFF-TWENTY-EIGHTH.md` beside this file. What is private is with the owner and is never pushed. The page of the chair
+Written 12:56 UTC on 2026-12-26. Read `docs/OPERATING_STANDARD.md` on master, then the last entry of `CHAIR-HANDOFF-TWENTY-EIGHTH.md` beside this file. What is private is with the owner and is never pushed. The page of the chair
 before stands at `docs/chair/2026-12-25/twenty-seventh/PICK-UP-HERE.md`. Fetch the lanes first: a head newer than this table means that somebody works there.
 
 ## What the owner decided on 2026-12-26
@@ -12,15 +12,17 @@ Credits are on sale from the deploy on; the monthly plan stays closed. The owner
 
 | Lane | What it does | Head | In the join | What is left |
 |---|---|---|---|---|
-| `join-7-2026-12-25` | the joined copy | 6182f4d720 | itself | its page docs/chair/2026-12-25/join-7/STATE.md says what is in, how each clash was settled, and what the close owes |
-| `read-print-2026-12-26` | the printed dossier read by a second pair of eyes, and what that found | 889ab8929e | no | ended, read by the chair, named to the join |
-| `face-2026-12-26` | the reader's face, 272_readers_face.sql | be8e882126 | no | ended, read by the chair, named to the join |
-| `front-2-2026-12-26` | two links off the Overview | 4c435c4b26 | no | ended, named to the join |
-| `pdf-players-2026-12-26` | the print for the players, from what the server serves a reader | not pushed yet | no | ends PLAYERS END: |
-| `enhance-engine-2026-12-26` | the server of the Enhancement, 271_enhancements.sql | e019bae7ca | no | ends ENHANCE ENGINE END: |
-| `enhance-page-2026-12-26` | its pages, pop-ups, words, and the texts on money and law | 6534673193 | no | ends ENHANCE PAGE END: |
-| `own-mark-2026-12-26` | the mark beside words a maker typed, 273_typed_by_the_maker.sql | not pushed yet | no | ends MARK END: |
-| `samples-2026-12-26` | the three example settlements and the film's village | not pushed yet | no | ends SAMPLES END: |
+| `join-7-2026-12-25` | the joined copy | 5f60a39841 | itself | its page docs/chair/2026-12-25/join-7/STATE.md says what is in, how each clash was settled, and what the close owes |
+| `read-print-2026-12-26` | the printed dossier read by a second pair of eyes, and what that found | 889ab8929e | yes | ended, read by the chair, IN THE JOIN |
+| `face-2026-12-26` | the reader's face, 272_readers_face.sql | be8e882126 | yes | ended, read by the chair, IN THE JOIN |
+| `front-2-2026-12-26` | two links off the Overview | 4c435c4b26 | yes | ended, IN THE JOIN |
+| `pdf-players-2026-12-26` | the print for the players, from what the server serves a reader | da80f2424d | no | done at da80f2424d but for the one list of gmOnly.js in place of patterns of its own and the criminal powers (a decision of the chair); two samples stand beside its STATE and leave the tree at the end; then name it to the join |
+| `enhance-engine-2026-12-26` | the server of the Enhancement, 271_enhancements.sql | 8d50c61d41 | no | IN THE JOIN at 1a06eb9334; its last head to be named to the join (every choice passed the blind reading; the prices for six sizes); open: the continuation, which repeats sentences of the first telling, contradictions at the first choice since its last change, a metropolis against the clock; ends ENHANCE ENGINE END: |
+| `enhance-page-2026-12-26` | its pages, pop-ups, words, and the texts on money and law | 19fc278bff | no | IN THE JOIN at 355224a13a; its last head is 4a8aeb7a90, whose push was still in its hook when this was written: name the newest head to the join; open: the rest of the tests of the old shape, the example prices of the engine's table on every page that names one, telemetry, pictures; ends PAGE END: |
+| `own-mark-2026-12-26` | the mark beside words a maker typed, 273_typed_by_the_maker.sql | 3864d38d6a | no | IN THE JOIN at 08b166c7a4; 3864d38d6a (tests that say which texts were typed) to be named; ends MARK END: |
+| `gm-only-2026-12-26` | what only the GM sees, on every page others open; 274_what_only_the_gm_sees.sql | e60b203fe5 | no | pages, 274 with its parity test and its way back, words and photographs are built (e60b203fe5); open: twenty test files that still ask for what a reader is no longer sent, the database tests not yet run with 274, the criminal powers off the list (a decision of the chair), the chair's reading of 274 and of the legal sentences |
+| `run-cures-2026-12-26` | the cures of the first full run: browser cases and test files | 32f1a3fac1 | no | 32f1a3fac1, read by the chair, named to the join at 12:37; what is left for a hand is a list in the private hand-over; ends RUN CURES END: |
+| `samples-2026-12-26` | the three example settlements and the film's village | 947a80fd26 | yes | IN THE JOIN at 947a80fd26 with the first texts; the final texts of all four are written and lie in the private hand-over until they are held against the record and cured; laid in last, then SAMPLES END: |
 
 Paused, each with a last commit "STOPPED" and a STATE page that says how to go on. NONE of them is joined before the opening:
 

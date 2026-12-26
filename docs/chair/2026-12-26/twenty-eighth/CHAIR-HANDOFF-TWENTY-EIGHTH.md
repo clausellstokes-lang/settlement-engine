@@ -109,3 +109,38 @@
    No fault that a reader would meet has been found in it so far; two browser cases are being looked at as if they were one (a press on "Change resources", and the speed of the search).
    The cures are made on `lane/run-cures-2026-12-26`, cut from the join's head; the browser cases and the test files each have a hand of their own. Its first commit, 3684ef0c84, splits the browser cases into TWELVE parts
    and sets their limit to 75 minutes by the house rule: without it the one verdict that the merge asks for could never turn green.
+
+## AE-4 (12:56 UTC, 2026-12-26). The first full run is read to its end; every seat is stopped; another chair goes on
+
+1. EVERY SEAT IS STOPPED, on the owner's word of this morning: stop everything and prepare it for another account to take over. Each has pushed what stood, with its hook (the last push of the enhancement's page was still in its hook at this hour), and written STOPPED at the top of its STATE page with what is done,
+   what is open and the next command. The table of lanes, their heads and what is left is in PICK-UP-HERE.md beside this page.
+
+2. THE FIRST FULL RUN, 51938633846, READ TO ITS END: 61,789 cases in 5,508 test files, 196 red in 103 files (the day before: 754 in 392). Of the 103, some thirty files are cured by hand on `lane/run-cures-2026-12-26`; the rest
+   are records, counts, goldens and sizes that the close takes once, on the tree that no longer moves. The spies' number stands. No fault that a reader would meet came out of the test files.
+
+3. IN THE JOIN SINCE AE-3: `lane/samples-2026-12-26` (947a80fd26) and `lane/enhance-page-2026-12-26` (fd70e3cd85), at a051618d92. Then `lane/own-mark-2026-12-26` (08b166c7a4, database change 273) at 3082bf8ad4: types, strict, lint, build and boot green, nothing clashed. Then the engine's 1a06eb9334 and
+   the page's 355224a13a, joined on top as 591930c199, on GitHub since 12:36: types, strict, lint, build, boot and the spies' fence green. Named and not yet in: `lane/run-cures-2026-12-26` at 32f1a3fac1. The page brought 145 red cases in 59 files with it: tests of the old shape, the pins of the
+   legal pages and registers, every one of them red on its own lane too; its builder follows them there (1400a96768 is the first part).
+
+4. DECISIONS OF THE CHAIR:
+   - a part of an enhancement that could not be finished gives its share of the credits back; where less than half was written, all of them come back. It stands in 271, in the transaction that ends the run, one row of the ledger with
+     the source `part_refund` that names its spend, and never more than was paid (1a06eb9334, read by the chair line by line; `refund_credits` held against 131: only its own steps are new). The words on the page, in the Terms and on
+     Pricing say "finished", since a last reading that failed counts too;
+   - the trial of the enhancement is finished (d3ce833331): each of the three choices lost no name, changed no number and was preferred to the plain text by blind readers in a village and a town; the first choice got there by one step more care, and
+     that stays. Prices grow with the settlement, because longer texts are more calls; the table for six sizes stands on the engine's lane and is told to the owner. Not proved yet: contradictions at the first choice since its last change, and the
+     continuation, which repeats sentences of the first telling and must be cured before it is offered;
+   - what only the GM sees is held by one table (`src/domain/display/gmOnly.js`); a part that is not in it is kept back from a reader; the record a reader is sent is built from what is kept, not cut from what is there. The print asks the
+     same file.
+
+5. THE FOUR EXAMPLES: forged again, laid out and in the join with their first texts (947a80fd26). Their final texts are written anew for all four, the facts unchanged. Two are held against their records and were being cured when this was written, the third was being held, the fourth waits for it. Three secrets of people and one picture stand
+   in the same words in two or three of the four and get words of their own before they go in. When the four are in: the words files into `src/data/samples`, `node scripts/sample-words.mjs`, its `--check`, the landing's
+   fixture once more, since Cnocby's first scene is new, and `tests/copy/landingProseGrounding.test.js` with it.
+
+6. WHAT IS STILL OPEN BEFORE THE CLOSE: the players' print stands (da80f2424d: a town on 16 sheets, a village on 13) and asks the one table itself next; a criminal power leaves the list a reader is given, on every road (a decision of the chair, not
+   built); twenty test files that still ask for what a reader is no longer sent, and the rest of the tests beside database change 274, and the chair's reading of it; the enhancement's
+   continuation; the tests that follow the enhancement's page, and its telemetry; the four final texts; the hand's rest of the first full run (a short list with the chair's
+   decisions is in the private hand-over). Then the join's last tree, the close as listed in the join's STATE, one full run in twelve browser parts, the last reading of every line on money, sign-in, consent and law, and the three signings.
+
+7. THE CURES OF THE FIRST RUN, on `lane/run-cures-2026-12-26` (3684ef0c84, 38c51822be, 32f1a3fac1): the browser cases run in twelve parts of up to 75 minutes, since three of eight parts were cut at 45; the links at the foot of every
+   page have their sign under the pointer again, which they had lost by wearing a button's class; three small modules leave two files of the forge that had outgrown their ceiling, and the births are the same before and after (a hash over
+   420 settlements); a ruler gets an old house back only where it stands. The search is no slower than before, and still misses its 100 ms by a little on a shared machine: open.
