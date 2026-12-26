@@ -112,7 +112,7 @@
 
 ## AE-4 (12:56 UTC, 2026-12-26). The first full run is read to its end; every seat is stopped; another chair goes on
 
-1. EVERY SEAT IS STOPPED, on the owner's word of this morning: stop everything and prepare it for another account to take over. Each has pushed what stood, with its hook (the last push of the enhancement's page was still in its hook at this hour), and written STOPPED at the top of its STATE page with what is done,
+1. EVERY SEAT IS STOPPED, on the owner's word of this morning: stop everything and prepare it for another account to take over. Each has pushed what stood, with its hook, and written STOPPED at the top of its STATE page with what is done,
    what is open and the next command. The table of lanes, their heads and what is left is in PICK-UP-HERE.md beside this page.
 
 2. THE FIRST FULL RUN, 51938633846, READ TO ITS END: 61,789 cases in 5,508 test files, 196 red in 103 files (the day before: 754 in 392). Of the 103, some thirty files are cured by hand on `lane/run-cures-2026-12-26`; the rest
@@ -144,3 +144,8 @@
 7. THE CURES OF THE FIRST RUN, on `lane/run-cures-2026-12-26` (3684ef0c84, 38c51822be, 32f1a3fac1): the browser cases run in twelve parts of up to 75 minutes, since three of eight parts were cut at 45; the links at the foot of every
    page have their sign under the pointer again, which they had lost by wearing a button's class; three small modules leave two files of the forge that had outgrown their ceiling, and the births are the same before and after (a hash over
    420 settlements); a ruler gets an old house back only where it stands. The search is no slower than before, and still misses its 100 ms by a little on a shared machine: open.
+
+8. ADDED AT 13:00 UTC: the enhancement's page is pushed too (e023a6808a). ANOTHER SLIP AGAINST THE NINE CLOSED FILES, by its builder, who reports it at the top of its STATE: from 12:40 a push of its own had nothing to send, so the
+   hook saw no lane and began the whole check with the whole local suite; stopped after about twelve minutes, nothing of its output read. Before that, one plain search over tests/ for a word, names only, with no output kept. The
+   same trap has caught the chair and the join today. THE RULE FROM NOW ON, in every builder's first order: look with `git ls-remote` that the remote is older before a push, and make no commit while a push runs.
+   Commits ebbc30717e to 4850565d21 of that lane end without the two trailer lines; they are pushed and stand as they are.
