@@ -83,7 +83,7 @@ city said of its burning ground who lies there (src/data/riteLines.js, two rows)
 - G 29, left. A telling chosen by its number for a rookery's rumour was chosen from the lines of a house of thieves; the record does not say under which frame a number was chosen, so
   no rule could tell an old one from a new one. Its other words, its id and its place stand.
 
-## Taken up with the joined copy (lane/join-7-2026-12-25 at 7f91d9aa15)
+## Taken up with the joined copy (lane/join-7-2026-12-25 at 483b509c11)
 
 - Both sides' words are kept. Who owes is read as the tie's sentence says it (src/data/people/debtorOf.js), in the half right tale of a debt too; that tale is passed over where the one
   it names owes somebody by a tie or by their own card. The deal in which a maker's changed rumour is looked for reads the tie as it is stored, as it did when they wrote.
@@ -93,6 +93,10 @@ city said of its burning ground who lies there (src/data/riteLines.js, two rows)
   each of the earlier ones (composeRumors in src/domain/rumors/townRumors.js).
 - The ties of a file for players are laid by whoever makes the file (src/domain/display/dmScreen.js, src/lib/worldExport.js, src/domain/briefs/composers.js; the world book is handed
   records already laid by the print's door), so the workers that print carry no table of the ties.
+
+- A verdict on bad blood reads the kind of what lies between the two, as the joined copy had it. Its six lines for a half right tale named who has no part in it; they speak of the tale and
+  clear nobody, by the chair's word under class 1 (243 to 248 below). The joined copy's other want of the dragon's tribute gave way to the sentence the chair gave this lane (242).
+- The joined copy's new passes over a card (a hook, a secret, a want or a look said anew, the looks in turn, the dealing beside a trade at a stand) ask the mark of a chosen line too.
 
 ## Left, and why
 
@@ -104,7 +108,7 @@ city said of its burning ground who lies there (src/data/riteLines.js, two rows)
 ## What is red and why
 
 Every test file that names a file of this lane, and the scans of tests/lint, tests/architecture and tests/build, were laid beside the joined copy without this lane, test name by
-test name and message by message. What touches the files changed after the last joining was laid beside 7f91d9aa15 once more. Red there and not on the joined copy: the one of
+test name and message by message. What touches the files changed since was laid beside 483b509c11 once more, with every file that was red before. Red there and not on the joined copy: the one of
 stablePickIds below. Every other red is red on the joined copy too. The number of tests/property/espionageRiderDormancyFence.test.js stands. Types, strict types and lint are clean.
 
 Tests set to the new truth, each with its reason on the line:
@@ -137,7 +141,7 @@ Not looked at: the pages in a browser and a printed file. Both were read through
 ## How to run the proof again
 
 - npx vitest run tests/domain/coherence/round1VoicesRumours.test.js tests/domain/coherence/round1VoicesRite.test.js tests/domain/coherence/round1VoicesQuotes.test.js
-  tests/domain/coherence/round1VoicesChanged.test.js (each about a minute when it runs alone; births and changed settlements both)
+  tests/domain/coherence/round1VoicesChanged.test.js tests/domain/coherence/round1VoicesChosen.test.js tests/domain/coherence/round1VoicesSurfaces.test.js (each about a minute when it runs alone; births and changed settlements both)
 - npx vitest run tests/domain/display/powerSaysNeeds.test.js (every line of the pools against what the need looks for)
 - npx vitest run tests/domain/rumors tests/domain/voices tests/data/voicesLines.test.js tests/domain/display/powerSays.test.js
 
@@ -343,7 +347,7 @@ src/data/riteLines.js, lines that speak of graves, where the dead are burned ($1
 151. The man's family has begun to ask why the pyre was so slow to catch
 152. The memorial stone of one founder has been defaced
 153. Two families came to set a stone in the same place. Somebody sold it twice.
-154. marks where the plague dead were burned
+154. dead were burned, and people walk around it
 155. Fresh ash marks a row of pyres at the edge of $1, all built in the same week. The people who built them still glance at the treeline while they work.
 156. New memorial stones stand along the road to $1 in neat rows. They have no names on them, but somebody tends them.
 157. The dead of $1 are burned on two grounds now, the old faith's and the new. Whoever builds the pyres builds both, and is careful not to say which they prefer.
@@ -442,3 +446,11 @@ src/data/powerSays/artisans.js, a sickness, said for the pyre:
 
 src/data/people/goalFamilies.js, a want:
 242. Collect the tribute a distant dragon demands before the dragon comes to fetch it.
+
+src/data/rumors/rumorLines.js (from R1-rumor-lines.tsv), what is so of a half right tale by the kind of what lies between the two:
+243. The two rivals in this tale are {person} and {other}.
+244. The two at odds over who gives the orders are {person} and {other}.
+245. The two with a hold on each other are {person} and {other}.
+246. The secret in this tale is between {person} and {other}.
+247. The trouble in this tale is between {power} and {rightPower}.
+248. The rivalry in this tale is between {power} and {rightPower}.
