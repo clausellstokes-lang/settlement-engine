@@ -327,11 +327,21 @@ export const FUNDED_EMBATTLED_SHOWN = lineText({ text: 'Embattled region. Fortif
 export const FUNDED_EMBATTLED_VOLUNTEERS = lineText({ text: 'Embattled region. Fortification is kept and volunteers turn out, but the pressure on them never lets up.', needs: ['force: volunteers'] });
 export const FUNDED_EMBATTLED_NO_FORCE = lineText({ text: 'Embattled region. Fortification stands, but the pressure on it never lets up.', excludes: ['force: kept'] });
 
+/** ROUND 2 (force, 4): the reasons that name who of the place holds the works or stands behind them, and each as it is while occupiers hold them. */
+const REASONS_OF_ITS_OWN = Object.freeze(/** @type {Array<[string, string]>} */ ([
+  [FUNDED_EMBATTLED_SHOWN, FUNDED_EMBATTLED_NO_FORCE],
+  ['Creatures press in all the time, and the defenders have no wall or palisade to stand behind.', 'Creatures press in all the time.'],
+  ['Embattled region with no military force. The defences have no garrison, militia or mercenaries to hold them.', 'Embattled region with no military force of its own.'],
+  [' The settlement is only just holding out.', ''],
+  [' has no garrison and no professional watch to man its walls.', ' has no garrison and no professional watch.'],
+  ['The settlement will not hold: its defences are barely maintained and the defenders are few, because so little is spent on them.', 'Its defences are barely maintained, because so little is spent on them.'],
+]));
 /**
  * A defence vulnerability's reason as printed: "forces are present and paid" only where a paid force stands.
  * @param {string} reason @param {unknown} record @returns {string}
  */
 export function fundingReasonAsPrinted(reason, record) {
+  if (record && activeCrisisTypes(record).includes('occupied')) return REASONS_OF_ITS_OWN.reduce((out, [was, is]) => out.replace(was, is), String(reason));
   if (!String(reason).startsWith(FUNDED_EMBATTLED_SHOWN)) return reason;
   const f = orderForceOf(record);
   if (f.paid) return reason;
@@ -422,7 +432,7 @@ const HIRED_FOR_PAY = Object.freeze(/** @type {Array<[string, string]>} */ ([
 export const HIRED_IDLE = 'There is no standing guard, and the occupiers allow the hired company no work.';
 /** VETOABLE wording. */
 export const CHARTER_IDLE = 'There is no standing guard, and the siege has stopped the bounty work of the charter hall.';
-import { hireStoppedBy } from './hiredAtWork.js'; import { crisisLineHere } from './crisisLinesHere.js';
+import { activeCrisisTypes } from '../facts/crisisKind.js'; import { hireStoppedBy } from './hiredAtWork.js'; import { crisisLineHere } from './crisisLinesHere.js';
 
 // ── ROUND 1 (2026-12-25; docs/chair/2026-12-25/round-1/defence.md) ── at the END, so no cited line above moves.
 import { armsShortHere, comesByWater, courtSaidByItsName, musterThins } from './defenceTruths.js';

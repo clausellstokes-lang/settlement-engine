@@ -9,8 +9,10 @@ import { applyTownChange } from '../../src/domain/townEdit/door.js';
 import { rulerChoicesOf } from '../../src/domain/townEdit/rulerChoose.js';
 import { governmentChoicesOf } from '../../src/domain/townEdit/governmentChoose.js';
 import { defenseDeskRead } from '../../src/components/new/defenseDeskRead.js';
+import { crisisHooksOf } from '../../src/domain/crisis/crisisHooks.js';
+import { powerDescShownOf } from '../../src/domain/dossier/powerStrata.js';
 import { arrivalSceneShown } from '../../src/domain/display/arrivalSceneShown.js';
-import { deriveCriminalStructure, deriveDefenseReadiness, deriveGuardAssessment, deriveSafetyLine, deriveSupportingCapabilities } from '../../src/domain/display/defenseDisplay.js';
+import { deriveCriminalStructure, deriveDefenseReadiness, deriveDefenseVulnerabilities, deriveGuardAssessment, deriveSafetyLine, deriveSupportingCapabilities } from '../../src/domain/display/defenseDisplay.js';
 import { crimeKindsShown } from '../../src/domain/display/crimeKindsShown.js';
 import { foundationRowsShown } from '../../src/domain/display/foundationRowsShown.js';
 import { npcGoalShownOf, npcOnImportsOf } from '../../src/domain/display/npcInteriorityRead.js';
@@ -21,6 +23,8 @@ import { defenseSlice } from '../../src/pdf/lib/viewModelBodySlices.js';
 import { defenseHeadline } from '../../src/pdf/lib/headlines.js';
 import { stabilityPrinted, stabilityShown } from '../../src/domain/display/stabilityWords.js';
 import { governsLine } from '../../src/domain/summary/settlementQuickGuide.js';
+import { institutionDescShown } from '../../src/domain/display/institutionDescShown.js';
+import { churchLineShown } from '../../src/domain/display/churchLinesElsewhere.js';
 import { institutionDisplayNameShownIn } from '../../src/domain/display/institutionDisplayNameShown.js';
 import { crisesNamed } from '../../src/domain/display/crisesShown.js';
 import { powerDeskRead, powerDeskReadings } from '../../src/components/new/powerDeskRead.js';
@@ -106,6 +110,9 @@ export function pagesOf(s) {
     drawn: desks.map((d) => sentencesOf(d).join('\n')).join('\n'), box: desks.map((d) => sentencesOf(d.status.override).join('\n')).join('\n'), headline: defenseHeadline(defenseSlice(s), null, s) || '',
     stability: String(stabilityPrinted(stabilityShown(s)) ?? ''), governs: governsLine(s), crisisNames: crisesNamed(s.stress).names,
     judge: quarrelJudgeOf(s)?.who ?? null, power: ['a', 'b', 'c', 'd'].map((p) => { const at = { ...s, id: `${s.id}-${p}` }; return sentencesOf(powerDeskRead(at, { publicDossier: false, playerView: false, readings: powerDeskReadings(at, {}) })).join('\n'); }).join('\n'),
+    powers: (s.powerStructure?.factions || []).map((/** @type {any} */ f) => powerDescShownOf(s, f, f.desc)).join('\n'), weak: deriveDefenseVulnerabilities(s).map((/** @type {any} */ v) => JSON.stringify(v)).join('\n'),
+    hooks: [s.stress].flat().filter(Boolean).flatMap((/** @type {any} */ e) => crisisHooksOf(s, e)).map((h) => h.text).join('\n'),
+    cards: liveInstitutions(s).map((i) => String(institutionDescShown(/** @type {any} */ (i), s, { audience: 'owner' }) ?? '')).join('\n'), pressure: String(churchLineShown(s.pressureSentence, s) ?? ''),
     told: defenseSlice(s).militaryStress?.summary ?? '', support: deriveSupportingCapabilities(s).map((c) => c.note).join('\n'), economy: threat('Economic Survival'), scene: String(arrivalSceneShown(s.arrivalScene, s) ?? ''),
     crime: crime?.key ?? null, houses: liveInstitutions(s).map((i) => String(i?.name ?? '')), crises: [s.stress].flat().filter(Boolean).map((/** @type {any} */ x) => x.type),
   };
@@ -129,8 +136,8 @@ const HELD_BY_ITS_OWN = new RegExp(['people to hold it', 'walls and fighters', '
   'gate tally', 'walls against the siege', 'meeting the siege', 'every stretch of it is watched', 'spread along a wall', 'shut itself in against', 'defenders of its own', 'whoever leads the defence', 'owns a weapon', 'every guard and every store', 'a place in the defence', 'less to hold out with',
   'nobody to put on its walls', 'manned by whoever', 'too few hands for its defences', "people on [^.]*'s defences"].join('|'));
 
-/** What the guard's line, public order, the summary of the crisis, the supporting notes, the money's row and the arrival scene say of a place that its own people hold. */
-const OWN_PEOPLE_KEEP = /\b(?:garrison|watch|militia|company|guard|guards|hall)\b[^.]* (?:keeps?|holds?) the gates|get past the|where the guard sees them|nobody in charge of order|There is no watch|old families keep the peace|The garrison keeps order|military command has taken charge|guarding the food|defending their own homes|provides enforcement|musters when it is needed|a turn at the lookout|keep a lookout|have to decide whether to hold out|own ships hold|defenders are already paid|kept paid|manned around the clock|always watching the treeline|There are people on the walls|The guards challenge/;
+/** What the guard's line, public order, the summary of the crisis, the supporting notes, the money's row, the arrival scene, the pressure on the place, the cards of its houses, its powers and its people, its weaknesses and the hooks of its crises say of a place that its own people hold. */
+const OWN_PEOPLE_KEEP = /\b(?:garrison|watch|militia|company|guard|guards|hall)\b[^.]* (?:keeps?|holds?) the gates|get past the|where the guard sees them|nobody in charge of order|There is no watch|old families keep the peace|The garrison keeps order|military command has taken charge|guarding the food|defending their own homes|provides enforcement|musters when it is needed|a turn at the lookout|keep a lookout|have to decide whether to hold out|own ships hold|defenders are already paid|kept paid|manned around the clock|always watching the treeline|There are people on the walls|The guards challenge|organized (?:their own defence|to defend the place)|drawn up for its own defence|[Gg]ate duty|hold the gates|rota is their own|households hold the rota|keep the peace|Keeps the law|force of the law|keepers of order|[Ll]ast refuge|final hold|coordinates local defence|takes up the local defence|musters the defence|deciding whether to ask for terms|people on the walls have|have no garrison, militia or mercenaries to hold|to man its walls|take up arms;|take up arms if trouble|answers for keeping order|enforces ordinances|leads the defence|Leads the defence|[Hh]old the line through/;
 
 /** Each class of force.md, and what may not stand in one settlement. @type {ReadonlyArray<readonly [string, (p: Pages, s: any) => boolean]>} */
 export const CLASSES = Object.freeze([
@@ -165,5 +172,5 @@ export const CLASSES = Object.freeze([
   ['7: no guard is named where nobody keeps one', (p) => !isKept(p) && !has(p, /adventurers'/i) && /local guard|where the guard sees them|The guard keeps the gates/.test(`${p.guard}\n${p.safety}`)],
   ['2: the Power page sends no quarrel to the priests where another judges', (p) => !!p.judge && !/^the priests?$/.test(p.judge) && /takes its quarrels over land and law/.test(p.power)],
   ['13: a watch that was never meant for war does not keep the walls in one', (p) => /a watch to keep (?:them|it)\./.test(p.invasion)],
-  ['4: under an occupation nobody of the place keeps its gates, its order or its lookout', (p) => p.crises.includes('occupied') && OWN_PEOPLE_KEEP.test([p.guard, p.safety, p.told, p.support, p.economy, p.scene].join('\n'))],
+  ['4: under an occupation nobody of the place keeps its gates, its order or its lookout', (p) => p.crises.includes('occupied') && OWN_PEOPLE_KEEP.test([p.guard, p.safety, p.told, p.support, p.economy, p.scene, p.cards, p.pressure, p.powers, p.weak, p.hooks, p.heads].join('\n'))],
 ]);

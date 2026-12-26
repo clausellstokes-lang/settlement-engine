@@ -70,10 +70,10 @@ export const DAWN_WORK = Object.freeze({
 
   /** `defence`: the defence capacity is critical or collapsed, and a real outside threat stands at medium or above (ruling 8). */
   defence: frozen([
-    { id: 'W0', text: 'The watch musters thin, and ordinary work waits until the rounds of the walls are done.', needs: ['walls', 'guardPresence', 'watch'] },
-    { id: 'W1', text: 'Before any other work, someone walks the length of the walls and looks for gaps.', needs: ['walls'] },
-    { id: 'W2', text: 'People wait for word from those on guard before they go out to work.', needs: ['guardPresence'], excludes: ['crisis: under_siege'] },
-    { id: 'W3', text: 'Those sworn to turn out in danger meet briefly at first light before going to their own work.', needs: ['militia'] },
+    { id: 'W0', text: 'The watch musters thin, and ordinary work waits until the rounds of the walls are done.', needs: ['walls', 'guardPresence', 'watch'], excludes: ['crisis: occupied'] },
+    { id: 'W1', text: 'Before any other work, someone walks the length of the walls and looks for gaps.', needs: ['walls'], excludes: ['crisis: occupied'] },
+    { id: 'W2', text: 'People wait for word from those on guard before they go out to work.', needs: ['guardPresence'], excludes: ['crisis: under_siege', 'crisis: occupied'] },
+    { id: 'W3', text: 'Those sworn to turn out in danger meet briefly at first light before going to their own work.', needs: ['militia'], excludes: ['crisis: occupied'] },
     { id: 'W4', text: 'The gates stay shut until it is fully light.', needs: ['gate'], excludes: ['crisis: under_siege'] },
     { id: 'W5', text: 'Each household checks its own door before anyone goes out to work.', needs: ['institution: dwellings'], excludes: ['crisis: under_siege'] },
     { id: 'W6', text: 'Someone walks the edges of the fields before the ordinary work begins.', needs: ['institution: farmland'], excludes: ['crisis: under_siege'] },
@@ -113,12 +113,12 @@ export const DAWN_WORK = Object.freeze({
 
   /** `default`: the calm place (LINES-1b: B18 to B26 the calm small place's lines). */
   default: frozen([
-    { id: 'B0', text: 'The bakers light their ovens first, then the smiths their forges. The watch changes as the gates open.', needs: ['institution: bakery', 'institution: smith', 'guardPresence', 'watch', 'gate'], excludes: ['crisis: under_siege'] },
+    { id: 'B0', text: 'The bakers light their ovens first, then the smiths their forges. The watch changes as the gates open.', needs: ['institution: bakery', 'institution: smith', 'guardPresence', 'watch', 'gate'], excludes: ['crisis: under_siege', 'crisis: occupied'] },
     { id: 'B1', text: 'The bakers have the first bread out as people wake.', needs: ['institution: bakery'] },
     { id: 'B2', text: 'Most mornings the first thing you hear is hammering from the forge.', needs: ['institution: smith'] },
     { id: 'B3', text: 'The first grain of the day is on its way to {mill}.', needs: ['institution: mill'] },
     { id: 'B4', text: 'Stalls go up at {market} at first light, and the first buyers come soon after.', needs: ['market'], excludes: ['crisis: under_siege'] },
-    { id: 'B5', text: 'Those who kept guard through the night hand over at first light and go home to sleep.', needs: ['guardPresence'] },
+    { id: 'B5', text: 'Those who kept guard through the night hand over at first light and go home to sleep.', needs: ['guardPresence'], excludes: ['crisis: occupied'] },
     { id: 'B6', text: 'The gates are opened, and people begin to come and go.', needs: ['gate'], excludes: ['crisis: under_siege', 'crisis: plague_onset'] },
     { id: 'B7', text: 'Each household draws its water before anyone starts work.', needs: ['institution: waterSource', 'tier: ≤ village'] },
     { id: 'B8', text: 'Those who fish are out before first light and back with the catch by mid-morning.', needs: ['fish'], excludes: ['crisis: under_siege'] },
@@ -130,7 +130,7 @@ export const DAWN_WORK = Object.freeze({
     { id: 'B14', text: 'The first boats are being unloaded at {docks} as it grows light.', needs: ['docks', 'navigable'], excludes: ['crisis: under_siege', 'crisis: plague_onset'] },
     { id: 'B15', text: 'The stores are opened, and the first grain goes out to be ground.', needs: ['institution: granary', 'institution: mill'] },
     { id: 'B16', text: 'The fires under {bathhouse} are lit before dawn, so the water is hot when the first bathers come.', needs: ['institution: bathhouse'] },
-    { id: 'B17', text: 'The night\'s guard comes down off the walls at first light, and the day\'s guard goes up.', needs: ['walls', 'guardPresence'] },
+    { id: 'B17', text: 'The night\'s guard comes down off the walls at first light, and the day\'s guard goes up.', needs: ['walls', 'guardPresence'], excludes: ['crisis: occupied'] },
     { id: 'B18', text: 'People walk the fields first to see how they stand.', needs: ['institution: farmland', 'tier: ≤ village'], excludes: ['crisis: under_siege'] },
     { id: 'B19', text: 'Before they start work, people stop at the elder\'s door to talk it over.', needs: ['office: elders'] }, // WORDS-2 E5 (intake 3): the elders' own form, never a headman's
     { id: 'B20', text: 'Someone is always up early to let the beasts out.', needs: ['livestock', 'tier: ≤ village'], excludes: ['crisis: under_siege'] },

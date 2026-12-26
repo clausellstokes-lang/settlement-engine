@@ -651,11 +651,22 @@ export const KIND_CLAIM_LINES = Object.freeze(/** @type {Readonly<Record<string,
  */
 export function powerDescShownOf(settlement, faction, text) {
   const written = text && text === /** @type {{ desc?: unknown } | null | undefined} */ (faction)?.desc ? writtenFor(faction, 'desc') : undefined;
-  return written ?? churchLineShown(heldLine(settlement, faction, powerDescClaimShown(settlement, faction, text)), /** @type {never} */ (settlement)); // SOUTH ASIAN BUILD 1, U1: the culture's words
+  return written ?? churchLineShown(armsUnderOccupiers(settlement, faction, heldLine(settlement, faction, powerDescClaimShown(settlement, faction, text))), /** @type {never} */ (settlement)); // SOUTH ASIAN BUILD 1, U1: the culture's words
 }
 
 /** The line as it holds of the power that stands there (`seat/ownLineHolds.js`); what a maker wrote stands. @param {unknown} settlement @param {unknown} faction @param {string} desc */
 const heldLine = (settlement, faction, desc) => (isMakersWords(settlement, desc) || /** @type {{ _userEdits?: { desc?: unknown } } | null | undefined} */ (faction)?._userEdits?.desc ? desc : ownLineShown(settlement, faction, desc));
+
+/** The lines of the power under arms that have it keep the order or take up arms, and each as occupiers leave it (ROUND 2, force, 4), in the words the guard's line and the house's card have. */
+const ARMS_AT_WILL = Object.freeze(/** @type {Array<[RegExp, string]>} */ ([
+  [/^(?:Well-funded )?(Town|City) watch; [^.]*\./, '$1 watch; it walks only the rounds the occupiers allow.'],
+  [/^Able-bodied residents who take up arms; [^.]*\./, 'Able-bodied residents who take up arms only when the occupiers allow it.'],
+  [/^No watch or patrol stands here; [^.]*\./, 'No watch or patrol stands here.'],
+  [/^Small for a place of this size; it cannot enforce the law everywhere at once\./, 'Small for a place of this size.'],
+]));
+/** @param {unknown} settlement @param {unknown} faction @param {string} desc @returns {string} */
+const armsUnderOccupiers = (settlement, faction, desc) => (typeof desc !== 'string' || !activeCrisisTypes(/** @type {object} */ (settlement)).includes('occupied') || isMakersWords(settlement, desc) || /** @type {{ _userEdits?: { desc?: unknown } } | null | undefined} */ (faction)?._userEdits?.desc
+  ? desc : ARMS_AT_WILL.reduce((out, [was, is]) => out.replace(was, is), desc));
 
 /** D-1's reading of the description, before its words are read in the town's culture. @param {unknown} settlement
  * @param {{ isGoverning?: unknown } | null | undefined} faction @param {unknown} text @returns {string} */
@@ -698,3 +709,4 @@ export function ofClaimedKind(card, kinds) {
 const PATROL_BEFORE = /^Armed patrol of able-bodied residents;/;
 import { writtenFor } from '../display/writtenWords.js'; // SAMPLE WORDS: a text written for a power is printed as written
 import { ownLineShown } from '../seat/ownLineHolds.js';
+import { activeCrisisTypes } from '../facts/crisisKind.js'; // ROUND 2 (force, 4)

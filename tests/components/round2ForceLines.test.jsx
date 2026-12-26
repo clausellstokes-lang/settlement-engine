@@ -21,7 +21,7 @@ import { DefenseTab } from '../../src/components/new/tabs/DefenseTab.jsx';
 import { threatDisplay } from '../../src/components/map/settlementThreat.js';
 import { THREAT_WORD } from '../../src/components/generate/choiceWords.js';
 import { loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
-import { deriveGuardAssessment, deriveSafetyLine } from '../../src/domain/display/defenseDisplay.js';
+import { deriveDefenseReadiness, deriveGuardAssessment, deriveSafetyLine, deriveSupportingCapabilities } from '../../src/domain/display/defenseDisplay.js';
 import { npcGoalShownOf, npcOnImportsOf } from '../../src/domain/display/npcInteriorityRead.js';
 import { defenceAsManned, tooFewHands } from '../../src/domain/facts/worksManned.js';
 import { orderForceOf } from '../../src/domain/facts/orderForce.js';
@@ -35,6 +35,10 @@ import { anchorFactsOf } from '../../src/components/new/tabs/dailyLifeView.js';
 import { listingTags } from '../../src/components/gallery/listingWords.js';
 import { seatStateOf } from '../../src/domain/seat/seatState.js';
 import { ready } from '../../src/domain/editKit/ready/safety.js';
+import { CRISIS_SUMMARY_POOLS, crisisSummaryForSurface, FORCE_TWINS, OCCUPIED_SIEGE_TWINS } from '../../src/domain/crisis/crisisSummaryVantage.js';
+import { institutionDisplayNameShownIn } from '../../src/domain/display/institutionDisplayNameShown.js';
+import { defworkFill } from '../../src/domain/display/stateProse/defenseStateProse.js';
+import { standingDefenseForces } from '../../src/domain/institutions/defenseInstitutionBuckets.js';
 import { liveInstitutions } from '../../src/domain/institutions/institutionRoster.js';
 
 afterEach(cleanup);
@@ -120,6 +124,45 @@ describe('the third reading: what stands beside the printed page', () => {
     const said = (/** @type {any} */ s) => [render(<DefenseTab settlement={s} />).container.textContent, leavesOf(<DefenseSecurity settlement={s} vm={buildViewModel({ settlement: s, phase: 'canon' })} stateProse={null} narrativeMode={false} />).join('')]
       .map((text) => /Armed citizens are the only defence|no organized force/i.test(String(text)));
     expect([said(bare), said(held)]).toEqual([[true, true], [false, false]]);
+  });
+  test('a siege beside an occupation: the box is told by the occupation, on the page and in the book, and its head and its list stay', () => {
+    const both = changed(born('x-occupied-town-0'), 'siege');
+    const box = buildViewModel({ settlement: both, phase: 'canon' }).defense.militaryStress;
+    expect(box.type).toBe('under_siege');
+    const pool = (/** @type {'occupied' | 'under_siege'} */ kind) => /** @type {any} */ (CRISIS_SUMMARY_POOLS)[kind].defence;
+    const said = (/** @type {string} */ line) => line.replace(/\{name\}/g, both.name);
+    const told = [...Object.values(pool('occupied')), FORCE_TWINS.occupied.defence.official].map((x) => said(String(x)));
+    expect(told).toContain(box.summary);
+    const page = render(<DefenseTab settlement={both} publicDossier={false} playerView={false} />).container.textContent || '';
+    expect(page).toContain(box.summary);
+    expect(page).toMatch(/Active crises\s*Under occupation, under siege/);
+    expect(page).toMatch(/walks? only the rounds the occupiers allow/);
+    for (const line of Object.values(pool('under_siege'))) expect(page).not.toContain(said(String(line)));
+  });
+  test('the cover, the Overview and tonight name no lookout and no leader of an occupied place under siege', () => {
+    const stress = [{ type: 'under_siege' }, { type: 'occupied' }];
+    for (const [surface, rows] of Object.entries(OCCUPIED_SIEGE_TWINS)) for (const vantage of Object.keys(rows)) {
+      const lines = Array.from({ length: 24 }, (_, i) => crisisSummaryForSurface(stress[0], 'Here', /** @type {any} */ (surface), undefined, `k${i}`, { name: 'Here', stress }));
+      expect(lines.join('\n')).toContain(String(rows[vantage].holding).replace('{name}', 'Here'));
+      expect(lines.filter((l) => /lookout|leaders/.test(String(l)))).toEqual([]);
+    }
+  });
+  test('the ships and the pay are nobody\'s of an occupied place', () => {
+    const s = born('b-town-24');
+    const port = (/** @type {any[]} */ stress) => ({ ...s, stress, config: { ...s.config, tradeRouteAccess: 'port' }, economicState: { ...s.economicState, compound: { ...s.economicState.compound, inst: { ...s.economicState.compound.inst, hasNavy: true, hasPort: true } } },
+      institutions: [...s.institutions, { name: 'Navy', status: 'active' }, { name: 'Docks/port facilities', status: 'active' }, { name: 'Garrison', status: 'active' }] });
+    const note = (/** @type {any} */ at) => deriveSupportingCapabilities(at).find((c) => c.label === 'Naval Defence')?.note;
+    expect(note(port([]))).toMatch(/^The place's own ships hold the sea approaches/);
+    expect(note(port([{ type: 'occupied' }]))).toBe('There are warships in the port.');
+    const money = (/** @type {any[]} */ stress) => deriveDefenseReadiness(port(stress)).find((r) => r.label === 'Economic Survival')?.assess;
+    expect(money([{ type: 'occupied' }])).not.toMatch(/defenders|garrison/);
+  });
+  test('the wall is called what the page calls it, and the stored name still says whether it is one', () => {
+    const steppe = place(['Citadel'], {}, { config: { culture: 'greek' } });
+    const shown = institutionDisplayNameShownIn('Citadel', steppe).toLowerCase();
+    expect(shown).not.toBe('citadel');
+    expect(defworkFill(standingDefenseForces(steppe), steppe)).toBe(shown);
+    expect(defworkFill(standingDefenseForces(steppe))).toBe('citadel');
   });
   test('no line is offered of a guard that is not there', () => {
     const bare = changed(born('b-town-1'), 'nohall+nowatch+walls');

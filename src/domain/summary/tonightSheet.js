@@ -376,7 +376,7 @@ function crisisOf(source) {
   const official = lead && place ? crisisSummaryForSurface(lead, place, 'tonight', /** @type {Parameters<typeof crisisSummaryForSurface>[3]} */ (factsOf(source)), pickKeyOf(source, place), source) : null;
   const said = official && official !== clean(lead?.summary) ? official : null;
   const head = said ? `${type}. ${said}` : place ? `${place}: ${type}` : type;
-  const tail = castTail(persons);
+  const tail = castTail(persons, occupiersHold(source));
   const line = tail ? `${said ? head : `${head}.`} ${tail}` : head;
   return { type, count: labels.length, place, person: persons[0]?.name || null, persons, line };
 }
@@ -387,9 +387,10 @@ function crisisOf(source) {
  * ("Macrina Denter (bears the brunt); Hortensia Denter (bears the brunt)."). Each person is attributed to their
  * own crisis only where the sheet carries more than one (each person was read off that crisis's cast).
  * @param {Array<{ name: string, role: string, kind?: string }>} persons
+ * @param {boolean} [occupied] an occupation is in force (ROUND 2, force, 4)
  * @returns {string}
  */
-function castTail(persons) {
+function castTail(persons, occupied = false) {
   if (!persons.length) return '';
   const several = new Set(persons.map((p) => p.kind || '')).size > 1;
   /** @param {{ kind?: string }} p */
@@ -400,7 +401,7 @@ function castTail(persons) {
       : `The worst of it falls on ${listOf(persons.map((p) => p.name))}.`;
   }
   const parts = persons.map((p) => {
-    const clause = /** @type {Record<string, (h: string) => string>} */ (LINE_ROLE_CLAUSE)[p.role];
+    const clause = occupied && p.role === 'defender' ? wouldLeadTheDefence : /** @type {Record<string, (h: string) => string>} */ (LINE_ROLE_CLAUSE)[p.role];
     const said = clause ? clause(p.name) : p.name;
     return several ? `in the ${nounOf(p)}, ${said}` : said;
   });
@@ -657,7 +658,7 @@ function pressingPeopleOf(source, hooks) {
       const here = castHolderOf(of, role);
       if (!here) continue;
       const part = partOf.get(here.hit.npc) || { held: here, role, kind: of.kind };
-      add(here.hit, 'cast', reasonOf(part.role, { it: crisisInSentence(part.kind) }), { castLabel: CRISIS_ROLE_LABEL[part.role], castId: part.held.castId, castKind: part.held.castKind, line: part.held.own.line, says: part.held.own.says });
+      add(here.hit, 'cast', part.role === 'defender' && occupiersHold(source) ? wouldLeadIn(crisisInSentence(part.kind)) : reasonOf(part.role, { it: crisisInSentence(part.kind) }), { castLabel: CRISIS_ROLE_LABEL[part.role], castId: part.held.castId, castKind: part.held.castKind, line: part.held.own.line, says: part.held.own.says });
     }
   }
   /** @type {Array<{ row: typeof npcs[number], power?: import('./tonightPressing.js').Anchor | null }>} */
@@ -890,7 +891,7 @@ function pressingHooksOf(source, people, hooks) {
   const said = new Set(people.flatMap((p) => [p.line, p.secret, p.hook, p.tie].filter(Boolean)));
   const cast = people.filter((p) => p.why === 'cast');
   /** @param {string} text @returns {boolean} */
-  const partSaid = (text, /** @type {unknown} */ kind) => cast.some((p) => p.castKind === kind && Object.values(LINE_ROLE_CLAUSE).some((clause) => {
+  const partSaid = (text, /** @type {unknown} */ kind) => cast.some((p) => p.castKind === kind && [...Object.values(LINE_ROLE_CLAUSE), wouldLeadTheDefence].some((clause) => {
     const [before, after] = clause('|').split('|').map((part) => part.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
     return new RegExp(`^In the [^,]+, ${before}${p.name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?: of [^,]+)?${after}\\.$`).test(text);
   }));
@@ -931,3 +932,4 @@ import { personShownOf } from '../../domain/seat/rulerTitleShown.js'; // R90: th
 import { STRESS_TYPE_MAP } from '../../data/stressTypes.js'; import { thorpePrinted } from '../display/thorpePrinted.js'; import { crisisNamePrinted } from '../display/crisisNamePrinted.js'; import { statusCase } from '../display/labelCase.js'; // rows 1497, 1463
 import { toldOf, writtenFor } from '../display/writtenWords.js'; // SAMPLE WORDS
 import { hireStoppedBy } from '../display/hiredAtWork.js'; import { standingDefenseForces } from '../institutions/defenseInstitutionBuckets.js'; // R1 CRISIS
+import { occupiersHold, wouldLeadIn, wouldLeadTheDefence } from '../crisis/defenderUnderOccupiers.js'; // ROUND 2 (force, 4)

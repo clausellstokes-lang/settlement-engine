@@ -11,6 +11,7 @@
  * @enforced-by tests/domain/coherence/round2Force.test.js
  */
 import { orderForceOf } from '../facts/orderForce.js';
+import { activeCrisisTypes } from '../facts/crisisKind.js';
 
 /** The line of a paid force, and of volunteers. @type {ReadonlyArray<readonly [string, string]>} */
 export const PAID_AND_VOLUNTEERS = Object.freeze(/** @type {Array<[string, string]>} */ ([
@@ -35,11 +36,17 @@ const FED_AND_ARMED = /^Must keep (.+) fed and armed on what the seat allows\.$/
 const TO_VOLUNTEERS = new Map(PAID_AND_VOLUNTEERS);
 const TO_PAID = new Map(PAID_AND_VOLUNTEERS.map(([paid, unpaid]) => [unpaid, paid]));
 
+/** What the one who defends wants in a siege (`crisis/castWants.js`): under an occupation the line is not theirs to hold, and the people still are (ROUND 2, force, 4). */
+const HOLDS_THE_LINE = /^([Hh])old the line through (the [^.]+?) with the people they have\./;
+/** @param {string} line @param {unknown} settlement @returns {string} */
+const withoutTheLine = (line, settlement) => (activeCrisisTypes(/** @type {object} */ (settlement)).includes('occupied') ? line.replace(HOLDS_THE_LINE, (_, h, crisis) => `${h === 'H' ? 'L' : 'l'}ook after the people they have through ${crisis}.`) : line);
+
 /**
  * A commander's line as the force that stands bears it; any other line, and every line where no force is kept, comes back as it is.
  * @template T @param {T} line @param {unknown} settlement @returns {T}
  */
 export function lineOfTheForce(line, settlement) {
+  if (typeof line === 'string' && HOLDS_THE_LINE.test(line)) return /** @type {T} */ (/** @type {unknown} */ (withoutTheLine(line, settlement)));
   if (typeof line !== 'string' || !(TO_VOLUNTEERS.has(line) || TO_PAID.has(line) || FED_AND_PAID.test(line) || FED_AND_ARMED.test(line))) return line;
   const force = orderForceOf(settlement);
   const said = force.volunteers ? TO_VOLUNTEERS.get(line) ?? line.replace(FED_AND_PAID, 'Must keep $1 fed and armed on what the seat allows.')

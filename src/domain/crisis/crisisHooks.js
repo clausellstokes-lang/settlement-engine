@@ -312,11 +312,12 @@ export function crisisHooksOf(settlement, entry, facts = settlementHookFacts(set
   // CENSUS-1d unit 2 (Appendix B row 94, kind T): the role's clause is resolved through
   // `resolveDeclared` (a declared clause is answered by this record's `factsOf`, read only when it
   // declares) and noted in the ledger; a clause is a template of the holder.
-  const clauseOf = holder && LINE_ROLE_CLAUSE[holder.role]
+  const roleClause = holder && LINE_ROLE_CLAUSE[holder.role]
     ? lineText(resolveDeclared(LINE_ROLE_CLAUSE[holder.role], {
       facts: () => factsOf(settlement), poolId: `LINE_ROLE_CLAUSE.${holder.role}`, surface: 'crisis',
     }).line)
     : null;
+  const clauseOf = roleClause && holder?.role === 'defender' && occupiersHold(settlement) ? wouldLeadTheDefence : roleClause; // ROUND 2 (force, 4)
   if (holder && clauseOf && str(holder.reason) && !pluralHouseHolder(holder, s)) {
     const text = speakTrue((n) => inHolderNumber(castSentenceOf(n, clauseOf, holderWords(s, holder, kind, cast), holder), holder), noun, facts);
     if (text) out.push({ text, bound: 'cast', link: linkOf(holder) });
@@ -459,3 +460,4 @@ function foodStillGrown(settlement, note) {
   return grown === 0 ? note.replace('only part of the usual food is still produced here', 'no food is produced here') : note;
 }
 import { institutionBackers } from '../dossier/powerSupport.js'; // R1 CRISIS, class 6: whom a house stands behind
+import { occupiersHold, wouldLeadTheDefence } from './defenderUnderOccupiers.js'; // ROUND 2 (force, 4)

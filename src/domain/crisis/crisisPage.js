@@ -20,7 +20,7 @@
 import { crisisNamePrinted } from '../display/crisisNamePrinted.js';
 import { castReasonShown, crisisHookFor, crisisNoteFor } from './crisisHooks.js'; import { churchLineShown } from '../display/churchLinesElsewhere.js'; // SOUTH ASIAN BUILD 1, U1
 import { crisisContainer } from '../facts/crisisKind.js';
-import { CAST_ABSENCES, CRISIS_ROLE_LABEL, STAKE_REASONS, effectiveCastOf } from './crisisCast.js';
+import { CAST_ABSENCES, STAKE_REASONS, effectiveCastOf } from './crisisCast.js';
 import { composeTonightSheet } from '../summary/tonightSheet.js';
 import { entityIdFor } from '../dossier/entityLinks.js';
 import { factionIdFromName } from '../../lib/entities.js';
@@ -375,7 +375,7 @@ export function composeCrisisPage(settlement) {
       hook: thorpePrinted(crisisHookFor(s, entry)),
       cast: (cast?.roles || []).map((r) => ({
         role: r.role,
-        roleLabel: CRISIS_ROLE_LABEL[r.role] || r.role,
+        roleLabel: roleLabelHere(r.role, s),
         kind: r.kind,
         id: r.id,
         doorId: castDoorId(s, r.kind, r.id),
@@ -385,7 +385,7 @@ export function composeCrisisPage(settlement) {
       })),
       // Row 639: the line of a part nobody has is left out where the crisis can do without the part; a needed part keeps it.
       absent: (cast?.absent || []).filter((a) => !PARTS_DONE_WITHOUT.has(a.role))
-        .map((a) => ({ role: a.role, roleLabel: CRISIS_ROLE_LABEL[a.role] || a.role, reason: speak(ABSENCE_PRINTED[a.reason] ?? a.reason) })),
+        .map((a) => ({ role: a.role, roleLabel: roleLabelHere(a.role, s), reason: speak(ABSENCE_PRINTED[a.reason] ?? a.reason) })),
       edited,
       // TAIL-CRISIS-6 (the chair's ruling K25 (c), 2026-11-15, vetoable by the owner): a power the crisis has truly not
       // touched (no stake of its own, no quarrel the record names, not the governing power) takes NO ROW: "has no stake yet"
@@ -415,3 +415,4 @@ export function composeCrisisPage(settlement) {
 import { thorpePrinted } from '../display/thorpePrinted.js'; // row 1463: the smallest size's word as printed
 import { orderByName } from '../display/nameOrder.js';
 import { crisisStoryOf } from './crisisStory.js'; // at the end, so no cited line moves
+import { roleLabelHere } from './defenderUnderOccupiers.js'; // ROUND 2 (force, 4)

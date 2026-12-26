@@ -13,6 +13,7 @@ const BIRTHS = [
   ...SIZES.slice(0, 5).flatMap((size) => Array.from({ length: 8 }, (_, i) => `b-${size}-${i}`)), ...['b-metropolis-0', 'b-metropolis-3', 'b-metropolis-11'],
   'b-village-23', 'b-city-20', 'b-city-22', 'b-hamlet-26', 'b-town-10', 'b-town-29', 'b-village-28',
   'x-under_siege-hamlet-0', 'x-under_siege-hamlet-2', 'x-under_siege-village-1', 'x-under_siege-town-1', 'x-under_siege-city-1', 'x-occupied-thorp-0', 'x-occupied-village-0', 'x-occupied-town-0', 'x-occupied-city-0',
+  'x-under_siege+occupied-hamlet-0', 'x-under_siege+occupied-village-1', 'x-under_siege+occupied-town-0', 'x-under_siege+occupied-city-1',
   'x-monster_pressure-village-1', 'x-monster_pressure-hamlet-2', 'x-monster_pressure-city-2', 'x-monster_pressure-metropolis-0', 'x-wartime-village-0', 'x-wartime-city-1', 'x-famine-hamlet-0', 'x-famine-thorp-0',
   'x-succession_void-town-0', 'x-politically_fractured-town-0', 'x-politically_fractured-village-0',
 ];
