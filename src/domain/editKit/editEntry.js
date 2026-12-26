@@ -7,15 +7,16 @@
  *          eyes write); for a single part that is no card, a fixed name with no position in it (`part:history.founding`).
  *   field  the keys from the part to the words; a position stands in it only INSIDE the part (one line of a card's own list).
  *   html   the words (the Description's markup alone); font, size and ink from the fixed sets.
+ *   typed  true where the maker typed the words themselves (typedByMaker.js); not there where they did not.
  *
  * The server's builder sets the stored shape of 225 to match; when its words stand, the key names below are the only lines
  * that change. Nothing else in the kit reads a stored entry's keys.
  */
 
 /** The stored entry's own key names, read here and nowhere else. */
-export const ENTRY_KEYS = Object.freeze({ part: 'part', field: 'field', html: 'html', font: 'font', size: 'size', ink: 'ink' });
+export const ENTRY_KEYS = Object.freeze({ part: 'part', field: 'field', html: 'html', font: 'font', size: 'size', ink: 'ink', typed: 'typed' });
 
-/** @typedef {{ part: string, field: Array<string|number>, html: string, font: unknown, size: unknown, ink: unknown }} Edit */
+/** @typedef {{ part: string, field: Array<string|number>, html: string, font: unknown, size: unknown, ink: unknown, typed?: true }} Edit */
 
 /** @param {unknown} k */
 const isKey = (k) => (typeof k === 'string' && k !== '') || (Number.isInteger(k) && /** @type {number} */ (k) >= 0);
@@ -32,7 +33,7 @@ export function readEdit(entry) {
   if (typeof part !== 'string' || !part) return null;
   if (!Array.isArray(field) || field.length === 0 || !field.every(isKey)) return null;
   return { part, field: [...field], html: typeof e[ENTRY_KEYS.html] === 'string' ? /** @type {string} */ (e[ENTRY_KEYS.html]) : '',
-    font: e[ENTRY_KEYS.font], size: e[ENTRY_KEYS.size], ink: e[ENTRY_KEYS.ink] };
+    font: e[ENTRY_KEYS.font], size: e[ENTRY_KEYS.size], ink: e[ENTRY_KEYS.ink], ...(e[ENTRY_KEYS.typed] === true ? { typed: /** @type {const} */ (true) } : {}) };
 }
 
 /**

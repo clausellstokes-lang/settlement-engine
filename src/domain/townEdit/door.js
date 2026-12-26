@@ -172,7 +172,10 @@ export function runTownChange(kinds, save, change) {
     .filter((l, i, all) => !listedKeys.has(lineKey(l)) && all.findIndex((x) => lineKey(x) === lineKey(l)) === i);
   for (const line of followLines(followed)) if (!listedKeys.has(lineKey(line)) && !more.some((l) => lineKey(l) === lineKey(line))) more.push(line);
   const told = new Set(followed.where);
-  const whole = typeof kind.atTheEnd === 'function' ? kind.atTheEnd(/** @type {any} */ (settlement), /** @type {any} */ (followed.settlement)) : followed.settlement;
+  const worked = typeof kind.atTheEnd === 'function' ? kind.atTheEnd(/** @type {any} */ (settlement), /** @type {any} */ (followed.settlement)) : followed.settlement;
+  // which lines hold the maker's own words, as the step leaves them; a settlement handed back as it stood has its own notes
+  const whole = asItWas ? worked : typedAfterChange(settlement, worked, result.delta);
+  if (!sameJson(/** @type {any} */ (settlement).dmNotes?.[TYPED_KEY], /** @type {any} */ (whole).dmNotes?.[TYPED_KEY])) more.push(TYPED_LINE);
   const lines = more.length ? [...result.delta, ...more] : result.delta;
   // handed back as it stood, its own lines tell every difference
   const placed = asItWas ? lines : withPlaceLines({ .../** @type {any} */ (stood), townPlaces: /** @type {any} */ (settlement).townPlaces }, ended, settled, powersThatStayed(/** @type {import('./backsFeed.js').Rec} */ (bareThen), ended, lines));
@@ -205,3 +208,4 @@ import { powerCardsAnew } from './powerCards.js'; // every power's card says whe
 import { houseLinesAnew } from './houseLinesAnew.js'; // an institution's description says what is so today; at the end, so no cited line moves
 import { crisisCastsAnew } from './crisisCastsAnew.js'; // whoever a standing crisis touches is who stands there today; at the end, so no cited line moves
 import { powerTiesAnew, wordedPowerTiesOf } from './powerTiesAnew.js'; // the ties between the powers, the word for stability and the recent conflict are today's; at the end, so no cited line moves
+import { TYPED_KEY, TYPED_LINE, typedAfterChange } from '../editKit/typedByMaker.js'; import { sameJson } from '../../kernel/sameJson.js'; // which lines the maker typed; at the end, so no cited line moves

@@ -7,69 +7,22 @@
  * suggestionWords.js turns a code back into its line.
  * @enforced-by tests/lib/suggestionTally.test.js
  */
-import { fnv1a32, mix32 } from '../kernel/proseHash.js';
 import { slugify } from '../kernel/slugify.js';
 import { CRISIS_KINDS, crisisOf } from '../domain/facts/crisisKind.js';
+import { namesOf, suggestionCode } from '../domain/editKit/wordsCompared.js';
 import { withKnownValues } from './forgedValues.js';
 import { track, EVENTS } from './analytics.js';
 
+/** How words are compared, in its one home: Edit mode asks the same of what a maker typed (domain/editKit/typedByMaker.js). */
+export { namesOf, wordsCompared, suggestionCode } from '../domain/editKit/wordsCompared.js';
+
 /** The most codes one list of an event holds. */
 const MOST = 60;
-/** What stands in a name's place while words are compared; a slot of a table (`{a}`) stands for a name too. */
-const SIGN = '\uE001';
-/** What stands for the settlement's size: one line is one line in a village and in a city. */
-const PLACE = '\uE002';
 
 /** @param {unknown} v @returns {string} words of any kind as a code: small letters and digits, everything else one underline */
 export const asCode = (v) => slugify(String(v ?? '').replace(/([a-z0-9])([A-Z])/g, '$1_$2'), { sep: '_' });
 /** A catalogue name's code. @param {unknown} name */
 export const nameCode = (name) => slugify(name, { sep: '_', max: 64 });
-
-/** @param {unknown} v @returns {any[]} */
-const list = (v) => (Array.isArray(v) ? v : []);
-/** Where a settlement keeps the names it is given after its forging: its neighbours' and its god's. */
-const LATER = Object.freeze([['', 'neighbourNetwork'], ['', 'neighborRelationship'], ['config', 'primaryDeitySnapshot']]);
-/** @type {WeakMap<object, string[]>} */
-const NAMES = new WeakMap();
-
-/**
- * The names a settlement holds: its own, its neighbours', its people's (whole, and each part of them), its houses', its powers', its government's and its gods'.
- * @param {any} settlement @returns {string[]}
- */
-export function namesOf(settlement) {
-  if (!settlement || typeof settlement !== 'object') return [];
-  const known = NAMES.get(settlement);
-  if (known) return known;
-  const power = settlement.powerStructure || {};
-  const people = list(settlement.npcs).flatMap((p) => [p?.name, ...String(p?.name ?? '').split(/[\s()]+/).filter((w) => /^\p{Lu}/u.test(w) && w !== 'The')]);
-  const named = (/** @type {any} */ x) => (typeof x === 'string' ? [x] : [x?.name, x?.faction, x?.neighbourName, x?.neighborName, ...list(x?.formerNames)]);
-  const rows = [...[settlement.institutions, power.factions].flatMap(list), ...LATER.flatMap(([from, key]) => { const at = (from ? settlement[from] : settlement)?.[key]; return Array.isArray(at) ? at : [at]; })];
-  const all = [settlement.name, power.government, ...people, ...rows.flatMap(named),
-    ...list(settlement.conflicts).flatMap((c) => list(c?.parties)), ...list(power.factionRelationships).flatMap((t) => list(t?.pair))];
-  const names = [...new Set(all.filter((n) => typeof n === 'string').map((n) => n.replace(/[\u2018\u2019]/g, "'").replace(/^the\s+/i, '').trim()).filter((n) => n.length > 1 && /\p{L}/u.test(n)))];
-  NAMES.set(settlement, names);
-  return names;
-}
-
-/** Words as they are compared: each name one sign, with the article before it and the possessive after it; then letters alone. @param {unknown} words @param {ReadonlyArray<string>} names */
-export function wordsCompared(words, names) {
-  let text = String(words ?? '').replace(/[\u2018\u2019]/g, "'").replace(/(?:\b[Tt]he )?\{[^{}|]*\}/g, SIGN);
-  if (names.length) {
-    const any = [...names].sort((a, b) => b.length - a.length).map((n) => n.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|');
-    text = text.replace(new RegExp(`(?<![\\p{L}\\p{N}])(?:[Tt]he )?(?:${any})(?![\\p{L}\\p{N}])`, 'gu'), SIGN);
-  }
-  return text.toLowerCase().replace(/\uE001(?:'s\b|')/g, SIGN).replace(/[^\p{L}\p{N}\uE001]+/gu, ' ').trim().replace(/(?<!\p{L})(?:thorp|hamlet|village|town|city|metropolis)(?!\p{L})/gu, PLACE);
-}
-
-/**
- * The code of a suggested line: 11 small letters and digits (twelve could be taken for an id, which the totals leave out).
- * @param {unknown} words @param {ReadonlyArray<string>} [names] the settlement's own names
- * @returns {string}
- */
-export function suggestionCode(words, names = []) {
-  const text = wordsCompared(words, names);
-  return `${fnv1a32(text).toString(36).padStart(7, '0')}${mix32(fnv1a32(`~${text}`)).toString(36).padStart(7, '0').slice(-4)}`;
-}
 
 /** What an event says of the settlement: closed lists alone. @param {any} settlement */
 export function placeOf(settlement) {

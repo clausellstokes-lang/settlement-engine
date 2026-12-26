@@ -1,5 +1,5 @@
 import { useEditKit } from './EditKitContext.jsx'; import { useOwnWords } from './OwnWordsContext.jsx';
-import { OpenEye, ClosedLid, Quill } from './editMarks.jsx';
+import { OpenEye, ClosedLid, Quill, Signature } from './editMarks.jsx';
 import { noteRiseFrom } from './editKitMotion.js';
 import { noteCalled } from './calledBy.js';
 import MakerWords from './MakerWords.jsx';
@@ -21,6 +21,10 @@ import '../../styles/editKit.css';
  * OUT OF EDIT MODE: only a hidden part (the closed lid) and an edited part (the gold quill) keep a mark, at the
  * right edge of the line where it follows the part's words.
  * ON ANY OTHER PAGE THAN THE MAKER'S OWN: nothing at all (EditKitContext.jsx).
+ *
+ * WORDS THE MAKER TYPED THEMSELVES HAVE A SIGNATURE (the owner's order of 2026-12-26), a sign and no button, left of the eye in a column of its own: the
+ * eye's and the quill's columns never move for it, and a part without it leaves it no room. Out of Edit mode the words have one sign: the signature
+ * where they were typed, else the gold quill. What is typed is told by the kit alone (`typedAt`; domain/editKit/typedByMaker.js), so no other page has it.
  *
  * A quill stands only on a part the saved record holds by its address (one part, never two); the gold quill shows where a
  * field of that part holds an edit. AN EYE NAMES ITS ACT ("Hide ..." or "Show ...") AND CARRIES NO PRESSED STATE. AN EYE
@@ -46,6 +50,14 @@ export const MARK_DRAWN = Object.freeze({ display: undefined, alignItems: undefi
 /** The name of a card's eye the share holds back to start with (the chair's words, FOR THE OWNER to strike). */
 export const HELD_BACK = 'Hidden from readers by default';
 
+/** The signature's name and its hint. */
+export const TYPED_WORDS = 'Your own words';
+
+/** The signature as it stands on any row of the maker's own page. */
+export function SignatureMark() {
+  return <span className="ek-mark ek-mark--gold ek-mark--own" role="img" aria-label={TYPED_WORDS} title={TYPED_WORDS}><Signature /></span>;
+}
+
 /** The line an eye's failed write leaves by its part (drafted, FOR THE OWNER). */
 export const EYE_FAILED = Object.freeze({ hide: 'This was not hidden. Try again.', show: 'This was not shown. Try again.' });
 
@@ -53,7 +65,8 @@ export default function PartMarks({ address, label, eyeAddress = address, eye = 
   const kit = useEditKit();
   const door = useTownPagesOpen();
   const quill = asksQuill && kit.owner && ((!!door && address.startsWith('card:npc:')) || kit.hasPart(address));
-  if (!kit.owner || kit.marksHidden || (!eye && !quill)) return null;
+  const typed = kit.owner && !!kit.typedAt?.(address, field);
+  if (!kit.owner || kit.marksHidden || (!eye && !quill && !typed)) return null;
   // a card the share holds back to start with: closed and inert (the chair's ruling of 01:13 UTC, point 4)
   const heldBack = eye && typeof kit.cardEye === 'function' && kit.cardEye(eyeAddress).inert;
   const hidden = eye && (heldBack || kit.isHidden(eyeAddress));
@@ -66,6 +79,8 @@ export default function PartMarks({ address, label, eyeAddress = address, eye = 
     return (
       <>
       <span className="ek-marks ek-marks--edit" data-edit-kit-part={address}>
+        {typed && <SignatureMark />}
+        {typed && !eye && <span className="ek-room" aria-hidden="true" />}
         {eye && (
           <Button variant="ghost" style={MARK_DRAWN} className={['ek-mark', 'ek-mark--eye', hidden && 'ek-mark--closed', heldBack && 'ek-mark--inert'].filter(Boolean).join(' ')}
             aria-label={eyeName} title={eyeName} aria-disabled={heldBack ? 'true' : undefined}
@@ -81,18 +96,18 @@ export default function PartMarks({ address, label, eyeAddress = address, eye = 
           </Button>
         )}
         {/* a lone eye stands in the eyes' own column: the quill's place stays empty (NEW WORDS 16, row 1222) */}
-        {beside || (eye && !quill && <span className="ek-room" aria-hidden="true" />)}
+        {beside || ((eye || typed) && !quill && <span className="ek-room" aria-hidden="true" />)}
         {/* K7: the failure line stands under the row, out of its flow, never moving what shares the row (editKit.css) */}
         {failed && <span className="ek-failed" role="status" data-edit-kit-failed={eyeAddress}>{EYE_FAILED[failed]}</span>}
       </span>
       </>
     );
   }
-  if (!hidden && !edited) return null;
+  if (!hidden && !edited && !typed) return null;
   return (
     <span className="ek-marks ek-marks--after" data-edit-kit-part={address}>
       {hidden && <span className="ek-mark ek-mark--closed" role="img" aria-label="Hidden from readers" title="Hidden from readers"><ClosedLid /></span>}
-      {edited && <span className="ek-mark ek-mark--gold" role="img" aria-label="Edited by you" title="Edited by you"><Quill /></span>}
+      {typed ? <SignatureMark /> : edited && <span className="ek-mark ek-mark--gold" role="img" aria-label="Edited by you" title="Edited by you"><Quill /></span>}
     </span>
   );
 }

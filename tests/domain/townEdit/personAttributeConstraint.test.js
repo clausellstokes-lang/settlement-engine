@@ -51,9 +51,11 @@ describe('a person\'s constraint', () => {
         expect(done.ok, JSON.stringify(done.code)).toBe(true);
         const now = cardOf(done.town.settlement, p.id).activeConstraint;
         if (words === null) expect(options).toContain(now); else expect(now).toBe(words);
-        expect(done.delta.map((l) => [l.op, l.thing.kind, l.field])).toEqual([['change', 'person', 'activeConstraint']]);
+        // THE MAKER'S SIGNATURE (2026-12-26): words of their own, and those alone, are noted as theirs, and the delta lists the note
+        const own = words === 'Owes the ferrymen.' ? [['change', 'part', undefined]] : [];
+        expect(done.delta.map((l) => [l.op, l.thing.kind, l.field])).toEqual([['change', 'person', 'activeConstraint'], ...own]);
         expect(unlistedDifferences(s, done.town.settlement, done.delta)).toEqual([]);
-        expect(without({ ...done.town.settlement, npcs: done.town.settlement.npcs.map((q) => (q.id === p.id ? { ...p, ...q } : q)) }, p.id)).toBe(without(s, p.id));
+        expect(without({ ...done.town.settlement, dmNotes: s.dmNotes, npcs: done.town.settlement.npcs.map((q) => (q.id === p.id ? { ...p, ...q } : q)) }, p.id)).toBe(without(s, p.id));
       }
       expect(applyTownChange(save, change(p.id, { value: 'Not a line of the post.' }))).toMatchObject({ ok: false, code: 'not_an_option' });
       expect(applyTownChange(save, change(p.id, { typed: 'a\nb' }))).toMatchObject({ ok: false, code: 'bad_words' });

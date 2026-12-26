@@ -651,6 +651,9 @@ function writeTraits(settlement, change, id, raw, base) {
   const saidBy = (/** @type {string[]} */ words) => words.some((w) => says({ flaw: w }) === stands);
   // the line is the traits' where one of the words says it, or, where none of them names a way of dealing, what lies under them
   const again = now.length && stands && (saidBy(dealers(before)) || says(before) === stands) && !saidBy(now) ? says(personality) : null;
+  // each word is a suggestion of its own: typed is a line with one the site does not offer there
+  const offered = new Set([...pool, ...(isTypedLine(settlement, id, `personality.${TEMPERAMENT_PARTS[part]}`) ? [] : traitWords(text(before[TEMPERAMENT_PARTS[part]])))]);
+  noteTypedLine(settlement, id, `personality.${TEMPERAMENT_PARTS[part]}`, { was: text(before[TEMPERAMENT_PARTS[part]]), now: line, known: line && traitWords(line).every((w) => offered.has(w)) ? [line] : [] });
   card.personality = personality;
   if (again && again !== stands) {
     card.presentation = { ...rec(card.presentation), behaviour: again };
@@ -705,7 +708,7 @@ function apply(settlement, change) {
       return apply(settlement, { ...picked, value: asRow });
     }
     const lines = dealingRows ? dealingRows.map((r) => r.behaviour) : options;
-    return writeTyped(settlement, change, attribute, id, typedBound(lineOf(attribute, change.part), lines), raw);
+    return writeTyped(settlement, change, attribute, id, typedBound(lineOf(attribute, change.part), lines), raw, lines);
   }
   let value;
   if (change.value !== undefined) {
@@ -910,22 +913,26 @@ export function takeTie(settlement, tie, id, stream) {
   return { delta: [...delta, ...told.delta], left: told.left };
 }
 
+/** Where each line stands on the card. @type {Readonly<Record<string, string>>} */
+const TYPED_AT = Object.freeze({ 'goal-short': 'goal.short', 'goal-long': 'goal.long', secret: 'secret.what', presentation: 'presentation.behaviour', hook: 'plotHooks.0', constraint: 'activeConstraint' });
 /** A line's key in TYPED_BOUNDS. @param {string} attribute @param {unknown} part */
 const lineOf = (attribute, part) => (attribute === 'goal' ? (part === 'long' ? 'goal-long' : 'goal-short') : attribute);
 
 /**
  * THE MAKER'S WORDS WRITTEN ((PT)): each at the place its attribute's option is stored (a trait's line is `writeTraits`; a goal's part in the goal with that part's intent taken away, the secret's words with nothing beside them, the
  * presentation's first line, the one hook, the post's limit); nothing below is dealt again. Empty words empty the place.
- * @param {Rec} settlement @param {Rec} change @param {string} attribute @param {string} id @param {number} bound @param {string} raw
+ * @param {Rec} settlement @param {Rec} change @param {string} attribute @param {string} id @param {number} bound @param {string} raw @param {ReadonlyArray<string>} offered the lines suggested there
  * @returns {{ ok: true, settlement: Rec, delta: DeltaLine[], left: LeftLine[] } | { ok: false, code: string, detail?: number }}
  */
-function writeTyped(settlement, change, attribute, id, bound, raw) {
+function writeTyped(settlement, change, attribute, id, bound, raw, offered) {
   const guarded = typedWords(raw, bound);
   if ('code' in guarded) return 'detail' in guarded ? { ok: false, code: guarded.code, detail: guarded.detail } : { ok: false, code: guarded.code };
   const words = guarded.words;
   const card = /** @type {Rec} */ (list(settlement.npcs).find((p) => String(p.id) === id));
   /** @type {string} */
   let field = attribute;
+  const place = TYPED_AT[lineOf(attribute, change.part)];
+  noteTypedLine(settlement, id, place, { was: lineWords(card, place), now: words, known: offered });
   if (attribute === 'goal') {
     const part = change.part === 'long' ? 'long' : 'short';
     const intent = { ...rec(rec(card.goal).intent) };
@@ -972,3 +979,4 @@ import { liveInstitutions } from '../institutions/institutionRoster.js'; // TOWN
 import { seatedRulerOf } from '../seat/seatOffice.js'; // GOVERNMENT ONE 7: whose first the seat's person is; at the end, so no cited line moves
 import { makersTie } from './placesMade.js'; // the maker's own tie stays as they made it; at the end, so no cited line moves
 import { traitLine, traitWords } from '../../data/people/traitWords.js'; import { contraryToAny } from '../../data/people/contraryTraits.js'; // TRAIT CHOICES; at the end, so no cited line moves
+import { isTypedLine, lineWords, noteTypedLine } from '../editKit/typedByMaker.js'; // which lines hold the maker's own words; at the end, so no cited line moves

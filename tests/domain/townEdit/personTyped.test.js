@@ -47,7 +47,8 @@ describe('(PT) the maker\'s own words on a person\'s lines', () => {
       const result = step(town, { kind: 'set-person-attribute', id, attribute, ...(part ? { part } : {}), typed: `  ${words}  ` });
       expect(result.ok, `${attribute} ${part}: ${result.code}`).toBe(true);
       expect(at(card(result.town.settlement, id)), `${attribute} ${part}`).toBe(words);
-      expect(result.delta).toEqual([expect.objectContaining({ op: 'change', thing: { kind: 'person', id }, cause: 'attribute_typed' })]);
+      // THE MAKER'S SIGNATURE (2026-12-26): the settlement notes that they typed this line, and the delta lists the note beside the line itself
+      expect(result.delta).toEqual([expect.objectContaining({ op: 'change', thing: { kind: 'person', id }, cause: 'attribute_typed' }), { op: 'change', thing: { kind: 'part', name: 'dmNotes' }, cause: 'typed_by_the_maker' }]);
       expect(unlistedDifferences(town, result.town.settlement, result.delta), `${attribute} ${part}`).toEqual([]);
     }
   });

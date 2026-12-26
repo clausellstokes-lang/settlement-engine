@@ -439,6 +439,8 @@ function apply(settlement, change) {
   landMemberships(settlement, card, house, houseName, people, tier);
 
   settlement.npcs = [...people, card];
+  // a role in the maker's own words is their typing; a name is none
+  if (roleTyped) noteTypedLine(settlement, id, 'role', { was: '', now: role, known: [...addablePersonRoles(), ...(face ? [face] : [])] });
   settlement[COUNTERS_KEY] = { ...rec(settlement[COUNTERS_KEY]), person: next };
   /** @type {DeltaLine[]} */
   const delta = [{ op: 'add', thing: { kind: 'person', id }, cause: 'added' }, { op: 'change', thing: { kind: 'part', name: COUNTERS_KEY }, cause: 'counter' }];
@@ -473,3 +475,4 @@ function takesAPlace(settlement, people, card, tier) {
 export default { kind: ADD_PERSON, apply };
 import { liveInstitutions } from '../institutions/institutionRoster.js'; // TOWN SECOND 1, T9: a ruined house does not count for a new person (the chair's ruling of 05:25 UTC on 2026-12-20); at the end of the file, so no cited line moves
 import { seatedRulerOf } from '../seat/seatOffice.js'; // GOVERNMENT ONE 7: whose first the seat's person is; at the end, so no cited line moves
+import { noteTypedLine } from '../editKit/typedByMaker.js'; // at the end, so no cited line moves

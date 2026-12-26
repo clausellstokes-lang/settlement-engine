@@ -150,6 +150,8 @@
  * account-actions and the worker's list, SERVER; the one helper, NOBODY; the trigger function, TRIGGER. USER +4, SERVER +3, NOBODY +1, TRIGGER +1.
  * AN EXAMPLE'S ADDRESS (2026-12-26), by hand, by the grants migration 270 states: set_example_address(uuid,text), USER (revoked from public, anon and
  * authenticated, granted to authenticated by name; privileged people alone, checked inside), also in SIGNED_IN_ONLY. USER +1.
+ * TYPED BY THE MAKER (2026-12-26), by hand, by the grants migration 273 states: _dossier_edits_unsaid(jsonb) NOBODY and _dossier_typed_unsaid()
+ * TRIGGER (each revoked from public, anon and authenticated). The two functions 273 re-states keep their rows. NOBODY +1, TRIGGER +1.
  */
 export const KEPT_OPEN_REASONS = Object.freeze({
   "operator_message_class_for_template(text)": "named in check operator_messages.operator_messages_template_class_check"
@@ -257,8 +259,10 @@ export const FUNCTION_CLASSES = Object.freeze({
   "_dossier_edits_check()": 'TRIGGER', // 225 (EDIT MODE 10, the chair's word of 01:46 UTC)
   "_dossier_edits_guard()": 'TRIGGER', // 225 (EDIT MODE 10, the chair's word of 01:46 UTC)
   "_dossier_edits_moved()": 'TRIGGER', // 259
+  "_dossier_edits_unsaid(jsonb)": 'NOBODY', // 273
   "_dossier_carry_cards()": 'TRIGGER', // 228 (CHAIN 3, the chair's ruling of 2026-12-21)
   "_dossier_people_kept()": 'TRIGGER', // 225 (EDIT MODE 10, the chair's word of 01:46 UTC)
+  "_dossier_typed_unsaid()": 'TRIGGER', // 273
   "_edit_field_path(jsonb,text,jsonb)": 'NOBODY', // 225 (EDIT MODE 10, the chair's word of 01:46 UTC)
   "_edit_item_mark(text)": 'NOBODY', // 225 (EDIT MODE 10, the chair's word of 01:46 UTC)
   "_edit_item_words(jsonb,text)": 'NOBODY', // 259
