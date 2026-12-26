@@ -51,7 +51,7 @@ const SMALL_NUMBERS = Object.freeze(['', 'one', 'two', 'three', 'four', 'five', 
 
 /** @param {string} line @returns {string} the line spelled as the site spells, an event by its one name */
 function spelled(line) {
-  let out = line.replace(NAMES_RE, (_, plague, trial, verb) => (plague || trial) + (verb ? ` ${OF_ONE[/** @type {keyof typeof OF_ONE} */ (verb)]}` : ''));
+  let out = line.replace(NAMES_RE, (_, plague, trial, verb, at) => (plague || trial) + (!verb ? '' : ` ${/\band (?:the )?$/i.test(line.slice(0, at)) ? verb : OF_ONE[/** @type {keyof typeof OF_ONE} */ (verb)]}`)); // of two events joined by "and" the verb stays one of many
   for (const [from, to] of SPELLINGS) out = out.replace(from, to);
   return out.replace(/\b(for|lingered) ([1-9]) seasons\b/gi, (_, lead, n) => `${lead} ${SMALL_NUMBERS[Number(n)]} season${n === '1' ? '' : 's'}`);
 }

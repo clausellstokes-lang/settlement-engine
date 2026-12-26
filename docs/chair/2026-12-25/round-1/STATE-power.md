@@ -41,6 +41,19 @@ NO DRAW MOVES: 330 births compared before and after have the same people, houses
   smaller house) are held by `whoRulesLines.test.js` and `slipsPowerSecond.test.js`.
 - `npx vitest run tests/domain/seat/tieGround.test.js tests/domain/display/orderWordsShown.test.js tests/domain/seat/whoRulesLines.test.js tests/domain/seat/whyThisGovernment.test.js tests/domain/seat/ownLineHolds.test.js`
 
+## Five points of the chair, 2026-12-26
+1. What a maker typed or chose stands word for word. A line of a smaller house gives way only where it is, whole, one of the forge's own
+   (`src/data/people/linesOfASmallerHouse.js`, today's words and the older ones), and never where the person's ledger or the maker's words claim it.
+   `tests/domain/townEdit/typedLinesStand.test.js` types both lines through the change and reads the page, the PDF, the search and the Foundry export
+   (the PDF and the export print the Want alone). It was red on the lane before the cure.
+   The same gap was looked for in the other print steps and closed: a tie's lines (`tieGround.js`), three old lines (`linesSaidAnew.js`), a power's own
+   line (`ownLineHolds.js`, whole sentences in `src/data/powerOpenings.js`), and the guard's text (`orderWordsShown.js`). `chosenLines.js :: isChosen` is
+   in no lane this one has joined; it marks through the same ledger, which is asked.
+2. Of two events joined by "and" the verb stays "are" (`historyShown.js`).
+3. A power's ready line is picked by the settlement's own id, so the owner and a public copy read the same line (`ownLineHolds.js`).
+4. Critical, line 4, in the approved words (sentence 64 of the second round's list).
+5. "has pushed them aside" of the clergy (`churchLinesElsewhere.js`).
+
 ## What is red and why
 (to be filled from the last run)
 
@@ -100,3 +113,5 @@ Ties between people:
 143. {officer} has told {crime's person} that the next purse must be a heavier one.
 Institutions:
 144. One of the lord's choosing governs here.
+Power, a power's card, by its culture:
+145. There are clergy here, but they have little say in how the place is run; organized crime has pushed them aside.

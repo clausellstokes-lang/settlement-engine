@@ -58,7 +58,7 @@ const they = (/** @type {string} */ name) => powerVerb(name, 'it', 'they');
 
 /** The ruler and the crime [the ruler, the crime]. @type {ReadonlyArray<Row>} */
 const RULER_AND_CRIME = Object.freeze([
-  [/ hunting .+ in earnest but not catching all of it; /, (gov, crime, at, small) => {
+  [/^.+ (?:is|are) hunting .+ in earnest but not catching all of it; .+ pulls back and regroups, and does not go away\.$/, (gov, crime, at, small) => {
     if (small) return `${say(gov)} ${powerVerb(gov, 'keeps', 'keep')} an eye on the few who deal in stolen goods, and ${powerVerb(gov, 'does', 'do')} little more.`;
     if (at.empty) return `Nobody holds the seat to order a hunt, and ${say(crime)} goes about its business.`;
     if (at.occupied) return null;
@@ -66,26 +66,26 @@ const RULER_AND_CRIME = Object.freeze([
     if (!at.held) return `${say(gov)} ${powerVerb(gov, 'has', 'have')} those who work for ${say(crime)} driven out whenever they are caught, and some of them come back.`;
     return null;
   }],
-  [/ has bought key people in .+ rivals are the ones who get arrested\.$/, (gov, crime, at) => (at.kept || at.occupied ? null : `${say(crime)} has bought key people in ${say(gov)}. Its own crimes go unpunished, and nobody who asks about them gets an answer.`)],
-  [/ a front\. .+ decides the taxes, who gets arrested and who gets office; /, (gov, crime, at) => (at.kept || at.occupied ? null : `${say(gov)} ${powerVerb(gov, 'is', 'are')} a front. ${opens(say(crime))} decides the taxes and who gets office; the hall keeps up appearances because that suits ${say(crime)}.`)],
+  [/^.+ has bought key people in .+\. Its own crimes go unpunished, and its rivals are the ones who get arrested\.$/, (gov, crime, at) => (at.kept || at.occupied ? null : `${say(crime)} has bought key people in ${say(gov)}. Its own crimes go unpunished, and nobody who asks about them gets an answer.`)],
+  [/^.+ (?:is|are) a front\. .+ decides the taxes, who gets arrested and who gets office; the hall keeps up appearances because that suits .+\.$/, (gov, crime, at) => (at.kept || at.occupied ? null : `${say(gov)} ${powerVerb(gov, 'is', 'are')} a front. ${opens(say(crime))} decides the taxes and who gets office; the hall keeps up appearances because that suits ${say(crime)}.`)],
 ]);
 
 /** The crime and those under arms [the crime, the Military]. @type {ReadonlyArray<Row>} */
 const CRIME_AND_ARMS = Object.freeze([
-  [/ is making real arrests in the hunt for /, (crime, mil, at, small) => {
+  [/^.+ is making real arrests in the hunt for .+, but .+ knows (?:the streets and the people|the place and its people) better\. Those who go into hiding come back\.$/, (crime, mil, at, small) => {
     if (small) return `${say(mil)} knows who deals in stolen goods here, and leaves them be while nothing worse comes of it.`;
     if (!at.kept) return `${say(mil)} knows who works for ${say(crime)}, but nobody stands watch here to go after them.`;
     if (!at.held) return `${say(mil)} drives out whoever it catches working for ${say(crime)}, and some of them come back.`;
     return null;
   }],
-  [/ have a working arrangement: patrols keep out of some /, (crime, mil, at) => (at.kept ? null : `${say(mil)} and ${say(crime)} have a working arrangement: each knows what the other is doing, and neither speaks of it.`)],
-  [/ knows the patrol rota\. /, (crime, mil, at) => (at.kept ? null : `${say(mil)} knows where ${say(crime)} works, and ${say(crime)} knows that nobody stands watch here. Neither pushes the other hard enough to start a fight.`)],
+  [/^.+ and .+ have a working arrangement: patrols keep out of some .+, and some arrests are never made\. Those in command know about it, but the rank and file may not\.$/, (crime, mil, at) => (at.kept ? null : `${say(mil)} and ${say(crime)} have a working arrangement: each knows what the other is doing, and neither speaks of it.`)],
+  [/^.+ knows where .+ works, and .+ knows the patrol rota\. Neither (?:has yet pushed|pushes) the other hard enough to start a fight\.$/, (crime, mil, at) => (at.kept ? null : `${say(mil)} knows where ${say(crime)} works, and ${say(crime)} knows that nobody stands watch here. Neither pushes the other hard enough to start a fight.`)],
 ]);
 
 /** The ruler and those under arms [the ruler, the Military]; the two calm lines alone. @type {ReadonlyArray<Row>} */
 const RULER_AND_ARMS = Object.freeze([
-  [/ carries out what .+ decides?\.(?: The soldiers enforce the law and have no part in making it\.)?$/, (gov, mil, at) => ordersOf(gov, mil, at)],
-  [/ gives? the orders and .+ carries them out, and both are stronger for it\.$/, (gov, mil, at) => ordersOf(gov, mil, at)],
+  [/^.+ carries out what .+ decides?\.(?: The soldiers enforce the law and have no part in making it\.)?$/, (gov, mil, at) => ordersOf(gov, mil, at)],
+  [/^.+ gives? the orders and .+ carries them out, and both are stronger for it\.$/, (gov, mil, at) => ordersOf(gov, mil, at)],
 ]);
 /** @param {string} gov @param {string} mil @param {TieGround} at @returns {string | null} */
 const ordersOf = (gov, mil, at) => (at.empty ? `While nobody holds the seat, ${say(mil)} ${powerVerb(mil, 'waits', 'wait')} to see whose orders to take.`
@@ -93,19 +93,19 @@ const ordersOf = (gov, mil, at) => (at.empty ? `While nobody holds the seat, ${s
 
 /** The ruler and the merchants, the faith; the noble families and the ruler. @type {ReadonlyArray<Row>} */
 const RULER_AND_THE_REST = Object.freeze([
-  [/ under the rules .+ sets?, and pays? for a hearing in the hall /, (gov, merc, at) => (at.empty ? `While nobody holds the seat, ${say(merc)} ${powerVerb(merc, 'settles', 'settle')} among themselves what used to be asked of the hall.`
+  [/^.+ works? under the rules .+ sets?, and pays? for a hearing in the hall when (?:it wants|they want) something\.$/, (gov, merc, at) => (at.empty ? `While nobody holds the seat, ${say(merc)} ${powerVerb(merc, 'settles', 'settle')} among themselves what used to be asked of the hall.`
     : at.broken ? `${say(merc)} ${powerVerb(merc, 'is', 'are')} meant to work under the rules ${say(gov)} ${powerVerb(gov, 'sets', 'set')}, but ${at.broken} ${they(merc)} ${powerVerb(merc, 'keeps', 'keep')} the ones that suit.` : null)],
-  [/ the taxes and loans of .+ contracts and uphold the law\.$/, (gov, merc, at) => (at.empty ? `While nobody holds the seat, ${say(merc)} ${powerVerb(merc, 'has', 'have')} nobody to uphold ${powerVerb(merc, 'its', 'their')} contracts, and ${powerVerb(merc, 'lends', 'lend')} the hall nothing.`
+  [/^.+ needs? the taxes and loans of .+, and .+ needs? .+ to enforce (?:its|their) contracts and uphold the law\.$/, (gov, merc, at) => (at.empty ? `While nobody holds the seat, ${say(merc)} ${powerVerb(merc, 'has', 'have')} nobody to uphold ${powerVerb(merc, 'its', 'their')} contracts, and ${powerVerb(merc, 'lends', 'lend')} the hall nothing.`
     : at.broken ? `${say(gov)} ${powerVerb(gov, 'needs', 'need')} the taxes and loans of ${say(merc)}, who doubt, ${at.broken}, that anyone can make a contract hold.` : null)],
-  [/ rule is right and ordained\. Each props up the other\.$/, (gov, rel, at) => (at.empty ? `Nobody holds the seat, and ${say(rel)} ${powerVerb(rel, 'tells', 'tell')} people to be patient until somebody does.`
+  [/^.+ holds? the seat(?: and collects? the taxes)?; .+ tells? people that .+ rule is right and ordained\. Each props up the other\.$/, (gov, rel, at) => (at.empty ? `Nobody holds the seat, and ${say(rel)} ${powerVerb(rel, 'tells', 'tell')} people to be patient until somebody does.`
     : at.broken ? `${say(rel)} ${powerVerb(rel, 'tells', 'tell')} people that the rule of ${say(gov)} is right and ordained, and ${at.broken} fewer of them believe it.` : null)],
-  [/ long told people that .+ rule is right and ordained, but the two are now at odds over .+\.$/, (gov, rel, at) => (at.empty ? `Nobody holds the seat. ${opens(say(rel))} had long told people that ${say(gov)} ruled by right.` : null)],
-  [/ under the rule of .+ enough rights of .+ to bargain\.$/, (noble, gov, at) => (at.empty ? `${say(noble)} ${powerVerb(noble, 'keeps', 'keep')} ${powerVerb(noble, 'its', 'their')} own rights, whoever comes to hold the seat.` : null)],
+  [/^.+ holds? the seat(?: and collects? the taxes)?; .+ (?:has|have) long told people that .+ rule is right and ordained, but the two are now at odds over .+\.$/, (gov, rel, at) => (at.empty ? `Nobody holds the seat. ${opens(say(rel))} had long told people that ${say(gov)} ruled by right.` : null)],
+  [/^.+ lives? under the rule of .+ but keeps? enough rights of (?:its|their) own \(.+\) to bargain\.$/, (noble, gov, at) => (at.empty ? `${say(noble)} ${powerVerb(noble, 'keeps', 'keep')} ${powerVerb(noble, 'its', 'their')} own rights, whoever comes to hold the seat.` : null)],
 ]);
 
 const ROWS = Object.freeze([...RULER_AND_CRIME, ...CRIME_AND_ARMS, ...RULER_AND_ARMS, ...RULER_AND_THE_REST]);
 
-const MERCHANT_MONEY = /, but merchant money and .+ have taken most of /;
+const MERCHANT_MONEY = /, but merchant money and .+ have taken most of (?=(?:its|their) power\.$)/;
 const rowsOf = (/** @type {unknown} */ settlement) => { const rows = /** @type {Rec | null | undefined} */ (settlement)?.powerStructure?.factions; return /** @type {Rec[]} */ (Array.isArray(rows) ? rows.filter((r) => r && typeof r === 'object') : []); };
 
 /** The crime of a pair weighs next to nothing: the hall's own state says so, or its share does. @param {Rec} tie @param {Rec[]} rows */

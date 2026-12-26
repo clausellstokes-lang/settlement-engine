@@ -90,12 +90,12 @@ export const NAMED_LINES_SAID_ANEW = Object.freeze(/** @type {Array<[RegExp, str
   // what one craft makes, of a merchant who sells another thing (58)
   [/\bOnly the masters of (.+?) know how to make what .+? sells?, so the merchants pay their price\./, 'Nobody else here can make what $1 make, so the merchants pay their price.'],
   // two on one side in every quarrel, where their powers quarrel (260)
-  [/\bIn every quarrel this place has, /, 'In most quarrels here, '],
+  [/\bIn every quarrel this place has, (?=.+ are on the same side, and they seldom need to ask\.)/, 'In most quarrels here, '],
   // an event that decided who rules, where the rule rests on another ground (146); no single master, where one rules (79)
   // two powers that vote together, where they have no vote (R1 TIES)
   [/ vote together (against |whenever trade is at stake)/, ' side together $1'],
-  [/ decided who holds power here, and every household/, ' changed who has a say here, and every household'],
-  [/\bWith no single master here, getting anything done means\b/, 'Getting anything done here means'],
+  [/ decided who holds power here, (?=and every household still tells it the way its own side remembers it)/, ' changed who has a say here, '],
+  [/\bWith no single master here, getting anything done means winning over several sides\b/, 'Getting anything done here means winning over several sides'],
 ]));
 
 const HINT = /outvote them|vote together|only one named here|whatever the town was accustomed|is never caught makes|rule for no lord|last word are all|hereditary land rights|land for generations|protection operation tolerated|hall's offices|under arms|quiet (?:season|times)|(?:ordinary year|no crisis to call)|rest of the council|no paid hands|but little say|speaks for the place to outsiders|ailing ruler|guard captain is on|has been meeting anyone|Let the rest of|Only the masters of|every quarrel this place|decided who holds power|no single master|They are steady|ordinary business to settle|in good years|people accept it|has not broken yet|day without trouble|quiet daily round|idle hands|nothing threatens|nothing happens, however|business is steady|secure hold|place is secure|comfortable and hard|nothing troubles people|order is well kept|keeps the poor quiet/;

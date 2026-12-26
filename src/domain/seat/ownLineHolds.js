@@ -16,6 +16,8 @@ import { BASE_POWER_RENAMES } from '../../data/basePowerNames.js';
 import { backingRowFor } from '../../data/institutionBacking.js';
 import { POWER_DESCRIPTION_LINES } from '../../data/powerDescriptionLines.js';
 import { fnv1a32 } from '../../kernel/proseHash.js';
+import { pickKeyOf } from '../display/pickKey.js';
+import { isAnOpeningOfTheForge } from '../../data/powerOpenings.js';
 import { CLERGY_AT_MARGINS, CLERGY_WITH_WEIGHT, LABEL_RANK, WORTH_BUYING_WITHIN, oneOfTheThree } from '../factions/clergyLines.js';
 import { activeCrisisTypes } from '../facts/crisisKind.js';
 import { defenceOf } from '../facts/defence.js';
@@ -61,7 +63,7 @@ const LEARNED = /\blibrar|\bschool|\bscrib|\bsage|\bacadem|\bcollege|\bmonaster/
 const WATCH = /\bwatch\b/i;
 
 /**
- * Every line that claims a size, a standing or means, by the words it opens with (the older words with today's), and what it needs.
+ * Every line that claims a size, a standing or means, by the words it opens with (the older words with today's), and what it needs; asked only of a sentence the forge wrote, word for word (`data/powerOpenings.js`).
  * @type {ReadonlyArray<readonly [RegExp, (at: Ground) => boolean]>}
  */
 export const CLAIMS = Object.freeze([
@@ -174,7 +176,7 @@ export function deniedLineOf(s, rows, row) {
   const desc = String(row.desc ?? '');
   for (const [line, holds] of CLAIMS) {
     const said = line.exec(desc)?.[0];
-    if (said && !holds(groundOf(s, rows, row))) return said;
+    if (said && isAnOpeningOfTheForge(said) && !holds(groundOf(s, rows, row))) return said;
   }
   return null;
 }
@@ -213,7 +215,7 @@ function readyLine(s, row) {
   const { garrison, watch, militia, mercenary } = defenceOf(s);
   const nobody = (now === 'Military' && !garrison && !watch && !militia && !mercenary) || (now === 'Arcane' && !magicPractitioners(s).length);
   const lines = nobody ? OF_NOBODY[/** @type {'Military' | 'Arcane'} */ (now)] : POWER_DESCRIPTION_LINES[KIND_OF_NAME[now] ?? /** @type {keyof typeof POWER_DESCRIPTION_LINES} */ (now)];
-  return lines ? lines[fnv1a32(`${s._seed ?? s.id ?? s.name ?? ''}:${name}`) % lines.length] : null;
+  return lines ? lines[fnv1a32(`${pickKeyOf(s, s._seed ?? s.id ?? s.name ?? '')}:${name}`) % lines.length] : null;
 }
 
 /**

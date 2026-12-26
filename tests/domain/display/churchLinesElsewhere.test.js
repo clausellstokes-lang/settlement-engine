@@ -96,7 +96,7 @@ const NO_CATHEDRAL = Object.freeze({
 });
 /** @type {Readonly<Record<string, string>>} */
 const NO_CHURCH = Object.freeze({
-  'There are clergy here, but the church has little say in how the place is run; organized crime has pushed it aside.': 'There are clergy here, but they have little say in how the place is run; organized crime has pushed it aside.',
+  'There are clergy here, but the church has little say in how the place is run; organized crime has pushed it aside.': 'There are clergy here, but they have little say in how the place is run; organized crime has pushed them aside.', // set to the new truth: the clergy are many
   'Major church institutions hold structural influence.': 'The great houses of the faith hold structural influence.',
   'Clergy and church institutions exercise meaningful civic influence.': 'The clergy and the houses of the faith exercise meaningful civic influence.',
   'Has no say over the church or its clergy, and can only ask.': 'Has no say over the clergy, and can only ask.',

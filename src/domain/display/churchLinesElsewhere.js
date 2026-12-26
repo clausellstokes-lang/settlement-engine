@@ -73,6 +73,7 @@ export const CHURCH_PHRASES_ELSEWHERE = Object.freeze([
   phrase(/\bChurch institutions hold direct temporal power; tithes, land, and courts are all ecclesiastical\./g, 'The houses of the faith hold direct temporal power; offerings, land, and courts are all the priests\'.', ['church', 'priest'], 'The faith holds direct temporal power; offerings and land are its own.'),
   phrase(/\bChurch holds substantial temporal power; tithes fund civic works and the clergy's opinion\b/g, 'The temples hold substantial temporal power; offerings fund civic works and the priests\' opinion', ['church', 'priest'], 'The faith holds substantial temporal power; offerings fund civic works and its opinion'),
   phrase(/\bThey denounce the (guild|criminals) from the pulpit;/g, 'They denounce the $1 in the temples;', ['church'], 'They denounce the $1 in public;'),
+  phrase(/\bThere are clergy here, but the church has little say in how the place is run; (organi[sz]ed crime) has pushed it aside\b/g, 'There are clergy here, but they have little say in how the place is run; $1 has pushed them aside'),
   phrase(/\bThere are clergy here, but the church has little say\b/g, 'There are clergy here, but they have little say'),
   phrase(/\bMajor church institutions hold structural influence\./g, 'The great houses of the faith hold structural influence.'),
   phrase(/\bClergy and church institutions exercise meaningful civic influence\b/g, 'The clergy and the houses of the faith exercise meaningful civic influence'),

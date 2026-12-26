@@ -10,6 +10,7 @@
  */
 
 import { powerNameWithArticle } from '../../data/people/powerSentenceName.js';
+import { isMakersWords } from './makersWords.js';
 import { tieOnGround } from '../seat/tieGround.js';
 
 const PAY_FOR_A_HEARING = /\bpay for a hearing in the hall when it wants something\b/g;
@@ -25,7 +26,7 @@ const pairOf = (/** @type {unknown} */ tie) => { const pair = /** @type {Tie | n
  * @returns {T | string}
  */
 export function tieLineShown(line, tie, settlement) {
-  if (typeof line !== 'string') return line;
+  if (typeof line !== 'string' || isMakersWords(settlement, line)) return line;
   const said = tieOnGround(line, tie, settlement);
   if (said !== line) return said;
   const against = VOTE_AGAINST.exec(line)?.[2];

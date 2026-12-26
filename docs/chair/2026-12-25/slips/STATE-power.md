@@ -189,7 +189,7 @@ Institutions, Defence:
 62. Government house, Government palace (the town hall and the city hall in the Arabic tradition); Meeting hall, Great hall (in the steppe's)
 63. The great hall of the city. (the city hall's line in the steppe's tradition)
 The second round. Power, "Rule and succession", "Stability", a power's card, the ties:
-64. {counterpart} has the strength to take the hall at {settlement}, but for now the rule of {faction} goes on quietly.
+64. {counterpart} has the strength to take the hall at {settlement}, but for now {faction} still holds it.
 65. {faction} holds the hall at {settlement} and its orders are carried out, whatever people argue about among themselves.
 66. It is growing fast, and those who speak for it do not yet agree on what to ask for.
 67. Small groups of people who already knew one another; few of them know who is in the others.

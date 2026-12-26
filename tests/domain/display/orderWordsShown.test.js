@@ -24,3 +24,11 @@ test('walls alone are no local guard', () => {
   expect(deriveGuardAssessment(place(['Town walls', 'Mercenary quarter'], { guardEffectivenessDesc }), { audience: 'owner' })).toContain('standard patrol coverage');
   expect(deriveSafetyLine(place(['Town walls'], { safetyDesc: 'It is safe here. Everyone comes in by the gates, where the guard sees them.' }), { audience: 'owner' })).not.toContain('guard sees');
 });
+test('a maker who writes of a local guard keeps the words, and the forge\'s own heads give way', () => {
+  const said = (guardEffectivenessDesc, more = {}) => deriveGuardAssessment({ ...place(['Town walls'], { guardEffectivenessDesc }), ...more }, { audience: 'owner' });
+  for (const own of ['The local guard is two old men and a dog.', 'Ask the local guard, and bring a coin.', 'The local guard drinks at the Red Boar.']) expect(said(own)).toContain(own);
+  const head = 'You will see the local guard on the rounds most hours of the day; it catches the odd careless thief.';
+  expect(said(head)).not.toContain('local guard');
+  expect(said(head, { _userEdits: { 'economicState.safetyProfile.guardEffectivenessDesc': { original: 'x' } } })).toContain('local guard');
+  for (const force of ['is well organized, and it works for the rulers\' purses and for whoever pays it.', 'exists on paper. Chronically underpaid and poorly equipped.', 'is disciplined but resource-constrained: motivated with inadequate equipment and irregular pay.', 'walks the usual rounds. That stops a pickpocket or a brawl.', 'is well paid, well equipped and patrols properly.', 'is well paid and well equipped, but walks only the rounds the occupiers allow.', 'still walks the rounds, but hunger is eroding the order it keeps.']) expect(said(`The local guard ${force}`), force).not.toContain('local guard');
+});

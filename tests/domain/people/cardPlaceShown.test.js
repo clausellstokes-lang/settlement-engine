@@ -1,5 +1,7 @@
 /** cardPlaceShown.test.js: a card's place in the order beside what else the settlement says (SLIPS POWER). */
+import { readFileSync } from 'node:fs';
 import { expect, test } from 'vitest';
+import { isLimitOfASmallerHouse, isPlaceOfASmallerHouse, isWantOfASmallerHouse } from '../../../src/data/people/linesOfASmallerHouse.js';
 import { FIRST_OF_A_TRADE_LINES, LIMITS_OF_THE_FIRST, WANTS_OF_THE_FIRST, cardPlaceShown, cardRowShown, limitsThatHold } from '../../../src/domain/people/cardPlaceShown.js';
 import { npcGoalShownOf, npcOnImportsOf } from '../../../src/domain/display/npcInteriorityRead.js';
 
@@ -60,4 +62,16 @@ test('the limits a maker may choose for the head of a trade hold none of a small
   const lines = ['Too many small houses are after the same custom.', 'What people will still buy in a shortage can change overnight.'];
   expect(limitsThatHold(lines, card(SMALLER, 'Artisans'), town())).toEqual([...LIMITS_OF_THE_FIRST, lines[1]]);
   expect(limitsThatHold(lines, card(SMALLER, 'Artisans', 2), town())).toEqual(lines);
+});
+
+test('every line of the forge that names a bigger house, or tells of a smaller one, is known whole; none is known by a word of it', () => {
+  const root = new URL('../../../src/', import.meta.url);
+  const source = ['generators/npcStructure.js', 'data/npcStructureVariants.js', 'data/people/linesSaidBefore.js'].map((f) => readFileSync(new URL(f, root), 'utf8')).join('\n').replace(/^\s*(?:\/\/|\*|\/\*).*$/gm, '');
+  const lines = [...source.matchAll(/'((?:[^'\\\n]|\\.)*)'|"((?:[^"\\\n]|\\.)*)"/g)].map((m) => (m[1] ?? m[2]).replace(/\\(.)/g, '$1'));
+  const ofOne = lines.filter((l) => /\b(?:bigger|biggest|big|smaller|many small) (?:\w+ )?(?:house|houses|name|ones?|dealers)\b/.test(l) && !/^(?:Heads |Must keep the smaller |The council sets )/.test(l));
+  expect(ofOne.length).toBeGreaterThan(25);
+  const known = (l) => isPlaceOfASmallerHouse(l) || isLimitOfASmallerHouse(l) || isWantOfASmallerHouse(l);
+  expect(ofOne.filter((l) => !known(l))).toEqual([]);
+  expect(isLimitOfASmallerHouse('The best of the raw wool trade is already spoken for.')).toBe(true); // a filled place
+  for (const l of ofOne) for (const own of [`She says: ${l}`, `${l} So she says.`]) expect(known(own), own).toBe(false);
 });

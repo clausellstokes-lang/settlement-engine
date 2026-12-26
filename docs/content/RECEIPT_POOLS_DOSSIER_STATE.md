@@ -2435,7 +2435,7 @@ did not die.
 1. `[ledger]` The title alone will not save the {seat} at {settlement} from a move by {counterpart}.
 2. `[street]` The hall at {settlement} could change hands within the season, and people are getting ready for either outcome.
 3. `[unfolding · no crisis: occupied]` Everyone at {settlement} can see {faction} could lose the hall, and {counterpart} has not yet moved to take it.
-4. `[ledger]` {counterpart} has the strength to take the hall at {settlement}, but for now the rule of {faction} goes on quietly.
+4. `[ledger]` {counterpart} has the strength to take the hall at {settlement}, but for now {faction} still holds it.
 
 **`legitimacyHold`: public backing hardens the hold** {colour}
 1. `[street]` The town stands behind whoever sits at {settlement}, and that lets its ruler do things a ruler without the town could not try.

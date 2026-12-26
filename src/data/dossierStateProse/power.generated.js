@@ -1903,7 +1903,7 @@ export const DOSSIER_STATE_PROSE_POWER = /* #__PURE__ */ Object.freeze({
         },
         {
           "angle": "ledger",
-          "text": "{counterpart} has the strength to take the hall at {settlement}, but for now the rule of {faction} goes on quietly.",
+          "text": "{counterpart} has the strength to take the hall at {settlement}, but for now {faction} still holds it.",
           "slots": [
             "counterpart",
             "settlement",

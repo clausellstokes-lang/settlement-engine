@@ -92,6 +92,16 @@ describe('a settlement saved before the wording pass of 2026-12-25', () => {
   });
 });
 
+describe('an old name of many, printed as one event', () => {
+  const said = (description) => withHistoryShown(town({ historicalEvents: [event({ description })] })).history.historicalEvents[0].description;
+  it.each([
+    ['The Plague Years are the one event people here still date things by; the rest of its history is quieter', 'The Plague is the one event people here still date things by; the rest of its history is quieter'],
+    ['The Great Fire and the Plague Years are the events people here still date things by', 'The Great Fire and the Plague are the events people here still date things by'],
+    ['The Plague Years and the Heresy Trials are the events people here still date things by', 'The Plague and the Heresy Trial are the events people here still date things by'],
+    ['The Plague Years and the Great Fire are the events people here still date things by', 'The Plague and the Great Fire are the events people here still date things by'],
+  ])('%s', (was, is) => { expect(said(was)).toBe(is); });
+});
+
 describe('the whole table, by kind', () => {
   const lines = (e) => [e.description, ...(HISTORY_DESC_VARIANTS[e.type] || [])].map((l) => l.replace(/\{\w+\}/g, 'grain'));
   const toldPast = (type, line) => withHistoryShown(town({ currentTensions: [{ type, description: line, factions: [], plotHooks: [] }] })).history.currentTensions[0].description;

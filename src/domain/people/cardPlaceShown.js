@@ -21,7 +21,9 @@ import { backingRowFor } from '../../data/institutionBacking.js';
 import { liveInstitutions } from '../institutions/institutionRoster.js';
 import { pickKeyOf } from '../display/pickKey.js';
 import { sharesOf } from '../seat/seatState.js';
+import { isLimitOfASmallerHouse, isPlaceOfASmallerHouse, isWantOfASmallerHouse } from '../../data/people/linesOfASmallerHouse.js';
 import { lineSaidAnew } from '../display/linesSaidAnew.js';
+import { isMakersWords } from '../display/makersWords.js';
 import { somebodyPatrols } from '../facts/patrols.js';
 
 /** @typedef {{ power?: unknown, rank?: unknown }} Membership */
@@ -55,12 +57,6 @@ const WITHOUT_ORDER = Object.freeze(/** @type {Record<string, string>} */ ({
   'Heads the crew while those who keep order are busy with the doubts about the seat.': 'Heads the crew while everyone is busy with the doubts about the seat.',
   'Heads the crew, which works only where those who keep order choose not to look.': 'Heads the crew, which works in a place where nobody keeps watch.',
 }));
-/** The person runs or keeps a smaller house; the leading house, "with many smaller houses behind it", does not. */
-const SMALLER_HOUSE = /^(?:Runs|Keeps)\b.*\bsmaller houses?\b/;
-/** The limits of a smaller house: each says that others in the trade are bigger, or come first. */
-const LIMIT_OF_A_SMALLER = /\bbigger houses?\b|\bbig houses\b|\bbiggest name\b|\bleading house will not let\b|\bToo many small houses\b|\bothers have the pick of it\b|\bis already spoken for\b|\bHas little voice when the council sets the dues\b/;
-/** The wants of a smaller house. */
-const WANT_OF_A_SMALLER = /\bbiggest house in the trade\b|\bbig dealers\b|\bbig houses\b/;
 /** What limits the first of a trade's own power, whatever stands here. */
 export const LIMITS_OF_THE_FIRST = Object.freeze([
   'Every complaint about the trade is brought to them first.',
@@ -83,10 +79,11 @@ const isATrade = (settlement, power) => (Array.isArray(settlement?.powerStructur
   .some((/** @type {any} */ f) => (f?.faction ?? f?.name) === power && !f.of && (f.category === 'economy' || f.category === 'crafts'));
 /** One of these lines, always the same one for a person: a trade's head bears one id in most places, so the settlement's own key tells the places apart. @param {readonly string[]} lines @param {PlacedCard} c @param {any} settlement @param {string} what */
 const pickedFor = (lines, c, settlement, what) => pickVariantMixed(lines, `${String(pickKeyOf(settlement, settlement?._seed ?? ''))}::${what}::${String(c.id ?? c.name ?? '')}`) ?? lines[0];
-/** Did a maker write this field? @param {PlacedCard} c @param {string} field */
-const written = (c, field) => !!c._userEdits && Object.hasOwn(c._userEdits, field);
+/** Did a maker write or choose this field, or a whole that it is part of (the card's own ledger of edits), or is its line among the maker's words laid in this record? What a maker
+ * typed on the person's page may carry no mark at all, so the forge's own lines are known whole, never by a word or two of theirs. @param {PlacedCard} c @param {string} field @param {any} settlement @param {unknown} line */
+const written = (c, field, settlement, line) => (!!c._userEdits && field.split('.').some((_, i, keys) => Object.hasOwn(/** @type {object} */ (c._userEdits), keys.slice(0, i + 1).join('.')))) || isMakersWords(settlement, line);
 /** Does the person stand first of a trade while the line was dealt for a smaller house? A settlement saved between has the new line already. @param {PlacedCard} c @param {any} settlement @param {string} said */
-const firstOfATrade = (c, settlement, said) => (SMALLER_HOUSE.test(said) || FIRST_OF_A_TRADE_LINES.includes(said)) && isATrade(settlement, firstOf(c));
+const firstOfATrade = (c, settlement, said) => (isPlaceOfASmallerHouse(said) || FIRST_OF_A_TRADE_LINES.includes(said)) && isATrade(settlement, firstOf(c));
 
 /** The power a person stands first of, or ''. @param {PlacedCard} card */
 const firstOf = (card) => String((Array.isArray(card.memberships) ? /** @type {Membership[]} */ (card.memberships) : []).find((m) => m?.rank === 1)?.power ?? '');
@@ -114,10 +111,10 @@ function keepsTheLargest(c, settlement) {
 export function cardPlaceShown(card, settlement) {
   const c = /** @type {PlacedCard} */ (card && typeof card === 'object' ? card : {});
   const line = typeof c.structuralPosition === 'string' ? c.structuralPosition : '';
-  if (!line || written(c, 'structuralPosition')) return line;
+  if (!line || written(c, 'structuralPosition', settlement, line)) return line;
   const said = lineSaidAnew(line);
   const power = firstOf(c);
-  if (SMALLER_HOUSE.test(said) && firstOfATrade(c, settlement, said)) return pickedFor(FIRST_OF_A_TRADE_LINES, c, settlement, 'cardPlace');
+  if (isPlaceOfASmallerHouse(said) && firstOfATrade(c, settlement, said)) return pickedFor(FIRST_OF_A_TRADE_LINES, c, settlement, 'cardPlace');
   if (power && Object.hasOwn(OF_LITTLE_WORD, said) && weighs(settlement, power)) return OF_LITTLE_WORD[said];
   if (said === FAITH_OF_A_LARGE_PLACE && !keepsTheLargest(c, settlement)) return FAITH_OF_A_HOUSE;
   if (Object.hasOwn(WITHOUT_ORDER, said) && !somebodyPatrols(settlement)) return WITHOUT_ORDER[said];
@@ -137,16 +134,16 @@ export function cardRowShown(card, settlement) {
   const c = /** @type {PlacedCard} */ (card && typeof card === 'object' ? card : {});
   const place = cardPlaceShown(c, settlement);
   const want = /** @type {{ short?: unknown } | null | undefined} */ (c.goal)?.short;
-  const first = !!place && !written(c, 'structuralPosition') && firstOfATrade(c, settlement, place);
+  const first = !!place && !written(c, 'structuralPosition', settlement, c.structuralPosition) && firstOfATrade(c, settlement, place);
   return {
     place,
-    limit: first && !written(c, 'activeConstraint') && LIMIT_OF_A_SMALLER.test(String(c.activeConstraint)) ? pickedFor(LIMITS_OF_THE_FIRST, c, settlement, 'cardLimit') : c.activeConstraint,
-    want: first && !written(c, 'goal.short') && WANT_OF_A_SMALLER.test(String(want)) ? pickedFor(WANTS_OF_THE_FIRST, c, settlement, 'cardWant') : want,
+    limit: first && !written(c, 'activeConstraint', settlement, c.activeConstraint) && isLimitOfASmallerHouse(c.activeConstraint) ? pickedFor(LIMITS_OF_THE_FIRST, c, settlement, 'cardLimit') : c.activeConstraint,
+    want: first && !written(c, 'goal.short', settlement, want) && isWantOfASmallerHouse(want) ? pickedFor(WANTS_OF_THE_FIRST, c, settlement, 'cardWant') : want,
   };
 }
 /** The limits that may stand on a card: the first of a trade takes none of a smaller house. @param {string[]} lines @param {unknown} card @param {unknown} settlement @returns {string[]} */
 export function limitsThatHold(lines, card, settlement) {
   const c = /** @type {PlacedCard} */ (card && typeof card === 'object' ? card : {});
-  if (!lines.some((line) => LIMIT_OF_A_SMALLER.test(line)) || !firstOfATrade(c, settlement, cardPlaceShown(c, settlement))) return lines;
-  return [...LIMITS_OF_THE_FIRST, ...lines.filter((line) => !LIMIT_OF_A_SMALLER.test(line))];
+  if (!lines.some((line) => isLimitOfASmallerHouse(line)) || !firstOfATrade(c, settlement, cardPlaceShown(c, settlement))) return lines;
+  return [...LIMITS_OF_THE_FIRST, ...lines.filter((line) => !isLimitOfASmallerHouse(line))];
 }

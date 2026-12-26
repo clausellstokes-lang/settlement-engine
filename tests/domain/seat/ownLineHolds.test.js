@@ -6,6 +6,9 @@ import { powerDescShownOf } from '../../../src/domain/dossier/powerStrata.js';
 import { CLAIMS, LEADERLESS, deniedLineOf, ownLineShown, weighsInPlace } from '../../../src/domain/seat/ownLineHolds.js';
 import { HOLDER_LINES, HOLDER_LINES_BEFORE, holderLineIn } from '../../../src/generators/power/seatedRoster.js';
 import { withTrueOwnLines } from '../../../src/generators/power/ownLines.js';
+import { isAnOpeningOfTheForge } from '../../../src/data/powerOpenings.js';
+import { inSeatWords } from '../../../src/generators/power/claimStanding.js';
+import { toPublicSafe } from '../../../src/domain/display/publicSafe.js';
 import { CLERGY_AT_MARGINS, CLERGY_WITH_WEIGHT } from '../../../src/domain/factions/clergyLines.js';
 
 const LAW = { _seatLawVersion: 3 };
@@ -60,6 +63,18 @@ test('every opening the table knows opens a line the forge writes today, so a li
   const written = ['generators/', 'generators/power/', 'generators/density/', 'data/'].flatMap((dir) => readdirSync(new URL(dir, root)).filter((f) => f.endsWith('.js')).map((f) => readFileSync(new URL(dir + f, root), 'utf8'))).join('\n').replaceAll("\\'", "'");
   for (const [opening] of CLAIMS) expect(new RegExp(`(?<=['"\`])${opening.source.slice(1)}`).test(written), String(opening)).toBe(true);
 });
+test('every sentence the forge writes with one of those openings is known whole, and a maker who opens a line as the forge does keeps it', () => {
+  const root = new URL('../../../src/', import.meta.url);
+  const source = ['generators/', 'generators/power/', 'data/', 'domain/factions/'].flatMap((dir) => readdirSync(new URL(dir, root)).filter((f) => f.endsWith('.js') && f !== 'powerOpenings.js').map((f) => readFileSync(new URL(dir + f, root), 'utf8'))).join('\n').replace(/^\s*(?:\/\/|\*|\/\*).*$/gm, '');
+  const lines = [...source.matchAll(/'((?:[^'\\\n]|\\.)*)'|"((?:[^"\\\n]|\\.)*)"|`([^`]*)`/g)].map((m) => (m[1] ?? m[2] ?? m[3]).replace(/\\(.)/g, '$1').replace(/^The \$\{\w+\} priest/, 'The village priest'));
+  const said = [...new Set(lines.flatMap((l) => CLAIMS.map(([re]) => re.exec(l)?.[0]).filter(Boolean)))].flatMap((l) => [l, inSeatWords(l, false), inSeatWords(l, true)]);
+  expect(said.length).toBeGreaterThan(60);
+  expect(said.filter((l) => !isAnOpeningOfTheForge(l))).toEqual([]);
+  for (const own of ['A few traders; my sister is one.', 'Dominant commercial class of rogues, and they know it.', 'Small for a place of this size, but nobody dares to laugh.', 'City watch; four men and a dog.']) {
+    const kind = own.startsWith('Small') || own.startsWith('City') ? 'Military' : 'Merchants';
+    expect(shown(place([row(kind, 30, own)], { houses: ['Garrison', 'International trade center'], npcs: [person(kind, 'Garrison')] }), kind)).toBe(own);
+  }
+});
 test('a crime that is stronger has pushed the faith aside', () => {
   const line = 'There are clergy here, but the church has little say in how the place is run; organized crime has pushed it aside.';
   expect(shown(place([row('Organized Crime', 30, '', { category: 'criminal' }), row('Merchants', 29), row('Military', 28), row('Religion', 6, line)], { houses: ['Parish church'] }), 'Religion')).toBe(line);
@@ -71,6 +86,19 @@ describe('a power somebody stands first of', () => {
     expect(shown(place(rows), "The People's Cause")).toContain(was);
     expect(is).not.toMatch(/no single leader|nobody over them/);
   });
+});
+test('the ready line is the same for the owner and in a public copy, which carries no seed', () => {
+  let moved = 0;
+  for (let i = 0; i < 12; i++) {
+    const own = { ...place([row('Merchants', 12, 'Dominant commercial class; their capital and networks give them leverage even formal institutions must respect.')]), id: `settlement-${i}`, _seed: `seed-${i}`, name: `Ford ${i}` };
+    const shared = toPublicSafe(own);
+    expect(shared._seed).toBeUndefined();
+    const said = shown(own, 'Merchants');
+    expect(POWER_DESCRIPTION_LINES.Merchants).toContain(said);
+    expect(shown(shared, 'Merchants')).toBe(said);
+    if (said !== shown({ ...own, id: 'another' }, 'Merchants')) moved += 1;
+  }
+  expect(moved).toBeGreaterThan(0); // the line is a pick, so the case can tell two keys apart
 });
 describe('a settlement saved before, opened unchanged', () => {
   test('its third power is worth buying above half of the first alone', () => {
