@@ -5,7 +5,7 @@
       "src/domain/display/stateProse/generalStateProse.js": "3cd3072d3f710a48bdba195378abcda33f50c64e54d3e86472c4e402353003ed",
       "src/domain/display/stateProse/powerStateProse.js": "fa154c8948db4c9bc89c19c7f130b7762920e07d25da0bb10fe92b33fdd44ba8",
       "src/domain/display/stateProse/economyStateProse.js": "505d6c50cebff414ce0cdcb2c8f9554acac1d1a9580560a33f72329eb80f18eb",
-      "src/domain/display/stateProse/defenseStateProse.js": "3454c9e59e4ca701debb7a36268f063c777f24cc6193655cc0f36cf19b4f6de8",
+      "src/domain/display/stateProse/defenseStateProse.js": "72591eba220bb19e7794f5b48c4966d49e78f72eb7397439293b4552d717d572",
       "src/domain/display/stateProse/stressorsStateProse.js": "d7285fc93c9530ce6707394c3b18d2df4dbadf1a780797fef3edd9fa6d67e080",
       "src/domain/display/stateProse/warFaithStateProse.js": "e3c17afb8e07d402d4fb8b3a342d9d2c03bc958151b3bb3e0bcbe199eaedeac9",
       "src/domain/display/stateProse/dossierMounts.js": "e156c6bb4d8e36ca67270fce42fad9cfb3258a1b379c1c4bc53b220acafed93e"
