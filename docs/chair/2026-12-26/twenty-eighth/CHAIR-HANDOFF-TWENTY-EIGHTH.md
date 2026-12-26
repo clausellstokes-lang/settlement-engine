@@ -132,12 +132,11 @@
    - what only the GM sees is held by one table (`src/domain/display/gmOnly.js`); a part that is not in it is kept back from a reader; the record a reader is sent is built from what is kept, not cut from what is there. The print asks the
      same file.
 
-5. THE FOUR EXAMPLES: forged again, laid out and in the join with their first texts (947a80fd26). Their final texts are written anew for all four, the facts unchanged. Two are held against their records and were being cured when this was written, the third was being held, the fourth waits for it. Three secrets of people and one picture stand
+5. THE FOUR EXAMPLES: forged again, laid out and in the join with their first texts (947a80fd26). Their final texts are written anew for all four, the facts unchanged. Three are held against their records and wait for their cure, the fourth waits to be held (13:07: both runs were stopped with everything else; one ready call in the private hand-over carries them on). Three secrets of people and one picture stand
    in the same words in two or three of the four and get words of their own before they go in. When the four are in: the words files into `src/data/samples`, `node scripts/sample-words.mjs`, its `--check`, the landing's
    fixture once more, since Cnocby's first scene is new, and `tests/copy/landingProseGrounding.test.js` with it.
 
-6. WHAT IS STILL OPEN BEFORE THE CLOSE: the players' print stands (da80f2424d: a town on 16 sheets, a village on 13) and asks the one table itself next; a criminal power leaves the list a reader is given, on every road (a decision of the chair, not
-   built); twenty test files that still ask for what a reader is no longer sent, and the rest of the tests beside database change 274, and the chair's reading of it; the enhancement's
+6. WHAT IS STILL OPEN BEFORE THE CLOSE: the players' print stands (da80f2424d: a town on 16 sheets, a village on 13) and asks the one table itself next; one more decision of the chair about the reader's face is not built yet (private hand-over); twenty test files that still ask for what a reader is no longer sent, and the rest of the tests beside database change 274, and the chair's reading of it; the enhancement's
    continuation; the tests that follow the enhancement's page, and its telemetry; the four final texts; the hand's rest of the first full run (a short list with the chair's
    decisions is in the private hand-over). Then the join's last tree, the close as listed in the join's STATE, one full run in twelve browser parts, the last reading of every line on money, sign-in, consent and law, and the three signings.
 
@@ -149,3 +148,4 @@
    hook saw no lane and began the whole check with the whole local suite; stopped after about twelve minutes, nothing of its output read. Before that, one plain search over tests/ for a word, names only, with no output kept. The
    same trap has caught the chair and the join today. THE RULE FROM NOW ON, in every builder's first order: look with `git ls-remote` that the remote is older before a push, and make no commit while a push runs.
    Commits ebbc30717e to 4850565d21 of that lane end without the two trailer lines; they are pushed and stand as they are.
+   `lane/own-mark-2026-12-26` has ended too (f8d5442954, MARK END: tests, a small change in rumourEdit.js, its pictures out of the tree); its STATE names what is red on it and why.
