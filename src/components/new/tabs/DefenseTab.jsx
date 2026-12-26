@@ -11,7 +11,7 @@ import { safetyShownOf, safetyAudienceOf } from '../../../domain/display/safetyS
 import {NarrativeNote} from '../NarrativeNote';
 import { deriveArmedForces, blockListsCrime, criminalOpNote, deriveDefenseReadiness, deriveSupportingCapabilities, deriveGuardAssessment, deriveDefenseVulnerabilities, deriveSafetyLine, criminalOpMark, DEFENSE_STRESS_STATUS, FOOD_STORES_DOOR, foodEnduranceLine } from '../../../domain/display/defenseDisplay.js';
 import { capabilityNameShown, capabilityStatusShown, crimeKindShown, criminalPowerNamed, organizedShown } from '../../../domain/display/defenceWordsShown.js';
-import { NO_FORCE_LEAD, NO_FORCE_REST } from '../../../domain/display/noForceLine.js';
+import { NO_FORCE_LEAD, NO_FORCE_REST, noForceLineSaid } from '../../../domain/display/noForceLine.js';
 import EntityLink from '../../primitives/EntityLink.jsx';
 import { safetySeverityOf } from '../../../domain/display/safetySeverity.js';
 import { scoreWordPrinted } from '../../../domain/display/townText.js'; import { scoreBand } from '../../../domain/display/defenseScoreBands.js';
@@ -527,7 +527,7 @@ export function DefenseTab({ settlement:r, narrativeNote, publicDossier: publicD
             {members.length>0&&<ForceGroup label={label} members={members} settlement={r} audience={publicDossierPassed ? 'reader' : 'owner'} at={forceAddressOf(label)}/>}
             {after}
           </React.Fragment>)}
-          {!hasAnyForce&&<p className="lk-prose lk-defense-none">
+          {!hasAnyForce&&noForceLineSaid(r)&&<p className="lk-prose lk-defense-none">
             <strong className="lk-strong">{NO_FORCE_LEAD}</strong> {NO_FORCE_REST}
           </p>}
           {/* DS-DEF-5: what the town can actually field, in its own voice. Five lenses of

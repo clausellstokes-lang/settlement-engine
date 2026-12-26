@@ -52,7 +52,7 @@ Nine more, each held by a row of the sweeps or of tests/components/round2ForceLi
 ## The fourth pass (2026-12-26)
 
 - One class: under an occupation no line drawn on Defence, in the book or in the export says that the place's own people hold its works, meet the danger, keep the wall in repair or stand armed. Every pool of the
-  mounted Defence blocks (DS-DEF-1, 2, 5, 6, 8, 11) was read line by line, and fifty-nine lines bear no crisis: occupied now. A line that carried "colour" beside it gives that up. A pool with nothing left says nothing. Outside an
+  mounted Defence blocks (DS-DEF-1, 2, 5, 6, 8, 11) was read line by line, and fifty-eight lines bear no crisis: occupied now, and the line that armed citizens are the only defence is not said there (noForceLine.js :: noForceLineSaid). A line that carried "colour" beside it gives that up. A pool with nothing left says nothing. Outside an
   occupation not a line of these pages moves.
 - The head of the chapter on Defence, in the book and in the journal, names the works alone under an occupation (pdf/lib/headlines.js).
 - Under a siege and an occupation the box draws from the pool of the occupation, and public order says who holds the place (forceTruths.js :: orderUnderOccupiers).
@@ -87,7 +87,7 @@ Lists and recorded pages this lane moves, left for the chair: presumptionClasses
 voice baselines, generator-golden-master (words of the cards of a force that is not paid).
 
 Set to the new truth, each with its reason beside it: bar5LawBandFloor, bar5SafetyLawBand, defenseStateProseDesk (DS-DEF-8), engineChunkLazy (the path of the stress rank), dossierBarLive, dossierBarOneRow,
-galleryVisitorGuarantee, heraldRegisterDoors, bar7OrderUnderTheLaw (g), threatRowsTrueUnderBand (one line), beastsGradeOneReader.walker (one row), crisisBlindDossierProse (it can set who is paid), proseWiringCensus.walker (one field root more), powerKindNameReads and domainGeneratorsBoundary (a file that moved, an edge that went), dossierStateProseProjection (one block more that asks for a threat), samenessHideable.houseReadings.json (one row less: a line asks for volunteers now, not for a militia).
+galleryVisitorGuarantee, heraldRegisterDoors, bar7OrderUnderTheLaw (g), threatRowsTrueUnderBand (one line), beastsGradeOneReader.walker (one row), crisisBlindDossierProse (it can set who is paid), proseWiringCensus.walker (one field root more), powerKindNameReads and domainGeneratorsBoundary (a file that moved, an edge that went), dossierStateProseProjection (one block more that asks for a threat), corpusCureGuards (one pool is silent in its town now), samenessHideable.houseReadings.json (one row less: a line asks for volunteers now, not for a militia).
 
 ## The built site
 

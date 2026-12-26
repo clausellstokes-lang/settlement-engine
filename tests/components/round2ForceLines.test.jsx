@@ -114,6 +114,13 @@ describe('the third reading: what stands beside the printed page', () => {
     expect(offered.some((line) => /by water|by road/.test(line))).toBe(true);
     expect(offered.filter((line) => /Everyone comes and goes by the gates|Everyone comes in by the gates/.test(line))).toEqual([]);
   });
+  test('under an occupation neither the page nor the book says that armed citizens are the only defence', () => {
+    const bare = place([], {}, { name: 'Here', defenseProfile: { scores: {}, institutions: {}, readiness: { score: 10, label: 'Undefended' } } });
+    const held = { ...bare, stress: [{ type: 'occupied', label: 'Under Occupation' }] };
+    const said = (/** @type {any} */ s) => [render(<DefenseTab settlement={s} />).container.textContent, leavesOf(<DefenseSecurity settlement={s} vm={buildViewModel({ settlement: s, phase: 'canon' })} stateProse={null} narrativeMode={false} />).join('')]
+      .map((text) => /Armed citizens are the only defence|no organized force/i.test(String(text)));
+    expect([said(bare), said(held)]).toEqual([[true, true], [false, false]]);
+  });
   test('no line is offered of a guard that is not there', () => {
     const bare = changed(born('b-town-1'), 'nohall+nowatch+walls');
     const offered = ['part:defense.guard', 'part:defense.order'].flatMap((address) => ready(/** @type {any} */ ({ settlement: bare, houses: liveInstitutions(bare), address, id: null, field: ['words'] })).map((x) => x.words));

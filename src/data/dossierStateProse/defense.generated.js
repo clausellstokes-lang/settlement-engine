@@ -7428,8 +7428,7 @@ export const DOSSIER_STATE_PROSE_DEFENSE = /* #__PURE__ */ Object.freeze({
         {
           "angle": "ledger",
           "marks": [
-            "crisis: any",
-            "no crisis: occupied"
+            "crisis: any"
           ],
           "text": "{settlement} has a harbour and nothing to hold it with, so any vessel that wants the sea approaches can take them.",
           "slots": [

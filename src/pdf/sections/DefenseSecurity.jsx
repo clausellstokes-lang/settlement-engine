@@ -212,7 +212,7 @@ export function DefenseSecurity({ settlement, chapter = null, narrativeMode, vm,
             </View>
           );
         })}
-        {!FORCE_GROUPS.some(g => (d.armedForces?.[g.key] || []).length) && (
+        {!FORCE_GROUPS.some(g => (d.armedForces?.[g.key] || []).length) && noForceLineSaid(settlement) && (
           <Text style={{ ...TEXT, fontStyle: 'italic' }}>
             {/* TAIL-EXPORTS-PDF batch 1 (ruling E1): the Defense tab's own line (noForceLine.js) */}
             {safe(`${NO_FORCE_LEAD} ${NO_FORCE_REST}`)}
@@ -320,7 +320,7 @@ export function DefenseSecurity({ settlement, chapter = null, narrativeMode, vm,
 }
 
 export default DefenseSecurity;
-import { NO_FORCE_LEAD, NO_FORCE_REST } from '../../domain/display/noForceLine.js'; // TAIL-EXPORTS-PDF batch 1 (ruling E1)
+import { NO_FORCE_LEAD, NO_FORCE_REST, noForceLineSaid } from '../../domain/display/noForceLine.js'; // TAIL-EXPORTS-PDF batch 1 (ruling E1)
 import { criminalHouseNameShown } from '../../domain/display/criminalHouseNameShown.js'; // row 1452: a listed criminal house under its one printed name
 import { DOOR, doorClosed } from '../../lib/underDevelopment.js'; // DOORS 27 (X3): the threat caption's clause on re-judging is the closed Realm's; at the END, so no cited line moves
 import { orderByName } from '../../design/organic/lookOrder.js'; // LISTS 31: the print in the order of its page; at the end of the file, so no cited line moves

@@ -3755,7 +3755,7 @@ magical bypass channels (`teleport` / `airship`) are live-world state.
 3. `[counterforce · crisis: any · no crisis: threat]` The town's ships keep anything hostile from lying off {settlement}.
 
 **`Naval Defense: Port only`** {crisis-scoped}
-1. `[ledger · crisis: any · no crisis: occupied]` {settlement} has a harbour and nothing to hold it with, so any vessel that wants the sea approaches can take them.
+1. `[ledger · crisis: any]` {settlement} has a harbour and nothing to hold it with, so any vessel that wants the sea approaches can take them.
 2. `[unfolding · no threat · crisis: any]` {settlement} lives by its port, and nothing there would keep a hostile ship out.
 3. `[visitor · crisis: any · no crisis: threat, unrest]` Nothing armed meets a ship coming into {settlement}, because the waterfront is kept only for trade.
 

@@ -7844,7 +7844,6 @@
       "declares": [],
       "lineDeclares": {
         "crisis: any": 3,
-        "no crisis: occupied": 1,
         "no crisis: threat, unrest": 1,
         "no threat": 1
       },
