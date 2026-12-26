@@ -5,8 +5,8 @@
  *   · L1 C36557 C37313 C13260 C27624: a magic role row prints "absent" where the record holds nothing of that role
  *     (`magicProvisionShown.js :: magicRoleBandShown`, reading LB1's one home `magicRoleHeld`), never the dial's
  *     "occasional" or a healing house's "common";
- *   · L1 C18609 C36799 C4414: "Integral" needs two SEPARATE things held up by magic below the top band; a town's own magic
- *     trade (spellcasting, enchanting, alchemy) counts once (`relianceDepth`);
+ *   · L1 C18609 C36799 C4414: "Integral" was said of a town whose one dependent is its own magic trade. Round 1, magic: the weight decides
+ *     (`relianceReadingShown`): 15% of the food or of the income, and somebody who works magic;
  *   · L1 C12975 C53812: "Healing capacity" is not printed above "strained" where the defence's Medical Readiness is None;
  *   · L2 C15810 C21298: "Law and order" and "Criminal opportunity" are not printed above "strained" under a crime wave;
  *   · L2 C39624: "Labor capacity" is not printed above "strained" where the crisis says conscription took the hands

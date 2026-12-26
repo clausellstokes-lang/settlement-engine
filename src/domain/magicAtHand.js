@@ -19,7 +19,7 @@ import { keepOf, buysLessMagic } from './facts/keep.js';
 import { defenceHoldsArcane, defenceHoldsDivine, economyShowsMagic } from './facts/magic.js';
 import { standingDefenseForces } from './institutions/defenseInstitutionBuckets.js';
 import { liveInstitutions } from './institutions/institutionRoster.js';
-import { chainNeedsMagic, magicPractitioners, practisingInstitutions, practisingPeople } from './magicReliance.js';
+import { chainNeedsMagic, magicDialAbsent, magicPractitioners, practisingInstitutions, practisingPeople } from './magicReliance.js';
 import { magicWorksAt } from './worldPulse/magicWorksAt.js';
 
 /** @typedef {import('./magicReliance.js').MagicRelianceSource} MagicSource */
@@ -141,7 +141,7 @@ export function magicAvailabilityOf(record, contributors = []) {
 
 /** @param {unknown} record @returns {string} one of `facts/factVocabulary.js :: MAGIC_AT_HAND_WORDS` */
 export function magicAtHandOf(record) {
-  if (!record || !magicWorksAt({ settlement: record })) return 'none';
+  if (!record || !magicWorksAt({ settlement: record }) || magicDialAbsent(sourceOf(record))) return 'none'; // as the Magic page's own word, Absent
   const word = magicAvailabilityOf(record);
   return ['rare', 'limited'].includes(word) ? 'little' : word === 'moderate' ? 'some' : word === 'absent' ? 'none' : 'plenty';
 }

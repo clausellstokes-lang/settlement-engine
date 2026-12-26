@@ -144,7 +144,7 @@ const MAGIC_LEGALITY_LEVELS = Object.freeze([
   { name: 'Forbidden',  reading: 'Practising magic is a crime.' },
   { name: 'Restricted', reading: 'Only a few kinds of magic are allowed, and only under licence.' },
   { name: 'Regulated',  reading: 'Magic is legal but overseen, with rules on who may practise and how.' },
-  { name: 'Tolerated',  reading: 'Magic is accepted as an ordinary part of life.' },
+  { name: 'Tolerated',  reading: 'Magic is allowed, and no law stands in its way.' },
   { name: 'Celebrated', reading: 'People honour magic openly.' },
 ]);
 
@@ -349,7 +349,7 @@ const LADDER_META = Object.freeze([
   { id: 'magic-rows', concept: 'Magic in a settlement', tab: 'arcane', anchor: 'magic', levels: MAGIC_ROW_LEVELS,
     blurb: 'Five parts of a settlement’s Magic page.' },
   { id: 'magic-legality', concept: 'Magic legality', tab: 'arcane', anchor: 'magic', levels: MAGIC_LEGALITY_LEVELS,
-    blurb: 'How the law treats magic. The more magic there is, the looser the law; a strong temple makes it stricter, and strong mages looser.' },
+    blurb: 'How the law treats magic. Strong magic and strong mages loosen the law, and a strong temple tightens it. In a thorp or hamlet where nobody works magic, it reads Tolerated unless a faith rules on it.' },
   { id: 'magic-reliance', concept: 'Reliance on magic', tab: 'arcane', anchor: 'magic', levels: MAGIC_RELIANCE_LEVELS,
     blurb: 'How much in a settlement would fail without magic.' },
 ]);

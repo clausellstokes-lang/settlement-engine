@@ -114,8 +114,8 @@ const OUTLOOK = Object.freeze({
   'Strong Faith Without Clergy': { name: 'Strong faith without clergy', impact: 'a strong faith with nowhere to gather can turn to unrest.' },
   'Strong Magic: Informal Practice': { name: 'Strong magic without arcane houses', impact: 'it is hard to buy here.',
     line: (t) => turned(t, /^Magic runs strong here, but a (\w+) is too small for formal arcane houses\./,
-      (m) => `Magic runs strong here, but a ${m[1]} is too small for an arcane house, and nobody lives by it.`) },
-  'Strong Magic Without Arcane Houses': { name: 'Strong magic without arcane houses', impact: 'nobody here sells magic.' },
+      (m) => `Magic runs strong here, but a ${m[1]} is too small for an arcane house.`) },
+  'Strong Magic Without Arcane Houses': { name: 'Strong magic without arcane houses', impact: 'no mage keeps a shop here.' },
   'Banking Without Economic Focus': { name: 'Banks without trade', impact: 'its banks find little to do.' },
 });
 

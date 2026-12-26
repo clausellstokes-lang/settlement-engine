@@ -12,10 +12,10 @@
  *
  * Pure: no randomness, no clock, no write.
  */
-import { defenceHoldsArcane, defenceHoldsDivine, defenceHoldsDruidic, magicOf } from '../facts/magic.js';
+import { defenceHoldsArcane, defenceHoldsDivine, defenceHoldsDruidic } from '../facts/magic.js';
 import { clergyWorkMagic, magicServes } from '../magicAtHand.js'; // the one reader of what magic does here
 import { MAGIC_NOTE_TRADITION } from '../facts/magicSource.js';
-import { chainNeedsMagic, deriveMagicReliance, foodLeansOnMagic, foodMagicShare, FOOD_SUPPLY_DEPENDENT } from '../magicReliance.js';
+import { chainNeedsMagic, deriveMagicReliance, foodLeansOnMagic, foodMagicShare, FOOD_SUPPLY_DEPENDENT, magicDialAbsent, relianceWeighs } from '../magicReliance.js';
 import { standingDefenseForces } from '../institutions/defenseInstitutionBuckets.js'; // BAR2-LABELS-4: the standing (ruin-filtered) magic bucket
 import { magicSourceOf } from '../facts/magicSource.js'; // BAR3-LABELS-2 L1c: the houses that supply the magic, one home
 import { liveInstitutions } from '../institutions/institutionRoster.js'; // L1c: the live roster the supply names its houses from
@@ -233,18 +233,18 @@ export function foodAmongMagicDependents(record) {
 }
 
 /**
- * THE RELIANCE READING THE PAGE PRINTS: the one reading (`magicReliance.js :: deriveMagicReliance`) never above what the
- * page shows magic doing (`magicDependentsShown`), by the reading's own rule: a dependent makes it relied upon,
- * and with a practitioner a dependence that weighs makes it integral; with none, practitioners alone make it present. Never raises.
+ * THE RELIANCE READING THE PAGE PRINTS. Where somebody works magic and it makes `MAGIC_WEIGHS_FROM` of the food or of the income, the
+ * word is integral, by the weight alone. Under that weight it is the one reading (`magicReliance.js :: deriveMagicReliance`), never above
+ * what the page shows magic doing (`magicDependentsShown`): a dependent makes it relied upon; with none, practitioners make it present.
  * @param {unknown} record the settlement record
  * @param {{ reading: string, practitioners: readonly unknown[] }} reliance the one reading
  * @returns {string} the reading
  */
 export function relianceReadingShown(record, reliance) {
+  // the weight alone says integral, on every page, as the Compendium explains the word: somebody works magic, and it makes `MAGIC_WEIGHS_FROM`
+  if (reliance.practitioners.length > 0 && relianceWeighs(/** @type {Parameters<typeof relianceWeighs>[0]} */ (record))) return 'integral';
   if (reliance.reading !== 'relied-upon' && reliance.reading !== 'integral') return reliance.reading;
-  const deps = magicDependentsShown(record).length;
-  if (deps === 0) return reliance.practitioners.length > 0 || foodMagicShare(record) > 0 ? 'present' : 'none'; // a little of the food by magic is no reliance, and not nothing
-  if (reliance.reading === 'integral' && relianceDepth(record) < 2 && magicOf(/** @type {Parameters<typeof magicOf>[0]} */ (record)).level !== 'high') return 'relied-upon';
+  if (magicDependentsShown(record).length === 0) return reliance.practitioners.length > 0 || foodMagicShare(record) > 0 ? 'present' : 'none'; // a little of the food by magic is no reliance, and not nothing
   return reliance.reading;
 }
 
@@ -259,23 +259,6 @@ export function relianceReadingShown(record, reliance) {
  */
 export function relianceShownOf(record) {
   return relianceReadingShown(record, deriveMagicReliance(/** @type {import('../magicReliance.js').MagicRelianceSource} */ (record)));
-}
-
-/**
- * HOW DEEP THE DEPENDENCE GOES (BAR3-LABELS L1, the chair's direction of 2026-11-15; vetoable by the owner): the
- * dependents the page bears out (`magicDependentsShown`), with every made magical service (an active chain that needs
- * magic: spellcasting, enchanting, alchemy) counted ONCE, as the town's one magic trade. "Integral" said a low- or
- * mid-magic town could not run without magic where all that depended on magic was its own magic trade (a Wizard's tower
- * selling spells and enchanted goods, impaired, beside a magic that is low and food made by none: the bar's
- * metropolis-calm-rand-7; 40 of the census's 720 at 59185b62a). Two or more SEPARATE things held up by magic (the trade,
- * the food, a chain whose magic note prints) keep "Integral"; the top band keeps it as before.
- * @param {unknown} record the settlement record
- * @returns {number}
- */
-export function relianceDepth(record) {
-  const services = new Set(activeChainsOf(record).filter((c) => chainNeedsMagic(c)).map((c) => String(c.chainId ?? '')));
-  const deps = magicDependentsShown(record);
-  return deps.filter((d) => !services.has(d)).length + (deps.some((d) => services.has(d)) ? 1 : 0);
 }
 
 /**
@@ -311,6 +294,7 @@ export function magicRoleBandShown(record, role, band) {
  * @returns {boolean}
  */
 export function magicRoleHeld(record, role) {
+  if (magicDialAbsent(/** @type {Parameters<typeof magicDialAbsent>[0]} */ (record))) return false; // no magic here at all: an alchemist's potions are no use of it
   if (magicServes(record, role)) return true;
   const notes = notesShown(record);
   if (role === 'economic') return notes.length > 0 || foodMagicShare(record) > 0;

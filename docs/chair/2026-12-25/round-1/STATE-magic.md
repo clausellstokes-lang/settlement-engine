@@ -1,6 +1,6 @@
 # Round 1, magic: STATE
 
-Lane lane/r1-magic-2026-12-25. lane/join-7-2026-12-25 is merged in at be706a27. The list is magic.md beside this file.
+Lane lane/r1-magic-2026-12-25. lane/join-7-2026-12-25 is merged in at 38c6c9e7. The list is magic.md beside this file.
 
 ## What stands
 
@@ -41,6 +41,22 @@ Left, with the reason:
 - "The arcane orders are present" on the clergy's card where nobody works magic: it names the power of the arcane that the record holds, and
   the words of a power's card are the list of power's (generators/power/factionStanding.js).
 
+## The second reading
+
+| Point | State | How, and where |
+| --- | --- | --- |
+| 1. Integral | cured | The weight alone says the word on every page: somebody works magic, and it makes 15% of the food or of the income (magicProvisionShown.js, relianceReadingShown). The count of kinds is gone. The mark that the birth stores (magicDependency) is not touched. |
+| 2. "nobody lives by it" | cured | The sentence ends at the arcane house. Of the same kind: "nobody here sells magic" in a town whose temple sells healing spells is now sentence 25. |
+| 3. Mages in the seat and a patron god | cured | The clamp comes last, after the god's step (magicProfile.js, deriveLegality). |
+| 4. An alchemist alone | cured | Every arrival line that shows magic at work asks for `caster`: the three twins, the sigils, and of the same kind the glowing window, the lamp without oil, the prickling air, the chalked circle and the talk of spells. A twin that names no magic keeps the slot, so no draw moves. |
+| 5. "Celebrated" with nobody to celebrate | cured | Where nobody governs magic no power loosens the law: the word stays Tolerated (magicProfile.js). |
+| 6. The Compendium on the law | cured | Sentences 22 to 24; its copy is generated again. |
+| 7. A stored scene | cured | Where nobody works magic any longer, each of those lines gives way to its plain twin at the print (arrivalSceneShown.js). |
+| A settlement whose own magic stands at nought | cured | No use of magic is said there, and none is at hand (magicRoleHeld, magicAtHandOf). |
+
+The sweep is tests/domain/coherence/round1MagicAfter.test.js: births as the Forge button sends them, and the same settlements after every
+house and every worker of magic was taken out through the editor's own door. sheet10OutlookLines follows sentence 9.
+
 ## New sentences
 
 1. "Magic is sold on the quiet: false faces, scrying and curses. Nobody will say who works it." [crimeOfMagic.js; Defence and its print]
@@ -51,7 +67,7 @@ Left, with the reason:
 6. "Spellwork is a trained trade at {settlement}, which few towns its size can afford." [DS-GEN-17, LETTERED 1]
 7. "Somebody works magic, and it makes 15% or more of the food or of the income." [the Compendium, Reliance on magic, Integral; the figure is read]
 8. Withdrawn: the place list's own words for the licence stand.
-9. "Magic runs strong here, but a {size} is too small for an arcane house, and nobody lives by it." [Outlook; outlookShown.js]
+9. "Magic runs strong here, but a {size} is too small for an arcane house." [Outlook; outlookShown.js]
 10. "A visitor after arcane goods finds them here more easily than they should: the town's thieves do business with whoever works magic." [DS-ECO-6, arcaneBlackMarket 3]
 
 11. "No sign in {name} offers enchanting by the hour." [an arrival line where nobody works magic; arrivalProse.js, the first half of the line beside it]
@@ -59,6 +75,20 @@ Left, with the reason:
 13. "Now and then a window lights up in a colour no lamp gives."
 14. "Somebody has scrubbed a chalked circle off the ground, but the outline still shows."
 15. "Talk stops for a moment when somebody mentions a spell."
+
+Of the second reading. 16 to 21 are arrival lines where the arcane trade is at work and nobody works magic (arrivalProse.js, each the twin
+of the line it stands for; arrivalSceneShown.js has the same words for a stored scene):
+
+16. "The upper windows here look like any others."
+17. "The lamps off the lane burn oil, as lamps do."
+18. "There is no spellwork to be seen from the lane."
+19. "The door frames here have nothing scratched into them."
+20. "The ground here has nothing drawn on it."
+21. "Talk in the lanes is of work and weather, and never of spells."
+22. "Magic is allowed, and no law stands in its way." [the Compendium, Magic legality, Tolerated; bandLadders.js]
+23. "Strong magic and strong mages loosen the law, and a strong temple tightens it." [the Compendium, the first words of Magic legality; the same]
+24. "In a thorp or hamlet where nobody works magic, it reads Tolerated unless a faith rules on it." [the same]
+25. "no mage keeps a shop here." [Outlook, the second line of "Strong magic without arcane houses"; outlookShown.js]
 
 ## What my lane moves
 
@@ -85,8 +115,10 @@ magicRoleFoodProvision, magicRoleRowsReadTheirHomes, bar8Scenes, textOf; arcaneC
 ## How to run the proof again
 
 npx vitest run tests/domain/coherence/round1Magic.test.js (about half a minute; seventeen of its tests are red on the merged start).
+npx vitest run tests/domain/coherence/round1MagicAfter.test.js (about a minute; ten of its tests are red before the second reading's cures).
 A test that names a file of this lane and is red here is red by name on the joined copy be706a27 too, but for editCorpusRatchet, which I did
 not run there. The worker's size ceiling (tests/build/generationWorkerLazy.test.js) is red on both once both are built; this lane adds
-about six thousand bytes to it.
+about seven thousand bytes to it.
 By a slip of mine a run without a list of files started once and was stopped after about two minutes. It may have started some of the nine
 closed files. Nothing of its output was read.
+Several of my wide searches of the tests folder read through the nine closed files as well. No match in them was used.

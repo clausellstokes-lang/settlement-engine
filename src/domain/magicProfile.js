@@ -164,7 +164,8 @@ function deriveLegality(settlement, profiles, contributors) {
     });
   }
   const seated = magesHoldTheSeat(settlement); // then the law of magic is theirs
-  if (seated || (arcane && arcane.power >= 35)) {
+  // a law nobody made is not loosened by a power that has nobody left to work magic
+  if (!ungoverned && (seated || (arcane && arcane.power >= 35))) {
     legality = upBand(LEGALITY_BANDS, legality, 1);
     contributors.push({
       source: arcane?.id || 'powerStructure',
@@ -172,9 +173,6 @@ function deriveLegality(settlement, profiles, contributors) {
       reason: arcane ? `${arcane.name} (power ${arcane.power}) normalizes arcane practice.` : 'Mages hold the seat and normalize arcane practice.',
     });
   }
-  // Where mages hold the seat the law of magic is their own: they may order it, but neither forbid nor restrict what they live by.
-  if (seated && ['forbidden', 'restricted'].includes(legality)) legality = 'regulated';
-
   // A dominant major deity regulates magic (a theocracy polices arcane power).
   // One band tighter for any major god; a WARLIKE/EVIL orthodoxy tightens a second
   // step (it treats free magic as a rival authority). Gated on the embedded deity
@@ -189,6 +187,8 @@ function deriveLegality(settlement, profiles, contributors) {
       reason: `${deity.name || 'The patron deity'} (major${deityIsRegulatory(deity) ? `, ${deityTemper(deity) === 'warlike' ? 'warlike' : 'evil'}` : ''}) regulates arcane practice as a rival authority.`,
     });
   }
+  // Where mages hold the seat the law of magic is their own: they may order it, but neither forbid nor restrict what they live by, whatever their god asks.
+  if (seated && ['forbidden', 'restricted'].includes(legality)) legality = 'regulated';
   return legality;
 }
 
