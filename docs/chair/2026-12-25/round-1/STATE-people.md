@@ -5,7 +5,7 @@ this lane and its page are docs/chair/2026-12-25/slips/people.md and STATE-peopl
 
 ## What stands
 
-All twelve classes are cured. No draw moves: the same seed gives the same people, ties, houses, powers and figures. What moves is words, and the
+All twelve classes are cured, and the three of round 2, on the joined copy at 7f91d9aa. No draw moves: the same seed gives the same people, ties, houses, powers and figures. What moves is words, and the
 temper of a person whose secret denies it (class 5), with the wants and manners that follow a temper.
 
 1. A member told as second with nobody first: cured where it is printed (PowerTab.jsx, power/PowerStrata.jsx). A power with no first tells its

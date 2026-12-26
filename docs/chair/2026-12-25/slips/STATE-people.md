@@ -1,6 +1,6 @@
 # STATE: people, their ties, wants, secrets, hooks and rumours
 
-Lane lane/slips-people-2026-12-25, cut from lane/join-7-2026-12-25 at ccb8a3b1; that lane is merged in at 38c6c9e7. The list is people.md beside this file.
+Lane lane/slips-people-2026-12-25, cut from lane/join-7-2026-12-25 at ccb8a3b1; that lane is merged in at 7f91d9aa. The list is people.md beside this file.
 
 ## What stands
 
@@ -67,6 +67,7 @@ Tests set to the new truth, each with its reason on the line:
 - tests/generators/tailTiesBatch1.test.js: a tie is asked whether the two can bear it, so one witness of the old debt moved; two of the council line with the ties lane's votes.
 - tests/generators/people/titleLinesClaimTheTrade.test.js, tests/generators/people/boundCardLines.test.js: a secret is asked whether it fits the
   person, so one witness moved and one more birth is read.
+- tests/ui/townPagesTraits.test.jsx: a card marks the line that was typed by hand; the flaw put in and taken out leaves no mark.
 - tests/domain/people/wantsThatFit.test.js: the want of a truce as it is now said, and a want chosen on the person's page.
 
 The ledgers docs/census/declarations/npcData.STRESS_ECONOMIC_EFFECTS.json and institutionDescVariants.INSTITUTION_DESC_VARIANTS.json
@@ -87,7 +88,10 @@ For the chair to close, the lane has not touched them:
 - tests/domain/storedTitleHonorific127.test.js: src/domain/people/linesThatFit.js reads `gender` twice (a beard on a woman's card; the title in the culture's words, handed to titleShownIn).
 - tests/lint/factLayers.walker.test.js: one reader more, src/domain/people/linesThatFit.js.
 - tests/lint/domainAnyCastBaseline.test.js: three files more, src/domain/people/linesThatFit.js, src/domain/dossier/hookNames.js and src/domain/editKit/ownWords.js. The counts of rumorWords.js, rumourEdits.js, personGrounds.js and roots.js moved with the six classes.
-- tests/lint/tuningRegister.walker.test.js: one named number more, POSTED_AT in src/domain/voices/roots.js, and the numbers of roots.js and bonds.js have one more dependent.
+- tests/lint/tuningRegister.walker.test.js: three named numbers more, POSTED_AT and byRoad (a share, so it wants the unit of one) in src/domain/voices/roots.js and YEARS_BY_THEN in
+  src/domain/people/linesThatFit.js, and the numbers of roots.js and bonds.js have one more dependent.
+- tests/lint/observedShapeReaders.walker.test.js: more reads of `handLines` (linesThatFit.js, wantsThatFit.js, personAttribute.js), the mark of a line
+  chosen by hand, which a maker's choice writes and no birth does; and one of `movement` on a power in src/domain/voices/roots.js.
 - tests/lint/presumedThings.register.json and presumedThings.widened.register.json hold nine rows with nothing behind them now. Four are of
   lines said anew: the go-between of the hamlet (its new words want the row, for the same reason) and three on the brewer's taverns. Five are
   of lines that stand unchanged and had their declarations already, which the scan counts now that linesThatFit.js reads them: the caravans and

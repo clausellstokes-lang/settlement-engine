@@ -15,6 +15,7 @@ import { rareRowOf } from '../../../src/generators/people/rareSecrets.js';
 import { toPublicSafe } from '../../../src/domain/display/publicSafe.js';
 import { openOwnWords } from '../../../src/domain/editKit/ownWords.js';
 import { MAKERS_WORDS } from '../../../src/domain/display/makersWords.js';
+import { collectSeedFailures, expectNoSeedFailures } from '../../helpers/seedFailures.js';
 import { peopleLinesThatFit, withPeopleShown } from '../../../src/domain/people/linesThatFit.js';
 import { rootsOf } from '../../../src/domain/voices/roots.js';
 import { bondsOf } from '../../../src/domain/voices/bonds.js';
@@ -204,10 +205,11 @@ describe('what the second readers found (2026-12-25)', () => {
   }, 60000);
   test('a second reading of a birth says the same as the first', async () => {
     await loadGenerationLawPayloads();
-    for (const seed of ['rdr-metropolis-2', 'rdr-metropolis-6', 'rdr-city-6', 'rdr-town-3']) {
+    const moved = collectSeedFailures(['rdr-metropolis-2', 'rdr-metropolis-6', 'rdr-city-6', 'rdr-town-3'], (seed) => {
       const s = generateSettlementPipeline(birthConfig({ settType: seed.split('-')[1] }), null, { seed, customContent: {} });
       expect(peopleLinesThatFit(s), seed).toBe(s);
-    }
+    });
+    expectNoSeedFailures(moved, 'nothing moves at a second reading');
   }, 60000);
   test("the maker's words for a tie stand on a served copy", () => {
     const words = 'Ada and Berta were sworn sisters once.';
