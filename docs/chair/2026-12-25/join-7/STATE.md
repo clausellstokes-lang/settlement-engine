@@ -18,12 +18,15 @@
 - THE OWNER'S ORDER, 08:26 UTC: the work on contradictions pauses until the site is open. What is joined stays in; no further lane of it comes in before the opening (conflict-people, r2-persons, slips-defence,
   the newer r2-force, slips-power, slips-people, slips-economy, r3-crises, r3-lands, r3-copies, r2-after). BIRTHS ARE FROZEN AT THIS HEAD: no draw, no table of a birth and no seeded text is changed, unless a red
   test proves a real fault and the first chair is asked first.
-- THE HEAD THAT STANDS, each lane a true merge: front ddcceed445, links 3e19b4caf8, the print pdf-frame 4fea7c78ef, front again 101e42a20d. No file of a birth moved with any of them.
+- THE HEAD THAT STANDS, each lane a true merge: front ddcceed445, links 3e19b4caf8, the print pdf-frame 4fea7c78ef, front again 101e42a20d, read-print 889ab8929e, face be8e882126 (database change 272), front-2 4c435c4b26.
   Green after each: the build, the boot check (840 chunks, no ring), the spies' fence with its number unmoved, validate:packets, validate:edge; types, strict types and lint with the push. The Deno tests of
   og-image were not run here, for no Deno stands on this machine; the lane ran them.
-- STILL TO COME, each at the commit the first chair names: lane/face-2026-12-26 with 272; lane/pdf-players-2026-12-26; lane/enhance-engine-2026-12-26 with 271 and lane/enhance-page-2026-12-26; the four example
-  settlements; what the reader of the print cures. No birth may move from a3f2e27b3f on.
-- AT WORK: the wide list of tests to its end, in three parts (what names a file the front lane changed; the other tests of the pages; the rest).
+- BIRTHS: no draw moves. face be8e882126 lets the pressing line of a birth be another one now and then (one line in one metropolis of the births read before and after it); the three example settlements on the
+  tree are the same to the letter.
+- STILL TO COME, each at the commit the first chair names: lane/pdf-players-2026-12-26; lane/enhance-engine-2026-12-26 with 271 and lane/enhance-page-2026-12-26; the four example settlements.
+- THE CHAIN OF DATABASE CHANGES HAS A GAP AT 271 until the Enhancement's engine is in. Then, once for 271 and 272: the wave and the head in scripts/ops/migrationRehearsalCore.mjs with
+  tests/ops/migrationRehearsal.test.js, the head line of docs/DEPLOY.md, scripts/check-migration-head.mjs.
+- AT WORK: the wide list of tests to its end, those of behaviour first; the frozen lists of tests/lint once, after the last lane, for every lane moves them.
 - THE FILES OF property, simulation AND soak-harness THAT NO LIST HAD NAMED: all run. Nothing of theirs is red that was not red at 7f91d9aa15. Red there and here, all of them recorded settlements or figures
   counted over them, for the close: dmLayerGoldenIsolation, dossierProseManifest, editCorpusRatchet (six counts; its two promises hold), espionageDormancyFence, generatorGoldenMaster, generatorGoldenMasterLit,
   heraldKnowledgeDeskGolden, presetLightingWitness, and tierInertiaEnvelope (villages answer trouble a little less often than the floor asks; older than the round, not read further).
@@ -51,7 +54,8 @@ FOR AFTER THE OPENING, WHEN THE LANES OF THE CONTRADICTIONS COME IN:
 3. THE RECORDED EXAMPLES: `node scripts/sample-records.mjs` writes src/data/samples/*.record.json; lane/samples-2026-12-26 brings the words of the four.
 4. THE RECORDED SETTLEMENTS AND WHAT IS COUNTED OVER THEM, and the lists that only shrink: under "Red on this head, and why" and "What is red and why" below, with the files of property named above.
 5. The page census: tests/components/pageCensus.walker (r2r-metropolis-0 gains P18).
-6. Digests of recorded births, by each file's own note: tests/domain/editWorldFactResources (three rows), tests/data/sampleRecords, tests/design/organicHousesTowns, organicPeopleTowns and organicSamples.
+6. The words of the dossier's pages, by its door, once: `DOSSIER_WORDS_RECORD=1 npx vitest run tests/ui/dossierWordsHold.test.jsx` writes tests/ui/dossierWordsHold.base.json.
+7. Digests of recorded births, by each file's own note: tests/domain/editWorldFactResources (three rows), tests/data/sampleRecords, tests/design/organicHousesTowns, organicPeopleTowns and organicSamples.
 
 ## Left for after the opening
 
@@ -204,6 +208,9 @@ Heads before, each with a green hook: 4c59e06211 (with sample-words), 94e40af359
 | links | 3e19b4caf8 | nothing | |
 | pdf-frame | 4fea7c78ef | the brand guide, the census, the register of made pictures with its test, the brand's record, DefenseSecurity.jsx, EconomicsTrade.jsx, Institutions.jsx | as the lane's STATE-frame.md says: the print's form, with every crisis in force named and the words behind an export and an import; both sides' rows; the reader surfaces recorded anew: the print's cover, Overview and Defense moved, nothing else |
 | front | 101e42a20d | the register of made pictures with its test, the brand's record | both sides' rows; the record minted anew, for the lane's own held an older digest of og-image/card.js |
+| read-print | 889ab8929e | two imports of the print's view model | both |
+| face | be8e882126 | nothing | |
+| front-2 | 4c435c4b26 | nothing | |
 
 ## Cures that are the join's own
 
