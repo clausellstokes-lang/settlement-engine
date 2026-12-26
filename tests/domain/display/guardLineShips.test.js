@@ -13,6 +13,7 @@ import { withPublicProse } from '../../../src/domain/display/publicProse.js';
 import { toPublicSafe } from '../../../src/domain/display/publicSafe.js';
 import { projectShareVeil, writeShareVeil } from '../../../src/domain/display/galleryVeil.js';
 import { deriveGuardAssessment } from '../../../src/domain/display/defenseDisplay.js';
+import { wayInForReaders } from '../../../src/domain/display/hiddenHouseClauses.js';
 import { applyUserEdit } from '../../../src/domain/userEdits.js';
 
 const GUARD = 'economicState.safetyProfile.guardEffectivenessDesc';
@@ -35,7 +36,7 @@ describe('the guard line ships finished', () => {
     const owners = deriveGuardAssessment(town, { audience: 'owner' });
     expect(owners).toContain(PAY); // not vacuous: the pay of this town's force is told cut
     expect(stored).not.toContain(PAY);
-    expect(printed(pageOf(town))).toBe(owners);
+    expect(printed(pageOf(town))).toBe(wayInForReaders(owners, 'reader')); // SET TO THE NEW TRUTH 2026-12-26 (round 3, copies, class 6): the reader's face says the gates in its own words, everywhere the same
     expect(printed(pageOf(town, []))).toContain(PAY); // the share at rest: its gate clause is the page's own to answer
   });
 
