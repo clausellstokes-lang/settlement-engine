@@ -34,7 +34,8 @@ const BEFORE_THE_PASS = Object.freeze({
 });
 /** readers that also run on a FINAL record (a regen's keepers, the tonight sheet, the findings): through the helper */
 // (goneWords.js and personAttribute.js, the maker's edits, run on the final record: each match of a stored line reads the held form since 2026-12-22)
-const HELD = Object.freeze(['src/domain/coherence/crisisFactFindings.js', 'src/domain/summary/tonightSheet.js',
+// (linesThatFit.js lays each line of a final card, a stored one too, beside its person: its secrets, wants and presentation read the held form, 2026-12-25)
+const HELD = Object.freeze(['src/domain/coherence/crisisFactFindings.js', 'src/domain/people/linesThatFit.js', 'src/domain/summary/tonightSheet.js',
   'src/domain/townEdit/goneWords.js', 'src/domain/townEdit/personAttribute.js', 'src/generators/people/goals.js', 'src/generators/people/rareSecrets.js']);
 
 /** @param {string} d @returns {string[]} */

@@ -35,7 +35,7 @@ export function settlePriceLines(settlement) {
   if (typeof s.arrivalScene === 'string') s.arrivalScene = sceneOnTheAccount(s); // the trades it shows at work, on the account that stops them
   settleField(s, 'arrivalScene', s);
   for (const npc of Array.isArray(s.npcs) ? s.npcs : []) {
-    const short = wantOnPrices(npc?.goal?.short, s);
-    if (short !== npc?.goal?.short) npc.goal = { ...npc.goal, short };
+    const [short, long] = [wantOnPrices(npc?.goal?.short, s), wantOnPrices(npc?.goal?.long, s)];
+    if (short !== npc?.goal?.short || long !== npc?.goal?.long) npc.goal = { ...npc.goal, short, long };
   }
 }

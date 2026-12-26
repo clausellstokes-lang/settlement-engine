@@ -70,7 +70,7 @@ export function billOf(settlement, services) {
   /** @param {any} svc @param {Set<any>} [again] the rows whose failing house has said its whole mark above (`failingSaidAbove`) */
   const shown = (svc, again) => {
     if (!markOf(svc) || priceOf(svc)?.saysLack) return svc; // a lack that the price's reason says is said there
-    const marked = { ...svc, desc: markedDescription(again?.has(svc) ? FAILING_MARK_AGAIN : markOf(svc), serviceLinePrinted(svc.desc)) };
+    const marked = { ...svc, desc: markedDescription(again?.has(svc) ? FAILING_MARK_AGAIN : markOf(svc), serviceLinePrinted(svc.desc, settlement)) };
     markedFrom.set(marked, svc);
     return marked;
   };
@@ -126,7 +126,7 @@ export function billOf(settlement, services) {
  */
 export function rowOf(svc, { priceOf, pillOf }, record) {
   const name = typeof svc === 'string' ? svc : svc?.name || '';
-  const desc = typeof svc === 'object' ? serviceLinePrinted(svc.desc || '') : '';
+  const desc = typeof svc === 'object' ? serviceLinePrinted(svc.desc || '', record) : '';
   const inst = typeof svc === 'object' ? (svc.institution || '') : '';
   const provider = SERVICE_PROVENANCE_SENTINELS.includes(inst) ? '' : inst;
   const isCustom = typeof svc === 'object' && (svc.custom === true || svc.source === 'custom');

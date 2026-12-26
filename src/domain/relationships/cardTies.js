@@ -43,6 +43,7 @@ const TIE_KIND_PRINTED = Object.freeze({
   'Financial dependence': 'Borrowed money',
   'Corrupt arrangement': 'Paid to look away',
   'Protection arrangement': 'Protection money',
+  'Mentor and successor': 'Mentor and pupil',
 });
 
 /**

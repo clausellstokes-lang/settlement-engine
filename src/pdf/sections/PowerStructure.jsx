@@ -16,7 +16,7 @@ import { powerDescShownOf } from '../../domain/dossier/powerStrata.js';
 import { isMakersWords } from '../../domain/display/makersWords.js';
 import { powerCardId } from '../../domain/voices/cardIds.js';
 import { View } from '@react-pdf/renderer'; import { Text } from '../primitives/PrintText.jsx';
-import { PageChrome } from '../primitives/PageChrome.jsx';
+import { PageChrome } from '../primitives/PageChrome.jsx'; import { GroupHead } from '../primitives/Heading.jsx';
 import {
   ChapterBand, ChapterHeadline, HairRule, Tag,
 } from '../primitives/Dense.jsx';
@@ -115,7 +115,7 @@ export function PowerStructure({ settlement, chapter = null, narrativeMode, vm, 
 
 /** A heading of the chapter as the page writes it: a capital on its first word alone. */
 function PlainHead({ children }) {
-  return <Text style={{ ...type.label_em, color: palette.gold, marginBottom: 3, marginTop: space.sm }}>{children}</Text>;
+  return <GroupHead><Text style={{ ...type.label_em, color: palette.gold, marginBottom: 3, marginTop: space.sm }}>{children}</Text></GroupHead>;
 }
 
 /** One line of the chapter's head, "Government: Town Council"; nothing where the record holds nothing. */

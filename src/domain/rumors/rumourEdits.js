@@ -27,6 +27,7 @@
 import { rumorFactsOf, OPEN_MATTERS, POWER_MATTERS } from './townRumors.js';
 import { TIE_GROUP } from '../voices/personGrounds.js';
 import { bondsOf } from '../voices/bonds.js';
+import { debtorFirst } from '../../data/people/debtorOf.js';
 
 /** The door's word for the page's one step. */
 export const EDIT_RUMOURS = 'edit-rumours';
@@ -134,12 +135,12 @@ export function matterOfPool(pool) {
  * @param {Record<string, any>} s @param {string} matter @param {Record<string, string>} ids the telling's slots
  * @returns {{ kind: 'true' | 'half' | 'false', so: string, names: Record<string, string> } | null}
  */
-export function rumourTruthOf(s, matter, ids) {
+export function rumourTruthOf(s, matter, ids, line = '') {
   const facts = rumorFactsOf(s);
   const a = str(ids.person) || str(ids.target);
   const b = str(ids.other);
   if (!a) return null;
-  const ties = (Array.isArray(s.relationships) ? s.relationships : []).map(rec).filter((t) => t !== null);
+  const ties = debtorFirst(s.relationships, s.npcs).map(rec).filter((t) => t !== null);
   const npc = facts.people.get(a);
   const debtOf = (/** @type {string} */ x) => ties.find((t) => str(t.type) === 'debtor_creditor' && str(t.from) === x);
   if (matter === 'secret') {
@@ -149,13 +150,7 @@ export function rumourTruthOf(s, matter, ids) {
     const cold = !!b && ties.some((t) => TIE_GROUP[str(t.type)] === 'rival' && [str(t.from), str(t.to)].includes(a) && [str(t.from), str(t.to)].includes(b));
     return cold ? { kind: 'true', so: 'so.true.cold-tie', names: { person: a, other: b } } : { kind: 'false', so: 'so.false.cold-tie', names: { target: a, other: b } };
   }
-  if (matter === 'debt') {
-    if (b && ties.some((t) => str(t.type) === 'debtor_creditor' && str(t.from) === a && str(t.to) === b)) return { kind: 'true', so: 'so.true.debt', names: { person: a, other: b } };
-    if (b && ties.some((t) => str(t.type) === 'debtor_creditor' && str(t.from) === b && str(t.to) === a)) return { kind: 'half', so: 'so.half.debt', names: { person: a, other: b } };
-    const owed = debtOf(a);
-    if (owed) return { kind: b ? 'false' : 'true', so: 'so.true.debt', names: { person: a, other: str(owed.to) } };
-    return { kind: 'false', so: 'so.false.debt', names: { target: a } };
-  }
+  if (matter === 'debt') return debtTruthOf(ties, a, b, line);
   if (matter === 'bond') {
     const bond = bondsOf(s).get(a);
     const with_ = str(bond?.present?.other);
@@ -166,4 +161,53 @@ export function rumourTruthOf(s, matter, ids) {
   // a dead wrong rumour's small matter: its note, as the set reads it (`townRumors.js :: composeRumors`)
   const debtor = !!debtOf(a);
   return { kind: 'false', so: npc?.secret || debtor ? 'so.false.something' : 'so.false.nothing', names: { target: a } };
+}
+
+/** The tellings of a debt that speak of money, those that name only the one said to owe, and the one that says no more than that there is a debt (`rumorLines.js`, `tell.debt`). */
+const SPEAKS_OF_MONEY = new Set([2, 5, 6, 7, 8].map((n) => `RUM.tell.debt.${n}`));
+const NAMES_THE_DEBTOR = new Set([6, 7, 8, 9, 10].map((n) => `RUM.tell.debt.${n}`));
+const NAMES_NO_SIDE = 'RUM.tell.debt.4';
+/** The lines of an old debt that is owed in coin: a fine paid for them, a sum borrowed (`npcData.js`, `old_debt`). */
+const OWED_IN_COIN = new Set([3, 4]);
+/**
+ * WHAT A TIE OF DEBT HOLDS, by its kind and its line, never by its type alone: money, a favour, a secret, or another hold.
+ * @param {Record<string, any>} t @returns {'money' | 'favour' | 'secret' | 'hold'}
+ */
+export function heldByTie(t) {
+  const key = str(t.archetypeKey);
+  if (key === 'handler_leverage_secret' || key === 'handler_leverage_crime') return 'secret';
+  if (key === 'handler_leverage_loved') return 'hold';
+  return key === 'old_debt' && !OWED_IN_COIN.has((Number(t.proseVariant) || 0) % 65536) ? 'favour' : 'money';
+}
+/**
+ * WHAT IS SO OF A DEBT TOLD OF ONE PERSON, or of two: whether there is one, which way it runs, and what is owed, each beside
+ * what the telling says and no more. @param {Record<string, any>[]} ties each debt from the one who owes (`debtorFirst`) @param {string} a the one said to owe @param {string} b
+ * the one said to be owed, '' for none @param {string} [line] the telling's id
+ * @returns {{ kind: 'true' | 'half' | 'false', so: string, names: Record<string, string> }}
+ */
+export function debtTruthOf(ties, a, b, line = '') {
+  const debts = ties.filter((t) => str(t.type) === 'debtor_creditor');
+  const between = (/** @type {string} */ x, /** @type {string} */ y) => debts.find((t) => str(t.from) === x && str(t.to) === y);
+  const alone = !b || NAMES_THE_DEBTOR.has(line);
+  const own = debts.filter((t) => str(t.from) === a);
+  const direct = (b ? between(a, b) : undefined) ?? (alone ? own.find((t) => heldByTie(t) === 'money') ?? own.find((t) => heldByTie(t) === 'favour') ?? own[0] : undefined);
+  if (direct) {
+    const names = { person: a, other: str(direct.to) };
+    const held = heldByTie(direct);
+    if (held === 'money') return { kind: 'true', so: 'so.true.debt', names };
+    if (held === 'favour') return SPEAKS_OF_MONEY.has(line) ? { kind: 'half', so: 'so.debt.favour-not-money', names } : { kind: 'true', so: 'so.debt.favour', names };
+    return { kind: 'half', so: `so.debt.${held}`, names };
+  }
+  const back = b ? between(b, a) : undefined;
+  if (back) {
+    const names = { person: a, other: b };
+    const held = heldByTie(back);
+    if (held !== 'money' && held !== 'favour') return { kind: 'false', so: `so.debt.back-${held}`, names };
+    const favour = held === 'favour' ? '-favour' : '';
+    if (NAMES_THE_DEBTOR.has(line)) return { kind: 'false', so: `so.debt.is-owed${favour}`, names };
+    if (line === NAMES_NO_SIDE) return { kind: 'true', so: `so.debt.between${favour}`, names };
+    return { kind: 'half', so: favour ? 'so.debt.back-favour' : 'so.half.debt', names };
+  }
+  if (own.length) return { kind: 'false', so: 'so.true.debt', names: { person: a, other: str(own[0].to) } };
+  return { kind: 'false', so: 'so.false.debt', names: { target: a } };
 }

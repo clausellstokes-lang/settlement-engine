@@ -43,7 +43,8 @@ const ROWS = /** @type {Array<[string, string, string]>} */ ([
   // RE-AIMED BY THE GROWN HEADS (TIES 3, the chair's ruling (a) of 2026-12-21, change (iii)): the lowest of its family that holds the claim now (was r2r-hamlet-183)
   // MEASURED ON THE WORDS BASE (the ties lane and the names lanes both moved this witness): the lowest of its family that holds the claim on the merged tree (was r2r-hamlet-349 on the ties lane)
   // RE-KEYED 2026-12-25 (the towns had moved before the pass over every sentence): the lowest r2r-hamlet that prints it (was r2r-hamlet-52, Oddkatla Vermundardóttir and Ásvé Kolbrandsdóttir)
-  ['r2r-hamlet-57', 'Jürchedei of the Besüd voted against Boraqchin daughter of Altan on a small matter', 'Jürchedei of the Besüd spoke against Boraqchin daughter of Altan on a small matter last week, and she keeps asking why.'],
+  // RE-AIMED 2026-12-25 (R1 TIES: the line before it tells of votes too, so it asks a seat of the one who brings them): the lowest r2r-hamlet that prints it (was r2r-hamlet-57)
+  ['r2r-hamlet-86', 'Xiang Zihao voted against Yuan Yafang on a small matter', 'Xiang Zihao spoke against Yuan Yafang on a small matter last week, and she keeps asking why.'],
   // RE-KEYED BY THE WRITTEN ORDER (PDF-CURE AR-24, 3079fdeecc, the chair's ruling (a'): a mentor tie is written elder first):
   // Chan Chan (mid-fifties) is the elder of the pair, so both the refused trade line and its twin name Chan Chan first; the
   // pair still shares no trade and the trade claim is still refused (was "Muluc Balam took Chan Chan …", the drawn order)
@@ -68,7 +69,8 @@ const KEEP = /** @type {Array<[string, string]>} */ ([
   // RE-AIMED BY THE NEW KINDS (TIES 3): the lowest r2r-hamlet of 200 that prints the line now (was r2r-hamlet-42, Ai Li and Rong Liu)
   // RE-AIMED BY THE GROWN HEADS (TIES 3, the chair's ruling (a) of 2026-12-21, change (iii)): the lowest of its family that holds the claim now (was r2r-hamlet-85)
   // MEASURED ON THE WORDS BASE (the ties lane and the names lanes both moved this witness): the same town holds the claim on the merged tree, under new names
-  ['r2r-hamlet-15', "Qultaq has asked Checheyigen of the Qonggirad for a vote against the lady's own interests."], // the voter is seated
+  // RE-AIMED 2026-12-25 (R1 TIES: a vote is cast by one who sits in the council, and by nobody else): the lowest hamlet where the voter does (was r2r-hamlet-15)
+  ['r2r-hamlet-115', "Qulan of the Belgünüd has asked Regunjid Doqshin for a vote against Regunjid's own interests."], // the voter is seated
   // RE-PICKED BY THE PREMISE (TIES 2, the chair's ruling of 06:13 UTC on 2026-12-21 under the owner's order of that day: the
   // tie roll's two forced tests lean, they no longer force): r2r-hamlet-26's tie is rolled another kind. r2r-hamlet-69 is the
   // lowest r2r-hamlet of 200 that prints the vote line (was r2r-hamlet-26, Anastasia Borisov and Egor Petrov). The claim is
@@ -79,13 +81,16 @@ const KEEP = /** @type {Array<[string, string]>} */ ([
   // MEASURED ON THE WORDS BASE (the ties lane and the names lanes both moved this witness): the lowest of its family that holds the claim on the merged tree (was r2r-hamlet-158 on the ties lane)
   // RE-AIMED 2026-12-23 (a town one person rules draws no council's tie, `people/ties.js`): the lowest r2r-hamlet of 400 that prints it now, under an Elder Council (was r2r-hamlet-139, Yao Xue and Qi Yi)
   // RE-KEYED 2026-12-25 (the towns had moved before the pass over every sentence): the lowest r2r-hamlet that prints it (was r2r-hamlet-8)
-  ['r2r-hamlet-12', 'Halima and Saratu daughter of Danlami vote together only when it suits them both'], // one power in common
+  // RE-AIMED 2026-12-25 (R1 TIES: a vote is cast by one who sits in the council, and by nobody else): the lowest village where both do; no hamlet of 500 holds one (was r2r-hamlet-12)
+  ['r2r-village-118', 'Verginia and Vibia vote together only when it suits them both'], // one power in common
   // RE-AIMED BY THE GROWN HEADS (TIES 3, the chair's ruling (a) of 2026-12-21, change (iii)): the lowest of its family that holds the claim now (was r2r-hamlet-52)
   // MEASURED ON THE WORDS BASE (the ties lane and the names lanes both moved this witness): the lowest of its family that holds the claim on the merged tree (was r2r-hamlet-174 on the ties lane)
-  ['r2r-hamlet-68', 'Indradevī of Raighatta voted against Vinayasvāminīdevī daughter of Chitraratha on a small matter last week, and the head shepherd keeps asking why.'], // one power in common
+  // RE-AIMED 2026-12-25 (R1 TIES: a vote is cast by one who sits in the council, and by nobody else): the lowest village where both do; no hamlet of 420 holds one (was r2r-hamlet-68)
+  ['r2r-village-222', 'Hemavatī voted against Manjumatī daughter of Sajjala on a small matter last week, and the innkeeper keeps asking why.'], // one power in common
   // RE-AIMED 2026-12-22 by NAMES WIRE 4 (the owner's order, one people a town): the same town and the same line, was Haruto Zhao and Fujio Zhang
   // RE-AIMED 2026-12-24 (RANKS: the final places re-deal who is tied to whom): was r2r-hamlet-137, Soqatai and Geikhatu; the lowest of its family but r2r-hamlet-68 above that prints it
-  ['r2r-hamlet-352', 'Afinia Hospita voted against Hilara on a small matter last week, and the stable keeper keeps asking why.'], // one power in common
+  // RE-AIMED 2026-12-25 (R1 TIES: a vote is cast by one who sits in the council, and by nobody else): the lowest town where both do (was r2r-hamlet-352)
+  ['r2r-town-47', 'Rom Ganayala daughter of Takla Maryam voted against Berhan Zamada daughter of Aron on a small matter last week, and the granary keeper keeps asking why.'], // one power in common
   // RE-PICKED BY THE PREMISE (the flip, 2026-11-23, CLOSE-5 F-SEAT, CLOSE-5's ruling: a PREMISE): r2r-town-14's mentor tie
   // draws its pool's #5 lit, so no trade line stands there; r2r-town-34 is the lowest r2r-town of 200 lit holding the case by
   // its own predicate (a mentor tie drawn at the trade line's index, #3 `sharedTrade`, on a pair whose trades are known and
@@ -98,7 +103,8 @@ const KEEP = /** @type {Array<[string, string]>} */ ([
   // RE-AIMED BY THE GROWN HEADS (TIES 3, the chair's ruling (a) of 2026-12-21, change (iii)): the lowest of its family that holds the claim now (was r2r-town-2)
   // MEASURED ON THE WORDS BASE (the ties lane and the names lanes both moved this witness): the lowest of its family that holds the claim on the merged tree (was r2r-town-94 on the ties lane)
   // RE-AIMED 2026-12-24 (RANKS: nobody's age is said, and the final places re-deal who is tied to whom): was r2r-town-65, Isidotos and Tito; the lowest of its family that prints the trade line on a mentor's tie
-  ['r2r-town-58', 'As Walatta Maryam daughter of Walda Gaber\'s apprentice Tsaga Zaab son of Takla Iyasus learned the trade'], // the pair shares a trade
+  // RE-AIMED 2026-12-25 (a trade is taught to one of the same work): was r2r-town-58, a watcher and a rookery boss; the lowest of its family that prints the trade line
+  ['r2r-town-462', 'As Taye Abẹbi\'s apprentice Taye Alakẹ learned the trade'], // the pair shares a trade
 ]);
 
 /** @type {Record<string, string>} */

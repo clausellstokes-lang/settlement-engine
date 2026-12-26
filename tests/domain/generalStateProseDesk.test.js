@@ -2215,7 +2215,10 @@ describe('R7: the contradiction pool prints only beside a contradiction the Outl
   }, 120000);
   // RE-KEYED 2026-12-25: dp-thorp-28 -> -105, why: the battery passes 28 now; the lowest C thorp it asks to review with no critical issue
   it('C dp-thorp-105 (the measure\'s worked example was -28): count 0 and the battery\'s "needs review" alone: the pool is silent', () => {
-    const s = bornC('dp-thorp-105');
+    // SET BY HAND 2026-12-25 (last-small: the forge's own check no longer finds a claim where there is none): it passes 105 now, and every one of 700 C thorps, 400 hamlets and 300
+    // villages read; so the verdict is laid on the born record, and the desk is asked as before
+    const s = structuredClone(bornC('dp-thorp-105'));
+    s.generationCoherenceReceipt.judgments.find((/** @type {any} */ j) => j?.id === 'record_coherence_battery').status = 'needs_review';
     expect(s.economicViability.metrics.criticalIssueCount).toBe(0);
     expect(battery(s)).toBe('needs_review');
     // anchored: the guard above prints the pool through the same reader, so a silence here is the key's, not the desk's

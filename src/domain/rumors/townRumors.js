@@ -50,7 +50,7 @@ import { CRIMINAL_KINDS, houseFamilyOf } from '../voices/houseFamily.js';
 import { FAVOUR_OF, STRESS_FAMILY, TIE_GROUP } from '../voices/personGrounds.js';
 import { rootsOf } from '../voices/roots.js';
 import { bondsOf } from '../voices/bonds.js';
-import { cardHouseOf } from '../people/cardPowers.js';
+import { debtorFirst } from '../../data/people/debtorOf.js'; import { cardHouseOf } from '../people/cardPowers.js';
 import { liveInstitutions } from '../institutions/institutionRoster.js';
 import { seedDrawOf } from '../display/seedDraw.js';
 import { holdsMembership, rankIn } from '../people/membership.js';
@@ -335,11 +335,15 @@ function mattersOf(facts) {
       half: w ? { matter: 'secret', person: id, wrong: w, wrongIs: 'person', card: { kind: 'person', id } } : null });
   }
   const trades = facts.places.filter((p) => ['market', 'inn', 'workshop', 'water', 'grain'].includes(p.family));
+  // a house whose own keeper is one of the ring is no wrong house: the draw passes on to the next
+  const rings = new Set(recordsOf(rec(s.powerStructure)?.factions).filter((f) => str(f.category) === 'criminal').map((f) => str(f.faction)));
+  const inTheRing = new Set(recordsOf(s.npcs).filter((n) => recordsOf(n.memberships).some((m) => rings.has(str(m.power)))).map((n) => str(rec(n.institution)?.key)));
   for (const inst of recordsOf(liveInstitutions(s))) {
     const cid = str(inst?.catalogId);
     if (inst?.category !== 'Criminal' || !Object.hasOwn(CRIMINAL_KINDS, cid)) continue;
     const matter = `crime.${CRIMINAL_KINDS[cid]}`;
-    const front = trades.length && !VIOLENT_MATTERS.includes(matter) ? trades[Math.floor(rumorDrawOf(facts, `rumors.front::${cid}`) * trades.length)] : null;
+    const at = Math.floor(rumorDrawOf(facts, `rumors.front::${cid}`) * trades.length);
+    const front = VIOLENT_MATTERS.includes(matter) ? null : [...trades.slice(at), ...trades.slice(0, at)].find((p) => !inTheRing.has(p.name)) ?? null;
     out.crime.push({ key: `crime::${cid}`, true: { matter, house: cid, card: { kind: 'house', id: cid } },
       half: front ? { matter, house: cid, wrongHouse: front.name, wrongIs: 'house', card: { kind: 'house', id: cid } } : null });
   }
@@ -357,7 +361,7 @@ function mattersOf(facts) {
         half: lose ? { matter: 'trouble', trouble: type, power: lose, rightPower: power, wrongIs: 'side', card: { kind: 'power', id: power } } : null });
     }
   }
-  for (const t of recordsOf(s.relationships)) {
+  for (const t of recordsOf(debtorFirst(s.relationships, s.npcs))) {
     const a = str(t.from); const b = str(t.to);
     if (!people.has(a) || !people.has(b)) continue;
     if (TIE_GROUP[str(t.type)] === 'rival') {
@@ -397,7 +401,7 @@ function mattersOf(facts) {
 
 /** Whether a person falsely spoken of has something to hide: a secret, or money owed. @param {Record<string, unknown>} s @param {string} target @returns {'something' | 'nothing'} */
 export function falseNoteOf(s, target) {
-  return rumorFactsOf(s).people.get(target)?.secret || recordsOf(s.relationships).some((t) => t.type === 'debtor_creditor' && str(t.from) === target) ? 'something' : 'nothing';
+  return rumorFactsOf(s).people.get(target)?.secret || recordsOf(debtorFirst(s.relationships, s.npcs)).some((t) => t.type === 'debtor_creditor' && str(t.from) === target) ? 'something' : 'nothing';
 }
 
 /**
@@ -446,9 +450,11 @@ function composeRumors(s) {
       const other = others.length ? others[Math.floor(rumorDrawOf(facts, `rumors.false.other::${falseAt}`) * others.length)] : '';
       const at = Math.floor(rumorDrawOf(facts, `rumors.false::${falseAt}`) * FALSE_MATTERS.length);
       // IT STAYS WRONG: the one matter it would speak of is read, and passed over where the record holds it
-      const ties = recordsOf(s.relationships);
+      const ties = recordsOf(debtorFirst(s.relationships, s.npcs));
       // a debt is held where a tie makes the one named a debtor, or where their own card says they owe (CARD_SAYS_OWES)
-      const holds = (/** @type {string} */ m) => (m === 'debt' && (ties.some((t) => str(t?.type) === 'debtor_creditor' && str(t.from) === target) || cardSaysOwes(s, facts.people.get(target))))
+      const holds = (/** @type {string} */ m) => (m === 'debt' && (ties.some((t) => str(t?.type) === 'debtor_creditor' && str(t.from) === target) || cardSaysOwes(s, facts.people.get(target)) || ties.some((t) => str(t.tension).includes(`that ${str(facts.people.get(target)?.name)} is in debt`))))
+        // a sweetheart nobody knows of is no false talk of one whose card says they are courting
+        || (m === 'sweetheart' && bondsOf(s).get(target)?.present?.kind === 'courting')
         || (m === 'cold-tie' && ties.some((t) => TIE_GROUP[str(t?.type)] === 'rival' && [str(t.from), str(t.to)].includes(target) && [str(t.from), str(t.to)].includes(other)));
       // THE SECOND STEP: the powers and the trouble a dead wrong rumor of the town's powers names, drawn on keys alone; the
       // truth of its one matter is read (has this power a stake in this trouble; is there bad blood between these two), and

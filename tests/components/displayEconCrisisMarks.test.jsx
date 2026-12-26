@@ -68,7 +68,8 @@ const NOT = /** @type {const} */ ([
   // with no description (TAIL-DEFECON-3 2ac50c55d: the fish row's line where the record holds none, in every famine birth
   // of the census's r2s- arm; TAIL-DEFECON-2 5f67f382d: Pilgrim Trade only where a house of pilgrimage stands, its line
   // off under a siege): the famine's grain row in a town, the siege's magical trade row in a town
-  ['r2s-famine-town-5', 'Grain sales Grain bought in farming country, to be sold again or made into other goods here.', 'Grain sales Scarce in the famine. Grain bought in farming country, to be sold again or made into other goods here.'],
+  // RE-KEYED 2026-12-25 (ROUND 1, wealth): was r2s-famine-town-5; it sells no grain, so the row of an income nothing bears out is gone there; the lowest town of the family that shows it
+  ['r2s-famine-town-63', 'Grain sales Grain bought in farming country, to be sold again or made into other goods here.', 'Grain sales Scarce in the famine. Grain bought in farming country, to be sold again or made into other goods here.'],
   // RE-AIMED 2026-12-22 (RUN 2; INCOME SHARES, unit 3, the owner's "Build it." of 2026-12-20: a town cut off by a siege earns nothing by a trade
   // line, and a line none of whose houses works goes): the same town, whose circle and closed road stand as before, prints no row of magical
   // trade at all, bare or marked (none of the 200 first besieged towns of the family does); the row the siege does mark there prints instead.

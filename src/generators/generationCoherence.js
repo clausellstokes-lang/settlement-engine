@@ -610,7 +610,7 @@ export function buildGenerationCoherenceReceipt(settlement, context = {}) {
       detail = 'Doubled terminal punctuation in generated prose.';
     } else if (/\b(?:there is|in)\s+a\s+(?:outstanding|embattled)\b/i.test(entry.text)) {
       detail = 'Incorrect indefinite article in generated prose.';
-    } else if (/(?<!\.)[.!]\s+[a-z][a-z'-]{2,}/.test(withoutAbbreviations)) {
+    } else if (/(?<!\.)[.!]\s+(?!al-\p{Lu})[a-z][a-z'-]{2,}/u.test(withoutAbbreviations)) { // "al-Malika Tāhira" is a name with its article
       detail = 'Sentence begins with a lower-case word.';
     }
     if (detail) {

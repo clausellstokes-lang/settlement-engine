@@ -19,6 +19,7 @@ import { ownPlotsOf } from '../../src/domain/facts/ownPlots.js';
 import { liveInstitutionNames } from '../../src/domain/facts/liveInstitutionNames.js';
 import { DOSSIER_STATE_PROSE_ECONOMY } from '../../src/data/dossierStateProse/economy.generated.js';
 import { expectAbsentWithAnchor } from '../helpers/anchoredNegatives.js';
+import { foodSourcesByYield } from '../../src/domain/facts/foodByYield.js';
 import { FISH_BOUGHT_LINE, FISH_RITES_LINE } from '../../src/generators/economy/incomeLineSiblings.js';
 
 /** The food-source pools' members (the twins are found by what they declare, never by a literal). */
@@ -131,7 +132,11 @@ describe('THE ZERO: in every census town where a kind was found at the base, the
       expect(atom(read.record), `${seed} is still in its state`).toBe(true);
       // a place that sells grain of its own names its fields in the food line above, and the line of its sources is not said a second time (the slips list, 26: r2r-thorp-3)
       const saidAbove = sellsOwnGrain(read.record) && /own fields give it grain/.test(foodwaysLineOf(read.record));
-      expect(read.lines.some((l) => res.some((re) => re.test(l))), `${seed} prints a twin of its state, or names its fields above it`).toBe(!saidAbove);
+      // ROUND 1, wealth (2026-12-25): the line is about the source that yields most; where that is not the spent one the record lists first (r2r-village-45,
+      // fields beside a fished-out water), the twin of the spent ground is not said of it
+      const sources = read.record.economicState?.foodSecurity?.foodRecord?.foodSources ?? [];
+      const leads = foodSourcesByYield(read.record)[0] === sources[0];
+      expect(read.lines.some((l) => res.some((re) => re.test(l))), `${seed} prints a twin of its state, or names its fields above it`).toBe(!saidAbove && leads);
     }));
   });
 });
