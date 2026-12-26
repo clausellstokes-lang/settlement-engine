@@ -2084,8 +2084,8 @@ export const pairTradeKnown = (a, b) => typeof a?.category === 'string' && typeo
  */
 const voteUnheld = (row, a, b) => {
   if (!Array.isArray(a?.memberships) || !Array.isArray(b?.memberships)) return false;
-  if (outOfSight(a) || (row.votes === 'both' && outOfSight(b))) return true; // a gang holds no seat a vote is cast from
-  return row.votes === 'both' ? !sharesPower(a, b) : !sharesPower(a, a);
+  const casts = votersOf(row, a, b); if (casts.some((c) => outOfSight(c) || c.castsVote === false)) return true; // a gang holds no seat a vote is cast from; `castsVote`: domain/people/linesThatFit.js
+  return row.votes === 'both' ? !sharesPower(a, b) : !sharesPower(casts[0], casts[0]);
 };
 const closureFor = (row, a, b) => (row && typeof row === 'object' && typeof row.twin === 'function'
   && (tieAskRefused(row, a, b) || (row.votes && voteUnheld(row, a, b))
@@ -2426,35 +2426,35 @@ export const STRESS_ECONOMIC_EFFECTS = {
     label: 'Financial Dependence',
     desc: pairProse('d', [
       { line: (r, s) =>
-        `${r.name} pays for the common works with money borrowed from ${s.name}. ${r.name} cannot cross ${s.name}, and ${s.name} makes sure ${r.name} remembers it.`, colour: true },
+        `${r.name} pays for the common works with money borrowed from ${s.name}. ${r.name} cannot cross ${s.name}, and ${s.name} makes sure ${r.name} remembers it.`, colour: true, asks: 'purse', twin: (r, s) => `${r.name} pays old bills with money borrowed from ${s.name}. ${r.name} cannot cross ${s.name}, and ${s.name} makes sure ${r.name} remembers it.` },
       { line: (r, s) =>
         `${s.name} holds the debts ${r.name} has run up, so ${s.name} decides what ${r.name} can afford to do.`, colour: true },
       { line: (r, s) =>
-        `${s.name} works out the cost of every civic project before ${r.name} announces it.`, colour: true },
+        `${s.name} works out the cost of every civic project before ${r.name} announces it.`, colour: true, asks: 'purse' },
       { line: (r, s) =>
-        `${r.name}'s treasury borrowed from ${s.name} to cover a bad harvest and has never cleared the debt. The interest is paid before the wages.`, colour: true }, // BAR6-PEOPLE (10d-purse, C66113): no YEARLY borrowing, which the economy desk's yearly surplus denies; the old debt stands
+        `${r.name}'s treasury borrowed from ${s.name} to cover a bad harvest and has never cleared the debt. The interest is paid before the wages.`, colour: true, asks: 'purse' }, // BAR6-PEOPLE (10d-purse, C66113): no YEARLY borrowing, which the economy desk's yearly surplus denies; the old debt stands
       { line: (r, s) =>
-        `${s.name} holds the tax rolls as security for the settlement's loans, and ${s.name}'s clerks count every levy ${r.name} raises.`, colour: true },
+        `${s.name} holds the tax rolls as security for the settlement's loans, and ${s.name}'s clerks count every levy ${r.name} raises.`, colour: true, asks: 'purse' },
       { line: (r, s) =>
-        `${r.name} owes ${s.name} more than the settlement collects in two years of taxes. ${s.name} is paid first, every quarter.`, colour: true },
+        `${r.name} owes ${s.name} more than the settlement collects in two years of taxes. ${s.name} is paid first, every quarter.`, colour: true, asks: 'purse', twin: (r, s) => `${r.name} owes ${s.name} more than ${r.name} earns in two years. ${s.name} is paid before anyone else.` },
       { line: (r, s) =>
-        `The council meets in ${r.name}'s chamber, but the money is ${s.name}'s. ${r.name} decides nothing that ${s.name} has not agreed to.`, needs: ["institution: bank","ruling body"], excludes: ["ruler: lord","ruler: occupier"] }, // COHERENCE-POWERS-2: no counting-house where the town has no bank
-      { line: (r, s) => `${r.name} holds office on ${s.name}'s credit. Every new loan comes with one more condition.`, colour: true }, // BAR4-PEOPLE (C37293, WEAK): the government's card holds an office, not always the seat (20 of 21 printings on the 720)
+        `The council meets in ${r.name}'s chamber, but the money is ${s.name}'s. ${r.name} decides nothing that ${s.name} has not agreed to.`, needs: ["institution: bank","ruling body"], excludes: ["ruler: lord","ruler: occupier"], asks: 'purse', votes: 'r' }, // COHERENCE-POWERS-2: no counting-house where the town has no bank
+      { line: (r, s) => `${r.name} holds office on ${s.name}'s credit. Every new loan comes with one more condition.`, colour: true, asks: 'purse', twin: (r, s) => `${r.name} lives on ${s.name}'s credit. Every new loan comes with one more condition.` }, // BAR4-PEOPLE (C37293, WEAK): the government's card holds an office, not always the seat (20 of 21 printings on the 720)
     ], ['government', 'economy']),
     tension: pairProse('t', [
       { line: (r, s) => `${s.name} has heard that ${r.name} is talking to another creditor.`, colour: true },
-      { line: (r, s) => `${s.name} has already written out new terms, since the treasury cannot pay the interest due at midsummer.`, colour: true },
-      { line: (r, s) => `Some on the council want to refuse to pay the debt at all. ${r.name} no longer argues with them.`, needs: ["ruling body"], excludes: ["ruler: lord","ruler: occupier"] },
+      { line: (r, s) => `${s.name} has already written out new terms, since the treasury cannot pay the interest due at midsummer.`, colour: true, asks: 'purse', twin: (r, s) => `${s.name} has already written out new terms, since ${r.name} cannot pay the interest due at midsummer.` },
+      { line: (r, s) => `Some on the council want to refuse to pay the debt at all. ${r.name} no longer argues with them.`, needs: ["ruling body"], excludes: ["ruler: lord","ruler: occupier"], asks: 'purse', votes: 'r' },
       { line: (r, s) =>
-        `${s.name} has asked for a seat on the council as a condition of the next loan. ${r.name} has three weeks to answer.`, needs: ["ruling body"], excludes: ["ruler: lord","ruler: occupier","seat held"] }, // BAR6-PEOPLE (10d-seat, C66115): never a seat its asker holds
+        `${s.name} has asked for a seat on the council as a condition of the next loan. ${r.name} has three weeks to answer.`, needs: ["ruling body"], excludes: ["ruler: lord","ruler: occupier","seat held"], asks: 'purse', votes: 'r' }, // BAR6-PEOPLE (10d-seat, C66115): never a seat its asker holds
       { line: (r, s) =>
-        `${r.name} has proposed a new tax to clear the debt. ${s.name}'s friends on the council will vote against it.`, needs: ["ruling body"], excludes: ["ruler: lord","ruler: occupier"] },
+        `${r.name} has proposed a new tax to clear the debt. ${s.name}'s friends on the council will vote against it.`, needs: ["ruling body"], excludes: ["ruler: lord","ruler: occupier"], asks: 'purse', votes: 's' },
       { line: (r, s) =>
         `${s.name} is calling in a third of the debt at once. ${r.name} has until the next quarter day to find it.`, colour: true },
       { line: (r, s) =>
         `${r.name} has started borrowing small sums from ${s.name}'s rivals. ${s.name}'s clerks have seen the receipts.`, colour: true },
       { line: (r, s) =>
-        `${r.name} has a granary to fill before winter, but ${s.name} has refused credit for the grain.`, needs: ["institution: granary"] },
+        `${r.name} has a granary to fill before winter, but ${s.name} has refused credit for the grain.`, needs: ["institution: granary"], asks: 'purse', twin: (r, s) => `${r.name} has a roof to mend before winter, but ${s.name} has refused the money for it.` },
     ], ['government', 'economy']),
     type: 'debtor_creditor',
   },
@@ -2487,7 +2487,7 @@ export const STRESS_ECONOMIC_EFFECTS = {
       { line: (r, s) =>
         `${s.name} arrested a councillor's son without ${r.name}'s warrant. ${r.name} has demanded his release by tomorrow.`, needs: ["ruling body"], excludes: ["ruler: lord","ruler: occupier"] },
       { line: (r, s) =>
-        `${r.name} has asked the capital to replace ${s.name}, and ${s.name} wants it to dissolve ${r.name}'s council.`, needs: ["ruling body"], excludes: ["ruler: lord","ruler: occupier"] },
+        `${r.name} has asked the capital to replace ${s.name}, and ${s.name} wants it to dissolve ${r.name}'s council.`, needs: ["ruling body"], excludes: ["ruler: lord","ruler: occupier"], votes: 'r' },
       { line: (r, s) =>
         `${r.name} and ${s.name} have issued opposite orders for the riot expected on the next market day.`, needs: ["market"] },
       { line: (r, s, f) =>
@@ -2535,8 +2535,8 @@ export const STRESS_ECONOMIC_EFFECTS = {
         `${s.name} has been telling clients that ${r.name}'s work is slipping. Two of the clients have repeated it to ${r.name}.`, colour: true, asks: 'custom of both',
         twin: (r, s) => `${s.name} has been telling people that ${r.name} cannot be relied on. Two of them have repeated it to ${r.name}.` },
       { line: (r, s) =>
-        `${r.name} and ${s.name} will both put a plan before the next council session, which can take only one.`, needs: ["ruling body"], excludes: ["ruler: lord","ruler: occupier"] },
-      { line: (r, s) => `${r.name} has learned who cast the single vote that settled the last question in ${s.name}'s favour.`, needs: ["ruling body"], excludes: ["ruler: lord","ruler: occupier"] },
+        `${r.name} and ${s.name} will both put a plan before the next council session, which can take only one.`, needs: ["ruling body"], excludes: ["ruler: lord","ruler: occupier"], votes: 'both', twin: (r, s) => `${r.name} and ${s.name} will both ask for the same thing this season, and only one of them can have it.` },
+      { line: (r, s) => `${r.name} has learned who cast the single vote that settled the last question in ${s.name}'s favour.`, needs: ["ruling body"], excludes: ["ruler: lord","ruler: occupier"], votes: 's', twin: (r, s) => `${r.name} has learned who settled the last question in ${s.name}'s favour.` },
     ], null, false, [ // GOALS-1 (GR3 for ties): the reserve, reached only past the head
       { line: (r, s) =>
         `${r.name} starts work earlier now that ${s.name} has come out ahead three times running.`, colour: true },
@@ -2606,7 +2606,7 @@ export const STRESS_ECONOMIC_EFFECTS = {
         `${r.name} and ${s.name} trade favours on a strict count. Neither has ever been more than one favour ahead.`, colour: true },
       { line: (r, s) =>
         `${r.name}'s vote goes to ${s.name} as long as ${s.name} sends what ${r.name} needs.`, needs: ["ruling body"], excludes: ["ruler: lord","ruler: occupier"], votes: 'r', // BAR3-PEOPLE (P5, mutual_leverage): a vote is cast only from a seat; its twin where the roster gives none
-        twin: (r, s) => `The people who listen to ${r.name} vote for ${s.name} as long as ${s.name} sends what ${r.name} needs.` },
+        twin: (r, s) => `The people who listen to ${r.name} take ${s.name}'s side as long as ${s.name} sends what ${r.name} needs.` },
       { line: (r, s) =>
         `${r.name} and ${s.name} bargain hard in private, but they keep their word.`, colour: true },
       { line: (r, s) =>
@@ -2667,10 +2667,10 @@ export const STRESS_ECONOMIC_EFFECTS = {
       { line: (r, s) =>
         `${r.name} and ${s.name} joined against a threat that has passed. Each has begun to ask what the alliance is still for.`, excludes: ['crisis: threat', 'crisis: wartime'] },
       // R2-CODE-A-14, the chair's ruling (s1): A LINE ABOUT A BLOC NEEDS THE PAIR TO SHARE A POWER (the word `shared power`)
-      { line: (r, s) => `${r.name} and ${s.name} share a council bloc and a list of enemies, but not their plans.`, needs: ["shared power","ruling body"], excludes: ["ruler: lord","ruler: occupier"] },
+      { line: (r, s) => `${r.name} and ${s.name} share a council bloc and a list of enemies, but not their plans.`, needs: ["shared power","ruling body"], excludes: ["ruler: lord","ruler: occupier"], votes: 'both' },
       { line: (r, s) => `${r.name} and ${s.name} back each other in public and check each other's work in private.`, colour: true },
       { line: (r, s) =>
-        `${r.name} brings the votes and ${s.name} the money. In three years they have not lost a vote that mattered.`, needs: ["ruling body"], excludes: ["ruler: lord","ruler: occupier"] },
+        `${r.name} brings the votes and ${s.name} the money. In three years they have not lost a vote that mattered.`, needs: ["ruling body"], excludes: ["ruler: lord","ruler: occupier"], votes: 'r' },
       { line: (r, s) =>
         `${r.name} and ${s.name} signed a pact after their last quarrel cost them both. They keep to its terms exactly.`, colour: true },
       { line: (r, s) =>
@@ -2694,7 +2694,7 @@ export const STRESS_ECONOMIC_EFFECTS = {
       { line: (r, s) =>
         `${r.name} and ${s.name} both want the same office, which the alliance will not survive.`, colour: true },
       { line: (r, s) =>
-        `${s.name} has asked ${r.name} to back a candidate ${r.name} distrusts. Refusing would cost the alliance its majority.`, needs: ["ruling body"], excludes: ["ruler: lord","ruler: occupier"] },
+        `${s.name} has asked ${r.name} to back a candidate ${r.name} distrusts. Refusing would cost the alliance its majority.`, needs: ["ruling body"], excludes: ["ruler: lord","ruler: occupier"], votes: 'both', twin: (r, s) => `${s.name} has asked ${r.name} to stand by somebody ${r.name} distrusts. Refusing could cost them the alliance.` },
       { line: (r, s) =>
         `${s.name} has asked ${r.name} why at last, and ${r.name} has not decided how much to say.`, colour: true },
     ], null, false, [ // GOALS-1 (GR3 for ties): the reserve, reached only past the head
@@ -2718,7 +2718,7 @@ export const STRESS_ECONOMIC_EFFECTS = {
       { line: (r, s) =>
         `${r.name} and ${s.name} have stood on opposite sides of three disputes and praised each other after every one.`, colour: true },
       { line: (r, s) =>
-        `${s.name} once told the council that ${r.name} was right and ${s.name} was wrong. ${r.name} has not forgotten it.`, needs: ["ruling body"], excludes: ["ruler: lord","ruler: occupier"] },
+        `${s.name} once told the council that ${r.name} was right and ${s.name} was wrong. ${r.name} has not forgotten it.`, needs: ["ruling body"], excludes: ["ruler: lord","ruler: occupier"], votes: 's', twin: (r, s) => `${s.name} once told a full room that ${r.name} was right and ${s.name} was wrong. ${r.name} has not forgotten it.` },
       { line: (r, s) =>
         `${r.name} and ${s.name} ask each other's advice before any decision that matters, and take it.`, colour: true, trust: 'full' }, // BAR2-PEOPLE (PP4)
       { line: (r, s) =>
@@ -2847,7 +2847,7 @@ export const STRESS_ECONOMIC_EFFECTS = {
       { line: (r, s) => `${s.name} has been appointed to judge a case in which ${r.name} is a party.`, needs: ["court sits"] }, // BAR6-PEOPLE (LAW 5 widened, office): a case is judged where a court sits; FAULTS-WATCH FR25 (a): the Legal row's court (`court sits`), as it reads at the draw
       { line: (r, s) => `${r.name} has found the document that proves what ${s.name} did, and has kept it locked away.`, colour: true },
       { line: (r, s) =>
-        `${r.name} and ${s.name} have been handed the same dispute to settle together. The first meeting is next week.`, needs: ["ruling body"], excludes: ["ruler: lord","ruler: occupier"] },  // BAR2-PEOPLE (PP7): no council seat claimed for a card that holds none (70 of 95 ties); text only, the same admission
+        `${r.name} and ${s.name} have been handed the same dispute to settle together. The first meeting is next week.`, needs: ["ruling body"], excludes: ["ruler: lord","ruler: occupier"], votes: 'both', twin: (r, s) => `${r.name} and ${s.name} have been asked to settle a quarrel between two neighbours. The first meeting is next week.` },  // BAR2-PEOPLE (PP7): no council seat claimed for a card that holds none (70 of 95 ties); text only, the same admission
       { line: (r, s) => `Someone of ${s.name}'s household has asked ${r.name} for work. ${r.name} has not refused.`, colour: true },
       { line: (r, s) => `${r.name} has learned that ${s.name} is in debt and could be ruined by one call on a loan.`, colour: true },
     ]),
@@ -2983,10 +2983,10 @@ export const RELIGIOUS_HOOKS_TRUE_OF_ANY_HOLDER = Object.freeze(new Set(NPC_FACT
  * the tension's index and every other tie are as drawn; only which name stands where in the text.
  * @param {any} x @param {any} y @returns {boolean} x's own secret says x owes y
  */
-export function secretOwes(x, y) {
-  const what = typeof x?.secret?.what === 'string' ? x.secret.what : '';
-  return typeof y?.name === 'string' && y.name !== '' && what.startsWith(`Owes ${y.name} a debt`);
-}
+export { secretOwes }; // its body stands in the leaf that says which end of a tie owes, `people/debtorOf.js`
+
+
+
 
 /**
  * BAR3-PEOPLE-2, the chair's ruling P7a of 2026-11-15 (vetoable by the owner; C7806, C7914): NO CARD HOLDS A FLAW ITS OWN
@@ -3132,7 +3132,7 @@ import { traitWords } from './people/traitWords.js'; // TRAIT CHOICES: a line ma
  * work the cards do not state is not judged. @param {any} row @param {any} a @param {any} b @returns {boolean} the row is refused
  */
 function tieAskRefused(row, a, b) {
-  const asks = row.asks ?? (row.sharedTrade ? 'work' : null);
+  const asks = row.asks ?? (row.sharedTrade ? 'work' : null); if (asks === 'purse') return a?.holdsPurse === false; // the one who borrows for the place: `domain/people/linesThatFit.js` says who
   if (!asks || !workKnown(a) || !workKnown(b)) return false;
   if (asks === 'custom of both') return !hasCustomers(a) || !hasCustomers(b);
   if (!sameWork(a, b)) return true;
@@ -3146,3 +3146,6 @@ function tieAskRefused(row, a, b) {
 const outOfSight = (card) => card?.category === 'criminal';
 import { hasCustomers, holdsPost, sameWork, workKnown, yearsBetween } from './people/workOf.js'; // at the end of the file, so no cited line moves
 import { FLAWS_CONTRARY_TO } from './people/contraryTraits.js'; // at the end of the file, so no cited line moves
+/** Who votes, or speaks as one who does, in a line that says so (`votes`): the first the line names, the second, or both. @param {any} row @param {any} a @param {any} b @returns {any[]} */
+export const votersOf = (row, a, b) => (row.votes === 'both' ? [a, b] : [row.votes === 's' ? b : a]);
+import { secretOwes } from './people/debtorOf.js'; // at the end of the file, so no cited line moves

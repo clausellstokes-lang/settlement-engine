@@ -2,7 +2,7 @@
  * round2Persons.js: THE PAIRS OF LINES OF ROUND 2 THAT A GAME MASTER CANNOT HOLD AS TRUE TOGETHER, about persons, their ties and the voices of a
  * place (docs/chair/2026-12-25/round-2/persons.md), as a reader meets them: each found by the words a page prints and by the facts of the
  * record, by lists of its own, so that nothing here leans on the code it watches. `slipsOfPersons(s)` gives one row for each pair found; its
- * `class` is the number in that list. `wantsOfPersons(s)` is class 9, which speaks of a birth alone: a want that stands on a saved settlement stays.
+ * `class` is the number in that list. `wantsOfPersons(s)` is class 9, asked of a birth as it is stored, and of any other settlement as its pages print it.
  */
 import { printRecordOf } from '../../src/domain/display/printRecord.js';
 import { churchLineShown } from '../../src/domain/display/churchLinesElsewhere.js';
@@ -131,6 +131,6 @@ export function slipsOfPersons(record) {
 }
 
 const HOPES = /^(?:Do something for .+ that the people who lead|Be in the room the next time .+ must decide|Make (?:themselves|himself|herself) useful to one of those who lead|Bring .+ a piece of news before|Do the work in .+ that no one else wants|Be asked for an opinion by those who lead|Be counted one day among|Earn a place among the leaders|Become someone .+ cannot do without|Rise in .+ far enough|Reach the top of|Be given the secrets of)/;
-/** @param {Record<string, any>} s a birth @returns {string[]} the hopes for a hearing of people who lead another power */
+/** @param {Record<string, any>} s a birth, or the printed record @returns {string[]} the hopes for a hearing of people who lead another power */
 export const wantsOfPersons = (s) => rowsOf(s.npcs).filter((c) => rowsOf(c.memberships).some((m) => m.rank === 1))
   .flatMap((c) => ['short', 'long'].map((end) => text(c.goal?.[end])).filter((want) => HOPES.test(want) && c.goal?.intent && rowsOf([c.goal.intent.short ?? c.goal.intent, c.goal.intent.long]).some((it) => it.kind === 'enter')));

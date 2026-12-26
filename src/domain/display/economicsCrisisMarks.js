@@ -132,7 +132,7 @@ export function incomeDescShown(town, src, ordinaryOf = null) {
   // live in the generator, which this layer does not import, `tests/build/domainGeneratorsBoundary.test.js`)
   // LEFT-CHAIN L7: the caller is told whether the share's working houses stand idle beside a mine at work (`forgeIdleHere`)
   const ordinary = mark === null && ordinaryOf ? ordinaryOf(src?.desc, town, { forgeIdle: forgeIdleHere(town, src) }) : null;
-  return churchLineShown(markedDescription(mark, isCriminalLine(src) ? criminalLineWords(src?.desc) : incomeLineOfPlace(town, harvestLineShown(town, bySize(ordinary ?? src?.desc, town, /** @type {{ percentage?: unknown }} */ (src))))), /** @type {never} */ (town)); // SOUTH ASIAN BUILD 1, U1: the culture's words
+  return churchLineShown(markedDescription(mark, isCriminalLine(src) ? criminalLineWords(src?.desc) : incomeLineOfPlace(town, bySize(harvestLineShown(town, ordinary ?? src?.desc), town, /** @type {{ percentage?: unknown }} */ (src)))), /** @type {never} */ (town)); // SOUTH ASIAN BUILD 1, U1: the culture's words
 }
 
 /** The claim of an income's line that only a large share bears out, and how far down the list it still holds. */

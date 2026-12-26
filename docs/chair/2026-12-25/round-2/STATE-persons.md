@@ -1,6 +1,7 @@
 # STATE: round 2, persons, ties and voices that deny another page
 
-Lane lane/r2-persons-2026-12-25. The list is persons.md beside this file; how to work is ORDER.md. lane/slips-people-2026-12-25 is merged in at its end.
+Lane lane/r2-persons-2026-12-25. The list is persons.md beside this file; how to work is ORDER.md. lane/slips-people-2026-12-25 is merged in at its end,
+and lane/join-7-2026-12-25 up to be706a27f1 (r1-ties and slips-economy with it).
 
 ## What stands
 
@@ -23,6 +24,7 @@ Lane lane/r2-persons-2026-12-25. The list is persons.md beside this file; how to
   FOR R2-AFTER: the needs are asked at every print of the secrets listed in linesSaidBefore.js :: newlyDeclared; the record's own secret is yours.
 - 8 cured: src/domain/people/tieToldAlone.js, with a mark for every row (src/data/people/tensionsThatStandAlone.js); at the birth, after a change and at the print.
 - 9 cured: one line in src/generators/people/goals.js (R1-TIES holds the file): the wants of one who hopes to enter are marked refused, as the charters are.
+  A want that is stored already is asked the same at the print, by one line in src/domain/people/wantsThatFit.js (R1-TIES made the file), and the next want that fits is said.
 - 11 cured: at the weave alone (src/domain/display/stateProse/weaveBlock.js).
 - 12 cured: one function at the end of src/domain/display/powerSaysNeeds.js (R1-VOICES holds the file), `andTheHunt`, and the one line of powerSays.js that asks it.
   That lane was fetched and read, not merged: its lines are added to the same files and none of the marked ones moved.
@@ -30,21 +32,20 @@ Lane lane/r2-persons-2026-12-25. The list is persons.md beside this file; how to
   A title's row gives way whole, its first look with it, as a birth takes it; of the other pools the way alone. No pair was added to the table.
 
 - The built site did not start on the commit this lane began on: a ring of chunks, through src/domain/display/standsToday.js. It starts now
-  (vite.config.js, three leaves pinned beside linesThatFit.js; one of the three, tieToldAlone.js, is this lane's own and had joined the ring).
-  R2-FORCE and R2-ROAD pin the first two in the same list: where the lanes meet, keep one line of each.
+  (vite.config.js, three leaves pinned beside linesThatFit.js). Two of the pins came in with lane/join-7-2026-12-25 as well; the third, tieToldAlone.js, is this lane's own.
 
 ## More than words, or than asking a fact again: for the owner to strike
 
 A. A title's row of first look, temper and way of dealing gives way whole (13). Where the way of dealing denies the flaw, the person gets the next row of the same title.
-B. One who hopes to enter a power and leads another gets another want at a birth (9). A want that is stored already stays as it is.
+B. One who hopes to enter a power and leads another gets another want at a birth (9). So does one whose stored want is that one, on every page; the stored want itself is not written over.
 C. A new kind of house that a line may ask for: the brewery (6). No house is new, only the question.
 D. A lender in a tie needs a bank, and the landlord's steward needs the lord's steward's house, before a line says so (2, 5, 10).
 E. Where no line of a kind of tie fits with the same trust, a line that says nothing of trust is taken (2, 5, 10).
-F. The three pins in vite.config.js (above).
+F. The pins in vite.config.js (above).
 
 ## What is next
 
-The named tests of every file touched, against the start commit.
+The named tests of every file touched, on the merged tree, against the head of lane/join-7-2026-12-25.
 
 ## What is red, and why
 
@@ -64,6 +65,8 @@ Every red below is red on the start commit too, by the same name; the texts of t
 
 ## Where other lanes meet this one
 
+With r1-ties in, two things of that lane were set to the words and rules of this one: the line of a truce in wantsThatFit.js takes the wording the lists have now,
+and two witnesses of a vote line in tests/generators/tailTies2Batch1.test.js are the next hamlets that print it. In linesThatFit.js both sides' asks are asked of every line of a tie.
 Trial merges with slips-people, r1-voices, r1-ties, r1-crisis and r1-magic conflict in powerSays.js, crisisHooks.js, linesThatFit.js and historyShown.js.
 Those looked at are lines that stand side by side: keep both. The census of the wired prose is made anew by its own script.
 

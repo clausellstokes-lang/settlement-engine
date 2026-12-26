@@ -27,6 +27,7 @@
 import { rumorFactsOf, OPEN_MATTERS, POWER_MATTERS } from './townRumors.js';
 import { betweenThemOf, TIE_GROUP } from '../voices/personGrounds.js';
 import { bondsOf } from '../voices/bonds.js';
+import { debtorFirst } from '../../data/people/debtorOf.js';
 
 /** The door's word for the page's one step. */
 export const EDIT_RUMOURS = 'edit-rumours';
@@ -139,7 +140,7 @@ export function rumourTruthOf(s, matter, ids, line = '') {
   const a = str(ids.person) || str(ids.target);
   const b = str(ids.other);
   if (!a) return null;
-  const ties = (Array.isArray(s.relationships) ? s.relationships : []).map(rec).filter((t) => t !== null);
+  const ties = debtorFirst(s.relationships, s.npcs).map(rec).filter((t) => t !== null);
   const npc = facts.people.get(a);
   const debtOf = (/** @type {string} */ x) => ties.find((t) => str(t.type) === 'debtor_creditor' && str(t.from) === x);
   if (matter === 'secret') {
@@ -209,7 +210,7 @@ export function heldByTie(t) {
 }
 /**
  * WHAT IS SO OF A DEBT TOLD OF ONE PERSON, or of two: whether there is one, which way it runs, and what is owed, each beside
- * what the telling says and no more. @param {Record<string, any>[]} ties @param {string} a the one said to owe @param {string} b
+ * what the telling says and no more. @param {Record<string, any>[]} ties each debt from the one who owes (`debtorFirst`) @param {string} a the one said to owe @param {string} b
  * the one said to be owed, '' for none @param {string} [line] the telling's id
  * @returns {{ kind: 'true' | 'half' | 'false', so: string, names: Record<string, string> }}
  */
