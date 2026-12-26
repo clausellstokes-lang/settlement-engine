@@ -1,8 +1,24 @@
 # STATE: round 2, persons, ties and voices that deny another page
 
+## STOPPED 2026-12-26 08:33 UTC, at c3e1665321
+
+For somebody who knows nothing of the work so far. The first chair passed on the owner's order: work on contradictions pauses until the site is open.
+Nothing of this lane goes into the release. It is taken up again from here.
+
+- Done and proved: points 1 to 9 of the reader, the first item of "Not yet checked", and the merge of lane/join-7-2026-12-25 at b2d019e56c. "After the first reading" below says how.
+  Green on c3e1665321: both sweeps, tests/domain/people, dailyLifeAtoms, quillTable, quillsOnPages, and espionageRiderDormancyFence, whose number has not moved.
+  Types, strict types and lint: run by the push hook. The build and the boot smoke are green on 1e23fd9517; after it came one change of the Overview, its test and this page.
+  Red on the lane as it stood before the cures and green now: the sweeps' new cases of points 1, 3 and 8, and the case of a tie's first sentence.
+  bar3People2Rows was measured anew on the merged tree: both sides' pairs hold.
+- Half done: the last proof. The folder tests/domain/coherence as a whole, and the long list of tests that name a file of this lane, were started and stopped by the order.
+  What they had said by then: the driven golden in espionageDormancyFence is red (a recorded settlement, see "What is red, and why"), and two cases of
+  dossierStateProseProjection.contract are red with the same figures on lane/join-7-2026-12-25. Nothing else was red among the few that had ended.
+- Open: that proof; the build and the boot smoke once more; the end line "PERSONS END:"; the second reading. The board says nothing yet of this commit.
+  The server's bundle, supabase/functions/_shared/engineBundle.js, holds the state before this lane; it is made anew by scripts/build-edge-shared.mjs, at the close and not here.
+
 ## AFTER THE FIRST READING, 2026-12-26
 
-The reader's points stand in docs/chair/2026-12-26/reads/persons.md on lane/reads-2026-12-26. lane/join-7-2026-12-25 is merged in at b2d019e5d6.
+The reader's points stand in docs/chair/2026-12-26/reads/persons.md on lane/reads-2026-12-26. lane/join-7-2026-12-25 is merged in at b2d019e56c.
 
 - 1 cured: a line of the Overview that holds a tie's forged words anywhere leaves with them, the first sentence as well as the second
   (src/domain/editKit/ownWords.js :: saysAgain). Where the record of an older settlement holds the second sentence alone and the page tells both, the page asks the same
@@ -81,7 +97,7 @@ F. The pins in vite.config.js (above).
 
 ## What is next
 
-A reader reads the lane again. The owner may strike A to F.
+What stands as open at the top of this page. The owner may strike A to F.
 
 ## What is red, and why
 
