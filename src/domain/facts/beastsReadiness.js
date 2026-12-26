@@ -22,6 +22,7 @@
 import { normalizeMonsterThreat } from '../../data/monsterThreat.js';
 import { SCORE_BAND_CUTS } from './scoreBandCuts.js';
 import { scoreBand } from '../display/defenseScoreBands.js';
+import { defenceAsManned } from './worksManned.js';
 
 /**
  * @typedef {{ config?: { monsterThreat?: unknown }, defenseProfile?: { scores?: Record<string, unknown> } }} BeastsRecord
@@ -38,7 +39,7 @@ export function beastsReadinessOf(record) {
   // settled country: the tier the corpus calls settled (`defenseStateProse.js :: measuredMonsterFamily`: heartland);
   // no recorded tier reads as no country, as that reader reads it
   const settled = typeof raw === 'string' && raw !== '' && normalizeMonsterThreat(raw) === 'heartland';
-  const stored = r.defenseProfile?.scores?.monster;
+  const stored = defenceAsManned(record)?.scores?.monster; // ROUND 2 (6): too few people for the works meet creatures no better than Weak
   const score = typeof stored === 'number' && Number.isFinite(stored) ? stored : 0;
   const shownScore = settled ? Math.max(score, SCORE_BAND_CUTS.adequate) : score;
   return { settled, score, shownScore, grade: scoreBand(shownScore) };
@@ -58,6 +59,6 @@ export function scoresAsShown(record, scores) {
   // defence headline spoke where it was silent)
   const stored = /** @type {Record<string, unknown>} */ (scores).monster;
   if (typeof stored !== 'number' || !Number.isFinite(stored)) return scores;
-  const { shownScore, score } = beastsReadinessOf(record);
-  return shownScore === score ? scores : /** @type {S} */ ({ ...scores, monster: shownScore });
+  const { shownScore } = beastsReadinessOf(record);
+  return shownScore === stored ? scores : /** @type {S} */ ({ ...scores, monster: shownScore });
 }

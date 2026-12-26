@@ -6,7 +6,7 @@
  * The reliance reading (`magicReliance.js :: deriveMagicReliance`) counts practitioners and dependents; a town
  * can rely on magic with no arcane practitioner on its rolls, because its temples bless the stores or its healers
  * pray. This leaf names the supply, from the record:
- *   • the practitioners (the census `magicPractitioners` reads: `practisingInstitutions`, `isPractisingNpc`), first;
+ *   • the practitioners (the census `magicPractitioners` reads: `practisingInstitutions`, `practisingPeople`), first;
  *   • for each dependent chain that NEEDS magic (`chainNeedsMagic`), the processing houses its row records (the
  *     chain step records only those the roster has);
  *   • for each chain magic HOLDS UP (a `magicNote`, written only by `generators/chainMagicSubstitution.js`), the
@@ -22,7 +22,7 @@
 import { MAGIC_TRADITION_HOUSES } from '../../data/magicTraditionHouses.js';
 import { institutionMatchesKeyword } from '../institutions/institutionCategory.js';
 import { liveInstitutions } from '../institutions/institutionRoster.js';
-import { chainNeedsMagic, foodMagicShare, isPractisingNpc, magicWorksAt, practisingInstitutions } from '../magicReliance.js';
+import { chainNeedsMagic, foodMagicShare, magicWorksAt, practisingInstitutions, practisingPeople } from '../magicReliance.js';
 import { magicFoodChannelWord } from '../display/foodBalanceBar.js';
 import { liveHouseOf } from './presence.js';
 
@@ -94,8 +94,7 @@ export function magicSourceOf(settlement) {
   /** @type {string[]} */ const houses = [];
   const add = (/** @type {string} */ name) => { if (name && !houses.includes(name)) houses.push(name); };
   for (const inst of practisingInstitutions(source)) add(str(inst.name) || 'an arcane institution');
-  const people = (Array.isArray(rec.npcs) ? rec.npcs : []).filter(isPractisingNpc)
-    .map((npc) => str(obj(npc).name) || str(obj(npc).role) || 'a practitioner');
+  const people = practisingPeople(source).map((npc) => str(npc.name) || str(npc.role) || 'a practitioner'); // the keeper of a house named above is that house
   const chains = obj(rec.economicState).activeChains;
   for (const chain of Array.isArray(chains) ? chains : []) {
     const c = obj(chain);

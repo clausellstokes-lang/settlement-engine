@@ -31,12 +31,13 @@
  * no randomness, no clock, no write.
  * @enforced-by tests/generators/faultsNeed.test.js
  */
+import { groundsStandingOf, landOf } from './groundsStanding.js'; // and no other leaf for the land: that one rides with factsOf.js, and the built site would not start
 import { goodsMarked } from './accountMarks.js';
 import { FAMILY_WORDS, familiesOf, meets, wordsOf } from './criticalImportBroughtIn.js';
 import { liveInstitutions } from '../institutions/institutionRoster.js';
 import { idOfHouse, impliedGroundsOf, ventureOnPage } from './supplyStory.js'; // NEED-ATOM: two more of its names (no new module)
 import { chainPrintName } from '../display/chainPrintName.js';
-import { LUXURY_CLASS, NOT_A_GOOD } from '../../data/tradeListDeclarations.js'; // their home (imports nothing; FR13 (a))
+import { CAMELS_WANTED, LUXURY_CLASS, NOT_A_GOOD } from '../../data/tradeListDeclarations.js'; // their home (imports nothing; FR13 (a))
 import { RESOURCE_DISPLAY_LABELS } from '../display/resourceDisplayName.js'; // RULING-R (R8 luxury): the Resources tab's own labels
 import { filterDeclared, lineText } from './drawDeclared.js'; // the kernel's door the luxury pool is read through (FR15)
 
@@ -81,9 +82,9 @@ function keptOnImports(list, record, exports) {
     const label = fold(labelOf(raw));
     return !NOT_A_GOOD_SET.has(label) && !exported.has(label);
   });
-  const declared = kept.map((raw) => { const row = luxuryRowOf(fold(labelOf(raw))); return row ? { text: raw, needs: row.needs } : raw; });
+  const declared = kept.map((raw) => { const label = fold(labelOf(raw)); if (label === CAMELS_WANTED.text) return { ...CAMELS_WANTED, text: raw }; const row = luxuryRowOf(label); return row ? { text: raw, needs: row.needs } : raw; });
   const tier = typeof record.tier === 'string' ? record.tier : undefined;
-  return filterDeclared(declared, { facts: () => ({ tier }), poolId: 'trade-list:imports', surface: 'economics', drawKind: 'A' })
+  return filterDeclared(declared, { facts: () => ({ tier, terrain: landOf(/** @type {{ config?: Record<string, unknown> | null }} */ (record).config) }), poolId: 'trade-list:imports', surface: 'economics', drawKind: 'A' })
     .map((line) => String(lineText(line)));
 }
 
@@ -169,7 +170,7 @@ function stockHad(record, eco, good) {
   };
   const spent = new Set(nativeOf(Array.isArray(c.nearbyResourcesNativeDepleted) ? c.nearbyResourcesNativeDepleted : c.nearbyResourcesDepleted));
   // (a legacy save's `nearbyResourcesState`, which no generator writes, is not read: the observed-shape law)
-  const live = nativeOf(c.nearbyResources).filter((k) => !spent.has(k));
+  const live = nativeOf(groundsStandingOf(c)).filter((k) => !spent.has(k));
   const implied = [...impliedGroundsOf(/** @type {Parameters<typeof impliedGroundsOf>[0]} */ (record)).states].filter(([, st]) => st === 'there').map(([g]) => g);
   if ([...live, ...implied].some((g) => had.grounds.includes(g))) return true;
   if (strings(eco.localProduction).some((e) => had.made.some((n) => wholeTokens(e, n)))) return true;

@@ -47,7 +47,7 @@ describe('the seventh seat\'s cells: the contradicted sentence does not print, a
     ['rv2-calm-thorp-1', 'Beasts & Monsters', 'The watches are thin', 'An embattled region, and only a palisade and a citizen militia to hold it.'], // 96: Critical
     // RE-AIMED 2026-12-22 (the grid's law): town-0 now holds a garrison, hamlet-12 reads Adequate; the lowest of each family
     // that prints the twin: town-3 (was town-0), hamlet-20 (was hamlet-12)
-    ['rv2-calm-town-3', 'Invasion & War', 'nobody is organized to man', 'Walls, and a watch to keep them.'], // 86 + 54: a watch stands
+    ['rv2-calm-town-3', 'Invasion & War', 'nobody is organized to man', 'Walls stand, and the watch would have to hold them.'], // 86 + 54: a watch stands; SET TO THE NEW TRUTH 2026-12-25 (round 2, force, 13): the page says beside it that the watch was never meant for war
     ['rv2-calm-town-7', 'Beasts & Monsters', 'nobody organized to meet it', 'Active frontier, with walls and a watch to meet what comes.'], // 44 + 16: a watch stands
     // TAIL-CORPUS-DEF-5, RE-KEYED BY IDENTITY: 7509b3794 (UPKEEP-13 P4, the chair's ruling (3) of 2026-11-14, people.
     // milPerHead 1) holds rv2-calm-hamlet-1 (34 people) to Weak, where the contradicted clause is true and prints; the
@@ -84,7 +84,7 @@ describe('the law, over births of every size', () => {
     }));
     // UPKEEP-12 (H2, the chair's ruling (b)): a sentence that says NO PERIMETER reads the walls the page lists. The guard
     // town r2r-town-27 (Town walls, a Town watch, an adventurers' charter hall, plagued) printed "No perimeter, but the
-    // charter hall…" beside "Walls, and a watch to keep them."; it prints its band alone now.
+    // charter hall…" beside "Walls stand, and the watch would have to hold them."; it prints its band alone now.
     const guard = censusBirth('r2r-town-27');
     expect(standingDefenseForces(guard).walls.present, 'the guard town is walled').toBe(true);
     for (const r of deriveDefenseReadiness(guard)) expect(/\bno perimeter\b/i.test(r.assess || ''), `r2r-town-27 ${r.label}: ${r.assess}`).toBe(false);

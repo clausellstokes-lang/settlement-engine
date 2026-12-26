@@ -899,7 +899,8 @@ describe('the demoted state dimension — the channel the kernel enforces', () =
       // census-2b item 2 (db3ed88c1): DS-GEN-10 and DS-GEN-17 (walls lines). census-5d unit 2a
       // (c24d7118e): DS-WAR-5 (three siege pools mark walls). census-5d unit 2b (f260dbac6):
       // DS-DEF-7 and DS-DEF-10. 28 -> 33, each measured on the leaves parent -> commit.
-      .toEqual(['DS-CND-1', 'DS-DEF-1', 'DS-DEF-10', 'DS-DEF-11', 'DS-DEF-2', 'DS-DEF-4', 'DS-DEF-6', 'DS-DEF-7', 'DS-ECO-1', 'DS-ECO-10', 'DS-ECO-12', 'DS-ECO-2', 'DS-ECO-3', 'DS-ECO-8', 'DS-ECO-9', 'DS-FTH-1', 'DS-GEN-1', 'DS-GEN-10', 'DS-GEN-17', 'DS-GEN-3',
+      // ROUND 2 (force, 10), 2026-12-25: DS-DEF-5 joins, for its calm line of a garrison asks whether a danger is at hand
+      .toEqual(['DS-CND-1', 'DS-DEF-1', 'DS-DEF-10', 'DS-DEF-11', 'DS-DEF-2', 'DS-DEF-4', 'DS-DEF-5', 'DS-DEF-6', 'DS-DEF-7', 'DS-ECO-1', 'DS-ECO-10', 'DS-ECO-12', 'DS-ECO-2', 'DS-ECO-3', 'DS-ECO-8', 'DS-ECO-9', 'DS-FTH-1', 'DS-GEN-1', 'DS-GEN-10', 'DS-GEN-17', 'DS-GEN-3',
         'DS-GEN-6', 'DS-GEN-9', 'DS-HK-1', 'DS-POP-1', 'DS-POW-2', 'DS-POW-4', 'DS-POW-6', 'DS-POW-7', 'DS-STR-1', 'DS-STR-2', 'DS-WAR-1', 'DS-WAR-2', 'DS-WAR-5']);
   });
 

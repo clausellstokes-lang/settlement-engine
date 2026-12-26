@@ -38,6 +38,7 @@ import { isMakersWords } from '../display/makersWords.js';
 import { lineText } from '../facts/drawDeclared.js';
 import { declarationAdmits, declarationOf } from '../facts/factVocabulary.js';
 import { factsOf } from '../facts/factsOf.js';
+import { isArcaneInstitution } from '../arcaneInstitutionIdentity.js'; import { isPractisingNpc } from '../magicReliance.js';
 import { rulingBodyOf } from '../facts/rulingBody.js';
 import { sharesPower } from '../facts/sharedPower.js';
 import { liveInstitutions } from '../institutions/institutionRoster.js';
@@ -386,6 +387,7 @@ const SECRET_ASKS = Object.freeze([
   [/^Their business is a front for moving contraband|payroll of the thieves|^Runs a trade in stolen goods|^Bribes several officials/, (c) => c.category !== 'criminal'],
   [/^Is themselves a newcomer/, (c, f) => f.aged(c, 26)],
   [/for decades$/, (c, f) => f.aged(c, 40)],
+  [/^Has a gift for magic that they have always hidden/, (c) => !isPractisingNpc(c) && !(c.institution?.kind === 'house' && isArcaneInstitution({ name: c.institution.key }))], // who lives by magic hides no gift for it
 ]);
 /** A secret told with the name of a power that its person is not of: which power is it? */
 const TRADE_NEWS = /^Sold commercial information that .+? considers? confidential to a foreign merchant house, to cover an interest payment$/;

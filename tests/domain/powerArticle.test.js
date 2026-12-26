@@ -31,8 +31,9 @@ describe('row 1450: the article', () => {
     expect(withBornPowerLine(same, ['Grain Holders'])).toBe(same);
   });
   test('the hooks: the person of a power, the power that loses, and a power that bears the brunt', () => {
-    const s = { name: 'Ford', tier: 'town', npcs: [{ id: 'n1', name: 'Chunja Shen', memberships: [{ power: 'Town Mayor', rank: 1, share: 1 }] }], powerStructure: { factions: [{ faction: 'Town Mayor', power: 10 }] } };
-    const said = (roles, stakes) => crisisHooksOf(s, { type: 'famine', cast: cast(roles, stakes) }).map((h) => h.text).join(' | ');
+    // R1 CRISIS, class 6 (2026-12-25): a loser is named only where the house stands behind it, so each time the granary is the loser's
+    const s = { name: 'Ford', tier: 'town', npcs: [{ id: 'n1', name: 'Chunja Shen', memberships: [{ power: 'Town Mayor', rank: 1, share: 1 }] }], powerStructure: { factions: [{ faction: 'Town Mayor', power: 10 }, { faction: 'Grain Holders', power: 5 }] } };
+    const said = (roles, stakes) => crisisHooksOf({ ...s, institutions: [{ name: 'Granary', factionSource: stakes[0].factionId }] }, { type: 'famine', cast: cast(roles, stakes) }).map((h) => h.text).join(' | ');
     const person = said([{ role: 'brunt', kind: 'npc', id: 'n1', name: 'Chunja Shen', reason: 'one of a power that loses by the crisis', temporary: false }], [stake('Town Mayor', 'loses', STAKE_REASONS.loses)]);
     expect(person).toContain('Chunja Shen of the Town Mayor takes the worst of it');
     expect(person).toContain('the Town Mayor loses most, because its own people');

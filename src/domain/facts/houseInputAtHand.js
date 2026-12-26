@@ -31,6 +31,7 @@
  *
  * @enforced-by tests/generators/bar4RecordHouseInput.test.js
  */
+import { groundsStandingOf, settingsStanding } from './groundsStanding.js';
 import { RESOURCE_DATA } from '../../data/goods/identity.js';
 import { availableNativeResourceKeys, resourceKeyForLabel } from '../resourceSemantics.js';
 import { hasTradeRouteConnection, waterAccessKind } from '../tradeRouteSemantics.js';
@@ -463,8 +464,7 @@ function shortageImported(imports, word, house) {
  * @returns {string[]}
  */
 function nearbyGrounds(settlement) {
-  const near = /** @type {{ config?: { nearbyResources?: unknown } }} */ (settlement).config?.nearbyResources;
-  return Array.isArray(near) ? near.filter((k) => typeof k === 'string') : [];
+  return groundsStandingOf(/** @type {{ config?: Record<string, unknown> }} */ (settlement).config).filter((k) => typeof k === 'string');
 }
 
 /**
@@ -949,7 +949,7 @@ export function neverHeldGroundsUsed(record) {
   /** @type {Set<string>} */
   const out = new Set();
   if (!hasTradeRouteConnection(str(record?.config?.tradeRouteAccess))) {
-    const c = /** @type {Record<string, unknown>} */ (record.config || {});
+    const c = settingsStanding(/** @type {Record<string, unknown>} */ (record.config || {}));
     const held = [...arr(c.nearbyResources), ...arr(c.nearbyResourcesNative), ...arr(c.nearbyResourcesDepleted)].map(str)
       .concat([...impliedGroundsOf(/** @type {Parameters<typeof impliedGroundsOf>[0]} */ (record)).states.keys()])
       // FR24 (2): a ground a live house keeps there (the common's pasture, `supplyStory.js :: groundsKeptOf`) is held: never spent here
@@ -983,5 +983,14 @@ export const impliedGroundsOnPage = (record) => {
   if (record && typeof record === 'object' && /** @type {Record<symbol, unknown>} */ (record)[AT_THE_ECONOMY]) return { there: [], used: [] };
   const shown = impliedGroundsShown(/** @type {Parameters<typeof impliedGroundsShown>[0]} */ (record));
   const never = neverHeldGroundsUsed(record).filter((g) => !shown.used.includes(g) && !shown.there.includes(g));
-  return never.length ? { there: shown.there, used: [...shown.used, ...never] } : shown;
+  const [there, used] = [shown.there, never.length ? [...shown.used, ...never] : shown.used].map((list) => groundsProvedHere(list, record));
+  return { there, used };
+};
+
+/** What the houses prove, as far as today's water allows it (round 2 of 2026-12-25, road.md class 5): a landing at the sea proves its fishing grounds, one on
+ * any river the river's fish, and one that has lost its water proves none. @param {string[]} grounds @param {InputRecord | null | undefined} record @returns {string[]} */
+const groundsProvedHere = (grounds, record) => {
+  const water = waterAccessKind(str(record?.config?.terrainType), str(record?.config?.tradeRouteAccess));
+  const fishOf = water === 'maritime' ? ['fishing_grounds'] : water === 'river' ? ['river_fish'] : [];
+  return [...new Set(grounds.flatMap((g) => (g === 'fishing_grounds' ? fishOf : [g])))];
 };

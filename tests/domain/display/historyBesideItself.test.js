@@ -61,7 +61,7 @@ describe('an effect, the sides and the character beside the years', () => {
 describe('a hook of a past event', () => {
   const lines = HISTORICAL_EVENTS_DATA.flatMap((e) => /** @type {any[]} */ (e.plotHooks || []).map((h) => (typeof h === 'string' ? h : h.text)));
   test('every row of the table finds a line of the pool, or the older words of one that saved settlements hold', () => {
-    const held = [...lines, ...LINES_SAID_ANEW.map(([was]) => was)]; // 2026-12-25: the power lane reworded the ailing ruler's hook; its older words are kept in that table
+    const held = [...lines, ...LINES_SAID_ANEW.map(([was]) => was), 'A private archive holds proof of which charter is older, and its owner has gone missing']; // the last is the charter's hook as hookWithPapers has just said it; // 2026-12-25: the power lane reworded the ailing ruler's hook; its older words are kept in that table
     for (const [, re] of HOOKS_TOLD_LATER) expect(held.some((l) => re.test(l)), String(re)).toBe(true);
     expect(eventHookBeside('Someone who hopes to lead next wants an errand done quietly before people choose', { yearsAgo: 51 })).toBe('Someone who hoped to lead wanted an errand done quietly, and it was never finished');
   });

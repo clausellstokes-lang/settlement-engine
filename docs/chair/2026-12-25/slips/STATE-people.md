@@ -1,6 +1,6 @@
 # STATE: people, their ties, wants, secrets, hooks and rumours
 
-Lane lane/slips-people-2026-12-25, cut from lane/join-7-2026-12-25 at ccb8a3b1; that lane is merged in at 483b509c. The list is people.md beside this file.
+Lane lane/slips-people-2026-12-25, cut from lane/join-7-2026-12-25 at ccb8a3b1; that lane is merged in at 23da231a. The list is people.md beside this file.
 
 ## What stands
 
@@ -59,6 +59,7 @@ WHAT THE JOIN MUST KEEP when it takes this lane in place of four:
 - the questions in the eleven files of the walker;
 - a chosen want for life that shares the family of a new want for now stands and is named as what is left (personAttribute.js, `clash`);
 - the third argument of constraintShown (the card), at its five callers;
+- cardPlaceShown.js asks the one mark where it read the ledger by itself; ownLineHolds.js knows the noble families' lines as round 1 says them;
 - ownWordsLeft in door.js; the fourth argument of secretsAnew (does the secret name what is gone);
 - dealingThatFits of the trade lane asks the mark, where it asked the older ledger alone.
 

@@ -17,6 +17,7 @@
  *
  * Pure: no randomness, no clock, no write. A row that throws is reported as a finding of its own.
  */
+import { groundsStandingOf } from '../facts/groundsStanding.js';
 import { DOSSIER_STATE_PROSE_POWER } from '../../data/dossierStateProse/power.generated.js';
 import { DOSSIER_STATE_PROSE_DEFENSE } from '../../data/dossierStateProse/defense.generated.js';
 import { DOSSIER_STATE_PROSE_ECONOMY } from '../../data/dossierStateProse/economy.generated.js';
@@ -331,7 +332,7 @@ export function pageCensusFindings(settlement, views) {
     return gates && unwalled ? [gates, 'Unfortified. No perimeter walls.'] : null;
   });
   run('P11', () => {
-    const near = new Set(arr(obj(rec.config).nearbyResources).map(s));
+    const near = new Set(groundsStandingOf(obj(rec.config)).map(s));
     for (const chain of arr(econ.activeChains).map(obj)) {
       const resource = s(chain.resource); const key = s(chain.resourceKey);
       if (!resource || !key || near.has(key)) continue;

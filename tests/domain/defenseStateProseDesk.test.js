@@ -1229,13 +1229,13 @@ describe('DS-DEF-8 — the military-status override, and the pool that must NOT 
         `${type} gained a severity field`,
       );
     }
-    // The claim it would make is false of the pick the banner actually performs: with two
-    // stresses the FIRST is shown, whatever its weight.
+    // SET ANEW 2026-12-25 (round 2, force, class 5): with two stresses the one that leads is shown, by the rank of
+    // `data/stressPriority.js`, wherever it stands in the list; the banner itself names both, so the pool stays dark.
     const both = pressed(['mass_migration', 'under_siege']);
-    expect(activeDefenceStress(both.stress).type).toBe('mass_migration');
+    expect(activeDefenceStress(both.stress).type).toBe('under_siege');
     // And a multi-stress settlement is still described — by the two live lenses.
     const drawn = defenseMilitaryStatusProse({ ...both, economicViability: { viable: false } }, { seed: 'm' });
-    expect(drawn.override.provenance.poolKey).toBe('override: MIGRATION, arrivals');
+    expect(drawn.override.provenance.poolKey).toBe('override: ACTIVE SIEGE');
     expect(drawn.viability.provenance.poolKey).toBe('override active, viability threatened');
   });
 

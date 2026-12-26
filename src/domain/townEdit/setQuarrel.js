@@ -18,7 +18,7 @@
  * REFUSALS: `unknown_entry`, `no_seed`, `not_an_option`.
  * @enforced-by tests/domain/townEdit/setQuarrel.test.js
  */
-import { QUARREL_KINDS, quarrelKindOf } from '../../data/readyLines/quarrels.js';
+import { QUARREL_KINDS, issueAsNow, quarrelKindOf } from '../../data/readyLines/quarrels.js';
 import { createPRNG } from '../../kernel/prng.js';
 import { fnv1a32 } from '../../kernel/proseHash.js';
 import { sameJson } from '../../kernel/sameJson.js';
@@ -135,7 +135,7 @@ export function quarrelChoices(settlement, id, now = {}) {
   const [from, to] = [now.from ?? row.parties[0], now.to ?? row.parties[1]].map((name) => powerAt(ground, name));
   const unknown = new Set(list(settlement.powerStructure?.factions).filter((f) => f.hidden === true).map((f) => nameOf(f)));
   const names = [...new Set(ground.powers.map((p) => p.name))].filter((name) => !unknown.has(name));
-  const open = new Set(openIssues(ground, from, to, new Set(others.map((c) => String(c.issue)))).map((issue) => quarrelKindOf(issue.issue)));
+  const open = new Set(openIssues(ground, from, to, new Set(others.map((c) => issueAsNow(c.issue)))).map((issue) => quarrelKindOf(issue.issue)));
   const standing = now.about === undefined ? quarrelKindOf(row.issue) : now.about;
   return {
     from: from.name, to: to.name, take: String(now.take ?? row.issue),
@@ -156,9 +156,9 @@ function termsFor(ground, old, about, take, a, b, held) {
   const own = about === null ? [] : QUARREL_KINDS[about].lines.filter((line) => !held.has(line.issue));
   const among = [...open.filter((row) => quarrelKindOf(row.issue) === about), ...own];
   const asked = take == null ? null : among.find((row) => row.issue === take);
-  if (asked && asked.issue !== old.issue) return { row: asked, stays: false };
-  const stands = about === null || among.some((row) => row.issue === old.issue);
-  if (stands) return { row: { ...ground.issueTemplates.find((row) => row.issue === old.issue), issue: String(old.issue), stakes: String(old.stakes ?? '') }, stays: true };
+  if (asked && asked.issue !== issueAsNow(old.issue)) return { row: asked, stays: false };
+  const stands = about === null || among.some((row) => row.issue === issueAsNow(old.issue));
+  if (stands) return { row: { ...ground.issueTemplates.find((row) => row.issue === issueAsNow(old.issue)), issue: String(old.issue), stakes: String(old.stakes ?? '') }, stays: true };
   const rows = among.filter((row) => !own.includes(row));
   const [first] = (rows.length ? rows : own).map((row) => ({ row, rank: fnv1a32(`${ground.seed}::${a.name}>${b.name}::${row.id ?? row.issue}`) })).sort((x, y) => y.rank - x.rank);
   return { row: first.row, stays: false };
@@ -260,7 +260,7 @@ function apply(settlement, change) {
   const was = quarrelKindOf(old.issue);
   const about = change.about == null ? null : String(change.about);
   if (!a || !b || a.name === b.name || (about === null ? was !== null : !Object.hasOwn(QUARREL_KINDS, about)) || paired(others, a.name, b.name)) return refused('not_an_option');
-  const { row, stays } = termsFor(ground, old, about, change.take, a, b, new Set(others.map((c) => String(c.issue))));
+  const { row, stays } = termsFor(ground, old, about, change.take, a, b, new Set(others.map((c) => issueAsNow(c.issue))));
   if (stays && old.parties[0] === a.name && old.parties[1] === b.name) return refused('not_an_option');
 
   const told = 'description' in old && !('desc' in old) ? 'description' : 'desc';

@@ -223,7 +223,7 @@ export function enumerateDossierObjects(settlement, viewer = {}, options = {}) {
   const objects = [];
   /** @param {Omit<SearchObject, 'order'|'names'|'text'|'kinds'> & { names: unknown[], text: unknown[], kinds?: unknown[] }} o */
   const push = (o) => {
-    const text = o.text.flatMap(textsOf); const kinds = (o.kinds || []).map(asText).filter(Boolean);
+    const text = o.text.flatMap(textsOf).map((line) => saidToday(source, line)); const kinds = (o.kinds || []).map(asText).filter(Boolean);
     objects.push({
       ...o,
       names: o.names.map(asText).filter(Boolean),
@@ -309,7 +309,7 @@ export function enumerateDossierObjects(settlement, viewer = {}, options = {}) {
     push({
       type: 'faction', key: `faction:${entry.id}:${objects.length}`, tab: entry.tab, id: entry.id,
       names: [entry.currentName, ...asList(/** @type {{ printedNames?: unknown }} */ (entry).printedNames).map(asText)], // the power in the seat answers to its government's name too (GOVERNMENT ONE 6)
-      text: [powerDescShownOf(view, faction, says.length && !isMakersWords(source, faction.desc) && !writtenFor(faction, 'desc') ? withoutRivalNotes(faction.desc) : faction.desc), ...says.map((row) => row.text), faction.crisisNote, tokenWords(dmFieldsSearchable || !isVeiledPower(faction) ? faction.category : null), baseNameTwinOf(entry.currentName)], // AR-4 (A''): a reader's index carries no category word for a power the veil classes as veiled; BIRTHS 1 (e): a base power's other name (baseNameTwinOf, at the end)
+      text: [powerDescShownOf(view, /** @type {never} */ (faction), says.length && !isMakersWords(source, faction.desc) && !writtenFor(faction, 'desc') ? withoutRivalNotes(faction.desc) : faction.desc), ...says.map((row) => row.text), faction.crisisNote, tokenWords(dmFieldsSearchable || !isVeiledPower(faction) ? faction.category : null), baseNameTwinOf(entry.currentName)], // AR-4 (A''): a reader's index carries no category word for a power the veil classes as veiled; BIRTHS 1 (e): a base power's other name (baseNameTwinOf, at the end)
       kinds: [tokenWords(dmFieldsSearchable || !isVeiledPower(faction) ? faction.category : null)],
       prominence: dmFieldsSearchable ? asNumber(faction.power) : 0,
       raw: faction, meta: {},
@@ -375,7 +375,7 @@ export function enumerateDossierObjects(settlement, viewer = {}, options = {}) {
     push({
       type: 'tension', key: `tension:${i}`, tab: 'history', id: null,
       names: [tensionNameOf(tension.type), dmFieldsSearchable ? tokenWords(tension.type) : null],
-      text: [toldOf(tension, 'description')],
+      text: [tensionDescriptionShown(view, tension)],
       prominence: 0,
       raw: tension, meta: {},
     });
@@ -700,3 +700,8 @@ function toldTrait(npc, value) {
 }
 import { serviceLinePrinted } from '../display/serviceLinePrinted.js'; // a service is found by the words its line prints
 import { riteLineShown } from '../display/riteOfTheDead.js'; // a quarrel over a grave, where the dead are burned; at the end of the file, so no cited line moves
+import { tensionDescriptionShown } from '../display/tensionDescriptionShown.js';
+import { lineResaid } from '../display/linesResaid.js';
+import { lineSaidAnew } from '../display/linesSaidAnew.js';
+/** A stored line in the words its page prints today (`display/townPrinted.js` says it anew at the last step): what is found is what is read. @param {unknown} record @param {string} line @returns {string} */
+const saidToday = (record, line) => (isMakersWords(record, line) ? line : lineSaidAnew(lineResaid(line)));

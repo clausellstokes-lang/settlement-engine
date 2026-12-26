@@ -14,8 +14,10 @@
  *
  * @enforced-by tests/domain/display/houseNamesSeam.test.js
  */
-/** A phrase as its writer stores it, and its one line in a town of the culture. @param {RegExp} re @param {string} text */
-const twin = (re, text) => Object.freeze({ re, lines: Object.freeze([Object.freeze({ text })]) });
+/** A phrase as its writer stores it, and its one line in a town of the culture; where the line is the word of a place that has wards, `small` is the one of a
+ * smaller place (round 2 of 2026-12-25, road.md class 3). @param {RegExp} re @param {string} text @param {string} [small] */
+const twin = (re, text, small) => Object.freeze({ re, lines: Object.freeze(small
+  ? [Object.freeze({ text, needs: Object.freeze(['tier: ≥ town']) }), Object.freeze({ text: small, twinOf: text })] : [Object.freeze({ text })]) });
 
 /** @type {Readonly<Record<string, ReadonlyArray<import('../domain/display/churchLinesElsewhere.js').PhraseTwin>>>} */
 export const HOUSE_NAME_LINES_BY_CULTURE = Object.freeze({
@@ -161,7 +163,7 @@ export const HOUSE_NAME_LINES_BY_CULTURE = Object.freeze({
     twin(/\bGrave markers and carved memorial stones\./g, 'Carved memorial stones.'),
     twin(/\bLook after family plots, paid for in advance\./g, 'Look after a family\'s memorial place, paid for in advance.'),
     twin(/\bto close it\./g, 'to lead the rite at the pyre.'),
-    twin(/\bThe ground nearest the wall is spoken for generations ahead, and everyone here can say who holds it\./g, 'The memorial places nearest the wall are spoken for generations ahead, and everyone here can say who holds them.'),
+    twin(/\bThe ground nearest the wall is spoken for generations ahead, and (everyone here can say|the book says) who holds it\./g, 'The memorial places nearest the wall are spoken for generations ahead, and $1 who holds them.'),
     // Burial ground; Graveyard; Parish burial grounds; Burial grounds and charnel house; Cemetery network
     twin(/^Burial$/g, 'Funeral rites'),
     // Burial ground; Graveyard
@@ -201,12 +203,12 @@ export const HOUSE_NAME_LINES_BY_CULTURE = Object.freeze({
     twin(/\bNoble court circles\b/g, 'The governor\'s audience'),
     // Town council
     twin(/\ba council of prominent citizens\b/g, 'the town\'s notables'),
-    twin(/\bA council of prominent citizens sees to the (\w+)'s common affairs\b/g, 'The town\'s notables see to the $1\'s common affairs'), // a plural takes a plural's verb (row 526)
+    twin(/\bA council of prominent citizens sees to the (\w+)'s common affairs\b/g, 'The notables here see to the $1\'s common affairs'), // a plural takes a plural's verb (row 526)
     twin(/\bA council of prominent citizens\b/g, 'The town\'s notables'),
     twin(/\ba loose council of leading citizens\b/g, 'the town\'s leading notables'),
-    twin(/\bA loose council of leading citizens sees to the (\w+)'s common business\b/g, 'The town\'s leading notables see to the $1\'s common business'),
+    twin(/\bA loose council of leading citizens sees to the (\w+)'s common business\b/g, 'The leading notables here see to the $1\'s common business'),
     twin(/\bA loose council of leading citizens\b/g, 'The town\'s leading notables'),
-    twin(/\b(The town's leading notables see [^.]*\. )It answers to no one in particular\b/g, '$1They answer to no one in particular'), // row 526
+    twin(/\b(The leading notables here see [^.]*\. )It answers to no one in particular\b/g, '$1They answer to no one in particular'), // row 526
     twin(/\ban elected council\b/g, 'an elected body'),
     twin(/\bAn elected council\b/g, 'An elected body'),
     twin(/\bcouncil bench\b/g, 'notables\' sitting'),
@@ -274,9 +276,9 @@ export const HOUSE_NAME_LINES_BY_CULTURE = Object.freeze({
     twin(/\bbound village\b/g, 'village bound in tribute'),
     twin(/\bBound village\b/g, 'Village bound in tribute'),
     // Town council
-    twin(/\bA council of prominent citizens\b/g, 'A council of the ward heads'),
-    twin(/\bA loose council of leading citizens\b/g, 'A loose council of the ward heads'),
-    twin(/\bThe town's notables gather\b/g, 'The ward heads gather'),
+    twin(/\bA council of prominent citizens\b/g, 'A council of the ward heads', 'A council of the elders'),
+    twin(/\bA loose council of leading citizens\b/g, 'A loose council of the ward heads', 'A loose council of the elders'),
+    twin(/\bThe town's notables gather\b/g, 'The ward heads gather', 'The elders gather'),
     twin(/\bMarket charter\b/g, 'Market stalls'),
     twin(/\bthe charter, rolls, and civic archive\b/g, 'the painted rolls and the town\'s records'),
     twin(/\bThe charter, rolls, and civic archive\b/g, 'The painted rolls and the town\'s records'),
@@ -647,7 +649,7 @@ export const HOUSE_NAME_LINES_BY_CULTURE = Object.freeze({
     twin(/\bSeveral aqueducts feed cisterns\b/g, 'Several conduits feed cisterns'),
     twin(/\bseveral aqueducts feed cisterns\b/g, 'several conduits feed cisterns'),
     // Palace/government complex
-    twin(/^Seat of metropolitan or state government: palace, ministries, audience halls, administrative bureaux\.$/g, 'The seat of the city\'s government or the state\'s: a palace, the chancery\'s offices, and audience halls.'),
+    twin(/^Seat of metropolitan or state government: palace, ministries, audience halls, administrative bureaux\.$/g, 'The seat of government: a palace, the chancery\'s offices, and audience halls.'),
     twin(/\bpalace, ministries, audience halls\b/g, 'palace, the chancery\'s offices, audience halls'),
     twin(/\bA palace with its ministries, audience halls\b/g, 'A palace with the chancery\'s offices, audience halls'),
     twin(/\ba palace with its ministries, audience halls\b/g, 'a palace with the chancery\'s offices, audience halls'),
@@ -886,7 +888,7 @@ export const HOUSE_NAME_LINES_BY_CULTURE = Object.freeze({
     // City hall
     twin(/^Impressive civic building\.$/g, 'A grand assembly hall, where the city\'s affairs are run.'),
     // Palace/government complex
-    twin(/^Seat of metropolitan or state government: palace, ministries, audience halls, administrative bureaux\.$/g, 'The seat of the city\'s government or the state\'s: a great hall, with its audience halls and the hall\'s household.'),
+    twin(/^Seat of metropolitan or state government: palace, ministries, audience halls, administrative bureaux\.$/g, 'The seat of government: a great hall, with its audience halls and the hall\'s household.'),
     twin(/\bA palace with its ministries, audience halls, and clerks' bureaux\b/g, 'A great hall with its audience halls and the hall\'s household'),
     twin(/\ba palace with its ministries, audience halls, and clerks' bureaux\b/g, 'a great hall with its audience halls and the hall\'s household'),
     twin(/\bPalace, ministries, halls of audience, and offices without number\b/g, 'The great hall, its halls of audience, and the hall\'s household'),
@@ -1039,7 +1041,7 @@ export const HOUSE_NAME_LINES_BY_CULTURE = Object.freeze({
     twin(/^Impressive assembly hall\.$/g, 'A grand assembly hall, where the city\'s affairs are run.'),
     // Palace/government complex
     twin(/\bpalace, ministries, audience halls, administrative bureaux\b/g, 'the great hall, its audience halls, and the hall\'s household'),
-    twin(/^Seat of metropolitan or state government: the great hall, its audience halls, and the hall's household\.$/g, 'The seat of the city\'s government or the state\'s: a great hall, with its audience halls and the hall\'s household.'),
+    twin(/^Seat of metropolitan or state government: the great hall, its audience halls, and the hall's household\.$/g, 'The seat of government: a great hall, with its audience halls and the hall\'s household.'),
     twin(/\bA palace with its ministries, audience halls, and clerks' bureaux\b/g, 'A great hall with its audience halls and the hall\'s household'),
     twin(/\ba palace with its ministries, audience halls, and clerks' bureaux\b/g, 'a great hall with its audience halls and the hall\'s household'),
     twin(/\bpalace, ministries, halls of audience, and offices without number\b/g, 'the great hall, its halls of audience, and the hall\'s household'),

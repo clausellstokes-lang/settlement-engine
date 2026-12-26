@@ -49,7 +49,7 @@
  * Pure: no randomness, no clock, no write. One view per struck set.
  */
 import { standingDefenseForces } from '../../institutions/defenseInstitutionBuckets.js';
-import { raidSeenOff } from '../threatAssessment.js'; // SLIPS (17, 32, 121): the raid's one answer, the Invasion & War row's
+import { raidGetsThrough, raidSeenOff } from '../threatAssessment.js'; // SLIPS (17, 32, 121): the raid's one answer, the Invasion & War row's
 
 /** @typedef {'at war' | 'under siege' | 'a force stands' | 'no walls' | 'no watch or garrison' | 'a raid is seen off' | 'a raid gets through'} PostureLineFact */
 /** @typedef {{ opens: string, falseWhere: PostureLineFact | ReadonlyArray<PostureLineFact> }} PostureLineDeclaration */
@@ -126,7 +126,8 @@ export function corpusAdmittingPostureLines(corpus, settlement) {
   /** @type {Record<PostureLineFact, boolean>} */
   const holds = {
     'at war': atWar, 'under siege': underSiege, 'a force stands': force,
-    'a raid is seen off': raid, 'a raid gets through': !raid,
+    // ROUND 1 (5): with nobody under arms and a band that magic, faith or quiet ground has lifted, the row says neither, and so do these
+    'a raid is seen off': !raidGetsThrough(settlement), 'a raid gets through': !raid,
     'no walls': !forces.walls.present, 'no watch or garrison': !forces.watch.present && !forces.garrison.present,
   };
   /** @type {Record<string, ReadonlyArray<{ vid?: unknown }>>} */ const pools = {};

@@ -34,3 +34,10 @@ export function waterOf(record) {
 export function waterOfKind(kind) {
   return Object.freeze({ kind, navigable: kind !== 'none', coast: kind === 'maritime', river: kind === 'river' });
 }
+
+/**
+ * Do goods come and go by water? The trade route is a river or a port, or the docks stand at water a boat can use: docks kept where a change
+ * took the water away bring nothing (round 2 of 2026-12-25, road.md class 2).
+ * @param {string} route the trade route @param {boolean} navigable @param {boolean} docks do the docks stand @returns {boolean}
+ */
+export const goodsByWaterOf = (route, navigable, docks) => route === 'river' || route === 'port' || (navigable && docks);

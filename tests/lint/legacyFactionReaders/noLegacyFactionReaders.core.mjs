@@ -93,7 +93,7 @@ export const OTHER_SHAPES = Object.freeze({
   // variable, or a list of powers handed in beside other facts
   'src/domain/seat/changeOfRuler.js:248': 'the powers: now = the power structure as worked', 'src/domain/seat/changeOfRuler.js:249': 'the powers: was = the power structure before',
   'src/domain/townEdit/choiceWeighed.js:31': 'the powers: seated = the power structure as weighed again',
-  'src/domain/townEdit/crisisWeighed.js:37': 'the powers: powers = powerStructure', 'src/domain/townEdit/placeWords.js:130': 'the powers: powers = powerStructure',
+  'src/domain/townEdit/crisisWeighed.js:37': 'the powers: powers = powerStructure', 'src/domain/townEdit/placeWords.js:105': 'the powers: powers = powerStructure',
   'src/domain/townEdit/wordsAnew.js:40': 'the powers: powers = powerStructure',
   'src/generators/history/tensionHasCause.js:15': 'the powers: the list handed in for what a tension rests on',
   'src/domain/seat/foldSeat.js:217': 'the powers: born = powerStructure', 'src/domain/seat/foldSeat.js:218': 'the powers: born = powerStructure',

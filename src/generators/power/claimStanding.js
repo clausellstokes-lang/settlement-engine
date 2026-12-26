@@ -19,7 +19,7 @@ import { INSTITUTION_FAMILIES, catalogIdForName, familyNamesByTier } from '../..
 import { TAG } from '../../data/entityTags.js';
 import { magicPractitioners } from '../../domain/magicReliance.js';
 import { rulingChainOf } from '../../domain/dossier/powerStrata.js'; // FAITH-CURE AR-13: the Power tab's "Seat held by" row, read once
-import { HOLDER_LINES } from './seatedRoster.js';
+import { holderLineIn } from './seatedRoster.js';
 import { rowOfKind } from '../../domain/seat/majorPowers.js';
 import { MERCHANTS_OF_LITTLE_WEIGHT_LARGE } from './militaryForceLine.js'; // FAITH-CURE AR-13c: two "little say" lines written outside this table
 import { FACTION_DESC_SIBLINGS, TRADERS_UNDER_SIEGE } from '../../data/powerSiblings.js'; // FAITH-CURE AR-13c (its own line: F31, no packed lines)
@@ -424,9 +424,9 @@ export function withSeatUnderCrisis(powerStructure) {
   return moved ? { ...powerStructure, factions: next } : powerStructure;
 }
 
-/** The row that rules by its own name and says so (seatedRoster.js :: HOLDER_LINES): what it is follows from the seat, never from its share. @param {Record<string, any>} f @returns {boolean} */
+/** The row that rules by its own name and says so (seatedRoster.js :: holderLineIn, the older words too): what it is follows from the seat, never from its share. @param {Record<string, any>} f @returns {boolean} */
 function holdsItsLine(f) {
-  return f?.isGoverning === true && typeof f.desc === 'string' && Object.values(HOLDER_LINES).some((line) => f.desc.startsWith(line));
+  return f?.isGoverning === true && holderLineIn(f.desc) !== null;
 }
 
 /** The line that gives a power little say, where its description opens with one: the rungs' lines, and those of a power its institutions alone raised (domain/seat/majorPowers.js). @param {string} desc @returns {string | null} */

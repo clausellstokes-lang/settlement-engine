@@ -460,7 +460,7 @@
     },
     {
       "id": "magic__stable__dominant.position.3",
-      "text": "Heads the casters in good years, when people can afford to pay for spellwork.",
+      "text": "Heads the casters, in a place where people can afford to pay for spellwork.",
       "needs": [
         "prosperity: ≥ comfortable"
       ],

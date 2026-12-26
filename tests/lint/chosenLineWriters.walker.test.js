@@ -16,7 +16,7 @@ const ASKS = /\b(?:isChosen|secretIsChosen|withChosenKept|markChosen|unchosen|un
 
 /** The files that ask, by the number of their writes. */
 const ASKING = Object.freeze({
-  'src/domain/display/npcInteriorityRead.js': 3,
+  'src/domain/display/npcInteriorityRead.js': 4,
   'src/domain/display/printRecord.js': 2,
   'src/domain/people/linesThatFit.js': 11,
   'src/domain/people/wantsThatFit.js': 1,
@@ -34,6 +34,7 @@ const NOT_A_CARD = 'no person\'s card';
 /** The files that need not ask, by the number of their writes and why. @type {Readonly<Record<string, readonly [number, string]>>} */
 const NEEDS_NONE = Object.freeze({
   'src/components/townPages/TownPersonPage.jsx': [4, 'a trial copy for the lister, never stored; the last lays the maker\'s own older words'],
+  'src/components/editKit/printedWords.js': [1, 'a trial copy for the reader of the limit, which asks'],
   'src/domain/coherence/hookTruthRecord.js': [3, 'hooks of events, of the outlook and of the order of the place'],
   'src/domain/display/historyShown.js': [1, 'a hook of an event of the past'],
   'src/domain/display/publicSafe.js': [1, 'the stored secret of a card its owner reveals, carried whole'],
@@ -67,7 +68,8 @@ const SAY_OTHERWISE = Object.freeze({
   'src/domain/people/wantsThatFit.js': ['wantsThatFit'],
   'src/domain/display/churchLinesElsewhere.js': ['constraintShown'],
   'src/domain/display/dealingShown.js': ['dealingShown'],
-  'src/domain/display/npcInteriorityRead.js': ['npcOnImportsOf'],
+  'src/domain/display/npcInteriorityRead.js': ['npcGoalShownOf', 'npcOnImportsOf'],
+  'src/domain/people/cardPlaceShown.js': ['written'],
   'src/domain/display/printRecord.js': ['printRecordOf'],
   'src/domain/dossier/plotHooks.js': ['collectPlotHooks'],
 });

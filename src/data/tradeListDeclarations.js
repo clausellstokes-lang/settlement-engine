@@ -46,6 +46,14 @@ const LUXURY_LABELS = Object.freeze([
 /** @type {ReadonlyArray<DeclaredLine>} */
 export const LUXURY_CLASS = Object.freeze(LUXURY_LABELS.map((text) => Object.freeze({ text, needs: LUXURY_BAND })));
 
+/**
+ * CAMELS ARE WANTED IN THE DESERT ALONE (round 2 of 2026-12-25, road.md class 1): a caravanserai kept where the land has changed stables horses and
+ * mules. A beast of burden is off the luxury band; a place that does not say its land keeps the want.
+ * @type {Readonly<{ text: string, needs: ReadonlyArray<string>, excludes: ReadonlyArray<string> }>}
+ */
+export const CAMELS_WANTED = Object.freeze({ text: 'camel_herds', needs: Object.freeze([]),
+  excludes: Object.freeze(['terrain: plains', 'terrain: hills', 'terrain: forest', 'terrain: riverside', 'terrain: coastal', 'terrain: mountain']) });
+
 /** @type {ReadonlyArray<string>} */
 export const NOT_A_GOOD = Object.freeze([
   'Transit trade', 'Toll revenue', 'Pass transit trade', 'Toll income', 'Market taxes', 'Transit trade profit',
