@@ -84,11 +84,11 @@ export const FONT_URL_PREFIX = '/fonts/';
  * does not prints WRONG in a Nunito label while the field said nothing, and a character
  * only Nunito carries was reported as unprintable although the label it lands in draws it.
  *
- * MEASURED 2026-09-23 from src/pdf/theme.js's own `type` scale, and restated here for the
+ * MEASURED 2026-09-23, and again with the new look on 2026-12-26, from src/pdf/theme.js's own `type` scale, and restated here for the
  * two reasons EMBEDDED_FACES is restated above -- a name is cheap, an edge is not:
- *   Lora    cover_title · page_head · section · body · body_em · prose · italic ·
- *           numeric_xl · numeric, and the page's own default (`sheet.page`)
- *   Nunito  cover_meta · sub · sub_alt · label · label_em · label_plain · caption · pill
+ *   Lora    cover_title · page_head · section · sub · body · body_em · prose · italic · small ·
+ *           caption · numeric_xl · numeric, and the page's own default (`sheet.page`)
+ *   Nunito  cover_meta · sub_alt · label · label_em · label_plain · pill
  * `tests/components/freeFieldGlyphNotice.test.jsx` re-derives both lists FROM THAT FILE'S
  * BYTES, so the restatement cannot drift unnoticed any more than the eight file names can.
  * It is that file rather than the battery beside this module because the basename of a
@@ -96,7 +96,7 @@ export const FONT_URL_PREFIX = '/fonts/';
  * register row -- the trap `tests/pdf/fontCmap.test.js`'s own header already documents.
  *
  * ⛔ `both` IS NOT A THIRD FACE, IT IS THE HONEST ANSWER FOR A VALUE DRAWN TWICE. A NAME
- * is set as a Lora card title AND in a Nunito caption, pill or running header, so the only
+ * is set as a Lora entry's head AND in a Nunito label, so the only
  * report that cannot promise a character will print when it will not is the UNION of what
  * either family lacks -- which `coverageAcross` computes as the INTERSECTION of the covered
  * sets. It is the widest role, so it is also the answer an UNNAMED role takes below.

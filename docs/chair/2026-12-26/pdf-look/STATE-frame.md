@@ -1,6 +1,6 @@
 # STATE of FRAME (lane/pdf-frame-2026-12-26)
 
-SECTIONS can start: from the commit whose first line begins "FRAME ONE:". Its hash is written here with the next push.
+SECTIONS can start: from commit 5d38def9 ("FRAME ONE:").
 
 ## What stands
 - The draft is code. No React context and no hook under `src/pdf`; no map lives in a module; no path to a picture is left there.
@@ -13,6 +13,12 @@ SECTIONS can start: from the commit whose first line begins "FRAME ONE:". Its ha
 - Ruling 4, half: a narrated copy with an empty appendix prints no "Guidance" and no title sheet "Notes" (`appendixHolds`).
 - Ruling 6: `ViabilityAssessment` is told `magicPrinted` and leaves the sentence on relying on magic to the page Magic.
 - Ruling 7: `variants.js` has the row `magic`.
+
+- Pictures, all in `public/print/`: `cover-<tier>.jpg` for `thorp`, `hamlet`, `village`, `town`, `city`, `metropolis`; `title-summary.jpg`, `title-systems.jpg`,
+  `title-world.jpg`, `title-notes.jpg`; `leaf-hair-1.jpg`, `leaf-hair-2.jpg`, `leaf-flesh-1.jpg`, `leaf-flesh-2.jpg`. Makers: `scripts/compose-print-art.mjs`
+  (needs Chromium; `CHROMIUM=<path>`), `scripts/gen-print-leaves.py` (leaves.py itself, since it makes the settled pictures again byte for byte). Rows,
+  counts and notices are written; the tests of the register are green.
+- Bookmarks (four tabs, their pages under them) and the language en-GB. The head cuts a very long name; Contents always stands on one sheet.
 
 ## For SECTIONS
 - `chapter={chapter}` goes whole to `PageChrome` and `ChapterBand`. A list that runs on: `<Again stood={chapter?.stood} of="..." k={i}>` or
@@ -28,7 +34,7 @@ SECTIONS can start: from the commit whose first line begins "FRAME ONE:". Its ha
   `<Traditions ... page={traditions} voices customTraditions nameById />`.
 
 ## Next
-Contents over more than a sheet, title sheets and tabs, bookmarks and language, the covers and leaves made by scripts, the guide, the tests.
+The guide, the tests.
 
 ## Red, and why
 Not run yet over the whole of `tests/pdf`; that is the next step.
