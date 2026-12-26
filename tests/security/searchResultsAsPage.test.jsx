@@ -36,6 +36,8 @@ import { NPCsTab } from '../../src/components/new/tabs/NPCsTab.jsx';
 import DossierSearchResults from '../../src/components/dossier/DossierSearchResults.jsx';
 import { enumerateDossierObjects, rankDossierObjects } from '../../src/domain/dossier/dossierSearch.js';
 import { printRecordOf } from '../../src/domain/display/printRecord.js';
+import { withHistoryShown } from '../../src/domain/display/historyShown.js';
+import { withPeopleShown } from '../../src/domain/people/linesThatFit.js';
 import { buildNeighbourBackLink } from '../../src/domain/relationships/neighbourBackLink.js';
 import { governingFactionOf, nameOf } from '../../src/domain/rulingPower.js';
 import { resourceDisplayName } from '../../src/domain/display/resourceDisplayName.js';
@@ -140,15 +142,18 @@ const searchedCopyOf = (record, publicDossier, playerView) => enumerateDossierOb
  * hands the results a whole record with the player flag and the page the copy the search searches for it, so a result there
  * prints nothing the search's own projection withholds; the fourth is a shared page as the Gallery mounts it (both flags).
  */
+// OutputContainer hands the results and the page one record, read through these two steps, so a reader here is handed it so too:
+// a tie calls a person by the word the card's heading has ("the head priestess"), on the page as in the results.
+const asHanded = (record) => withPeopleShown(withHistoryShown(record));
 const READERS = {
-  'the maker': (t) => ({ record: t, page: t, publicDossier: false, playerView: false }),
-  'a gallery visitor': (t) => { const r = galleryPayloadFor(t); return { record: r, page: r, publicDossier: true, playerView: false }; },
+  'the maker': (t) => { const r = asHanded(t); return { record: r, page: r, publicDossier: false, playerView: false }; },
+  'a gallery visitor': (t) => { const r = asHanded(galleryPayloadFor(t)); return { record: r, page: r, publicDossier: true, playerView: false }; },
   'a page handed a whole record with the player flag': (t) => {
-    const r = recordWithRoleTitlesFollowed(t);
+    const r = recordWithRoleTitlesFollowed(asHanded(t));
     return { record: r, page: searchedCopyOf(r, false, true), publicDossier: false, playerView: true };
   },
   'a shared page as the Gallery mounts it': (t) => {
-    const r = recordWithRoleTitlesFollowed(galleryPayloadFor(t));
+    const r = recordWithRoleTitlesFollowed(asHanded(galleryPayloadFor(t)));
     return { record: r, page: r, publicDossier: true, playerView: true };
   },
 };
