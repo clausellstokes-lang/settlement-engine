@@ -29,7 +29,7 @@ import { chainNeedLine } from '../../../domain/display/chainNeedShown.js';
 import { prosperityInCrisisLine } from '../../../domain/display/prosperityInCrisis.js';
 import { outputInWords } from '../../../domain/display/outputInWords.js';
 import { complexityLabelShown } from '../../../domain/display/labelBands.js';
-import { econOrdinaryTimesLine, incomeDescShown, serviceCardShown, serviceHousesOnCard, serviceOutputsOnCard, EXPORT_STOPPED_TAG, incomeShareOfChain, chainOutputsOnCard, exportsEmptyLineShown } from '../../../domain/display/economicsCrisisMarks.js';
+import { econOrdinaryTimesLine, incomeDescShown, serviceCardShown, serviceHousesOnCard, serviceOutputsOnCard, servicesStanding, EXPORT_STOPPED_TAG, incomeShareOfChain, chainOutputsOnCard, exportsEmptyLineShown } from '../../../domain/display/economicsCrisisMarks.js';
 import { ordinaryIncomeLineOf } from '../../../generators/economy/incomeLineSiblings.js';
 import { incomeDisplayName } from '../../../domain/display/incomeDisplayName.js'; import { PRINTED_FIGURE_WORDS } from '../../../data/printedFigureWords.js'; // FIGURES, mirrored: a players' page's words beside its shares, from the live tab's one place (on this line, so no cited line moves)
 import {
@@ -74,6 +74,8 @@ const SHADOW_ECONOMY_MOUNT = 'economics.shadowEconomy';
 
 /** The L2 mark of an import the terrain cannot produce, keyed by the page's own words. */
 const TERRAIN_MARK = '*';
+/** An import of which too little comes for an institution here (tradeToday.js :: importsTooFew). */
+const TOO_FEW_MARK = '‡';
 
 /**
  * ProseParagraph.jsx :: MentionText, mirrored with the look's link form (unit L; E-28 point 6 as E-69 point 4 corrects it), as
@@ -125,17 +127,18 @@ function tradeItem(eco, list, raw, word, extra = {}) {
   const tail = ownership.customOnly
     ? (ownership.members.length ? <span> · {ownership.members.length} custom ✦</span> : <span>✦</span>)
     : ownership.mixed ? <span>{ownership.members.length ? ` · ${ownership.members.length} custom ✦` : ' · also custom ✦'}</span> : null;
-  return { name: <span className={extra.className} title={title}><LedgerMentions text={ownership.customOnly ? word : goodNamePrinted(word)} structural />{tail}</span>, mark: extra.mark || null };
+  return { name: <span className={extra.className} title={title}><LedgerMentions text={ownership.customOnly ? word : goodNamePrinted(word)} structural />{extra.tail}{tail}</span>, mark: extra.mark || null };
 }
 
 /** The Trade Profile's body (exports, imports, the needs line, the posture, neighbours, local production). */
 function LedgerTrade({ v, s, eco, posture }) {
   const transit = TRANSIT_KEYS[LEDGER_CHOICES.transitKey];
   const exports = v.shownExports.map((e) => tradeItem(eco, 'exports', e, tradePillWord(e, 'exports'),
-    isTransit(e) ? { className: transit.mark ? undefined : 'lk-ledger-transit', mark: transit.mark } : {}));
+    { tail: exportTail(s, e), ...(isTransit(e) ? { className: transit.mark ? undefined : 'lk-ledger-transit', mark: transit.mark } : {}) }));
+  const tooFew = importsTooFew(s, v.shownImports);
   const imports = v.tradeStopped ? [] : v.shownImports.map((imp) => tradeItem(eco, 'imports', imp, tradePillWord(imp, 'imports'), {
     className: isNecessity(imp, eco) && !isTerrainCritical(imp, v.terrainCriticals) ? 'lk-ledger-necessity' : undefined,
-    mark: isTerrainCritical(imp, v.terrainCriticals) ? TERRAIN_MARK : null,
+    mark: `${isTerrainCritical(imp, v.terrainCriticals) ? TERRAIN_MARK : ''}${tooFew.includes(imp) ? TOO_FEW_MARK : ''}` || null,
   }));
   const necessity = eco.necessityImports?.length > 0;
   const links = eco.tradeLinks?.length > 0 ? tradeLinksByPartner(neighbourLinksShown(eco.tradeLinks, s, v.offerAudience)) : [];
@@ -159,10 +162,12 @@ function LedgerTrade({ v, s, eco, posture }) {
               {!v.tradeStopped && <p className="lk-ledger-line lk-i">{importsEmptyLineShown(v.fb)}</p>}
             </>
           )}
-          {v.shownImports.length > 0 && !v.tradeStopped && (necessity || v.shownCriticals.length > 0) && (
+          {v.shownImports.length > 0 && !v.tradeStopped && (necessity || v.shownCriticals.length > 0 || tooFew.length > 0) && (
             <p className="lk-key">
               {v.shownCriticals.length > 0 && <span className="lk-key__item"><span className="lk-mark lk-mark--key">{TERRAIN_MARK}</span> The land gives too little of it</span>}
-              {v.shownCriticals.length > 0 && necessity && <span> · </span>}
+              {v.shownCriticals.length > 0 && tooFew.length > 0 && <span> · </span>}
+              {tooFew.length > 0 && <span className="lk-key__item"><span className="lk-mark lk-mark--key">{TOO_FEW_MARK}</span> {TOO_FEW_COMES}</span>}
+              {(v.shownCriticals.length > 0 || tooFew.length > 0) && necessity && <span> · </span>}
               {necessity && <span className="lk-ledger-necessity">The settlement cannot do without it</span>}
             </p>
           )}
@@ -194,7 +199,7 @@ function LedgerTrade({ v, s, eco, posture }) {
 /** Economic Flows (EconomicsTab :: EconomicFlowsSection): the filter words, each card an entry, the service economy. */
 function LedgerFlows({ eco, town, offerAudience }) {
   const [flowFilter, setFlowFilter] = useCarriedState('economics.flow', 'all');
-  const services = eco.institutionalServices || [];
+  const services = servicesStanding(eco.institutionalServices || [], town);
   const instNames = (town?.institutions || []).map((i) => i?.name || '');
   const f = flowFiltersOf({ chains: eco.activeChains, institutionalServices: services, incomeSources: eco.incomeSources || [], town, flowFilter }); const sharesOf = incomeSharesOnPage(town ? { ...town, economicState: { ...eco, activeChains: eco.recordChains } } : town, f.safeIncome, incomeShareOfChain); const fg = flowGroupsOf(f.filtered, f.services, (c) => printedName(chainPrintName(c, town).label), (c) => tokenCase(printedName(printedGroupingOf(c.needLabel))));
   return (
@@ -288,7 +293,7 @@ function LedgerCampaign({ flowDrift, tradeFlowRung, granary, treasury, seasonRun
 export function EconomicsTab({ economicState, settlement, narrativeNote, saveId = null, publicDossier = false, playerView = false }) {
   const s = settlement; const offerAudience = publicDossier || playerView ? 'player' : 'owner'; const own = useOwnEdit(); const stands = useFieldStands();
   const campaigns = useLiveCampaigns(publicDossier || playerView); // N-16: a reader's page reads no campaign of the store's (the old tab's own cure)
-  const eco = economicState || s?.economicState;
+  const eco = useMemo(() => economyToday(s, economicState || s?.economicState), [s, economicState]); // each income with its share of today's money
   const flowDrift = useMemo(() => flowDriftOf({ settlement: s, economicState: eco, campaigns, saveId }), [saveId, s, campaigns, eco]);
   const craftReasonLine = useMemo(() => generalDeskLines(s, { publicDossier, playerView, publicSite: 'general:economics', tier: s?.tier }).economics.craftReasonLine, [s, publicDossier, playerView]);
   const v = useMemo(() => economicsViewOf({ settlement: s, economicState: eco, offerAudience }), [s, eco, offerAudience]);
@@ -430,5 +435,5 @@ import { curlyNode } from '../../organic/curlyNode.js'; import { goodNamePrinted
 import { townPrinted } from '../../../domain/display/townPrinted.js'; // the mark turns as it is printed; at the end of the file, so no cited line moves
 import { thorpePrinted } from '../../../domain/display/thorpePrinted.js'; // row 1463: the smallest size's word as printed
 import { supplyInkOf, yieldLabelOf } from '../../../domain/display/supplyShown.js'; // the ink of a chain's word; at the end of the file, so no cited line moves
-import { incomeSharesOnPage } from '../../../domain/display/chainsOnPage.js';
+import { incomeSharesOnPage } from '../../../domain/display/chainsOnPage.js'; import { economyToday } from '../../../domain/display/incomesToday.js'; import { exportTail, importsTooFew, TOO_FEW_COMES } from '../../../domain/display/tradeToday.js';
 import { neighbourLinksShown } from './economicsView.js';

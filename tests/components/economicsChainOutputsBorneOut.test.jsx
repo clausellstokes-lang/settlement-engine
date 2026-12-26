@@ -185,8 +185,8 @@ describe('a chain card prints only the outputs its houses bear out (item 7)', ()
       const t = /** @type {any} */ (birthAny(seed));
       expect(liveInstitutionNames(t).some((n) => /merchant guilds|luxury goods quarter|annual fair/i.test(n)), `${seed}: anchored, a carrier stands`).toBe(true);
       expect(chainOutputsShown(chainOf(t, 'spices_dyes'), t), `${seed}: the spices the merchants carry`).toContain('Rare spices and exotic dyes');
-      // the anchor: the iron this town's own chain makes, printed by the same reader on the same list
-      expectAbsentWithAnchor(localProductionAsPrinted(t), 'Rare spices and exotic dyes', 'iron', `${seed}: not made here`);
+      // the anchor: the metalwork this town's own chain makes, printed by the same reader on the same list (it was the bare iron, which leaves beside refined iron: ROUND 2, trade 13)
+      expectAbsentWithAnchor(localProductionAsPrinted(t), 'Rare spices and exotic dyes', 'metalwork', `${seed}: not made here`);
       for (const x of exportsAsPrinted(t).filter((e) => e.startsWith('Rare spices'))) expect(x, `${seed}: carried through`).toMatch(/\(transit\)/);
     }), 'the spices are carried, never made here');
     expectNoSeedFailures(collectSeedFailures(/** @type {Array<[string, boolean]>} */ ([/* RE-KEYED 2026-12-23 (RUN 22): was r2s-famine-city-0, which holds no bardic college now; the lowest of the family that does: the opening's figures (the sample cures S1 to S18 and the six tuning commits of 2026-12-23) */ ['r2s-famine-city-2', true], ['r2s-occupied-metropolis-0', true], ['r2r-town-0', false]]), ([seed, kept]) => {

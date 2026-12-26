@@ -3,7 +3,8 @@
  *
  * The line (`npcs[].structuralPosition`) is chosen while the people are dealt, before the powers' shares, the ties and the ruler's
  * place have settled; so it may deny what another page prints. Asked again here, on the record as it stands:
- *   - "a smaller house behind the leading one", of the person who stands first of the Artisans or the Merchants;
+ *   - "a smaller house behind the leading one", of the person who stands first of the Artisans or the Merchants. THE ROW GOES TOGETHER: the
+ *     limit and the want that were dealt with that line speak of the bigger houses too, so they give way with it (`cardRowShown`);
  *   - "its word counts for little beyond the trade", of the head of one of the two strongest powers, or of one near the ruler;
  *   - "leaves judging to the court", of a ruler whom a tie has appointed to judge.
  * Another line of the same table, or one of those below, takes its place, always the same one for a person. No draw.
@@ -17,9 +18,10 @@ import { pickVariantMixed } from '../../kernel/proseHash.js';
 import { pickKeyOf } from '../display/pickKey.js';
 import { sharesOf } from '../seat/seatState.js';
 import { lineSaidAnew } from '../display/linesSaidAnew.js';
+import { lineOfTheForce } from './linesOfVolunteers.js';
 
 /** @typedef {{ power?: unknown, rank?: unknown }} Membership */
-/** @typedef {{ id?: unknown, name?: unknown, structuralPosition?: unknown, memberships?: unknown, _userEdits?: Record<string, unknown> | null }} PlacedCard */
+/** @typedef {{ id?: unknown, name?: unknown, structuralPosition?: unknown, activeConstraint?: unknown, goal?: unknown, memberships?: unknown, _userEdits?: Record<string, unknown> | null }} PlacedCard */
 
 /** What the first of a trade's own power is said to do; none claims a calm, and none names the power, which a maker may rename. */
 export const FIRST_OF_A_TRADE_LINES = Object.freeze([
@@ -35,14 +37,43 @@ export const FIRST_OF_A_TRADE_LINES = Object.freeze([
 ]);
 /** The heads whose word counts for little, each with the line of its table that says nothing of its weight. */
 const OF_LITTLE_WORD = Object.freeze(/** @type {Record<string, string>} */ ({
-  'Heads the leading house in the trade, though its word counts for little beyond the trade.': 'Heads the leading house in the trade, and business is steady.',
+  'Heads the leading house in the trade, though its word counts for little beyond the trade.': 'Heads the leading house in the trade, and has a hand in most of the business done.',
   'Heads the casters, whose spells are in demand but whose word counts for little beyond them.': 'Heads the casters, with ordinary charms and wards to make.',
 }));
 const LEAVES_JUDGING = 'Holds the seat, and leaves judging to the court.';
 const JUDGES_TOO = 'Holds the seat, and deals with whatever comes to its door.';
-const SMALLER_HOUSE = /\bsmaller houses?\b/;
+/** The person runs or keeps a smaller house; the leading house, "with many smaller houses behind it", does not. */
+const SMALLER_HOUSE = /^(?:Runs|Keeps)\b.*\bsmaller houses?\b/;
+/** The limits of a smaller house: each says that others in the trade are bigger, or come first. */
+const LIMIT_OF_A_SMALLER = /\bbigger houses?\b|\bbig houses\b|\bbiggest name\b|\bleading house will not let\b|\bToo many small houses\b|\bothers have the pick of it\b|\bis already spoken for\b|\bHas little voice when the council sets the dues\b/;
+/** The wants of a smaller house. */
+const WANT_OF_A_SMALLER = /\bbiggest house in the trade\b|\bbig dealers\b|\bbig houses\b/;
+/** What limits the first of a trade's own power, whatever stands here. */
+export const LIMITS_OF_THE_FIRST = Object.freeze([
+  'Every complaint about the trade is brought to them first.',
+  'Cannot promise anything for the trade until the others in it agree.',
+  'What one house in the trade does badly is blamed on all of them.',
+  'Must keep the others in the trade content, or lose the right to speak for them.',
+]);
+/** What the first of a trade's own power wants. */
+export const WANTS_OF_THE_FIRST = Object.freeze([
+  'Settle the two worst quarrels in the trade before they spread.',
+  'Find out which house in the trade has been giving short measure.',
+  'Get every house in the trade to put its name to the same rules.',
+  'Have the trade speak with one voice when prices are next argued over.',
+]);
 /** From this part of the seat's share a power is told as near it (`display/cardStandingRead.js`). */
 const NEAR_THE_SEAT = 0.85;
+
+/** Is it a trade's own power, and no bloc that leans on one? @param {any} settlement @param {string} power */
+const isATrade = (settlement, power) => (Array.isArray(settlement?.powerStructure?.factions) ? settlement.powerStructure.factions : [])
+  .some((/** @type {any} */ f) => (f?.faction ?? f?.name) === power && !f.of && (f.category === 'economy' || f.category === 'crafts'));
+/** One of these lines, always the same one for a person: a trade's head bears one id in most places, so the settlement's own key tells the places apart. @param {readonly string[]} lines @param {PlacedCard} c @param {any} settlement @param {string} what */
+const pickedFor = (lines, c, settlement, what) => pickVariantMixed(lines, `${String(pickKeyOf(settlement, settlement?._seed ?? ''))}::${what}::${String(c.id ?? c.name ?? '')}`) ?? lines[0];
+/** Did a maker write this field? @param {PlacedCard} c @param {string} field */
+const written = (c, field) => !!c._userEdits && Object.hasOwn(c._userEdits, field);
+/** Does the person stand first of a trade while the line was dealt for a smaller house? A settlement saved between has the new line already. @param {PlacedCard} c @param {any} settlement @param {string} said */
+const firstOfATrade = (c, settlement, said) => (SMALLER_HOUSE.test(said) || FIRST_OF_A_TRADE_LINES.includes(said)) && isATrade(settlement, firstOf(c));
 
 /** The power a person stands first of, or ''. @param {PlacedCard} card */
 const firstOf = (card) => String((Array.isArray(card.memberships) ? /** @type {Membership[]} */ (card.memberships) : []).find((m) => m?.rank === 1)?.power ?? '');
@@ -63,15 +94,10 @@ function weighs(settlement, power) {
 export function cardPlaceShown(card, settlement, taken = new Set()) {
   const c = /** @type {PlacedCard} */ (card && typeof card === 'object' ? card : {});
   const line = typeof c.structuralPosition === 'string' ? c.structuralPosition : '';
-  if (!line || (c._userEdits && Object.hasOwn(c._userEdits, 'structuralPosition'))) return line;
-  const said = lineSaidAnew(line);
+  if (!line || written(c, 'structuralPosition')) return line;
+  const said = lineOfTheForce(lineSaidAnew(line), settlement); // ROUND 2, force (8): a commander of volunteers is short of no pay
   const power = firstOf(c);
-  if (power && SMALLER_HOUSE.test(said)) {
-    // a trade's head bears one id in most places, so the settlement's own key tells the places apart
-    const key = String(pickKeyOf(settlement, /** @type {{ _seed?: unknown } | null} */ (settlement)?._seed ?? ''));
-    const free = FIRST_OF_A_TRADE_LINES.filter((x) => !taken.has(x));
-    return pickVariantMixed(free.length ? free : FIRST_OF_A_TRADE_LINES, `${key}::cardPlace::${String(c.id ?? c.name ?? '')}`) ?? FIRST_OF_A_TRADE_LINES[0];
-  }
+  if (SMALLER_HOUSE.test(said) && firstOfATrade(c, settlement, said)) return pickedFor(FIRST_OF_A_TRADE_LINES, c, settlement, 'cardPlace');
   if (power && Object.hasOwn(OF_LITTLE_WORD, said) && weighs(settlement, power)) return OF_LITTLE_WORD[said];
   if (said.startsWith(LEAVES_JUDGING)) {
     const ties = /** @type {{ relationships?: unknown }} */ (settlement)?.relationships;
@@ -79,4 +105,26 @@ export function cardPlaceShown(card, settlement, taken = new Set()) {
     if (judges) return said.replace(LEAVES_JUDGING, () => JUDGES_TOO);
   }
   return said;
+}
+
+/**
+ * THE WHOLE ROW: the place, and with it the limit and the want that were dealt in the same row. What a maker wrote stays, field by field.
+ * @param {unknown} card @param {unknown} settlement @returns {{ place: string, limit: unknown, want: unknown }} the limit and the want as stored where they hold
+ */
+export function cardRowShown(card, settlement) {
+  const c = /** @type {PlacedCard} */ (card && typeof card === 'object' ? card : {});
+  const place = cardPlaceShown(c, settlement);
+  const want = /** @type {{ short?: unknown } | null | undefined} */ (c.goal)?.short;
+  const first = !!place && !written(c, 'structuralPosition') && firstOfATrade(c, settlement, place);
+  return {
+    place,
+    limit: first && !written(c, 'activeConstraint') && LIMIT_OF_A_SMALLER.test(String(c.activeConstraint)) ? pickedFor(LIMITS_OF_THE_FIRST, c, settlement, 'cardLimit') : written(c, 'activeConstraint') ? c.activeConstraint : lineOfTheForce(c.activeConstraint, settlement), // ROUND 2, force (8): by who bears the arms, as the place
+    want: first && !written(c, 'goal.short') && WANT_OF_A_SMALLER.test(String(want)) ? pickedFor(WANTS_OF_THE_FIRST, c, settlement, 'cardWant') : written(c, 'goal.short') || written(c, 'goal') ? want : lineOfTheForce(want, settlement),
+  };
+}
+/** The limits that may stand on a card: the first of a trade takes none of a smaller house. @param {string[]} lines @param {unknown} card @param {unknown} settlement @returns {string[]} */
+export function limitsThatHold(lines, card, settlement) {
+  const c = /** @type {PlacedCard} */ (card && typeof card === 'object' ? card : {});
+  if (!lines.some((line) => LIMIT_OF_A_SMALLER.test(line)) || !firstOfATrade(c, settlement, cardPlaceShown(c, settlement))) return lines;
+  return [...LIMITS_OF_THE_FIRST, ...lines.filter((line) => !LIMIT_OF_A_SMALLER.test(line))];
 }

@@ -1,7 +1,7 @@
 # STATE: round 2, persons, ties and voices that deny another page
 
 Lane lane/r2-persons-2026-12-25. The list is persons.md beside this file; how to work is ORDER.md. lane/slips-people-2026-12-25 is merged in at its end,
-and lane/join-7-2026-12-25 up to 7f91d9aa15 (r1-ties and slips-economy with it).
+and lane/join-7-2026-12-25 up to 9df3f0578b (the round of seven with it).
 
 ## What stands
 
@@ -31,9 +31,10 @@ and lane/join-7-2026-12-25 up to 7f91d9aa15 (r1-ties and slips-economy with it).
   That lane was fetched and read, not merged: its lines are added to the same files and none of the marked ones moved.
 - 13 cured: what a way of dealing shows is marked in the words of the one table of contraries (src/data/people/dealingsShow.js), and linesThatFit.js asks it.
   A title's row gives way whole, its first look with it, as a birth takes it; of the other pools the way alone. No pair was added to the table.
+  R2-ROAD asks a keeper's way of dealing whether the trade is at a stand (dealingThatFits); that is asked first and this after it, and both hold.
 
 - The built site did not start on the commit this lane began on: a ring of chunks, through src/domain/display/standsToday.js. It starts now
-  (vite.config.js, three leaves pinned beside linesThatFit.js). Two of the pins came in with lane/join-7-2026-12-25 as well; the third, tieToldAlone.js, is this lane's own.
+  (vite.config.js, three leaves pinned beside linesThatFit.js). R2-ROAD has a pin of its own there now. Two of the pins came in with lane/join-7-2026-12-25 as well; the third, tieToldAlone.js, is this lane's own.
 
 ## More than words, or than asking a fact again: for the owner to strike
 

@@ -54,8 +54,8 @@ describe('after a change', () => {
     expect(changed.length).toBeGreaterThanOrEqual(60);
     expect(new Set(changed.map((c) => c.change))).toEqual(new Set(Object.keys(CHANGES)));
   });
-  test.each([1, 2, 3, 4, 5, 6, 8, 10, 11, 12, 13])('class %i: no two lines that cannot both be true', (n) => {
-    expect(slips.filter((x) => x.class === n).map(({ change, slip, of }) => `${change}: ${slip}: ${of}`)).toEqual([]);
+  test('no two lines that cannot both be true, of any class of the list', () => {
+    expect(slips.map(({ class: n, change, slip, of }) => `class ${n}: ${change}: ${slip}: ${of}`)).toEqual([]);
   });
   test('class 9: whoever is first in one power does not hope to be heard in another', () => {
     expect(changed.flatMap(({ change, record }) => wantsOfPersons(printRecordOf(record, { audience: 'owner' })).map((want) => `${change}: ${want}`))).toEqual([]);

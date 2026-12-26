@@ -19,6 +19,7 @@
  * Every loop below collects its cases and asserts once, so a failure reports every case.
  */
 import React from 'react';
+import { gatesAndTheWater } from '../../src/domain/display/guardLineUnderTheLaw.js';
 import { readFileSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -210,8 +211,9 @@ describe('GUARD-LINE: a house-chosen safety clause on a players\' page reads the
         && String(t.s.economicState?.safetyProfile?.guardEffectivenessDesc).includes(gatesPassedBy(force)));
       if (!twin) continue;
       pairs += 1;
-      if (!readerGuard(page).includes(gatesPassedBy(force))) wrong.push(`${seed}: not its twin ${twin.seed}'s clause`);
-      if (!readerGuard(twin.page).includes(gatesPassedBy(force))) wrong.push(`${twin.seed}: the twin lost its clause`);
+      // ROUND 1 (2026-12-25): the clause says how people come in, by road alone or by water too, so each town is read by its own way in
+      if (!readerGuard(page).includes(gatesAndTheWater(gatesPassedBy(force), page))) wrong.push(`${seed}: not its twin ${twin.seed}'s clause`);
+      if (!readerGuard(twin.page).includes(gatesAndTheWater(gatesPassedBy(force), twin.page))) wrong.push(`${twin.seed}: the twin lost its clause`);
     }
     expect(wrong).toEqual([]);
     expect(pairs, 'no real same-tier, same-force house-free twin in the corpus').toBeGreaterThan(0);

@@ -15,6 +15,13 @@ import { isMakersWords } from './makersWords.js';
 /** @type {Readonly<Record<string, Rows>>} the house's stored name -> its rows */
 const MANY = Object.freeze({
   "Multiple adventurers' guilds": /** @type {Rows} */ ([
+    // ROUND 2, force (11): the lines of the safety profile, each written whole for the many, so that no verb or pronoun is left to a row of its own
+    [/The adventurers['’] charter hall sends people out against threats\. It deals with monsters and serious trouble, but seldom with ordinary crime\./g, 'The adventurers\' guilds send people out against threats. They deal with monsters and serious trouble, but seldom with ordinary crime.'],
+    [/The adventurers['’] charter hall takes bounty work against threats, as far as the purse runs\. It deals with monsters and serious trouble, but seldom with ordinary crime\./g, 'The adventurers\' guilds take bounty work against threats, as far as the purse runs. They deal with monsters and serious trouble, but seldom with ordinary crime.'],
+    [/The adventurers['’] charter hall takes bounty work against threats, but the coin for bounties runs short\. It deals with monsters and serious trouble, but seldom with ordinary crime\./g, 'The adventurers\' guilds take bounty work against threats, but the coin for bounties runs short. They deal with monsters and serious trouble, but seldom with ordinary crime.'],
+    [/The adventurers['’] charter hall handles threats the watch cannot\./g, 'The adventurers\' guilds handle threats the watch cannot.'],
+    [/The adventurers['’] charter hall takes the jobs that need hunters\./g, 'The adventurers\' guilds take the jobs that need hunters.'],
+    [/\bOffenders the adventurers['’] charter hall catches\b/g, 'Offenders the adventurers\' guilds catch'],
     [/\bThe (?:adventurers['’] )?charter hall (handles|sends)\b/g, 'The adventurers\' guilds $1'],
     [/\bthe charter hall sends\b/g, 'the adventurers\' guilds send'],
     [/\bThe charter hall deals with threats from outside and leaves this alone\b/g, 'The adventurers\' guilds deal with threats from outside and leave this alone'],

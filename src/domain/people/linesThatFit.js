@@ -41,6 +41,7 @@ import { isMakersWords } from '../display/makersWords.js';
 import { lineText } from '../facts/drawDeclared.js';
 import { declarationAdmits, declarationOf } from '../facts/factVocabulary.js';
 import { factsOf } from '../facts/factsOf.js';
+import { isArcaneInstitution } from '../arcaneInstitutionIdentity.js'; import { isPractisingNpc } from '../magicReliance.js';
 import { rulingBodyOf } from '../facts/rulingBody.js';
 import { sharesPower } from '../facts/sharedPower.js';
 import { liveInstitutions } from '../institutions/institutionRoster.js';
@@ -349,6 +350,7 @@ const SECRET_ASKS = Object.freeze([
   [OF_THE_FAITH, (c) => isOfWork(c, 'faith')],
   [/^Is themselves a newcomer/, (c, f) => f.aged(c, 26)],
   [/for decades$/, (c, f) => f.aged(c, 40)],
+  [/^Has a gift for magic that they have always hidden/, (c) => !isPractisingNpc(c) && !(c.institution?.kind === 'house' && isArcaneInstitution({ name: c.institution.key }))], // who lives by magic hides no gift for it
 ]);
 /** A secret told with the name of a power that its person is not of: which power is it? */
 const TRADE_NEWS = /^Sold commercial information that .+? considers? confidential to a foreign merchant house, to cover an interest payment$/;
@@ -413,6 +415,24 @@ function secretsThatFit(s, stored, f, facts) {
     held.add(next.secret);
     return boundReflexives({ ...card, secret: { ...card.secret, what: next.secret, stakes: next.stakes } });
   });
+}
+
+/** What a way of dealing presumes that a finished record alone can say: that the trade isn't at a stand. */
+const AT_A_STAND = /^trade at a stand\b/;
+/**
+ * A keeper's way of dealing beside their trade (ROUND 2, trade 15): a line that tells of work under way is no line where every house of the trade is
+ * stopped, which the record says only once its account is worked; the title's next line that can stand is said. The person's temper stays as it was dealt.
+ * @param {Rec} s @param {Rec} card @param {() => any} facts @returns {Rec}
+ */
+function dealingThatFits(s, card, facts) {
+  const rows = /** @type {readonly any[]} */ (/** @type {Record<string, any>} */ (TITLE_PRESENTATIONS)[text(card.title)] || []);
+  const own = heldCardLine(text(card.presentation?.impression));
+  const at = rows.findIndex((r) => r.impression === own);
+  const rule = (/** @type {any} */ row) => /** @type {Record<string, any>} */ (TITLE_LINE_DECLARATIONS.presentation)[row.impression];
+  if (at < 0 || !rule(rows[at])?.excludes?.some((/** @type {string} */ atom) => AT_A_STAND.test(atom)) || declared(rule(rows[at]), facts)) return card;
+  if (isMakersWords(s, card.presentation.impression) || isMakersWords(s, card.presentation.behaviour) || isEdited(/** @type {never} */ (card), 'presentation')) return card;
+  const next = rows.map((_, k) => rows[(at + 1 + k) % rows.length]).find((row) => row !== rows[at] && declared(rule(row), facts));
+  return next ? boundReflexives({ ...card, presentation: { ...card.presentation, impression: next.impression, behaviour: next.behaviour } }) : card;
 }
 
 /** A person's features, true of them. @param {Rec} card @param {Set<string>} features the features the settlement holds @returns {Rec} */
@@ -555,7 +575,7 @@ export function peopleLinesThatFit(settlement, options = {}) {
   const { ties, said } = tiesThatFit(s, f, facts, narrated);
   const features = new Set(s.npcs.map((/** @type {Rec} */ c) => text(c?.physical?.feature)));
   const whole = s.npcs.every((/** @type {unknown} */ c) => c && typeof c === 'object');
-  const fitted = whole ? looksInTurn(s, dealingsThatFit(s, hooksThatFit(s, secretsThatFit(s, s.npcs, f, facts), f, facts).map((c) => wordsSaidAnew(s, looksThatFit(c, features), f)), facts)) : s.npcs;
+  const fitted = whole ? looksInTurn(s, dealingsThatFit(s, hooksThatFit(s, secretsThatFit(s, s.npcs, f, facts), f, facts).map((c) => wordsSaidAnew(s, dealingThatFits(s, looksThatFit(c, features), facts), f)), facts)) : s.npcs;
   // last, what each wants, beside the ties as they are said now
   const npcs = whole ? wantsThatFit(ties === s.relationships ? s : { ...s, relationships: ties }, fitted, facts).map((c, i) => (c === fitted[i] ? c : boundReflexives(c))) : fitted;
   const peopleMoved = npcs.some((/** @type {Rec} */ c, /** @type {number} */ i) => c !== s.npcs[i]);

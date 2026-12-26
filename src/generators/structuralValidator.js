@@ -789,7 +789,8 @@ export const checkStructuralValidity = (institutions, config = {}, stapleWithhel
   }
 
   // ── Resource access violations ────────────────────────────────────────────
-  nativeSemanticResourceKeys(config).forEach(resourceKey => {
+  // every ground the settings hold, a forced one among them: this is what says why it does not count
+  nativeSemanticResourceKeys(config, config?.nearbyResources ?? []).forEach(resourceKey => {
     const data = RESOURCE_DATA[resourceKey];
     // COHERENCE-AGREE-3 (the chair's ruling of 2026-11-12): a row's required access is read as its forbidden list is,
     // so a crossroads position forced on a road warns in the same words as one forced on a port.

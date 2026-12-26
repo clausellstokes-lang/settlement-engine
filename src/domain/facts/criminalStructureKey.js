@@ -33,7 +33,7 @@ const DECIDES_FROM = 5;
  * Whether a power of crime decides what crime goes on: it governs, or it is strong enough. A record that holds no figure is not judged by it.
  * @param {{ category?: unknown, isGoverning?: unknown, power?: unknown } | null | undefined} seat @returns {boolean}
  */
-const decidesOnCrime = (seat) => seat?.category === 'criminal'
+export const decidesOnCrime = (seat) => seat?.category === 'criminal'
   && (seat.isGoverning === true || typeof seat.power !== 'number' || !Number.isFinite(seat.power) || seat.power >= DECIDES_FROM);
 
 /**

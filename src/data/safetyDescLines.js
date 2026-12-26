@@ -222,3 +222,17 @@ export const SAFE_RISK = Object.freeze([
   Object.freeze({ text: 'A cut purse or an empty shelf is the usual complaint' }),
   Object.freeze({ text: 'What people lose, they lose to petty thieves' }),
 ]);
+
+/** Safe: the court note, printed where a courthouse stands (ROUND 1, 2026-12-25: the note was one sentence in every such place). */
+export const SAFE_COURT = Object.freeze([
+  Object.freeze({ text: ' With a working court, organized crime treads carefully.', needs: ['court'] }),
+  Object.freeze({ text: ' There is a working court, and thieves know it.', needs: ['court'] }),
+  Object.freeze({ text: ' Anyone caught stealing goes before the court.', needs: ['court'] }),
+]);
+
+/** Safe: the wall note, printed where walls stand with a gate of record. */
+export const SAFE_WALLS = Object.freeze([
+  Object.freeze({ text: ' The walls keep most trouble outside.', needs: ['walls'] }),
+  Object.freeze({ text: ' Little trouble from outside gets past the walls.', needs: ['walls'] }),
+  Object.freeze({ text: ' The walls see to most of what comes from outside.', needs: ['walls'] }),
+]);

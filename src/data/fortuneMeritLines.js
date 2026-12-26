@@ -33,6 +33,12 @@ export const FORTUNE_MERIT_LINES = Object.freeze([
   Object.freeze({ id: 'C', text: '{event} is {past} at {place}, and coming through it has left its people readier to stand by {seat}.' }),
 ]);
 
+/**
+ * R1 CRISIS, class 14: the three say that the past made people firmer for whoever rules. Where the standing printed just before is lower than Approved
+ * that is no longer so, and this one is said: what the past saved, not what it made. VETOABLE wording.
+ */
+export const FORTUNE_MERIT_BELOW_APPROVED = '{event} is {past} at {place}; the place came through it, and it still counts for something with those who rule.';
+
 /** The recent band's cut-off: an event at most this many years ago takes the `recent` time words. */
 export const FORTUNE_MERIT_RECENT_YEARS = 10;
 

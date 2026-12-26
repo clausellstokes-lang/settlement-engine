@@ -10,11 +10,13 @@
  * Filed by pool, `<card kind>.<state>` (the keys of `survey/lines/A-keys.md` as ruled L-1 to L-4). Each line: its `id`; its
  * speaker rule (`speaker`: its mouths in the writer's order, as the generator's `SPEAKER_KEY` keys them); its `slots`
  * where it has any; and its four `versions`, keyed on the speaker's stored disposition (`npc.presentation.disposition`),
- * each `{ text, needs, excludes, crisis, card, cardNot, power, ineligible }`: the atoms that version presumes (`crisis`: the
+ * each `{ text, needs, excludes, crisis, card, cardNot, power, supply, ineligible }`: the atoms that version presumes (`crisis`: the
  * crisis kinds it is said under, one of them, the vocabulary's own channel), asked of the record
  * through the one door (the writer's needs words through `NEEDS_ATOM` and `CELL_READING`, the nouns the text names through
  * `NOUN_DECLARATION`); the card-level words its card must answer, the negated ones and the power-kind ones
  * (`domain/voices/cardWords.js`); the words answered nowhere (that version is never spoken). An absent field is empty.
+ * `supply` (ROUND 2, trade 15): the state of the house it is said in: 'stopped', nothing is done there for want of a good, or 'short', the work goes on
+ * with less; a version without it is true of both.
  *
  * Pure data, no logic. Read by `domain/voices/voicePlan.js` alone (lazily, with the tab: never on the first paint).
  */
@@ -125,58 +127,58 @@ export const SAID_LINES = deepFreeze({
     { id: 'SAID.inst.any-short.1', speaker: ['keeper', 'works-there'], slots: ['good'],
       versions: {
         welcoming: { text: 'Nobody\'s shouted at me about the {good} yet.' },
-        transactional: { text: 'Nobody here gets paid till we have {good}.' },
+        transactional: { text: 'Nobody here gets paid till we have {good}.', supply: 'stopped' },
         cautious: { text: 'I\'ve asked where the {good} went. They change the subject.' },
-        dismissive: { text: 'Still no {good}.' },
+        dismissive: { text: 'Still no {good}.', supply: 'stopped' },
       } },
     { id: 'SAID.inst.any-short.2', speaker: ['keeper', 'works-there'], slots: ['good'],
       versions: {
         welcoming: { text: 'The others are helping me out till the {good} comes.', cardNot: ['digs or grows its own'] },
-        transactional: { text: 'Without {good}, the work is worse and takes longer.' },
+        transactional: { text: 'Without {good}, the work is worse and takes longer.', supply: 'short' },
         cautious: { text: 'I think the {good} is going to somebody who pays more.', cardNot: ['digs or grows its own'] },
         dismissive: { text: 'I\'m waiting for {good}.', cardNot: ['digs or grows its own'] },
       } },
     { id: 'SAID.inst.any-short.3', speaker: ['keeper', 'works-there'], slots: ['good'],
       versions: {
         welcoming: { text: 'Everything\'s getting a good clean while there\'s time.' },
-        transactional: { text: 'The rubbish we use instead of {good} isn\'t even cheap.', cardNot: ['digs or grows its own'] },
-        cautious: { text: 'People have started to notice the difference.' },
-        dismissive: { text: 'We make do.' },
+        transactional: { text: 'The rubbish we use instead of {good} isn\'t even cheap.', supply: 'short', cardNot: ['digs or grows its own'] },
+        cautious: { text: 'People have started to notice the difference.', supply: 'short' },
+        dismissive: { text: 'We make do.', supply: 'short' },
       } },
     { id: 'SAID.inst.any-short.4', speaker: ['keeper', 'works-there'], slots: ['good'],
       versions: {
-        welcoming: { text: 'The carters still stop by to say sorry, with nothing to bring.', cardNot: ['digs or grows its own'] },
+        welcoming: { text: 'The carters still stop by to say sorry, with nothing to bring.', supply: 'stopped', cardNot: ['digs or grows its own'] },
         transactional: { text: 'The carter wants paying, empty or not.', cardNot: ['digs or grows its own'] },
-        cautious: { text: 'The last load of {good} was smaller than promised.', cardNot: ['digs or grows its own'] },
-        dismissive: { text: 'I\'ve got nothing to work with.' },
+        cautious: { text: 'The last load of {good} was smaller than promised.', supply: 'short', cardNot: ['digs or grows its own'] },
+        dismissive: { text: 'I\'ve got nothing to work with.', supply: 'stopped' },
       } },
     { id: 'SAID.inst.any-short.5', speaker: ['keeper', 'works-there'], slots: ['good'],
       versions: {
-        welcoming: { text: 'A neighbour let us have some of their {good}.' },
-        transactional: { text: 'What {good} there is goes to whoever pays the most.' },
+        welcoming: { text: 'A neighbour let us have some of their {good}.', supply: 'short' },
+        transactional: { text: 'What {good} there is goes to whoever pays the most.', supply: 'short' },
         cautious: { text: 'Somebody round here is sitting on {good}. I\'ve an idea who.' },
-        dismissive: { text: 'Out of {good} again.' },
+        dismissive: { text: 'Out of {good} again.', supply: 'stopped' },
       } },
     { id: 'SAID.inst.any-short.6', speaker: ['keeper', 'works-there'], slots: ['good'],
       versions: {
-        welcoming: { text: 'We\'ve kept everybody on. They sit about, mostly.' },
-        transactional: { text: 'We still pay the hands each week for doing nothing.' },
+        welcoming: { text: 'We\'ve kept everybody on. They sit about, mostly.', supply: 'stopped' },
+        transactional: { text: 'We still pay the hands each week for doing nothing.', supply: 'stopped' },
         cautious: { text: 'If the {good} doesn\'t come soon, people will be let go.' },
-        dismissive: { text: 'We all went home early.' },
+        dismissive: { text: 'We all went home early.', supply: 'stopped' },
       } },
     { id: 'SAID.inst.any-short.7', speaker: ['keeper', 'works-there'], slots: ['good'],
       versions: {
-        welcoming: { text: 'It\'s all late, and people have been very good about it.' },
-        transactional: { text: 'Some of the work can\'t be done for want of {good}.' },
-        cautious: { text: 'Half-finished work is piling up in the back.' },
-        dismissive: { text: 'We\'re behind on everything.' },
+        welcoming: { text: 'It\'s all late, and people have been very good about it.', supply: 'short' },
+        transactional: { text: 'Some of the work can\'t be done for want of {good}.', supply: 'short' },
+        cautious: { text: 'Half-finished work is piling up in the back.', supply: 'short' },
+        dismissive: { text: 'We\'re behind on everything.', supply: 'short' },
       } },
     { id: 'SAID.inst.any-short.8', speaker: ['keeper', 'works-there'], slots: ['good'],
       versions: {
-        welcoming: { text: 'An old friend sent some {good} and won\'t let me pay.', cardNot: ['digs or grows its own'] },
-        transactional: { text: 'The price of {good} goes up every time there\'s any to buy.', needs: ['dear any', 'prices steady'], cardNot: ['digs or grows its own'] },
-        cautious: { text: 'The {good} that does come in isn\'t the best.', cardNot: ['digs or grows its own'] },
-        dismissive: { text: 'Hardly any, and it\'s dear.', needs: ['dear any', 'prices steady'] },
+        welcoming: { text: 'An old friend sent some {good} and won\'t let me pay.', supply: 'short', cardNot: ['digs or grows its own'] },
+        transactional: { text: 'The price of {good} goes up every time there\'s any to buy.', supply: 'short', needs: ['dear any', 'prices steady'], cardNot: ['digs or grows its own'] },
+        cautious: { text: 'The {good} that does come in isn\'t the best.', supply: 'short', cardNot: ['digs or grows its own'] },
+        dismissive: { text: 'Hardly any, and it\'s dear.', supply: 'short', needs: ['dear any', 'prices steady'] },
       } },
   ],
   'institution.care-ordinary': [
@@ -1509,17 +1511,18 @@ export const SAID_LINES = deepFreeze({
         dismissive: { text: 'They\'re all the same.' },
       } },
   ],
+  // round 2 of 2026-12-25, again-place.md class 6: what foretells the danger is not said once it is here
   'tension.threat': [
     { id: 'SAID.tension.threat.1', speaker: ['anyone'],
       versions: {
         welcoming: { text: 'I\'ve been round to the old ones, just in case.' },
         transactional: { text: 'Everyone\'s buying food to store, and prices are climbing.', needs: ['dear food'] },
         cautious: { text: 'The news from outside keeps getting worse, if it\'s true.' },
-        dismissive: { text: 'Trouble\'s coming, they say.' },
+        dismissive: { text: 'Trouble\'s coming, they say.', excludes: ['crisis: monster_pressure', 'crisis: wartime', 'crisis: under_siege'] },
       } },
     { id: 'SAID.tension.threat.2', speaker: ['anyone'],
       versions: {
-        welcoming: { text: 'We\'ve agreed where we\'ll meet if it comes.' },
+        welcoming: { text: 'We\'ve agreed where we\'ll meet if it comes.', excludes: ['crisis: monster_pressure', 'crisis: wartime', 'crisis: under_siege'] },
         transactional: { text: 'I\'m only buying what I can carry, in case we leave.' },
         cautious: { text: 'I\'ve started sleeping in my boots.' },
         dismissive: { text: 'I\'ve packed already.' },
@@ -1536,7 +1539,7 @@ export const SAID_LINES = deepFreeze({
         welcoming: { text: 'The young ones have offered to keep lookout at night.' },
         transactional: { text: 'I\'m not starting anything big till it\'s over.' },
         cautious: { text: 'The lookouts might not see it in time.' },
-        dismissive: { text: 'Still waiting.' },
+        dismissive: { text: 'Still waiting.', excludes: ['crisis: monster_pressure', 'crisis: wartime', 'crisis: under_siege'] },
       } },
     { id: 'SAID.tension.threat.5', speaker: ['anyone'],
       versions: {

@@ -13,6 +13,7 @@ import ChangeFrame from './ChangeFrame.jsx';
 import DieMark from './DieMark.jsx';
 import { countPlace, savePlace } from './placeSave.js'; import { measureSaved } from './pickedNames.js';
 import { ownPlaceWords } from './ownPlaceWords.js';
+import { resourcesPrinted } from '../../domain/display/resourcesSaid.js';
 import { placeShown, routeName, sizeName, terrainName, threatName } from './placeShown.js';
 import { aToZ, summary, withNames } from './changeSummary.js';
 import { get, set, useChangeActs, useOpenTown } from './useChangePage.js';
@@ -40,8 +41,8 @@ import { toldWhole } from './toldWhole.js';
 const TYPED_WAIT = 700;
 /** A choice's name on the page is its part and its stored word. @param {string} key */
 const wordOf = (key) => key.slice(key.indexOf(':') + 1);
-/** @param {any} s */
-const landOf = (s) => (Array.isArray(s?.config?.nearbyResources) ? s.config.nearbyResources.map(String) : []);
+/** The resources as the Resources page prints them in this state, so that what changes names no other: a crossroads goes with its road, a river that a landing fishes stays. @param {any} s */
+const landOf = (s) => resourcesPrinted(s).map(String);
 
 /** @param {{ saveId: string | number, onClose: () => void }} props */
 export default function TownPlacePage({ saveId, onClose }) {

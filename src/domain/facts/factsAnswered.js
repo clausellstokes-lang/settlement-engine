@@ -17,15 +17,26 @@
  */
 import { factsOf } from './factsOf.js';
 import { owesDebtShown } from '../display/solvencyShown.js';
+import { judgesByNameOf, templeByName } from '../display/defenceTruths.js';
+import { gangsServeTheHead } from '../display/gangsOfTheHead.js';
 
 /**
  * @param {unknown} settlement
  * @returns {ReturnType<typeof factsOf> & { readonly placeDebt: boolean }} `factsOf(settlement)` with the desks' own atom
  */
 export function deskFactsOf(settlement) {
+  const read = factsOf(settlement);
+  // ROUND 1 (D1): a desk says that cases are heard where the printed name of a house says that magistrates sit there; a reading of the
+  // page, so it is answered here and never where a settlement is born
+  const byName = () => judgesByNameOf(settlement) !== null;
   const facts = /** @type {ReturnType<typeof factsOf> & { readonly placeDebt: boolean }} */ (Object.defineProperties({}, {
-    ...Object.getOwnPropertyDescriptors(factsOf(settlement)),
+    ...Object.getOwnPropertyDescriptors(read),
     placeDebt: { enumerable: true, get: () => owesDebtShown(settlement) },
+    sacredHouse: { enumerable: true, get: () => read.sacredHouse || templeByName(settlement) },
+    rivalRings: { enumerable: true, get: () => (read.rivalRings === true && gangsServeTheHead(settlement) ? false : read.rivalRings) }, // ROUND 2 (3)
+    courtSits: { enumerable: true, get: () => read.courtSits || byName() },
+    courtOrGaol: { enumerable: true, get: () => read.courtOrGaol || byName() },
+    defence: { enumerable: true, get: () => (read.defence?.court === false && byName() ? Object.freeze({ ...read.defence, court: true }) : read.defence) },
   }));
   return Object.freeze(facts);
 }

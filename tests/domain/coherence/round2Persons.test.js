@@ -49,8 +49,8 @@ describe('at a birth', () => {
     expect(births.reduce((n, s) => n + s.npcs.length, 0)).toBeGreaterThan(1500);
     expect(births.reduce((n, s) => n + s.relationships.length, 0)).toBeGreaterThan(1500);
   });
-  test.each(Object.entries(NAMES))('class %s: %s', (n) => {
-    expect(slips.filter((x) => x.class === Number(n)).map(({ slip, of }) => `${slip}: ${of}`)).toEqual([]);
+  test('no class of the list has a slip, each named by its rule', () => {
+    expect(slips.map(({ class: n, slip, of }) => `class ${n}, ${/** @type {Record<number, string>} */ (NAMES)[n]}: ${slip}: ${of}`)).toEqual([]);
   });
   test('class 7: a post is said once on the line of a card', () => {
     const twice = births.flatMap((record) => {

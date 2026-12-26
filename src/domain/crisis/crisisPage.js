@@ -68,6 +68,8 @@ export const CRISIS_PAGE_COPY = Object.freeze({
     gains: 'gains', loses: 'loses', split: 'is split',
     // row 1453: a plural name takes the plural verb (`stakeWordOf`)
     gainsMany: 'gain', losesMany: 'lose', splitMany: 'are split',
+    // R1 CRISIS, class 8: a power with one plain interest is not divided (`STAKES_WITH_A_HAND`, `STAKES_HURT`)
+    hand: 'has a hand in it', handMany: 'have a hand in it', hurt: 'is hurt by it', hurtMany: 'are hurt by it',
     untouched: 'has no stake yet', untouchedMany: 'have no stake yet',
     atOdds: 'is already at odds', atOddsMany: 'are already at odds',
     answers: 'must answer for it',
@@ -200,17 +202,29 @@ function eventLine(label, entry, noun) {
   return thorpePrinted(speakTierNoun(parts.join(', '), noun));
 }
 
-/** @typedef {'gains' | 'gainsMany' | 'loses' | 'losesMany' | 'split' | 'splitMany' | 'untouched' | 'untouchedMany' | 'atOdds' | 'atOddsMany' | 'answers'} StakeShown */
+/**
+ * THE RECORD'S 'SPLIT' OF A POWER THAT IS NOT DIVIDED (R1 CRISIS, class 8). The record keeps `split` of every power that neither gains nor
+ * loses by a rule (`crisisCast.js :: deriveStakes`, for the waverer's sake), and the page printed it as a division: "The Creditors are
+ * split: they hold the debt the town owes." A power with one plain interest prints that it has a hand in it, one that the crisis only
+ * costs prints that it is hurt by it. A power whose own reason tells of two sides ("contracts have made some of it rich …") stays split.
+ */
+/** @type {Set<string>} */ const STAKES_WITH_A_HAND = new Set(/** @type {const} */ (['holdsFood', 'chargedWithSickness', 'leadsInquiry', 'claimsToGovern', 'courted', 'creditorAgent', 'creditors', 'holdsDebt',
+  'infiltrator', 'claimsSuccession', 'leadsChallenge', 'speaksForNewcomers', 'bargainsAsOne', 'drawsTheFaithful', 'aidsRevolt', 'leadsRevolt', 'claimantsNeedIt', 'warNeedsIt']).map((k) => STAKE_REASONS[k]));
+/** @type {Set<string>} */ const STAKES_HURT = new Set(/** @type {const} */ (['guildsThreatened', 'revoltCutsLabour', 'warCostsIt']).map((k) => STAKE_REASONS[k]));
+/** The word a stored stake prints. @param {{ stake: 'gains' | 'loses' | 'split', reason: string }} k @returns {'gains' | 'loses' | 'split' | 'hand' | 'hurt'} */
+const stakePrinted = (k) => (k.stake !== 'split' ? k.stake : STAKES_WITH_A_HAND.has(k.reason) ? 'hand' : STAKES_HURT.has(k.reason) ? 'hurt' : 'split');
+
+/** @typedef {'gains' | 'gainsMany' | 'loses' | 'losesMany' | 'split' | 'splitMany' | 'hand' | 'handMany' | 'hurt' | 'hurtMany' | 'untouched' | 'untouchedMany' | 'atOdds' | 'atOddsMany' | 'answers'} StakeShown */
 
 /**
  * A shown stake as its row's verb, where a surface prints the row (row 1453): a plural name ("the Merchants", "the Grain
  * Holders", by the one reader `pluralPowerName`) takes the plural verb. The page's `stake` itself is untouched (its
  * readers key on the record's word).
- * @template {string} S @param {unknown} name @param {S} stake @returns {S | 'gainsMany' | 'losesMany' | 'splitMany'}
+ * @template {string} S @param {unknown} name @param {S} stake @returns {S | 'gainsMany' | 'losesMany' | 'splitMany' | 'handMany' | 'hurtMany'}
  */
 export function stakeWordOf(name, stake) {
   if (!pluralPowerName(String(name))) return stake;
-  return stake === 'gains' ? 'gainsMany' : stake === 'loses' ? 'losesMany' : stake === 'split' ? 'splitMany' : stake;
+  return stake === 'gains' ? 'gainsMany' : stake === 'loses' ? 'losesMany' : stake === 'split' ? 'splitMany' : stake === 'hand' ? 'handMany' : stake === 'hurt' ? 'hurtMany' : stake;
 }
 
 /**
@@ -270,7 +284,7 @@ export function stakeRowsOf(stakes) {
   const runs = [];
   for (const k of orderByName(stakes, (/** @type {K} */ x) => powerNameInSentence(x.factionId, true))) {
     const last = runs[runs.length - 1]?.[0];
-    if (last && ['gains', 'loses', 'split'].includes(k.stake) && last.stake === k.stake && many(last.reason) === many(k.reason)) runs[runs.length - 1].push(k);
+    if (last && ['gains', 'loses', 'split', 'hand', 'hurt'].includes(k.stake) && last.stake === k.stake && many(last.reason) === many(k.reason)) runs[runs.length - 1].push(k);
     else runs.push([k]);
   }
   return runs.map((powers) => ({
@@ -314,7 +328,7 @@ export const andList = (names) => (names.length < 2 ? names.join('') : `${names.
  * @returns {{ stake: StakeShown, reason: string }}
  */
 function stakeShown(s, govName, k) {
-  if (!(k.stake === 'split' && k.reason === STAKE_REASONS.untouched)) return { stake: k.stake, reason: STAKE_PRINTED[k.reason] ?? churchLineShown(stakeReasonShown(k.factionId, k.reason), /** @type {never} */ (s)) }; // SOUTH ASIAN BUILD 1, U1: the culture's words
+  if (!(k.stake === 'split' && k.reason === STAKE_REASONS.untouched)) return { stake: stakePrinted(k), reason: STAKE_PRINTED[k.reason] ?? churchLineShown(stakeReasonShown(k.factionId, k.reason), /** @type {never} */ (s)) }; // SOUTH ASIAN BUILD 1, U1: the culture's words
   const many = pluralPowerName(k.factionId);
   if (govName && k.factionId === govName) return { stake: 'answers', reason: many ? 'they govern here' : 'it governs here' };
   const others = quarrelsOf(s, k.factionId);
@@ -357,7 +371,7 @@ export function composeCrisisPage(settlement) {
       label,
       nature,
       line: eventLine(label, entry, noun),
-      summary: thorpePrinted(pricedText(str(entry.summary), s)),
+      summary: crisisStoryOf(s, entry),
       hook: thorpePrinted(crisisHookFor(s, entry)),
       cast: (cast?.roles || []).map((r) => ({
         role: r.role,
@@ -400,4 +414,4 @@ export function composeCrisisPage(settlement) {
 }
 import { thorpePrinted } from '../display/thorpePrinted.js'; // row 1463: the smallest size's word as printed
 import { orderByName } from '../display/nameOrder.js';
-import { pricedText } from '../display/priceLines.js'; // at the end, so no cited line moves
+import { crisisStoryOf } from './crisisStory.js'; // at the end, so no cited line moves

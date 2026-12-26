@@ -254,19 +254,22 @@ export function composeTonightSheet(settlement, options = {}) {
     crisis,
     tensions: [],
     pressure: '',
-    opening: thorpePrinted(crisis ? crisis.line : sentence(clean(toldOf(source, 'pressureSentence')))),
+    opening: thorpePrinted(crisis ? crisis.line : sentence(pressureShownIn(source))),
     people: peopleOf(source).map((p) => ({ ...p, line: thorpePrinted(p.line) })),
     facts: [foodFact(source), defenceFact(source)].filter(/** @returns {f is TonightFact} */ (f) => f !== null).map((f) => ({ ...f, text: thorpePrinted(f.text) })),
     hooks: hooksOf(source).map((h) => ({ ...h, text: thorpePrinted(h.text) })),
   };
 }
 
+/** The pressure sentence as the settlement prints it: the maker's own words, else the stored line by what stands here (R1 CRISIS). @param {TonightSource} source @returns {string} */
+const pressureShownIn = (source) => clean(churchLineShown(toldOf(source, 'pressureSentence'), /** @type {never} */ (source)));
+
 /** The fields that say why a person stands here, and hold the words of the tie that brought them. */
 const TIE_FIELDS = Object.freeze(/** @type {const} */ (['reason', 'tie', 'life', 'secret', 'hook']));
 
 /** The maker's own sheet: what presses, whole, with its people. @param {TonightSource} source @param {TonightCrisis | null} crisis @returns {TonightSheet} */
 function pressingSheetOf(source, crisis) {
-  const pressure = thorpePrinted(sentence(clean(toldOf(source, 'pressureSentence'))));
+  const pressure = thorpePrinted(sentence(pressureShownIn(source)));
   const hooks = plotHooksOf(source);
   const people = pressingPeopleOf(source, hooks);
   return {
@@ -844,7 +847,9 @@ function foodFact(source) {
 /** @param {TonightSource} source @returns {TonightFact} */
 function defenceFact(source) {
   const facts = defenseFactsOf(/** @type {Parameters<typeof defenseFactsOf>[0]} */ (source));
-  const names = facts.defenceNames.map((n) => institutionDisplayNameShownIn(n, /** @type {never} */ (source))).filter(Boolean);
+  // R1 CRISIS, class 1: a hired company whose work the crisis stopped is not counted among those who defend the place
+  const idle = hireStoppedBy(source, 'company') ? standingDefenseForces(/** @type {Parameters<typeof standingDefenseForces>[0]} */ (source)).mercenary.names : [];
+  const names = facts.defenceNames.filter((n) => !idle.includes(n)).map((n) => institutionDisplayNameShownIn(n, /** @type {never} */ (source))).filter(Boolean);
   const text = names.length ? `${names.join(', ')}.` : 'No walls and no standing force.';
   return { id: 'defence', label: TONIGHT_COPY.defence, text, sourcePath: 'defenseFactsOf' };
 }
@@ -921,7 +926,8 @@ function sentence(text) {
 }
 import { officeAsHeld } from '../../data/officeHolderForms.js'; // CULTURE-TRUE 127 (127-33): the one print door of a person's office; at the end of the file, so no cited line moves
 import { npcGoalShownOf } from '../display/npcInteriorityRead.js'; // FAITH-CURE D-3b: a saved town's crossed goal half withheld; at the end, so no cited line moves
-import { titleShownIn } from '../display/churchLinesElsewhere.js'; // SOUTH ASIAN BUILD 2, U1b (3): the cast's role word; at the end, so no cited line moves
+import { churchLineShown, titleShownIn } from '../display/churchLinesElsewhere.js'; // SOUTH ASIAN BUILD 2, U1b (3): the cast's role word; at the end, so no cited line moves
 import { personShownOf } from '../../domain/seat/rulerTitleShown.js'; // R90: the ruler by the official title, never by the trade
 import { STRESS_TYPE_MAP } from '../../data/stressTypes.js'; import { thorpePrinted } from '../display/thorpePrinted.js'; import { crisisNamePrinted } from '../display/crisisNamePrinted.js'; import { statusCase } from '../display/labelCase.js'; // rows 1497, 1463
 import { toldOf, writtenFor } from '../display/writtenWords.js'; // SAMPLE WORDS
+import { hireStoppedBy } from '../display/hiredAtWork.js'; import { standingDefenseForces } from '../institutions/defenseInstitutionBuckets.js'; // R1 CRISIS

@@ -419,9 +419,7 @@ export const CRISIS_SERVICES = frozen({
       'Thatching': { want: 1, hands: 1, stops: false },
       'Roof inspection': { want: 1, hands: 1, stops: false },
     } },
-    rooms: { want: 0.65, hands: 1, stops: false, except: {
-      'Lodging (rooms to let)': { want: 1, hands: 1, stops: false },
-    } },
+    rooms: { want: 0.65, hands: 1, stops: false },
     pilgrimage: { want: 0.65, hands: 1, stops: false, except: {
       'Silent retreat': { want: 1, hands: 1, stops: false },
     } },
@@ -1242,9 +1240,7 @@ export const MIGRATION_SERVICES = frozen({
     } },
   },
   departures: {
-    rooms: { want: 0.65, hands: 1, stops: false, except: {
-      'Lodging (rooms to let)': { want: 0.5, hands: 1, stops: false },
-    } },
+    rooms: { want: 0.65, hands: 1, stops: false },
     horses: { want: 1.4, hands: 0.9, stops: false, except: {
       'Horse change': { want: 1, hands: 1, stops: false },
     } },

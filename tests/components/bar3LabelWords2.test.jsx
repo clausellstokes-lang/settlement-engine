@@ -81,7 +81,7 @@ const RELIANCE_NAMES = [
   ['r2r-hamlet-27', ' · for alchemy and reagents'],
   ['r2s-under_siege-town-0', ' · for food (divine provision) and hunting and trapping'],
   // RE-AIMED 2026-12-23 (RUN 22), the same settlement: more of its chains lean on magic now, each named from its own record's note: the opening's figures (the sample cures S1 to S18 and the six tuning commits of 2026-12-23)
-  ['r2r-metropolis-1', ' · for boatbuilding and river transport, bowyer and fletcher, magical items and enchanting, reed and marsh harvest, spellcasting services and timber'],
+  ['r2r-metropolis-1', ' · for boatbuilding and water transport, bowyer and fletcher, magical items and enchanting, reed and marsh harvest, spellcasting services and timber'], // 2026-12-26: "water", slips-place's word for the chain
 ];
 // [seed, the facet that must not print, the facet that prints instead]
 const ACCEPTANCE = [
@@ -90,7 +90,8 @@ const ACCEPTANCE = [
   ['r2r-town-16', 'Religion:Hostile', "Religion:Hostile outside the faith’s own houses"],
   ['r2r-town-1', 'Religion:Wary', "Religion:Wary outside the faith’s own houses"],
 ];
-const ACCEPTANCE_KEEP = [['r2r-village-3', 'Religion:Hostile'], ['r2r-city-36', 'Religion:Hostile']]; // no religious supplier
+// round 1, magic: were village-3 and city-36, whose own clergy work magic by prayer
+const ACCEPTANCE_KEEP = [['r2r-city-27', 'Religion:Hostile'], ['r2r-city-29', 'Religion:Hostile']]; // no religious supplier
 // [seed, chain id, the state that must not print, the state that prints instead]
 const SIEGE_CHAINS = [
   ['r2s-under_siege-hamlet-0', 'tavern_social', 'operational', 'impaired'],

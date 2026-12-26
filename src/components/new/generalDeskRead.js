@@ -35,6 +35,7 @@
  * @enforced-by tests/lint/dossierMountRegistry.walker.test.js (ARM 2, one caller + the gate)
  */
 import { inWorshipWords } from '../../domain/display/churchWordCultures.js';
+import { defenceAsManned } from '../../domain/facts/worksManned.js'; // ROUND 2 (6): the defence as the people there are could man it
 import { generalStateProse, GENERAL_STATE_PROSE_SILENT } from '../../domain/display/stateProse/generalStateProse.js';
 import { drawnAtMount } from '../../domain/display/stateProse/dossierMounts.js';
 import { resolvePrimaryStress } from '../../generators/stressPriority.js';
@@ -248,7 +249,7 @@ function recordCleanOf(r) {
 export function generalDeskLines(settlement, options = {}) {
   const r = settlement || {};
   const eco = r.economicState || {};
-  const dp = r.defenseProfile || {};
+  const dp = defenceAsManned(r) || {};
   const via = r.economicViability || {};
   const stresses = (Array.isArray(options.stresses) ? options.stresses : []).filter(Boolean);
   const publicDossier = options.publicDossier === true;

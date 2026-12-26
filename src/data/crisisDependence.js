@@ -79,13 +79,15 @@ export const FAMINE_FAILED_FOOD = Object.freeze({ grain: GRAIN, mill: GRAIN, liv
 export const INPUT = 'input';
 export const GATES = 'beyond the gates';
 export const FIELD_WORK = 'field work';
+/** Food given away at the giver's own table (ROUND 2, trade 6): whatever a famine failed, there is less of it to give. What is sold says so in its price. */
+export const FREE_TABLE = 'food given away';
 export const IMPORTED_INPUT = 'imported input';
 export const IRON = 'iron'; // BAR5-MARKS (WM1): the war's iron, `facts/warReach.js :: WAR_TAKES_IRON` spells the same word
 export const WORKING_ANIMALS = 'working animals'; // BAR5-MARKS (WM1): the war's animals, `WAR_TAKES_ANIMALS`
 /** @type {ReadonlyArray<string>} */
 export const NONE = Object.freeze([]);
 /** Every dependence word, in the order above. @type {ReadonlyArray<string>} */
-export const DEPENDENCES = Object.freeze([TRAVELLERS, GOODS, GATHERINGS, GRAIN, LIVESTOCK, FISH, GAME, IMPORTED_INPUT, INPUT, GATES, FIELD_WORK, IRON, WORKING_ANIMALS]);
+export const DEPENDENCES = Object.freeze([TRAVELLERS, GOODS, GATHERINGS, GRAIN, LIVESTOCK, FISH, GAME, IMPORTED_INPUT, INPUT, GATES, FIELD_WORK, IRON, WORKING_ANIMALS, FREE_TABLE]);
 
 /**
  * THE GAPS THE RECORD HOLDS EVERYWHERE (the chair's ruling S7, 2026-11-15; vetoable by the owner): a house whose input the
@@ -132,7 +134,7 @@ export const SERVICE_DEPENDENCE = Object.freeze({
   "Ale (jug)": Object.freeze([GRAIN]),
   "Ale production": Object.freeze([GRAIN]),
   "Alloy production": Object.freeze([INPUT]),
-  "Alms": NONE,
+  "Alms": Object.freeze([FREE_TABLE]),
   "Animal spectacles": Object.freeze([GATHERINGS]),
   "Animal training": NONE,
   "Antitoxins": NONE,
@@ -514,7 +516,7 @@ export const SERVICE_DEPENDENCE = Object.freeze({
   "Horse hire": Object.freeze([TRAVELLERS, WORKING_ANIMALS]), // BAR5-MARKS (WM1): the war's receipts
   "Horse trading": NONE,
   "Horseshoeing": NONE,
-  "Hospitality": Object.freeze([TRAVELLERS]),
+  "Hospitality": Object.freeze([TRAVELLERS, FREE_TABLE]),
   "Hue and cry": NONE,
   "Hunting guide hire": NONE,
   "Hunting trophies": NONE,
@@ -716,7 +718,7 @@ export const SERVICE_DEPENDENCE = Object.freeze({
   "Perpetual plot": NONE,
   "Petitions": NONE,
   "Petty crime": NONE,
-  "Pilgrim shelter": Object.freeze([TRAVELLERS]),
+  "Pilgrim shelter": Object.freeze([TRAVELLERS, FREE_TABLE]),
   "Pilgrimage destination": Object.freeze([TRAVELLERS, GATHERINGS]),
   "Pilgrimage services": Object.freeze([TRAVELLERS, GATHERINGS]),
   "Pilotage": Object.freeze([GOODS]),
@@ -731,7 +733,7 @@ export const SERVICE_DEPENDENCE = Object.freeze({
   "Political lobbying": NONE,
   "Political power": NONE,
   "Poor assessment": NONE,
-  "Poor relief": NONE,
+  "Poor relief": Object.freeze([FREE_TABLE]),
   "Portal access": NONE,
   "Porterage": NONE,
   "Potion brewing": Object.freeze([INPUT]),
@@ -1721,7 +1723,7 @@ export const INCOME_DEPENDENCE = Object.freeze({
   "Iron Ore Sales": NONE,
   "Local Trades": NONE,
   "Magical Trade Revenue": Object.freeze([GOODS]),
-  "Market Taxes": Object.freeze([GATHERINGS]),
+  "Market Taxes": Object.freeze([GATHERINGS, GOODS]), // ROUND 2, trade 1: a siege curtails it (crisisStoppedRow.js :: CURTAILED_INCOMES)
   "Military Extraction": NONE,
   "Military Levy": NONE,
   "Pilgrim Trade": Object.freeze([TRAVELLERS]),
@@ -1730,10 +1732,10 @@ export const INCOME_DEPENDENCE = Object.freeze({
   "Property Rents": NONE,
   "River Tolls": Object.freeze([TRAVELLERS, GOODS]),
   "Salt Sales": NONE,
-  "Security Contracts": NONE,
+  "Security Contracts": Object.freeze([GOODS]), // ROUND 2, trade 1: traders pay for the guards (incomeLineSiblings.js :: SIEGE_CLOSED_SOURCES)
   "Shadow Economy (untaxed)": NONE,
   "Smuggling Network Revenue": NONE, // SIEGE 1: smuggling is what a siege does not stop
-  "Spellcasting Services": NONE,
+  "Spellcasting Services": Object.freeze([TRAVELLERS]), // ROUND 2, trade 1: a siege curtails it, and so does an outbreak
   "Stone Quarrying": NONE,
   "Subsistence Production": Object.freeze([GRAIN]),
   "Thieves' Guild Revenue": NONE,

@@ -26,6 +26,8 @@ import { cardPowerParts, powersOf, powerNameOf, powerNamesOf, powerOrderOf } fro
 
 /** From this part of the seat's share a power is told as near it (`generators/factionDynamics.js`, the tie "about as strong as"). */
 const NEAR_THE_SEAT = 0.85;
+/** Past this part of it a power is no longer near the ruler but above it: the bound of the same tie. */
+const ABOVE_THE_SEAT = 1.2;
 /** The ordinal words of the three strongest places. */
 const ORDINAL = Object.freeze(/** @type {Record<number, string>} */ ({ 1: '', 2: 'second ', 3: 'third ' }));
 
@@ -51,7 +53,9 @@ export function powerWeightHere(settlement, powerName) {
   const joint = tie ? 'joint ' : '';
   if (above < 3) return `the ${joint}${ORDINAL[above + 1]}strongest power here`;
   // the Power page calls a power within a fifth of the ruler's strength about as strong: the card says no less of it (SLIPS POWER)
+  // and no more than a fifth upwards, as that page has it: past it, the power is the stronger of the two
   const { seat } = sharesOf(settlement);
+  if (seat && seat.name !== me.name && seat.share > 0 && me.v > seat.share * ABOVE_THE_SEAT) return 'stronger than the ruling power';
   if (seat && seat.name !== me.name && me.v >= seat.share * NEAR_THE_SEAT) return 'close to the ruling power in strength';
   if (below === 0) return `the ${joint}weakest power here`;
   return 'one of the lesser powers here';

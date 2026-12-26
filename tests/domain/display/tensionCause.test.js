@@ -17,6 +17,7 @@ import { TENSION_CAUSE_HOLDS } from '../../../src/domain/display/tensionCauseHol
 import { POWER_SLOT, tensionCauseSentenceOf } from '../../../src/domain/display/tensionCause.js';
 import { pricedText } from '../../../src/domain/display/priceLines.js';
 import { factsOf } from '../../../src/domain/facts/factsOf.js';
+import { rivalsAsPrinted } from '../../../src/domain/display/gangsOfTheHead.js';
 import { declarationAdmits, declarationOf } from '../../../src/domain/facts/factVocabulary.js';
 import { solePowerNameOf } from '../../../src/data/tensionSidePower.js';
 import { collectSeedFailures, expectNoSeedFailures } from '../../helpers/seedFailures.js';
@@ -41,7 +42,7 @@ beforeAll(async () => {
 /** The measure's pick, spelled independently from the data file (sim.mjs's loop). @param {any} record @param {string} kind */
 const expectedOf = (record, kind) => {
   const table = TENSION_CAUSES[kind];
-  const facts = factsOf(record);
+  const facts = rivalsAsPrinted(factsOf(record), record); // ROUND 2 (2026-12-25): gangs that back the power at the head are no rivals
   if (kind === 'guild_conflict' && facts.guild === false) return { cause: 'withoutItsHouse', sentence: table.withoutItsHouse.text };
   const held = table.causes.filter((c) => TENSION_CAUSE_HOLDS[c.holds](record, facts) && (!c.power || solePowerNameOf(record, c.power) !== null));
   const r1 = held.filter((c) => c.rank === 1);
@@ -82,7 +83,7 @@ describe('the declared draw (addendum 3): every line a cause can print is admitt
   it('on every born town, every wording of every cause that holds, every guild line and withoutItsHouse, admits', () => {
     let checked = 0;
     const failures = collectSeedFailures(births, ([seed, record]) => {
-      const facts = factsOf(record);
+      const facts = rivalsAsPrinted(factsOf(record), record);
       const bad = [];
       for (const [kind, table] of Object.entries(TENSION_CAUSES)) {
         const held = table.causes.filter((c) => TENSION_CAUSE_HOLDS[c.holds](record, facts));

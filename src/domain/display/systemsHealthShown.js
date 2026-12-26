@@ -4,6 +4,7 @@
  * bands' own.
  */
 import { magicRowsGated, deriveMagicRelianceView } from './dossierViewModel.js';
+import { defenceAsManned } from '../facts/worksManned.js'; // ROUND 2 (6): the defence as the people there are could man it
 import { scoreBand } from './defenseScoreBands.js';
 import { statusCase } from './labelCase.js';
 import { foodWordShown } from './foodWordShown.js';
@@ -35,7 +36,7 @@ export function scoreWordOf(score) {
  * @param {any} r the settlement @returns {Array<{ label: string, word: string }>}
  */
 export function systemsHealthWords(r) {
-  const dp = r?.defenseProfile || {};
+  const dp = defenceAsManned(r) || {};
   const scores = scoresAsShown(r, dp.scores) || {};
   const viable = r?.economicViability?.viable;
   const food = r?.economicState?.foodSecurity ? foodWordShown(r) : null;

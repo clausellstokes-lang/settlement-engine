@@ -48,7 +48,7 @@ describe('a stored want', () => {
     const intent = { family: 'POWER', kind: 'tense', key: 'expand_influence', target: { kind: 'power', id: 'Organized Crime' } };
     const pair = { pair: ['Elders', 'Organized Crime'], type: 'tense', narrative: 'The Elders leave Organized Crime alone because stamping it out would cost more than it saves. Organized Crime keeps its head down, because it needs the hall standing to feed off it.' };
     const card = person('Cooper', 'Answer the next move by Organized Crime against the Elders, quickly and in public.', intent);
-    expect(settled(card, { powerStructure: { factions: [], factionRelationships: [pair] } }).goal.short).toBe('Find out how many members of the Elders are still friendly with Organized Crime.');
+    expect(settled(card, { powerStructure: { factions: [], factionRelationships: [pair] } }).goal.short).toBe('Find out how many members of the Elders are still friendly with Organized Crime.'); // the want as slips-people says it now (2026-12-25)
     expect(settled(card, { powerStructure: { factions: [], factionRelationships: [{ ...pair, narrative: 'The Elders are hunting Organized Crime in earnest.' }] } })).toBe(card);
   });
   test('every line that a tie can deny is a line of a list, and every kind is counted as the forge counts it', () => {

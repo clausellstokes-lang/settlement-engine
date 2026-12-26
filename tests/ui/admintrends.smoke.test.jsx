@@ -42,7 +42,8 @@ function routeTrends(fail = {}) {
     if (fail[body.action]) return { data: { error: fail[body.action] }, error: null };
     if (fail[body.report]) return { data: { error: fail[body.report] }, error: null };
     if (body.report === 'versions') return { data: { rows: [{ version: 'aaaaaaaaaa', first_seen: '2026-12-20T06:00:00Z', visits: 12 }] }, error: null };
-    return { data: { rows: [] }, error: null };
+    // the errors' answer carries the last hour's count, which the line above the tabs reads; without it that line says it did not load
+    return { data: { rows: [], alert: { over_threshold: false, distinct_signatures: 0, total_events: 0, threshold: 5 }, brokenLastHour: 0 }, error: null };
   });
 }
 const trendCalls = () => trendInvoke().mock.calls.map(([, { body }]) => body);
