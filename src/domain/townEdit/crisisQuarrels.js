@@ -15,7 +15,7 @@
  *   - one that stood before it, stood under it and is gone since was ended by its maker (deleted, given other powers or another cause, or peace
  *     was made): it is not brought back;
  *   - one the crisis brought leaves with it, unless its maker chose it; one that came since by another road stays;
- *   - no conflict stands whose power is gone; a power its maker renamed meanwhile is read by its name of today (houseKept.js :: newNamesOf).
+ *   - no conflict stands whose power is gone; a power its maker renamed meanwhile is read by its name of today (newNames.js).
  * The ranks, the notes between the powers and the cards are laid on the conflicts at the step's end, as after every step (door.js).
  *
  * WHICH CRISIS: the one that came last of those that stand. One that leaves from under a later one goes by the working as before; the one
@@ -30,7 +30,7 @@
 import { CARD_KINDS } from '../display/cardKinds.js';
 import { applyFactionRenameToSettlement } from '../factionRename.js';
 import { nameOf } from '../rulingPower.js';
-import { newNamesOf } from './houseKept.js';
+import { newNamesOf } from './newNames.js';
 import { isMakersQuarrel } from './setQuarrel.js';
 
 /** @typedef {import('./setQuarrel.js').Rec} Rec */

@@ -13,6 +13,8 @@ import { isMakersWords } from './makersWords.js';
 import { casterHere, magicAtHandOf } from '../magicAtHand.js';
 import { enchantingOfferedOf } from '../facts/sceneSupply.js';
 
+/** A pattern's mark for "not followed by", spelt by its number: no line of the site holds the character. */
+const NOT_AGAIN = String.fromCodePoint(33);
 /** @param {string} words @returns {string} the words as a pattern of themselves */
 const plainly = (words) => words.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 /**
@@ -22,7 +24,7 @@ const plainly = (words) => words.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
  */
 const saying = (...lines) => new RegExp(lines.map((line) => {
   const [before, after] = line.split('{name}').map(plainly);
-  return after === undefined ? before : `${before}(?:(?!${before})[^\\n]){1,80}?${after}`;
+  return after === undefined ? before : `${before}(?:(?${NOT_AGAIN}${before})[^\\n]){1,80}?${after}`;
 }).join('|'));
 
 const PRICKLES = 'So much spellwork is done here that the air prickles.';

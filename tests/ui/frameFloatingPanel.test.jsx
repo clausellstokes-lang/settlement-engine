@@ -74,7 +74,8 @@ async function makerPage() {
       canEdit saveId={SAVE} authTier="premium" phase="draft" narrated={false} toggleEditMode={vi.fn()} openExportSheet={vi.fn()}
       onRenameSettlement={vi.fn()} openSessionMode={vi.fn()} exportImage={vi.fn()} openShare={vi.fn()} exportAllowed />,
   );
-  await waitFor(() => expect(c.querySelector('[role="tabpanel"]')).not.toBeNull());
+  // the page's first tab is a late part: 15 s for its first load, as at every such boundary (npcAuthoringScope :: openMara)
+  await waitFor(() => expect(c.querySelector('[role="tabpanel"]')).not.toBeNull(), { timeout: 15_000 });
   return c;
 }
 /** A reader's page: the player view (`shareDm` false) or a shared page. */

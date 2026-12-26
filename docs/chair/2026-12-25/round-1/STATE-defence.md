@@ -227,9 +227,9 @@ tests/design/organicHousesTowns.test.jsx. The frozen samples of the last two mov
 Round 2 set to the new truth, each with its reason in the line: bar3Defecon2Lines, bar6SeamDesks, bar7OrderUnderTheLaw, tailDisplayCivic4BatchB, tensionCause, dailyLifeFoodResentments,
 dailyLifeOutsiderUnspokenRecent and dailyLifeNoRepeat. The last two now also ask which side the place is on, as the page does, for a birth of theirs draws such a line now.
 
-The fourth time set to the new truth, each with its reason in the line: crisisTab (a siege's note ends before its last sentence on this page), bar3CorpusGuards (one line of the food trades,
-sentence 104), publicProseVeilInvariance (the reader's face). Red on the join's 23da231a7 without this lane as well: tests/domain/facts/finalRecordCensus.test.js, tests/lint/ruinFilterRoster.walker.test.js
-(seatKept.js), tests/components/searchCardAudience.test.jsx (the customs house), tests/security/houseDescEyeClosed.test.jsx (three thorps) and tests/pdf/headingsKeepTheirRow.test.jsx (one heading of Institutions).
+The fourth time set to the new truth, each with its reason in the line: crisisTab (a siege's note ends before its last sentence on this page) and publicProseVeilInvariance (the reader's face).
+Red on the join's 23da231a7 without this lane as well: tests/lint/ruinFilterRoster.walker.test.js (seatKept.js) and tests/security/houseDescEyeClosed.test.jsx (three thorps at rest).
+The tests were run on that head; the join's 096f81229 came in after them, and the tests of this lane, of the page's gates and those the join changed for it were run again.
 
 Recorded surfaces that move by the cured words, red before this round and not recorded again: tests/property/espionageDormancyFence.test.js (the driven corpus),
 tests/ui/safetyReaderBytes.test.jsx, tests/data/dossierStateProseProjection.contract.test.js, and the counts of composeStateProse, stateProseKernel, proseComposed,
@@ -250,7 +250,7 @@ Closed registers, not edited. What this round moves in them, for the chair:
 
 ## What is next
 
-Nothing of the nine classes, D1 to D3 or the two pools is open. The last run was made on the joined tree at the join's 23da231a7: the sweeps, tests/domain/coherence, every test file that names a touched
+Nothing of the nine classes, D1 to D3 or the two pools is open. The last run was made on the joined tree at the join's 23da231a7, and in part again at 096f81229: the sweeps, tests/domain/coherence, every test file that names a touched
 file, the build and the boot smoke, and the three gates of the push. The sweep is red on the start commit and green here.
 
 ## How to run the proof again
