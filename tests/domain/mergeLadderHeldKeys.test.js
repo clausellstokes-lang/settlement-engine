@@ -407,7 +407,7 @@ describe('EM-R8 — the escalation ladder never overwrites a HELD key, and the r
     // (BAR7-LINES, 870e80030; point 25's d94dbdcba reads 61): a pair's second tie in the first's sense re-deals the rival ties a conflict rides on
     // (its declared conflicts, 29 of the 525), so one more trial's conflict citations are rebuilt by the post-pass. `foreign` stays empty.
     // RE-KEYED at THE WHOLE COPY (2026-12-22, DIAL 1, BY MEASUREMENT; the record named at A2): 62 -> 47: the ties and quarrels are dealt anew. `foreign` stays empty.
-    expect(all.filter((trial) => trial.conflictsRestated).length, 'trials whose conflict citations the post-pass rebuilt').toBe(40); // 2026-12-23 (DIAL 7, the tuning, measured by this file's census at each of its commits): 47 -> 38 at 3d53e4737e, 40 at 3f08e515fe (the past). `foreign` stays empty.
+    expect(all.filter((trial) => trial.conflictsRestated).length, 'trials whose conflict citations the post-pass rebuilt').toBe(32); // 2026-12-26 (JOIN 7, BY MEASUREMENT): 40 -> 32, the ties and the quarrels are dealt anew by the joined lanes; `foreign` stays empty. // 2026-12-23 (DIAL 7, the tuning, measured by this file's census at each of its commits): 47 -> 38 at 3d53e4737e, 40 at 3f08e515fe (the past). `foreign` stays empty.
     const foreign = all.filter((trial) => trial.citesOwn === false).map((trial) => `${trial.label} ${trial.key}`);
     // anchored: the line above proves the restatement fires on twelve live trials, so silence here is a cure.
     expect(foreign, `the receipt cites a conflict list that is not the merged record's own:\n${foreign.join('\n')}`).toEqual([]);
