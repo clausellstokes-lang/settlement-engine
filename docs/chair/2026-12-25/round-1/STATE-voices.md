@@ -1,6 +1,43 @@
 # STATE: round 1, voices (rumours, the clerk's answers, voices, the quote on a card, what every power says)
 
-Lane lane/r1-voices-2026-12-25, cut from 686072c3; lane/join-7-2026-12-25 is merged in at 5a4a0a8f. The list is voices.md beside this file.
+## STOPPED 2026-12-26 07:22 UTC
+
+By the owner's order, given through the chair. Nothing is half written: the code of this lane is whole and committed, no merge is open, no patch was needed. The one thing not finished is a comparison.
+
+Finished and proved:
+- The first end is de99fefb, the second end (round 2's four classes, the second reading) is 446c528f. Both were read; the points of the reader are cured.
+- The third reading, points 1 to 6, is cured in 8bbaccb9; the record of it is a77e9f98. Point 7 names what stays left. See "The third reading" below: each point with its file.
+- lane/join-7-2026-12-25 at 9211ccf979 is merged in (192302ef).
+- On 8bbaccb9: the sweeps round1Voices*.test.js (the new one is round1VoicesNarrated.test.js), tests/domain/rumors, tests/domain/display/powerSays*.test.js, tests/property/powerSaysForge.test.js and
+  tests/ui/narratedRumoursToday.test.jsx are green; the new cases are red on the code before; types, strict types and lint are clean; the build is made and the built site starts; births are the same as
+  on the joined copy, field by field.
+
+Not finished:
+- The last comparison with the joined copy. The rule was: run a test file here; where it is red, run it on 9211ccf979 too; a red that is not there is this lane's. About half is done and shows none of this lane's.
+  The files not compared yet are listed in docs/chair/2026-12-26/stopped/r1-voices-not-compared.txt. The nine closed test files are not on that list and are never to be opened.
+- The end line of the third end was not committed. The next session may take a77e9f98 as that end.
+
+What was to come next, in this order:
+1. Compare the listed files, those that name a file of the third reading first (publicProseCompose, OutputContainer, SettlementDetail, SettlementCard, rumorWords, townRumors, powerSays, printRecord, townEditProof).
+2. Cure what is this lane's, if anything; then a commit whose first line begins "R1 VOICES END A THIRD TIME:".
+3. The lane is then read by the second chair: docs/chair/2026-12-26/reads/BOARD.md and voices.md on lane/reads-2026-12-26, where its row stood at WAITING. Points sent back are cured as classes, and the lane ends again.
+
+What is red and why: "What is red and why" below. tests/lint/stablePickIds.walker.test.js is red by this lane alone, until its door banks eleven new lines; seven more registers were red before and hold rows of
+this lane, each named there for the chair to close.
+
+Open questions, with advice:
+- May the lane be joined before the comparison is complete? Advice: yes, if the listed files that name a file of the third reading are compared first; the rest can be read on the joined copy.
+- A share served live by the server says a tie as it is stored, where the maker's page says it anew. Advice: a migration, the owner's hand; until then it stays left.
+- A rookery's telling chosen by its number (G 29). Advice: leave it; the record does not say under which frame the number was chosen.
+- Nobody has looked at the pages in a browser or at a printed file. Advice: look at Rumours with the narrated text on, at Power after a crisis is ended from the session ledger, and at the PDF's page of rumours.
+
+Words of the chair that stand on no other page of this lane:
+- lane/slips-people-2026-12-25 waits for this lane's commit and takes it in next. In src/domain/people/linesThatFit.js this lane's reading wins (hooksThatFit, secretSaidAnew, dealingThatFits, looksInTurn and
+  wordsSaidAnew ask isChosen, never isEdited on the whole); on constraintShown, dealingShown, npcGoalShownOf and npcOnImportsOf the side of slips-people wins.
+- While the lane's row on the board says READING nothing is pushed here; the second chair may lay small cures on the lane itself, so fetch first.
+- The rules stay: words, no figures; no draw moves; no new row, heading or feature; a maker's own words are never changed; a reader who is not the owner never sees more than before; no test is weakened.
+
+Lane lane/r1-voices-2026-12-25, cut from 686072c3; lane/join-7-2026-12-25 is merged in, last at 9211ccf979. The list is voices.md beside this file.
 No birth moves: thirty-eight births laid side by side with the start commit are the same to the letter. Everything here is said where a page reads the record.
 
 ## The classes
@@ -125,7 +162,7 @@ city said of its burning ground who lies there (src/data/riteLines.js, two rows)
 ## What is red and why
 
 Every test file that names a file of this lane, and the scans of tests/lint, tests/architecture and tests/build, were laid beside the joined copy without this lane, test name by
-test name and message by message. What names a file changed since was laid beside 9211ccf979 once more, with every file that was red before. Red there and not on the joined copy: the one of
+test name and message by message. What names a file changed since is being laid beside 9211ccf979 once more; how far that came stands under STOPPED at the head of this file. Red there and not on the joined copy: the one of
 stablePickIds below. Every other red is red on the joined copy too. The number of tests/property/espionageRiderDormancyFence.test.js stands. Types, strict types and lint are clean.
 
 Tests set to the new truth, each with its reason on the line:
