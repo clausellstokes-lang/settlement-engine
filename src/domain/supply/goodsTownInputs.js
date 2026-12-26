@@ -121,11 +121,20 @@ const STRUCK_WARES = Object.freeze({
   copper: Object.freeze(['copper']), 'lead and tin': Object.freeze(['copper']), 'tin and lead': Object.freeze(['copper']), 'tin and copper ingots': Object.freeze(['copper']),
   'tin from western mines': Object.freeze(['copper']), 'bronze casting materials': Object.freeze(['copper']),
 });
-/** What a line of the imports brings, asked where one is taken off. @param {string} label @returns {ReadonlyArray<string>} */
-const broughtWhereStruck = (label) => {
+/** What is missing where this line of the imports is taken off. @param {string} label @returns {ReadonlyArray<string>} */
+const missedOf = (label) => {
   const bare = label.replace(/\s*\([^)]*\)\s*$/, '').toLowerCase();
   return Object.hasOwn(STRUCK_WARES, bare) ? STRUCK_WARES[bare] : waresBroughtBy(label);
 };
+/** A label that joins several goods names every one of them: "Millet and dried fish" is grain and fish. */
+const NAMES_SEVERAL = /,|\band\b/i;
+/** The metals of bronze: one ware under several labels, of which any brings it. */
+const BRONZE_METALS = 'copper';
+/**
+ * What a line that stands brings, asked where another was taken off. Words that name no ware excuse no real one: "Luxury materials" bring nobody the gemstones that
+ * were taken off. @param {string} label @returns {ReadonlyArray<string>}
+ */
+export const broughtBeside = (label) => (missedOf(label).includes(BRONZE_METALS) ? [BRONZE_METALS] : waresBroughtBy(label));
 /** What is made of a ware in one step and serves whoever asks for it. Tools do not serve a smith who asks for iron. @type {Readonly<Record<string, string>>} */
 const SERVES_AS = Object.freeze({ grain: 'flour', stone: 'cut_stone', timber: 'sawn_timber' });
 /** The one cloth whose name says what it is of: it brings the wool that weavers ask for. */
@@ -283,7 +292,7 @@ function townGrounds(record, config) {
 
 /**
  * The lines the maker took off the trade lists, without the wares of the imports the maker put there, nor of those that another line of the imports still
- * names under a culture's own word: "Salt" taken off while "Salt slabs" stays moves nothing. Such a word taken off is the first ware it is wanted for. With grain
+ * names under a culture's own word: "Salt" taken off while "Salt slabs" stays moves nothing. Such a word taken off is the first ware it is wanted for, or every one where it names several. With grain
  * goes the fodder that came as grain, unless a line of its own brings it.
  * @param {{ customTradeGoods?: Record<string, unknown> | null, _importsHeld?: unknown } | null | undefined} config @param {unknown} [imports] the imports as they stand;
  *   a working of the maker's change hands the lists the record holds (townEdit/houseWorking.js), which go before them @returns {StruckLine[]}
@@ -315,12 +324,12 @@ export function struckByLabel(config, imports) {
   const named = (/** @type {unknown} */ labels) => arr(labels).filter((label) => typeof label === 'string');
   const holds = (/** @type {unknown} */ labels, /** @type {string} */ label) => named(labels).some((l) => l.toLowerCase() === label.toLowerCase());
   const asked = new Set(named(added).filter((label) => label !== LUXURIES).flatMap(waresOfLabel));
-  const stays = new Set(importsThatStand(config, imports).flatMap((label) => (FROM_AFAR.has(label) ? ['foreign_luxuries'] : broughtWhereStruck(label))));
+  const stays = new Set(importsThatStand(config, imports).flatMap((label) => (FROM_AFAR.has(label) ? ['foreign_luxuries'] : broughtBeside(label))));
   return named(removed).map((label) => {
     const side = holds(removedImports, label) ? 'imports' : holds(removedExports, label) ? 'exports' : null;
     const afar = FROM_AFAR.has(label);
     const own = afar ? (side === 'imports' ? ['foreign_luxuries'] : []) : waresOfLabel(label);
-    const brings = afar || own.length || side === 'exports' ? own : waresBroughtBy(label).length ? waresBroughtBy(label).slice(0, 1) : [...broughtWhereStruck(label)];
+    const brings = afar || own.length || side === 'exports' ? own : waresBroughtBy(label).length ? waresBroughtBy(label).slice(0, NAMES_SEVERAL.test(label) ? undefined : 1) : [...missedOf(label)];
     const wares = (side === 'imports' && brings.includes('grain') && !asked.has('grain') && !stays.has('grain') && !brings.includes('animal_feed') ? [...brings, 'animal_feed'] : brings).filter((w) => !asked.has(w) && (side === 'exports' || !stays.has(w))).sort(byCode);
     return { label, wares, side: /** @type {StruckLine['side']} */ (side) };
   });
@@ -333,7 +342,9 @@ export function struckByLabel(config, imports) {
 export function namesTakenOff(words, config, imports) {
   if (!config?.customTradeGoods) return false;
   const off = new Set(struckLines(config, imports).flatMap(({ side, wares }) => (side === 'exports' ? [] : wares)));
-  return off.size > 0 && String(words).replace(/\([^)]*\)/g, '').split(/\s*[+/,]\s*|\s+(?:and|or)\s+/).filter(Boolean).some((good) => broughtWhereStruck(good.trim()).some((w) => off.has(w)));
+  const whole = String(words).replace(/\([^)]*\)/g, '').trim();
+  // a label is asked whole first: "Rare spices and exotic dyes" names a good that neither of its halves does
+  return off.size > 0 && [whole, ...whole.split(/\s*[+/,]\s*|\s+(?:and|or)\s+/)].filter(Boolean).some((good) => missedOf(good.trim()).some((w) => off.has(w)));
 }
 
 /**
@@ -374,7 +385,7 @@ export function goodsTownOf(record, quietFood) {
     food: townFood(record?.economicState?.foodSecurity), quietFood: townFood(quietFood),
     crises: [...new Set([...arr(config.stressTypes), ...arr(config.intendedStressTypes)].filter((c) => typeof c === 'string'))].sort(byCode),
     direction: migrationDirectionOfConfig(config), struck,
-    ...(struck.length ? { named: [...new Set([...arr(tradeEditsOf(config).imports), ...importsThatStand(config, record?.economicState?.primaryImports)].filter((l) => typeof l === 'string').flatMap(broughtWhereStruck))] } : {}),
+    ...(struck.length ? { named: [...new Set([...arr(tradeEditsOf(config).imports), ...importsThatStand(config, record?.economicState?.primaryImports)].filter((l) => typeof l === 'string').flatMap(broughtBeside))] } : {}),
   };
 }
 

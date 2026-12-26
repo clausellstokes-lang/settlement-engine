@@ -1,8 +1,10 @@
 /**
  * tests/helpers/round2TradeImports.js: EVERY IMPORT TAKEN OFF ALONE. A settlement as the forge button sends it; each line of its imports is then taken off by its
- * maker through the one door, by itself. What the sweep asks is that the place feels it: a house is short or stopped, a ware or a service is dearer. A line nobody
- * can feel stands in UNFELT by its words, each with its reason, or the account itself says why: another line brings the ware, the place makes most of what it uses,
- * it was as dear as anything gets before, or a siege had shut it out already.
+ * maker through the one door, by itself. Where nobody else brings the ware, the sweep asks of each: the ware stands at three times its price where nothing of it is
+ * left, and a word dearer where the place makes too little of it; every house that works with it and has nothing else is marked; and every service of such a house that
+ * can't be done without it costs three times as much. A line nobody can feel stands in UNFELT by its words, each with its reason, or the account itself says why:
+ * another line brings the ware, the place makes most of what it uses, it was as dear as anything gets before, or a siege had shut it out already. What the door
+ * refuses is counted.
  */
 import { isDeepStrictEqual } from 'node:util';
 import { SUPPLY_RECIPES } from '../../src/data/supplyRecipes.js';
@@ -12,7 +14,11 @@ import { tradeListsAsPrinted } from '../../src/domain/display/tradeListDisplay.j
 import { exportToday } from '../../src/domain/display/tradeToday.js';
 import { PRICE_STEPS } from '../../src/domain/display/priceWords.js';
 import { goodsAccountOf } from '../../src/domain/supply/goodsAccount.js';
+import { HOUSE_NEEDS_STRUCK, SERVICE_NEEDS, SERVICE_NEEDS_STRUCK, SERVICE_SHARES } from '../../src/data/serviceInputs.js';
+import { SERVICE_KINDS, serviceKindOf } from '../../src/data/serviceKinds.js';
 import { struckByLabel, WARE_OF_GOOD, waresBroughtBy } from '../../src/domain/supply/goodsTownInputs.js';
+import { waresMadeBy } from '../../src/domain/supply/supplyMarks.js';
+import { waresSold } from '../../src/domain/supply/waresSold.js';
 import { finishedGoodsTownOf } from '../../src/domain/supply/settlePrices.js';
 import { applyTownChange } from '../../src/domain/townEdit/door.js';
 import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
@@ -52,43 +58,76 @@ function worseIn(s, now) {
   return [...toldOf(now)].filter(([what, bad]) => bad > (was.get(what) ?? (what.startsWith('mark') ? 0 : USUAL))).map(([what]) => what);
 }
 
-/** @typedef {{ silent: string[], cheaper: string[], unmarked: string[], homespun: string[], joined: string[], back: string[], passing: string[], asked: number }} Findings */
+/** The labels of the metals of bronze: one ware, which any of them brings. */
+const BRONZE = /^(?:Copper|Lead and tin|Tin and lead|Tin and copper ingots|Tin from western mines|Bronze casting materials)$/;
+const waresOf = (/** @type {Iterable<string>} */ goods) => [...new Set([...goods].flatMap((good) => WARE_OF_GOOD.get(good) ?? []))];
+/**
+ * The lines of wares a service can't be done without: its own, what its kind needs of the goods it uses, or what goes into the goods its house makes and sells.
+ * @param {string} name @param {string} house @param {ReadonlyArray<string>} made the wares the house makes @returns {string[][]}
+ */
+function inputsOf(name, house, made) {
+  const row = serviceKindOf(name, house);
+  if (!row) return [];
+  const uses = row.entry.uses ?? SERVICE_KINDS[row.kind].uses;
+  const own = [...(SERVICE_NEEDS_STRUCK[name] ?? []), ...(SERVICE_NEEDS[name] ?? (SERVICE_SHARES[row.kind]?.needs ?? []).filter((good) => uses.includes(good)).map((good) => [good]))];
+  const into = row.kind === 'goods' ? waresSold(row.entry).filter((w) => made.includes(w)).flatMap((w) => (GOODS_TABLE[w].of ?? []).map(({ any }) => [...any])) : [];
+  return [...own.map((line) => waresOf(line)), ...into].filter((line) => line.length);
+}
+
+/** @typedef {{ silent: string[], refused: string[], cheap: string[], unpriced: string[], cheaper: string[], unmarked: string[], homespun: string[], joined: string[], back: string[], passing: string[], asked: number }} Findings */
 /**
  * @param {string} size @param {ReadonlyArray<number>} births
  * @returns {Promise<Findings>} each fault as `birth: line`
  */
 export async function importsTakenOff(size, births) {
   await loadGenerationLawPayloads();
-  /** @type {Findings} */ const out = { silent: [], cheaper: [], unmarked: [], homespun: [], joined: [], back: [], passing: [], asked: 0 };
+  /** @type {Findings} */ const out = { silent: [], refused: [], cheap: [], unpriced: [], cheaper: [], unmarked: [], homespun: [], joined: [], back: [], passing: [], asked: 0 };
   for (const i of births) {
     const s = wire(generateSettlementPipeline(birthConfig(button(size)), null, { seed: `r2i-${size}-${i}`, customContent: {} }));
-    const labels = list(s.economicState.primaryImports).map(nameOf);
+    const labels = list(s.economicState.primaryImports).map(nameOf), before = accountOf(s);
     const change = (/** @type {any} */ of, /** @type {string} */ kind, /** @type {string} */ label) => { const done = /** @type {any} */ (applyTownChange({ id: 'save-1', settlement: of }, { kind, label })); return done.ok ? wire(done.town.settlement) : null; };
     const steps = (/** @type {any} */ of, /** @type {string} */ ware) => rank(list(of.economicState.priceSteps).find((row) => row.ware === ware)?.step);
     const marks = (/** @type {any} */ of) => new Map(list(of.economicState.supplyMarks).map((mark) => [mark.house, mark]));
     labels.forEach((label, at) => {
       const now = change(s, 'remove-import', label);
-      if (!now) return;
+      const here = `${i}: ${label}`;
       out.asked += 1;
-      const here = `${i}: ${label}`, off = struckByLabel(now.config, now.economicState.primaryImports).flatMap(({ wares }) => wares);
+      if (!now) { out.refused.push(here); return; }
+      const off = struckByLabel(now.config, now.economicState.primaryImports).flatMap(({ wares }) => wares);
       const { goods, plan } = accountOf(now);
       /** How much of what is asked of it is there; mills get of the harvest what bread takes. @param {string} w */
       const thereOf = (w) => (w === 'grain' ? plan.grainFor('flour') : goods[w].there);
       // 1. somebody feels it, or the account says why nobody does
-      const left = list(now.economicState.primaryImports).map(nameOf), besides = !off.length && struckByLabel(now.config, []).some(({ wares }) => wares.length > 0);
+      const left = list(now.economicState.primaryImports).map(nameOf), alone = struckByLabel(now.config, []).flatMap(({ wares }) => wares);
+      // another line that stands brings the ware by its own words; words that name no ware are no such line
+      const besides = !off.length && alone.length > 0 && alone.filter((w) => w !== 'animal_feed').every((w) => left.some((line) => waresBroughtBy(line).includes(w) || (w === 'copper' && BRONZE.test(line))));
       const shut = off.length > 0 && plan.open <= 0 && plan.smuggled <= 0; // a siege had stopped it before
       const enough = off.length > 0 && off.every((w) => goods[w].local >= 0.75 || steps(s, w) === PRICE_STEPS.length - 1);
       if (!worseIn(s, now).length && !besides && !enough && !shut && !UNFELT.some(([words]) => words.test(label.replace(/\s*\([^)]*\)\s*$/, '')))) out.silent.push(here);
+      // 1a. a label that joins several goods loses every one that no other line brings; luxuries bought with coin to spare are one thing, what the finest shops sell from afar
+      if (/,|\band\b/.test(label) && !/^Luxury/.test(label)) for (const w of waresBroughtBy(label)) if (!off.includes(w) && !left.some((line) => waresBroughtBy(line).includes(w))) out.silent.push(`${here}: ${w}`);
+      // 1b. how dear: three times where nothing is left of it, a word more where too little is made here
+      const last = PRICE_STEPS.length - 1, gone = (/** @type {string} */ w) => goods[w].there < 0.1;
+      for (const w of shut ? [] : off.filter((one) => one !== 'grain' && !GOODS_TABLE[one].beneath)) {
+        if (gone(w) && steps(now, w) !== last) out.cheap.push(`${here}: ${w} is gone, and costs ${steps(now, w)}`);
+        else if (goods[w].local < 0.75 && before.goods[w].brought > 0 && steps(now, w) < Math.min(last, steps(s, w) + 1)) out.cheap.push(`${here}: ${w} is short, and costs ${steps(now, w)} after ${steps(s, w)}`);
+      }
       // 2. nothing of it is cheaper for it, and no line joins the imports
       for (const w of off) if (steps(now, w) < steps(s, w)) out.cheaper.push(`${here}: ${w}`);
       if (left.some((line) => !labels.includes(line))) out.joined.push(here);
       // 3. whoever works with it and has too little of anything that serves bears a mark
       const marked = marks(now);
       for (const { id, shown } of finishedGoodsTownOf(now, now.economicState.foodSecurity).houses) {
-        for (const line of list(SUPPLY_RECIPES[id]?.needs)) {
+        for (const line of [...list(SUPPLY_RECIPES[id]?.needs), ...list(HOUSE_NEEDS_STRUCK[id])]) {
           const any = [...new Set(line.flatMap((/** @type {string} */ good) => WARE_OF_GOOD.get(good) ?? []))];
           if (any.some((w) => off.includes(w)) && any.every((w) => thereOf(w) < 0.75) && !short(marked.get(shown))) out.unmarked.push(`${here}: ${shown}`);
         }
+      }
+      // 3b. a service of a marked house that can't be done without it
+      const madeBy = new Map(finishedGoodsTownOf(now, now.economicState.foodSecurity).houses.map(({ id, shown }) => [shown, waresMadeBy(id)]));
+      for (const row of Object.values(now.availableServices ?? {}).flatMap(list)) {
+        if (row.price === 'none' || !short(marked.get(row.institution))) continue;
+        for (const line of inputsOf(row.name, row.institution, madeBy.get(row.institution) ?? [])) if (line.some((w) => off.includes(w)) && line.every(gone) && row.price !== PRICE_STEPS[last]) out.unpriced.push(`${here}: ${row.name} at ${row.institution}: ${row.price ?? 'usual'}`);
       }
       // 4. no household makes a thing of nothing
       for (const w of off) {
