@@ -143,6 +143,14 @@ too, but for the one of townPagesTraits named below, which came with r1-voices, 
 green on this lane before the merges, on r1-voices and on the joined copy, and red from the merge of the first two on, though no line of that file differs. The count is the register's, for the
 chair to close. Births before and after this order are the same to the byte. In tests/helpers/round1WantRules.js the debtor's line has the joined copy's new words.
 
+Red on this lane and not of this order, by file. The same test names are red on the joined copy at 23da231a, but for the count of presumedThings above:
+- tests/architecture/powerKindNameReads, tests/build/engineTownChange, tests/components/groveCircleSixSurfaces, tests/copy/landingProseGrounding and voiceMechanics
+- tests/domain/bar5SafetyLawBand, facts/finalRecordCensus, personRenameReachesSentences, storedTitleHonorific127 and titleKeyDoor127
+- tests/generators/harvestHookFamineHere, hookThemeDraws and troubleHooksPools, tests/joins/labelJoins
+- tests/lint/domainAnyCastBaseline, factLayers, observedShapeReaders, poolDominance, presumedThings, ruinFilterRoster and sourceCitationIntegrity
+- tests/property/editCorpusRatchet, espionageDormancyFence (its driven golden) and generatorGoldenMaster, tests/ui/safetyReaderBytes
+Red here and green on the joined copy: tests/ui/townPagesTraits, of r1-voices' mark. Not laid beside the joined copy this time: tests/build/generationWorkerLazy, past its ceiling since before this lane.
+
 ## Every new sentence
 
 {r} is the one the line names first, {s} the other.
