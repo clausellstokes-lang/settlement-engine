@@ -189,8 +189,9 @@ export function safetyLineAsPrinted(text, record) {
   }
   // the force's one reading (`orderForce.js`), not a word of the line, decides; a line without the claim is left as it is
   const f = orderForceOf(record);
+  // ROUND 1 (6): a muster that thins is asked first, on the line as stored, so it never overwrites the sentence of the militia alone
+  if (musterThins(record)) out = out.replace(MILITIA_COMES, 'The militia keeps no regular patrol.');
   if (f.count.militia > 0 && f.count.garrison === 0 && f.count.watch === 0) out = out.replace(MILITIA_PRESENT, MILITIA_TURNS_OUT);
-  if (musterThins(record)) out = out.replace(MILITIA_COMES, 'The militia keeps the peace.'); // ROUND 1 (6)
   // BAR7-ORDER (9a.order, C5430): the siege's order clause reads the band the page prints, as the guard line does
   if (SIEGE_ORDER_FRAME.frame.test(out) && atomHolds(LAW_ANSWERS_ATOM, { lawBand: lawBandOf(record) }) === false) {
     out = out.replace(SIEGE_ORDER_FRAME.frame, (_, /** @type {string} */ subject) => SIEGE_ORDER_FRAME.twin(subject));

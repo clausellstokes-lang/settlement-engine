@@ -18,18 +18,20 @@ export const DEFENCE_LINE_FACTS = Object.freeze({
   'a way in by water': (/** @type {Truths} */ f) => f.byWater,
   'an open harbour': (/** @type {Truths} */ f) => f.openHarbour,
   'no open harbour': (/** @type {Truths} */ f) => !f.openHarbour,
-  'a toll taken': (/** @type {Truths} */ f) => f.toll,
+  'somebody met on the way in': (/** @type {Truths} */ f) => f.met,
   'no toll taken': (/** @type {Truths} */ f) => !f.toll,
   'a prize': (/** @type {Truths} */ f) => f.prize,
   'a poor place': (/** @type {Truths} */ f) => f.poor,
   'a place that is not poor': (/** @type {Truths} */ f) => !f.poor,
   'nobody paid to defend': (/** @type {Truths} */ f) => !f.paidForce,
+  'somebody paid to defend': (/** @type {Truths} */ f) => f.paidForce,
 });
 
-/** @param {string} opens @param {keyof typeof DEFENCE_LINE_FACTS} falseWhere */
+/** @typedef {keyof typeof DEFENCE_LINE_FACTS} LineFact */
+/** @param {string} opens @param {LineFact | ReadonlyArray<LineFact>} falseWhere one fact, or several of which any one strikes the line */
 const line = (opens, falseWhere) => Object.freeze({ opens, falseWhere });
 
-/** @type {Readonly<Record<string, Readonly<Record<number, Readonly<{ opens: string, falseWhere: keyof typeof DEFENCE_LINE_FACTS }>>>>>} */
+/** @type {Readonly<Record<string, Readonly<Record<number, Readonly<{ opens: string, falseWhere: LineFact | ReadonlyArray<LineFact> }>>>>>} */
 export const DEFENCE_LINE_DISQUALIFIERS = Object.freeze({
   // 3: strong by land, beside "any ship can sail in"
   'DS-DEF-1::readiness STRONG': Object.freeze({
@@ -40,9 +42,9 @@ export const DEFENCE_LINE_DISQUALIFIERS = Object.freeze({
   }),
   // 4: nobody met on the way in, beside a toll
   'DS-DEF-1::readiness CRITICAL': Object.freeze({
-    3: line('You can walk into the centre of {settlement} without being stopped', 'a toll taken'),
+    3: line('You can walk into the centre of {settlement} without being stopped', 'somebody met on the way in'),
   }),
-  // D2: not worth an army's season, beside a prosperous place
+  // D2: not worth an army's season, beside a prosperous place or a ground that the Resources page says others want
   'DS-DEF-1::strategic value LOW': Object.freeze({
     1: line("Nothing at {settlement} is worth an army's season", 'a prize'),
     2: line('{settlement} is not a prize', 'a prize'),
@@ -71,17 +73,17 @@ export const DEFENCE_LINE_DISQUALIFIERS = Object.freeze({
   }),
   'DS-DEF-5::walls PRESENT': Object.freeze({
     3: line('The town has a wall, and its day starts when the gates open', 'a way in by water'),
-    5: line('The wall around {settlement} turns back a wandering beast', 'a toll taken'),
+    5: line('The wall around {settlement} turns back a wandering beast', 'somebody met on the way in'),
   }),
   'DS-DEF-5::walls ABSENT': Object.freeze({
-    1: line('{settlement} is unfortified. It has no perimeter', 'a toll taken'),
-    2: line('You can walk into {settlement} from any direction', 'a toll taken'),
+    1: line('{settlement} is unfortified. It has no perimeter', 'somebody met on the way in'),
+    2: line('You can walk into {settlement} from any direction', 'somebody met on the way in'),
     4: line('Nobody guards the way into {settlement}', 'no toll taken'),
   }),
-  // 7: a lack told as a choice, in a place that has not the money
+  // 7: a lack told as a choice, in a place that has not the money; and neither beside a watch or a company that is paid
   'DS-DEF-5::militia PRESENT (no garrison)': Object.freeze({
-    3: line('{settlement} could keep soldiers and does not', 'a poor place'),
-    4: line('{settlement} has no money for paid defenders', 'a place that is not poor'),
+    3: line('{settlement} could keep soldiers and does not', ['a poor place', 'somebody paid to defend']),
+    4: line('{settlement} has no money for paid defenders', ['a place that is not poor', 'somebody paid to defend']),
   }),
   'DS-DEF-11::UNWALLED-LARGE': Object.freeze({
     1: line('Places as big as {settlement} usually raise a wall of stone', 'a poor place'),

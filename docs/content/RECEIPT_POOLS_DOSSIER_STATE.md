@@ -2985,7 +2985,7 @@ supplies the ancestry.
 4. `[ledger · threat · crisis: any · no crisis: occupied]` {settlement}'s works were seldom tested by the settled country around it, and the threat now at hand is testing them in earnest.
 5. `[visitor · threat · crisis: any · no crisis: occupied · guardPresence]` {settlement}'s works are manned against a real danger now, though they were built against nothing in particular.
 6. `[ledger · threat · crisis: occupied]` {settlement}'s works were seldom tested by the settled country around it, and now they stand in the occupiers' hands.
-7. `[visitor · threat · no guardPresence · crisis: any · no crisis: occupied]` There is a real danger now for {settlement}'s works to meet, and nobody is set to man them.
+7. `[visitor · threat · no guardPresence · crisis: any · no crisis: under_siege · no crisis: occupied]` There is a real danger now for {settlement}'s works to meet, and nobody is set to man them.
 
 **`Beasts & Monsters`: `settled`, nothing organized** {crisis-scoped}
 1. `[ledger · no threat · crisis: any]` {settlement} has no wall against the country, and the settled heartland around it sends little that would call for one.
@@ -3485,7 +3485,7 @@ may not say the contract is failing unless the economic arm supplies that.
 2. `[ledger · gate · guardPresence · no port · no crisis: under_siege]` {settlement} is walled, and every arrival by road goes through a gate and into the gate tally.
 3. `[street · gate · no crisis: under_siege]` The town has a wall, and its day starts when the gates open and ends when they shut.
 4. `[visitor · no gate · no crisis: under_siege]` {settlement} has a wall but no proper gate in it: people come and go by gaps everyone knows, and the wall slows trouble more than it stops it.
-5. `[street · no gate · no crisis: under_siege]` The wall around {settlement} turns back a wandering beast and slows a raid. The way in is only a gap, and nobody stands at it to count.
+5. `[street · no gate · no guardPresence · no crisis: under_siege]` The wall around {settlement} turns back a wandering beast and slows a raid. The way in is only a gap, and nobody stands at it to count.
 6. `[ledger · crisis: under_siege]` {settlement}'s wall is all that stands between the town and the siege, and every stretch of it is watched now.
 7. `[ledger · no gate · no crisis: under_siege]` Nothing closes the few ways through {settlement}'s wall, because it has no gate.
 8. `[ledger · no gate · crisis: under_siege]` With no gate in its wall, {settlement} has no proper way to shut itself in against the siege.
@@ -3499,7 +3499,7 @@ may not say the contract is failing unless the economic arm supplies that.
 1. `[ledger]` {settlement} is unfortified. It has no perimeter, so it cannot choose who enters and has no narrow place to stop them at.
 2. `[visitor · no crisis: under_siege · no crisis: occupied]` You can walk into {settlement} from any direction and pass nobody on the way in.
 3. `[street]` {settlement} has no boundary. The town stops wherever the last building happens to be.
-4. `[visitor · no crisis: under_siege · no crisis: occupied]` Nobody guards the way into {settlement}; only the toll is asked for.
+4. `[visitor · no guardPresence · no crisis: under_siege · no crisis: occupied]` Nobody guards the way into {settlement}; only the toll is asked for.
 
 **garrison PRESENT**
 1. `[ledger · colour]` {settlement} keeps a standing force, people whose job is to defend the town and who answer for it.

@@ -330,7 +330,7 @@ export function buildThreatAssessment(r) {
   } else if (!hasWalls) {
     const armyHere = crisis.has('under_siege') || crisis.has('occupied') || crisis.has('wartime');
     milLines = [[armyHere ? 'No walls, and no force that could keep an army out.' : `No walls and no garrison. An army could not be kept out${whyPassedBy(r)}.`, ['WEAK', 'CRITICAL']],
-      [someoneArmed(r) ? 'No walls or garrison. There is enough here to turn away raiders, but not an army.' : unarmedLine(r), ['ADEQUATE']]];
+      [armyHere ? 'No walls, and no force that could keep an army out.' : someoneArmed(r) ? 'No walls or garrison. There is enough here to turn away raiders, but not an army.' : unarmedLine(r), ['ADEQUATE']]];
   }
   const mil = trueUnder(milLines, milBand);
   result.push({
@@ -508,7 +508,9 @@ export function raidGetsThrough(r) {
 /** An unwalled place with nobody under arms whose band is Adequate (5): what stands there, and no force. @param {unknown} r @returns {string} */
 function unarmedLine(r) {
   const magic = defenceHoldsArcane(/** @type {never} */ (r));
-  const quiet = String(/** @type {{ config?: { monsterThreat?: unknown } | null } | null} */ (r)?.config?.monsterThreat ?? '') === 'heartland';
+  // the country is quiet by its ground, and while no crisis of the threat family stands
+  const quiet = String(/** @type {{ config?: { monsterThreat?: unknown } | null } | null} */ (r)?.config?.monsterThreat ?? '') === 'heartland'
+    && atomHolds('crisis: threat', /** @type {Parameters<typeof atomHolds>[1]} */ (factsOf(/** @type {Parameters<typeof factsOf>[0]} */ (r)))) !== true;
   const stands = magic ? 'Raiders would have to reckon with the magic here, but an' : quiet ? 'The country around is quiet, but an' : 'An';
   return `No walls, and nobody under arms. ${stands} army could not be kept out.`;
 }

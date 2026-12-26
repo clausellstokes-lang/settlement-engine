@@ -1096,7 +1096,7 @@ function guardLineShippedOf(settlement, stored) {
 import { saidOfMany } from './oneHouseOrMany.js';
 
 // ── ROUND 1 (2026-12-25; docs/chair/2026-12-25/round-1/defence.md) ── at the END, so no cited line above moves.
-import { courtOfLaw, judgesByNameOf, lawFearedHere, smallDealingOnly } from './defenceTruths.js';
+import { courtOfLaw, dealersOnly, judgesByNameOf, lawFearedHere, smallDealingOnly } from './defenceTruths.js';
 import { gangsServeTheHead } from './gangsOfTheHead.js'; // ROUND 2 (3)
 import { decidesOnCrime } from '../facts/criminalStructureKey.js';
 /** (1) One ring where no law stands to be feared, or where violence is common all the same. */
@@ -1111,5 +1111,5 @@ export const SMALL_DEALING_NOTE = 'A few people here deal in stolen or forbidden
  */
 function ringNoteAsTheLawStands(row, settlement) {
   if (row.key === 'organized' && row.note !== RING_AMONG_RIVAL_GANGS_NOTE && /violence|streets quiet/i.test(row.note) && !lawFearedHere(settlement)) return Object.freeze({ ...row, note: RING_WITH_NO_LAW_NOTE });
-  return row.key === 'semi-organized' && row.note === CRIM_STRUCTURE_DATA['semi-organized'].note && smallDealingOnly(settlement) ? Object.freeze({ ...row, note: SMALL_DEALING_NOTE }) : row;
+  return row.key === 'semi-organized' && row.note === CRIM_STRUCTURE_DATA['semi-organized'].note && smallDealingOnly(settlement) && dealersOnly(settlement) ? Object.freeze({ ...row, note: SMALL_DEALING_NOTE }) : row;
 }

@@ -925,6 +925,7 @@ export const DOSSIER_STATE_PROSE_DEFENSE = /* #__PURE__ */ Object.freeze({
             "threat",
             "no guardPresence",
             "crisis: any",
+            "no crisis: under_siege",
             "no crisis: occupied"
           ],
           "text": "There is a real danger now for {settlement}'s works to meet, and nobody is set to man them.",
@@ -5378,6 +5379,7 @@ export const DOSSIER_STATE_PROSE_DEFENSE = /* #__PURE__ */ Object.freeze({
           "angle": "street",
           "marks": [
             "no gate",
+            "no guardPresence",
             "no crisis: under_siege"
           ],
           "text": "The wall around {settlement} turns back a wandering beast and slows a raid. The way in is only a gap, and nobody stands at it to count.",
@@ -5515,6 +5517,7 @@ export const DOSSIER_STATE_PROSE_DEFENSE = /* #__PURE__ */ Object.freeze({
         {
           "angle": "visitor",
           "marks": [
+            "no guardPresence",
             "no crisis: under_siege",
             "no crisis: occupied"
           ],

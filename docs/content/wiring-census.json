@@ -4,7 +4,7 @@
     "files": {
       "src/domain/display/stateProse/generalStateProse.js": "9a9ce972394f1c62c7aca8de54824a7dbe8c64ea415c3a29ea236e91a9a3385a",
       "src/domain/display/stateProse/powerStateProse.js": "1b660e761a674405b8f5736b6b16c7e5bcdf099092134c9af1179a21a5c14617",
-      "src/domain/display/stateProse/economyStateProse.js": "3ec0fa79992af9af53cb09a0be5bc389d6aaa1d4174474b3b07b910df055bf84",
+      "src/domain/display/stateProse/economyStateProse.js": "5ae1bbe8368d216dec0579a5e2a8b8a81488572aa4584dd58d203b451646dc10",
       "src/domain/display/stateProse/defenseStateProse.js": "7a4426dd14378df7fa80be5a20d2024c983c3c3d7864e0f4b6dc0b513d8fb411",
       "src/domain/display/stateProse/stressorsStateProse.js": "d7285fc93c9530ce6707394c3b18d2df4dbadf1a780797fef3edd9fa6d67e080",
       "src/domain/display/stateProse/warFaithStateProse.js": "e3c17afb8e07d402d4fb8b3a342d9d2c03bc958151b3bb3e0bcbe199eaedeac9",
@@ -1077,6 +1077,7 @@
         "crisis: occupied": 1,
         "guardPresence": 1,
         "no crisis: occupied": 3,
+        "no crisis: under_siege": 1,
         "no crisis: unrest": 1,
         "no guardPresence": 1,
         "no threat": 3,
@@ -5131,6 +5132,7 @@
         "guardPresence": 2,
         "no crisis: under_siege": 10,
         "no gate": 5,
+        "no guardPresence": 1,
         "no port": 1
       },
       "undeclared": 0,
@@ -5192,7 +5194,8 @@
       "declares": [],
       "lineDeclares": {
         "no crisis: occupied": 2,
-        "no crisis: under_siege": 2
+        "no crisis: under_siege": 2,
+        "no guardPresence": 1
       },
       "undeclared": 0,
       "crisisScoped": false

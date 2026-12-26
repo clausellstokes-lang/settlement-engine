@@ -881,7 +881,7 @@ export function economicStrengthsPoolKey(strengths) {
  * @returns {string|null}
  */
 export function strategicValuePoolKey(strategicValue) {
-  return text(strategicValue) ? "STRATEGIC VALUE: the generator's assessment, framed" : null;
+  return strategicValueNamed(strategicValue) ? "STRATEGIC VALUE: the generator's assessment, framed" : null;
 }
 
 /**
@@ -1483,3 +1483,4 @@ function factsWith(options, known) {
   }));
 }
 import { shortestGoodOf } from '../shortestGood.js';
+import { strategicValueNamed } from '../strategicValuePrinted.js'; // the one reader, shared with the Defence page; at the end, so no cited line moves
