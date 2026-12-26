@@ -18,7 +18,7 @@ const OFFICIAL = { id: 'n1', name: 'Panayot Pavlov', allegiance: { house: 'Smugg
 const RETAINER = { id: 'n2', name: 'Vira Cvjetkovic', allegiance: { house: 'Smuggling network', vector: 'greed', via: 'retainer' } };
 const vidsOf = (blockId, pool, facts) => corpusAdmittingCrimeLines(CORPORA[blockId], blockId, facts)[blockId].pools[pool].map((v) => v.vid);
 const town = (state, npcs, legitimacy) => ({
-  name: 'Thornwall', _seed: 'seed-pow6', npcs,
+  name: 'Thornwall', _seed: 'seed-pow6', tier: 'town', npcs, // a size, since the lines on officials' pay ask for one (R1 POWER)
   powerStructure: { publicLegitimacy: legitimacy, governingName: 'Merchant Council', government: 'Merchant Council', criminalCaptureState: state },
   economicState: { safetyProfile: { criminalInstitutions: [] } },
 });
@@ -53,7 +53,9 @@ describe('each line struck only where its fact makes it false, and no case left 
     // re-keyed by identity (TAIL-CLOSE-DISPLAY-1, the move 91592cbf: W2-WRITE round 1 re-said ADVANCING v1 and v3 as
     // officials who COULD be bought, and grew the pool to eleven): no ADVANCING line presumes either fact, so neither
     // strikes one; the pool draws whole with and without an official in pay
-    const ADV_ALL = DOSSIER_STATE_PROSE_POWER['DS-POW-6'].pools[ADV].map((v) => v.vid);
+    // the twelfth line speaks of a place that pays nobody to rule, so it stands there alone (R1 POWER)
+    const ADV_ALL = DOSSIER_STATE_PROSE_POWER['DS-POW-6'].pools[ADV].map((v) => v.vid).filter((vid) => vid !== 12);
+    expect(vidsOf('DS-POW-6', ADV, { ...at('none', 0), unpaidRule: true })).toEqual([4, 12]);
     expect(ADV_ALL.length).toBeGreaterThan(1);
     expect(vidsOf('DS-POW-6', ADV, at('none', 0))).toEqual(ADV_ALL);
     expect(vidsOf('DS-POW-6', ADV, at('none', 1))).toEqual(ADV_ALL);
@@ -119,8 +121,8 @@ describe('F3c: the organised ring\'s note reads nothing veiled and says what is 
   });
   test('the desks read the cast and the hall for the DM only: for a player both are unknown and strike nothing', () => {
     // BAR3-LABELS-2 item 5 (2026-11-15): the third fact, the page's corrupt officials, is veiled the same way
-    expect(crimeLineFactsOf(town('equilibrium', [OFFICIAL]), 'player')).toEqual({ officialsInPay: null, captureState: '', corruptOfficials: null });
-    expect(crimeLineFactsOf(town('equilibrium', [OFFICIAL]), 'dm')).toEqual({ officialsInPay: 1, captureState: 'equilibrium', corruptOfficials: 0 });
+    expect(crimeLineFactsOf(town('equilibrium', [OFFICIAL]), 'player')).toEqual({ officialsInPay: null, captureState: '', corruptOfficials: null, scandal: false, unpaidRule: false }); // the last two are printed to every reader (R1 POWER)
+    expect(crimeLineFactsOf(town('equilibrium', [OFFICIAL]), 'dm')).toEqual({ officialsInPay: 1, captureState: 'equilibrium', corruptOfficials: 0, scandal: false, unpaidRule: false });
     expect(vidsOf('DS-DEF-4', 'capture equilibrium', crimeLineFactsOf(town('equilibrium', [OFFICIAL]), 'player'))).toEqual([1, 2, 3]);
   });
 });

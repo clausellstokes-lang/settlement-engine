@@ -273,6 +273,7 @@ const RUIN_AGNOSTIC_EXEMPT = Object.freeze({
   // ⚠ Do NOT re-add it: an exempt entry for a non-reader is the stale state that arm forbids.
   'src/domain/display/dossierViewModel.js': 'display — roster count for the dossier overview',
   'src/domain/dossier/seatHolder.js': 'name-lookup — seatHouseFaceOf (COHERENCE-POWERS cure (i)) names the seat\'s house on the roster (powerSupport.js :: seatHouseName) to find its face; it credits no house with function, and a ruined hall is faced as the card itself already stands',
+  'src/domain/seat/tieGround.js': 'existence: asks only whether the record holds a roster at all; whether a court or a prison stands is asked of facts/defence.js, which reads the live ones',
   'src/domain/dossier/powerSupport.js': 'display/list — lists institutions aligned to each power for the Power-tab support web (a relationship/alignment display keyed on category + factionSource, NOT a live-provider capacity aggregate); each row is an InstitutionLink that surfaces the institution\'s actual state, so a ruin is shown, never credited with function',
   // ── canon-path string literal: RETIRED 2026-08-14, THE READ WAS NEVER A READ ────
   // parityContract.js was exempted for `'headcounts.institutions'` at :75 — a
@@ -769,7 +770,8 @@ describe('ruin-filter roster ratchet (structural-prevention Pattern 2)', () => {
     // RANKS (2026-12-24): 153 -> 154, townEdit/placesAnew.js (EXEMPT above).
     // THE ORDERS OF 2026-12-24 AND 2026-12-25: 154 -> 161, seven readers: chainsOnPage, houseKept, houseLinesAnew, makersNames and crisisCastsAnew (EXEMPT
     // above), choiceWeighed and crisisWeighed (HANDS ON above). Read from this arm's own failure ("expected 161 to be 154").
-    expect(readers.length).toBe(161);
+    // WHO RULES (2026-12-26): 161 -> 163, src/domain/facts/patrols.js (COMPLIANT) and src/domain/seat/tieGround.js (EXEMPT above). Read from this arm's own failure.
+    expect(readers.length).toBe(163);
   });
 
   test('exempt honesty: every exempt entry still reads .institutions and is not already compliant', () => {

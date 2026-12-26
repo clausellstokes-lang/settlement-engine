@@ -45,23 +45,26 @@ const ties = (seed) => (of(seed).relationships || []).map((/** @type {any} */ r)
 // 146 -> metropolis-197, 30 -> 50, 25 -> 121, 26 -> 80, 46 -> 103, 234 -> 41, metropolis-47 -> 110, city-72 -> 106; KEEP town-45 -> 141, city-0 -> 14. On another house, since no
 // place of the family draws the line on the old one: the contract's two lines insurgency-city-81 -> r2r-city-72 (Hired blades), the guards' city-220 -> insurgency-city-81
 // (the Mercenary quarter). RE-AIMED: the counted coin, "against what ... is known to earn" -> "is watching how it goes." (2c1170d55a), read in town-18 (the Town watch)
+// RE-KEYED 2026-12-26 (R1 POWER: a line on patrols, raids or arrests is told only of one whose house keeps order): five lines leave the Mercenary quarter, the Hired blades and
+// the Veteran's lodge for the lowest seed of the same family whose tie prints them, its military end in a watch, a garrison or a citadel: city-172 -> 76 (twice),
+// metropolis-197 -> 2, city-121 -> 11, city-97 -> 0
 /** [seed, the old line, the house of the card it named, the reworded line on the same tie] */
 const NOT = [
-  ['r2r-city-172', 'in exchange for patrol schedules and advance notice of raids', 'Mercenary quarter', "people will be, and when."],
-  ['r2r-metropolis-197', "arrest record looks good because", "Veteran's lodge", "crew is working."],
+  ['r2r-city-76', 'in exchange for patrol schedules and advance notice of raids', 'Garrison', "people will be, and when."],
+  ['r2r-metropolis-2', "arrest record looks good because", 'Citadel', "crew is working."],
   // RE-PICKED BY IDENTITY (FAITH-CURE D-4, the fifteenth chair's floor ruling of 2026-12-05: the council's rolled seats re-dealt the
   // ties): r2r-city-24's Citadel tie no longer draws the line; the lowest r2r-city whose tie draws it with its military end the
   // Citadel is city-33.
   ['r2r-city-50', 'keeps certain doors unwatched in return', 'Citadel', "looks the other way when"],
-  ['r2r-city-121', 'are never searched on', 'Hired blades', 'nobody who answers to'],
+  ['r2r-city-11', 'are never searched on', 'Professional city watch', 'nobody who answers to'],
   // RE-PICKED 2026-11-23 (THE FLIP, both birth laws lit): r2r-city-45's and r2r-city-1's ties lit draw other lines; the lowest r2r-city whose tie draws each reworded
   // line is city-20 (20 23 26 59 80 87 of 200) and city-35 (35 39 40 42 64 73 of 200), the house the one its military end holds
   // RE-PICKED (CULTURE-TRUE 127, 127-16): r2r-city-20 is governed by "High Temple Council", the renamed government whose towns
   // U6b re-deals (the chair's 127-11), and its watch's tie now draws another line; the lowest r2r-city whose tie draws the
   // reworded line with its military end the Professional city watch is city-26 (23 and 59 hold it on other houses)
   ['r2r-city-80', 'needs a prisoner released', 'Professional city watch', 'names someone to arrest'],
-  ['r2r-city-97', 'commands the patrols and', "Veteran's lodge", "people go. The streets"],
-  ['r2r-city-172', 'awkward questions about how few arrests are made', 'Mercenary quarter', "people never meet any trouble"],
+  ['r2r-city-0', 'commands the patrols and', 'Professional city watch', "people go. The streets"],
+  ['r2r-city-76', 'awkward questions about how few arrests are made', 'Garrison', "people never meet any trouble"],
   ['r2r-town-18', 'arrest records against the coin', 'Town watch', 'is watching how it goes.'],
   ['r2r-city-103', 'is fought in raids, informants, and paperwork', 'Professional city watch', 'is fought with informants, threats and old favours'],
   // RE-PICKED (point 117, ruling 117-1, 2026-11-25): r2r-city-39 and r2r-metropolis-12 are desert places, and under the close's

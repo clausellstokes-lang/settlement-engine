@@ -645,6 +645,7 @@ function underside(legitimacy, captureState, operations = []) {
   return {
     name: 'Thornwall',
     _seed: 'seed-pow6',
+    tier: 'town', // a size, since the lines on officials' pay ask for one (R1 POWER)
     powerStructure: { publicLegitimacy: legitimacy, governingName: 'Merchant Council', criminalCaptureState: captureState },
     economicState: { safetyProfile: { criminalInstitutions: operations } },
   };
