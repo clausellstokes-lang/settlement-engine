@@ -1,6 +1,6 @@
 # Round 1, wealth: the state of the lane
 
-Lane: lane/r1-wealth-2026-12-25, cut at 686072c3, with lane/join-7-2026-12-25 merged in four times, last at 5a4a0a8f3f. The list is wealth.md beside this file.
+Lane: lane/r1-wealth-2026-12-25, cut at 686072c3, with lane/join-7-2026-12-25 merged in six times, last at 483b509c11. The list is wealth.md beside this file.
 No pull request, by the order.
 
 ## For lane/r2-trade and lane/r2-road: when the incomes are reckoned
@@ -152,26 +152,25 @@ place whose stores last half a year is still marked short of grain, and not stop
 - src/data/dossierStateProse and docs/content/wiring-census.json are made anew.
 
 ## What is red, and why
-Every red among the near tests stands on the start commit with the join lane merged in, under the same test name. The lane has none of its own. The files (under tests/):
-- architecture: engineWorkerDomFree, powerKindNameReads.
-- build: engineBundleReplay.
-- components: cultureTrueGrid.owner, dossierPhoneFloorAllViews, pdfCureIncomeMixServed.
-- copy: landingProseGrounding.
-- data: dossierStateProseProjection.contract.
-- design: organicHousesTowns, organicPeopleTowns.
-- domain: bar5SafetyLawBand, bar6CultureLines, composeStateProse, corpusCureGuards, editWorldFactResources, powerSuccessionUnrest, stateProseKernel,
-  tailCrisisBatch2, titleKeyDoor127, worldFactRederive.
-- generators: economicStructure, generationCertificationCorpus, generationForkCensus, institutionBudgetPromise, powerEconomyFreshness,
-  safetyDescSpread, tailTies3Batch1, troubleHooksPools, x46NpcBand.
-- lint: defenceFactReaders, factLayers, generationForkRegistry.contract, pageClashCensus, presumedThings, presumptionClasses, proseComposed, proseCorpusBytes, proseDrawnAnchors,
-  proseEntryContradiction, proseFamilyContract, proseMoveGrammar, proseNumerics, proseWaveGate, proseWiringCensus, samenessCensus, samenessHideable,
-  stablePickIds, tuningRegister, writerReach.
-- pdf: goldenViewModel, tailExportsPdf2Batch2.
-- property: dmLayerGoldenIsolation, dossierProseManifest, espionageDormancyFence, generatorGoldenMaster, generatorGoldenMasterLit,
-  heraldKnowledgeDeskGolden.
-- security: searchResultsAsPage.
-- ui: safetyReaderBytes.
-Tests set to the new truth carry the words "ROUND 1, wealth" or a date line beside the change.
+Every red among the near tests stands under the same test name on the join lane, or on the commit this round began from. The lane has none of its own. The
+files (under tests/), on the last merge:
+- architecture: powerKindNameReads.
+- build: generationWorkerLazy; and with a build at hand, two ceilings of vendorPdfLazy.
+- components: dossierPhoneFloorAllViews, economicsFoodSentenceTrue, economicsImpactOnce, economicsNeedSentence.
+- data: dossierStateProseProjection.contract, sampleRecords.
+- domain: bar5SafetyLawBand, composeStateProse, editWorldFactResources, tailCrisisBatch2, townEdit/seatKept, worldFactRederive.
+- generators: generationCertificationCorpus, generationForkCensus, institutionBudgetPromise, nameHeldThroughAssembly, rosterFinalUnderHeldRoster,
+  tailNarrativeRows, x46NpcBand.
+- lint: appVoice, builderModeName, defenceFactReaders, domainAnyCastBaseline, factLayers, generationForkRegistry.contract, ledgerCitationIntegrity,
+  mutationCoverageManifest, newsHeadlineContract, newsVoiceContract, noLegacyFactionReaders, observedShapeReaders, oneSpelling, pageClashCensus, poolDominance,
+  presumedThings, presumptionClasses, proseComposed, proseCorpusBytes, proseDrawnAnchors, proseEntryContradiction, proseFamilyContract, proseMoveGrammar,
+  proseNumerics, proseWaveGate, proseWiringCensus, samenessCensus, samenessHideable, seedLoopTotality, seedNeverRendered, settlementMapSurfaceAllowlist,
+  siteCoherenceRatchet, sourceCitationIntegrity, sovereigntyLightingContract, spBandFamilies, stablePickIds, styleLaw, styleShorthandLonghand, tuningRegister,
+  writerReach.
+- property: dossierProseManifest, editCorpusRatchet, espionageDormancyFence, generatorGoldenMaster and its lit twin, dmLayerGoldenIsolation.
+- security: enginePostedLists (the bundle of the engine is older than what the functions ask of it), and build/engineTownChange for the same reason.
+- ui: aboutTown, dossierWordsHold, economicsLedgerProves, safetyReaderBytes.
+Tests set to the new truth carry the words "ROUND 1, wealth" or "ROUND 2, wealth", or a date line beside the change.
 
 ## Left, with a reason
 - An older settlement keeps its stored table of incomes, so an income nothing bears out can still stand on it: it is a figure, and a stored one.
