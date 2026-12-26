@@ -1,5 +1,17 @@
 # ENHANCE ENGINE: the state of the lane
 
+STOPPED 12:52 UTC, by the first chair. DECIDED by the first chair: all three choices are sold; the first stays at its one step more of care.
+- DONE: the server, 271 with the share for a part not written, the shared head, the rooms and prices, the examples; the verdict: all three choices beat the
+  plain text blind in village and town (THE TRIAL). The first choice's town was read for contradictions since its cure: no new one. The new thing asked for
+  was read at the third choice: six fitting places, nothing contradicted.
+- OPEN: 1. the first choice's village read for contradictions since its cure; the new thing asked for at the first choice since its cure. 2. The continuation
+  must stop repeating sentences of the first telling before it is offered. 3. A metropolis at the third choice against the clock. 4. The gates of the end
+  commit: the wider tests, the migration tests and the build were not run on this head; then "ENHANCE ENGINE END:".
+- NEXT COMMAND, from the root, with an empty folder of your own as <folder>; the harness is scripts/enhance-trial/ (README.md), its settlements are forged
+  from the seeds in scripts/enhance-trial/settlements.ts, so nothing else is needed. The texts of the runs so far lay in this session's own folder and are not kept:
+  `deno run -A --config deno.json scripts/enhance-trial/run.ts --out <folder> --at-once 8 --no-limit --only town,later,village,orcs`, then
+  `deno run -A --config deno.json scripts/enhance-trial/readers.ts --out <folder> --what contradictions,asked,onward`.
+
 Lane `lane/enhance-engine-2026-12-26`, cut from the join's head a3f2e27b. The server of the Enhancement. Order: the owner's of 2026-12-26.
 
 ## Done
