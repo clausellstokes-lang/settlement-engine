@@ -1,0 +1,127 @@
+diff --git a/src/components/townPages/saidOnPages.js b/src/components/townPages/saidOnPages.js
+index e76b259160..5dbed9ea54 100644
+--- a/src/components/townPages/saidOnPages.js
++++ b/src/components/townPages/saidOnPages.js
+@@ -20,6 +20,7 @@ import { houseMarkShown } from '../new/npcComponents.jsx';
+ import { defenseDeskRead } from '../new/defenseDeskRead.js';
+ import { economyDeskRead } from '../new/economyDeskRead.js';
+ import { criminalStructureOf } from '../new/deskHostArgs.js';
++import { overviewIdentityOf } from '../new/overviewIdentity.js';
+ import { deriveArmedForces, deriveDefenseReadiness, deriveDefenseVulnerabilities, deriveGuardAssessment, deriveSafetyLine, deriveSupportingCapabilities, foodEnduranceLine } from '../../domain/display/defenseDisplay.js';
+ import { buildThreatAssessment } from '../../domain/display/threatAssessment.js';
+ import { crimeDescShown } from '../../domain/display/crimeKindsShown.js';
+@@ -45,7 +46,7 @@ import { tensionDescriptionShown } from '../../domain/display/tensionDescription
+  * record through one door (printRecord.js), and so is this. A page that stores its words prints them; one that composes them says more than the record
+  * holds (what an institution lacks, what a price leans on, a line of the desk) and leaves out much that is stored (a price, a want, a check of the forge).
+  * Economics, Outlook, Resources, Institutions, Services and Defence are such pages, and are read here by the functions each of them reads, for its
+- * maker; so are the mark on a person's card and the sayings on every card. What stands in `said` has its page in copy/townPages.js.
++ * maker; so are the Overview's line on its people and its seat, the mark on a person's card and the sayings on every card. What stands in `said` has its page in copy/townPages.js.
+  * @enforced-by tests/ui/stillNamedPages.test.jsx
+  */
+ 
+@@ -155,6 +156,7 @@ export function asPagesSay(settlement, { publicDossier = false } = {}) {
+     ...(s.culturalIdentity ? { culturalIdentity: { label: s.culturalIdentity.label } } : {}), // of what a people are like, the pages print the name alone
+     availableServices: saidOr(() => servicesSaid(s), s.availableServices), defenseProfile: saidOr(() => defenceSaid(s, publicDossier), [s.defenseProfile, eco?.safetyProfile]),
+     said: {
++      overview: saidOr(() => Object.values(overviewIdentityOf(s, { publicDossier })), []),
+       institutions: [saidOr(() => institutionsSaid(s), s.institutions), sayings('institutions')],
+       people: [saidOr(() => list(s.npcs).map((n) => houseMarkShown(n, s)), []), sayings('npcs')],
+       powers: [sayings('power'), saidOr(() => [...powerSaysReady()?.(s).values() ?? []].flat().map((row) => row.text), [])], crises: [saidOr(() => composeCrisisPage(s), s.stress), sayings('crisis')], traditions: sayings('traditions'), history: sayings('history'), days: saidOr(() => daysSaid(s), []),
+diff --git a/src/copy/townPages.js b/src/copy/townPages.js
+index ae80bd751d..7a2b6919f6 100644
+--- a/src/copy/townPages.js
++++ b/src/copy/townPages.js
+@@ -221,8 +221,8 @@ export function partPage(part) {
+   return PART_PAGE[/** @type {keyof typeof PART_PAGE} */ (part)] || null;
+ }
+ 
+-/** The pages whose words can still say a removed name, beyond those above (REMOVING 1): the people's, their ties', the Overview's. */
+-const WORDS_PAGE = Object.freeze({ npcs: 'NPCs', relationships: 'Relationships', traditions: 'Traditions', culturalNotes: 'Overview', rumours: 'Rumours', rumors: 'Rumours' });
++/** The pages whose words can still say a removed name, beyond those above (REMOVING 1): the people's, their ties', the traditions'. The notes on a people's way of building (`culturalNotes`) stand in the book and the journal alone. */
++const WORDS_PAGE = Object.freeze({ npcs: 'NPCs', relationships: 'Relationships', traditions: 'Traditions', rumours: 'Rumours', rumors: 'Rumours' });
+ /** @param {string} part @returns {string | null} the page whose words these are */
+ export const namedPage = (part) => WORDS_PAGE[/** @type {keyof typeof WORDS_PAGE} */ (part)] || partPage(part);
+ /**
+@@ -254,6 +254,7 @@ const FIELD_PAGES = Object.freeze({
+   'economicState.safetyProfile.plotHooks': HOOKS,
+   'economicViability.plotHooks': HOOKS,
+   // what a page composes and no part stores (townPages/saidOnPages.js)
++  'said.overview': Object.freeze(['Overview']),
+   'said.institutions': Object.freeze(['Institutions']),
+   'said.people': Object.freeze(['NPCs']),
+   'said.powers': Object.freeze(['Power']),
+diff --git a/src/domain/people/wantsThatFit.js b/src/domain/people/wantsThatFit.js
+index 61d11a9849..9a0355378f 100644
+--- a/src/domain/people/wantsThatFit.js
++++ b/src/domain/people/wantsThatFit.js
+@@ -13,6 +13,7 @@
+  *   a truce            where the seat leaves the ring alone, and the ring keeps its head down, nobody waits for the next blow
+  *   a dispute          the one who speaks for a power in an open conflict does not want to speak for it once
+  *   a hearing          one who is first in another power does not want to be heard in this one
++ *   the line itself    one that says what it needs or bears not (`goalFamilies.js`: no siege, a market) is asked it at every print, as the deal asked it
+  *
+  * NO DRAW: the deal stands (`generators/people/goals.js`), and only which line is said follows the facts. A line a maker wrote, one of a
+  * crisis, or one that is no list's line is left as it is. Pure: no randomness, no clock, no write.
+@@ -210,7 +211,7 @@ export function wantsThatFit(s, cards, facts) {
+       const target = intent.target ? rec(intent.target) : null;
+       const rows = cellOf(family, kind, v);
+       const here = rows.findIndex((row) => patternOf(lineOf(row)).re.test(was));
+-      if (here < 0 || stands(card, family, kind, lineOf(rows[here]), target)) continue;
++      if (here < 0 || (stands(card, family, kind, lineOf(rows[here]), target) && admitted(rows[here]))) continue;
+       const { re, slots } = patternOf(lineOf(rows[here]));
+       const words = /** @type {string[]} */ ((re.exec(was) ?? []).slice(1));
+       /** @type {Rec} */ const fill = {};
+diff --git a/tests/helpers/linesOfAfter.js b/tests/helpers/linesOfAfter.js
+index 2b54b1c73f..77ddd1003f 100644
+--- a/tests/helpers/linesOfAfter.js
++++ b/tests/helpers/linesOfAfter.js
+@@ -14,11 +14,18 @@ import { declarationAdmits, declarationOf } from '../../src/domain/facts/factVoc
+ import { troubleHookPool } from '../../src/generators/history/troubleHooksOf.js';
+ import { NPC_CRIMINAL_SECRETS_BY_HOLDER, NPC_FACTION_LOYALTY, NPC_PLOT_HOOKS } from '../../src/data/npcData.js';
+ import { STRESS_INSTITUTION_EFFECTS } from '../../src/data/stressInstitutionEffects.js';
++import { GOAL_FAMILY_LINES, GOAL_RESERVE_LINES } from '../../src/data/people/goalFamilies.js';
+ import { TITLE_LINE_DECLARATIONS } from '../../src/data/people/titleSecretsPresentations.js';
+ import { heldCardLine } from '../../src/data/people/personMention.js';
+ import { rulerTitleOn } from '../../src/domain/seat/rulerTitleShown.js';
+ 
+ const list = (/** @type {any} */ v) => (Array.isArray(v) ? v : []);
++/** The lines of the wants that say what they need or bear not, by the cell they stand in; a slot stands for whatever fills it. @type {Map<string, Array<{ re: RegExp, row: any }>>} */
++const WANTS = new Map();
++for (const [family, kinds] of [GOAL_FAMILY_LINES, GOAL_RESERVE_LINES].flatMap((table) => Object.entries(table))) for (const [kind, cell] of Object.entries(/** @type {any} */ (kinds))) for (const v of ['short', 'long']) {
++  const rows = list(cell?.[v]).filter((/** @type {any} */ r) => r?.needs?.length || r?.excludes?.length).map((/** @type {any} */ row) => ({ row, re: new RegExp(`^${row.line.split(/\{[^}]+\}/).map((/** @type {string} */ x) => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('.+')}$`) }));
++  if (rows.length) WANTS.set(`${family} ${kind} ${v}`, [...(WANTS.get(`${family} ${kind} ${v}`) ?? []), ...rows]);
++}
+ const HOOKS = new Map(Object.values(NPC_FACTION_LOYALTY).flat().map((/** @type {any} */ r) => [String(lineText(r)), r]));
+ const SECRETS = new Map([...Object.entries(TITLE_LINE_DECLARATIONS.secret), ...[...Object.values(STRESS_INSTITUTION_EFFECTS), ...Object.values(NPC_CRIMINAL_SECRETS_BY_HOLDER).flatMap((h) => Object.values(h))].flat().filter((r) => r?.secret).map((r) => [r.secret, r])]);
+ const WAYS = new Map([...Object.values(NPC_PLOT_HOOKS).flat().map((r) => [r.impression, r]), ...Object.entries(TITLE_LINE_DECLARATIONS.presentation)]);
+@@ -50,6 +57,8 @@ export function refusedLines(s) {
+   }
+   const shown = withPeopleShown(withHistoryShown(s));
+   for (const card of list(shown.npcs)) {
++    // a want as the page says it, by what its own line needs or bears not: no good times in a siege, no buying where no market stands
++    for (const v of ['short', 'long']) { const it = card.goal?.intent?.[v]; const line = heldCardLine(card.goal?.[v] ?? ''); if (!bears(WANTS.get(`${it?.family} ${it?.kind} ${v}`)?.find((x) => x.re.test(line))?.row, card)) out.push(`want, by its own line: ${line}`); }
+     for (const hook of list(card.plotHooks)) if (!bears(HOOKS.get(hook), card)) out.push(`hook: ${hook}`);
+     const [secret, look] = [heldCardLine(card.secret?.what ?? ''), heldCardLine(card.presentation?.impression ?? '')];
+     if (!bears(SECRETS.get(secret), card)) out.push(`secret: ${secret}`);
+diff --git a/tests/ui/stillNamedPages.test.jsx b/tests/ui/stillNamedPages.test.jsx
+index 53df8dc44e..e24cf53637 100644
+--- a/tests/ui/stillNamedPages.test.jsx
++++ b/tests/ui/stillNamedPages.test.jsx
+@@ -96,6 +96,17 @@ describe('the pages under "Still named" are the pages where the words stand', ()
+       expect(stillNamedApart(told, town, pages)).toEqual([]);
+     }, 120000);
+   }
++  // the notes on how a people build are printed in the book and the journal alone: a good that they name is on no page for that
++  for (const [i, size, label] of /** @type {const} */ ([[2, 'city', 'Timber'], [40, 'village', 'Timber'], [42, 'city', 'Stone'], [60, 'village', 'Timber']])) test(`a good that the notes of the book name too, settlement ${i}`, async () => {
++    const born = generateSettlementPipeline(birthConfig({ ...FORGE, settType: size }), null, { seed: `still-named-notes-${i}`, customContent: {} });
++    const done = applyTownChange({ id: 'save-1', settlement: born }, { kind: 'remove-import', label });
++    expect(done.ok, JSON.stringify(done).slice(0, 80)).toBe(true);
++    const town = /** @type {any} */ (done).town.settlement;
++    expect(String(town.culturalNotes).toLowerCase(), 'NOT VACUOUS').toContain(label.toLowerCase());
++    mocks.store = storeFor(town, vi.fn);
++    const { container } = render(<OutputContainer settlement={town} />);
++    expect(stillNamedApart(namesOnPages(born, town), town, await everyPage(container))).toEqual([]);
++  }, 120000);
+   test('the sweep read names on enough pages to say something', () => {
+     expect(read.towns).toBe(60);
+     expect(read.names).toBeGreaterThan(20);
