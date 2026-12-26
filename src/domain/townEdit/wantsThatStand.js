@@ -5,45 +5,22 @@
  *   picked   it is the forge's own line, so it speaks of what its intent says; it is dealt again only where what it names is gone
  *   typed    it is nobody's line, whatever intent is still stored beside it; it is never dealt again, and is told where it names what is gone
  *
- *   typedWant(card, part)          the maker's own words, no line of the forge's
+ *   typedWant(card, part)          the maker's own words, no line of the forge's (personAttribute.js, which has the tables of every line)
  *   goesAnew(card, part, says)     whether a step that finds the part no longer so (`says`) may deal it again
  *   partsGone(people, says)        whom a step deals again whole, and who keeps a want of their own choice and is dealt the other part alone
  *
  * Pure: no randomness, no clock, no write.
  * @enforced-by tests/domain/coherence/round1TiesChosen.test.js
  */
-import { NPC_GOAL_SIBLINGS, SIEGE_GOALS, STRESS_GOAL_OVERRIDES } from '../../generators/npcGenerator.js';
-import { heldCardLine } from '../../data/people/personMention.js';
 import { isChosen } from '../people/chosenLines.js';
-import { isLineOfIntent } from '../people/wantsThatFit.js';
+import { typedWant } from './personAttribute.js';
 
-/** @typedef {Record<string, any>} Rec */
+/** @typedef {Record<string, unknown>} Rec */
 /** @typedef {'short' | 'long'} Part */
 /** @typedef {(card: Rec, part: Part) => boolean} Says */
 
 export const PARTS = Object.freeze(/** @type {const} */ (['short', 'long']));
 export const GOAL_PATHS = Object.freeze(PARTS.map((part) => `goal.${part}`));
-
-/** The lines of a crisis, which stand in no list of the families: every sentence of its tables. @type {Set<string> | null} */
-let crisisLines = null;
-/** @param {string} words */
-function isCrisisLine(words) {
-  if (!crisisLines) {
-    /** @type {Set<string>} */ const all = new Set();
-    const walk = (/** @type {unknown} */ v) => { if (typeof v === 'string') all.add(v); else if (v && typeof v === 'object') Object.values(v).forEach(walk); };
-    for (const table of [STRESS_GOAL_OVERRIDES, NPC_GOAL_SIBLINGS, Object.keys(NPC_GOAL_SIBLINGS), SIEGE_GOALS('')]) walk(table);
-    crisisLines = all;
-  }
-  return crisisLines.has(words) || /^Make the .+ last until the siege ends$/.test(words);
-}
-
-/** @type {Says} */
-export function typedWant(card, part) {
-  const words = card?.goal?.[part];
-  if (typeof words !== 'string' || !words || !isChosen(card, `goal.${part}`)) return false;
-  const intent = card.goal.intent?.[part];
-  return !(isLineOfIntent(words, intent, part) || (intent?.family === 'CRISIS' && isCrisisLine(heldCardLine(words))));
-}
 
 /** @param {Rec} card @param {Part} part @param {Says} says @returns {boolean} */
 export const goesAnew = (card, part, says) => !typedWant(card, part) && says(card, part);
@@ -58,7 +35,7 @@ export function partsGone(people, says) {
   for (const card of people) {
     const gone = PARTS.filter((part) => goesAnew(card, part, says));
     if (!gone.length) continue;
-    if (PARTS.some((part) => !gone.includes(part) && card.goal?.[part] && isChosen(card, `goal.${part}`))) half.set(String(card.id), gone);
+    if (PARTS.some((part) => !gone.includes(part) && /** @type {Rec | undefined} */ (card.goal)?.[part] && isChosen(card, `goal.${part}`))) half.set(String(card.id), gone);
     else whole.add(String(card.id));
   }
   return { whole, half };

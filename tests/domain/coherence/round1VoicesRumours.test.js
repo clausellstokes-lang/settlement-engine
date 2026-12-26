@@ -122,7 +122,11 @@ describe('what is called false is false beside the card', () => {
   test('and so does one that was dealt before the other pages were asked: each of these is passed over now, and stands where its maker wrote on it', () => {
     const before = /** @type {Array<[string, string]>} */ ([
       ['v-hamlet-1', 'rumor.3.8a46606f'], ['v-hamlet-5', 'rumor.2.ff113793'], ['v-hamlet-5', 'rumor.3.469da64e'], ['v-hamlet-8', 'rumor.1.79da49ac'], ['v-hamlet-9', 'rumor.1.3db39c66'],
-      ['v-hamlet-9', 'rumor.3.373665dd'], ['v-hamlet-12', 'rumor.2.b2c984d4'], ['v-town-9', 'rumor.3.abe866e0'], ['v-town-14', 'rumor.1.04fb842c'],
+      ['v-hamlet-9', 'rumor.3.373665dd'], ['v-hamlet-12', 'rumor.2.b2c984d4'], ['v-town-14', 'rumor.1.04fb842c'],
+      // another of the same place: the debt the first was told of is born another kind of tie now (ties.js, borrowedByRuler)
+      ['v-town-9', 'rumor.2.5ed771fd'],
+      // a debt dealt by the ends the tie is stored with, before who owes was read from its sentence (debtorOf.js)
+      ['v-town-12', 'rumor.1.78802e5a'], ['v-village-3', 'rumor.1.a825ac38'], ['v-village-3', 'rumor.4.21f7266d'],
     ]);
     for (const [seed, id] of before) {
       const s = /** @type {any} */ (births.find((b) => b._seed === seed));

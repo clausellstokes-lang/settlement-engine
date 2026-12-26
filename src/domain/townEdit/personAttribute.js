@@ -42,7 +42,7 @@ import { faceOfRole } from '../../data/holderTitleForms.js';
 import { NPC_PERSONALITY_TRAITS, NPC_PLOT_HOOKS, NPC_PRESENTATION_MODES, DEALING_TRAIT_FAMILY, criminalSecretsForHolder, dealingLineFor, temperamentYieldsToSecret } from '../../data/npcData.js';
 import { admitsSecretRow, withoutMarketWords } from '../../generators/npc/factionLeaderSecret.js';
 import { classOfRole } from '../roles/roleClass.js';
-import { getStressHistory } from '../../generators/npcGenerator.js';
+import { NPC_GOAL_SIBLINGS, SIEGE_GOALS, STRESS_GOAL_OVERRIDES, getStressHistory } from '../../generators/npcGenerator.js';
 import { constraintLinesOf } from '../../generators/npcStructure.js';
 import { hasMarketInstitution } from '../facts/market.js';
 import { filterDeclared } from '../facts/drawDeclared.js';
@@ -54,7 +54,7 @@ import { onStream } from '../../generators/people/representatives.js';
 import { genRelNarrative } from '../../generators/powerGenerator.js';
 import { generatePressureSentence } from '../../generators/narrativeGenerator.js';
 import { allegianceOf } from '../people/allegiance.js';
-import { PERSONALITY_CLUSTER_OF, TIE_TYPE_TO_GOAL_SUBKIND } from '../../data/people/goalFamilies.js'; import { debtorFirst } from '../../data/people/debtorOf.js'; import { wantStandsOn } from '../people/wantsThatFit.js';
+import { PERSONALITY_CLUSTER_OF, TIE_TYPE_TO_GOAL_SUBKIND } from '../../data/people/goalFamilies.js'; import { debtorFirst } from '../../data/people/debtorOf.js'; import { isLineOfIntent, wantStandsOn } from '../people/wantsThatFit.js';
 import { wholeNameTest } from './wholeName.js';
 import { FORMAT_CLASS, TYPED_NAME_MAX, typedBound, typedWords, drawPoolName, isPoolName } from './typedWords.js';
 // the name's pool, under this module's name as before
@@ -130,7 +130,7 @@ function hookOptions(settlement, card) {
 }
 
 /** A goal's two parts, in the order a card holds them. */
-const GOAL_PARTS = PARTS;
+const GOAL_PARTS = Object.freeze(/** @type {const} */ (['short', 'long']));
 /** A want in the form the deal holds and compares (`goals.js :: heldText`). @param {unknown} t */
 const heldGoal = (t) => String(t ?? '').replace(/\b(?:him|her)self\b/g, 'themselves').trim();
 
@@ -826,7 +826,7 @@ function apply(settlement, change) {
     // a want the new secret refuses, by the simulator's own post-pass, every other person kept
     const keep = new Set(people.filter((p) => p !== card).map((p) => String(p.id)));
     const refused = rec(refuseWantsBesideSecrets(settlement, people, list(settlement.relationships), { keep }).find((p) => p.id === card.id));
-    if (refused !== card && refused.goal && !PARTS.some((part) => typedWant(card, part) && rec(refused.goal)[part] !== rec(card.goal)[part])) { // the maker's own words stand
+    if (refused !== card && refused.goal && !GOAL_PARTS.some((part) => typedWant(card, part) && rec(refused.goal)[part] !== rec(card.goal)[part])) { // the maker's own words stand
       const note = card.stressNote;
       for (const part of GOAL_PARTS) if (rec(refused.goal)[part] !== rec(card.goal)[part]) unmark(card, `goal.${part}`);
       card.goal = refused.goal;
@@ -997,4 +997,29 @@ import { liveInstitutions } from '../institutions/institutionRoster.js'; // TOWN
 import { seatedRulerOf } from '../seat/seatOffice.js'; // GOVERNMENT ONE 7: whose first the seat's person is; at the end, so no cited line moves
 import { makersTie } from './placesMade.js'; // the maker's own tie stays as they made it; at the end, so no cited line moves
 import { traitLine, traitWords } from '../../data/people/traitWords.js'; import { contraryToAny } from '../../data/people/contraryTraits.js'; // TRAIT CHOICES; at the end, so no cited line moves
-import { isChosen, markChosen, unmark } from '../people/chosenLines.js'; import { linesOffered } from '../people/linesThatFit.js'; import { wantOnPrices } from '../display/wantOnPrices.js'; import { PARTS, typedWant } from './wantsThatStand.js'; // what the maker set stands; at the end, so no cited line moves
+import { isChosen, markChosen, unmark } from '../people/chosenLines.js'; import { linesOffered } from '../people/linesThatFit.js'; import { wantOnPrices } from '../display/wantOnPrices.js'; // what the maker set stands; at the end, so no cited line moves
+
+/** The lines of a crisis, which stand in no list of the families: every sentence of its tables. @type {Set<string> | null} */
+let crisisLines = null;
+/** @param {string} words */
+function isCrisisLine(words) {
+  if (!crisisLines) {
+    /** @type {Set<string>} */ const all = new Set();
+    const walk = (/** @type {unknown} */ v) => { if (typeof v === 'string') all.add(v); else if (v && typeof v === 'object') Object.values(v).forEach(walk); };
+    for (const table of [STRESS_GOAL_OVERRIDES, NPC_GOAL_SIBLINGS, Object.keys(NPC_GOAL_SIBLINGS), SIEGE_GOALS('')]) walk(table);
+    crisisLines = all;
+  }
+  return crisisLines.has(words) || /^Make the .+ last until the siege ends$/.test(words);
+}
+
+/**
+ * Whether a want is its maker's own words: marked as theirs, and no line of the want still stored beside it (wantsThatStand.js).
+ * @param {Rec} card @param {'short' | 'long'} part @returns {boolean}
+ */
+export function typedWant(card, part) {
+  const goal = rec(card?.goal);
+  const words = goal[part];
+  if (typeof words !== 'string' || !words || !isChosen(card, `goal.${part}`)) return false;
+  const intent = rec(rec(goal.intent)[part]);
+  return !(isLineOfIntent(words, intent, part) || (intent.family === 'CRISIS' && isCrisisLine(heldCardLine(words))));
+}

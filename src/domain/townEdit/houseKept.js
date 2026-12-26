@@ -488,7 +488,7 @@ export function housePeopleBack(s, name, stream, quarrels = s.conflicts) {
 
   // THEIR OWN WORDS that no longer hold, by their writers
   const back = (/** @type {Rec} */ p) => ids.has(String(p.id));
-  goalsAnew(s, (p, part) => back(p) && !!p.goal && !holds('goal', { [part]: p.goal[part], intent: { [part]: p.goal.intent?.[part] } }), stream.fork('goals'));
+  goalsAnew(s, (/** @type {Rec} */ p, part) => back(p) && !!p.goal && !holds('goal', { [part]: p.goal[part], intent: { [part]: p.goal.intent?.[part] } }), stream.fork('goals'));
   secretsAnew(s, (secret) => s.npcs.some((/** @type {Rec} */ p) => back(p) && p.secret === secret) && names(secret), stream.fork('secrets'));
   const masterless = s.npcs.filter((/** @type {Rec} */ p) => back(p) && p.allegiance && ((p.allegiance.handler && !next.has(String(p.allegiance.handler))) || (p.allegiance.house && !houses.has(p.allegiance.house))));
   if (masterless.length) {

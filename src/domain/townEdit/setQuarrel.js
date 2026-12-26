@@ -34,8 +34,7 @@ import { factsOf } from '../facts/factsOf.js';
 import { guardPayOf } from '../facts/guardPay.js';
 import { liveInstitutions } from '../institutions/institutionRoster.js';
 import { nameOf } from '../rulingPower.js';
-import { dealGoalPart } from './personAttribute.js';
-import { typedWant } from './wantsThatStand.js';
+import { dealGoalPart, typedWant } from './personAttribute.js';
 
 /** @typedef {Record<string, any>} Rec */
 /** @typedef {import('./delta.js').DeltaLine} DeltaLine */

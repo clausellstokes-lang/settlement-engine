@@ -200,7 +200,8 @@ function apply(settlement, change) {
   const goalNames = (/** @type {Rec} */ p, /** @type {'short' | 'long'} */ part) => {
     const goal = rec(p.goal);
     const target = rec(rec(rec(goal.intent)[part]).target);
-    return (target.kind === 'npc' && target.id === id) || namesGone(goal[part]);
+    // one its maker picked goes only where its own words name them ("Stay at the head of the Gentry" is aimed at the next in line, and names nobody)
+    return (target.kind === 'npc' && target.id === id && (!isChosen(p, `goal.${part}`) || text(goal[part]).includes(name))) || namesGone(goal[part]);
   };
   for (const pid of goalsAnew(settlement, goalNames, root.fork('goals'))) touch(pid, 'goal', 'goal_named_removed');
 
@@ -361,3 +362,4 @@ export function newTiesOf(settlement, people, sources, stream) {
   const powerStructure = rec(settlement.powerStructure);
   return list(drawTies(people, { config: rec(settlement.config), institutions: liveInstitutions({ institutions: list(settlement.institutions) }) /* T9: the standing houses alone */, tier: settlement.tier, government: powerStructure.government ?? null, ruler: seatedRulerOf(powerStructure), seated: powerStructure }, stream, { sources }));
 }
+import { isChosen } from '../people/chosenLines.js'; // a want its maker picked; at the end, so no cited line moves

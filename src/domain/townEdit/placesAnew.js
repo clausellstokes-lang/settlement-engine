@@ -179,9 +179,12 @@ export function placesAnew(before, after, { own = new Set(), ownQuarrels = new S
       const people = new Map(s.npcs.map((/** @type {Rec} */ p) => [String(p.id), p]));
       const powers = new Set(rowsOf(s).map((f) => nameOf(f)));
       const stale = (/** @type {Rec} */ p, /** @type {'short' | 'long'} */ v) => {
-        const [intent, target] = [p.goal?.intent?.[v], p.goal?.intent?.[v]?.target?.id];
-        // one its maker chose stands while whoever or whatever it names is here
-        return !goalStands(p, intent, people) && !(isChosen(p, `goal.${v}`) && (people.has(String(target)) || powers.has(target)));
+        if (goalStands(p, p.goal?.intent?.[v], people)) return false;
+        if (!isChosen(p, `goal.${v}`)) return true;
+        // one its maker chose stands, but where its words name a person or a power that is here no more
+        const target = String(p.goal.intent[v].target?.id);
+        const gone = people.has(target) || powers.has(target) ? '' : String(list(before.npcs).find((x) => String(x.id) === target)?.name ?? target).replace(/\s*\(.*\)$/, '').trim();
+        return gone !== '' && String(p.goal[v]).includes(gone);
       };
       const seed = s._seed ?? s.id;
       if (seed != null && seed !== '') goalsAnew(s, stale, createPRNG(String(seed)).fork('town-edit').fork('places').fork(stream));

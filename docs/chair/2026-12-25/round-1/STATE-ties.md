@@ -1,6 +1,7 @@
 # STATE: ties, wants, votes and debts
 
-Lane lane/r1-ties-2026-12-25, cut from 686072c3. The joined copy is merged in at 4d0642eb again at 5a4a0a8f, at 666032f1 and at d86fb4d2. The lists are ties.md beside this file and
+Lane lane/r1-ties-2026-12-25, cut from 686072c3. The joined copy is merged in at 4d0642eb again at 5a4a0a8f, at 666032f1, at d86fb4d2 and at be706a27. The lane
+r1-voices-2026-12-25 is merged in at c7cb07c2, for its mark of what a maker chose. The lists are ties.md beside this file and
 again-ties.md of round 2 (on lane/r2-after-2026-12-25).
 
 ## What stands
@@ -69,6 +70,26 @@ THE SIXTEEN CLASSES AFTER A CHANGE: the rules of both sweeps are asked of change
 house that a want calls by its place (the charcoal kilns, the dairy) was not found by its name, so its good times stood beside a mark that denied them. The want is read with the house
 of the one who holds it now (wantOnPrices.js), at a birth and after a change.
 
+## The third order: what a maker picked or typed stands word for word
+
+The mark is r1-voices' own, src/domain/people/chosenLines.js; this lane makes no second one. The merge clashed in seven files, and every clash was settled by keeping both sides.
+
+- A want that was picked is passed over by wantsThatFit.js, and one that was picked or typed by npcInteriorityRead.js, so it reads the same on the person's page, on the People
+  page and in the print. Words with no want of the forge's beside them (typed before the mark was kept) are passed over by the prices too.
+- The page of one person offers no line that wantOnPrices would say otherwise at that person's own house (personAttribute.js, goalCandidates).
+- The passes at a step's end ask one file, src/domain/townEdit/wantsThatStand.js, one want at a time and no longer the whole card:
+  a picked want is dealt again only where who or what its own words name is gone from the settlement, and it loses its mark (one aimed at the next in line, which names nobody, stands); a typed one is never dealt again, whatever want of the forge's is still
+  stored beside it, and the maker is told where it names what is gone. Where one of a person's two wants stands so and the other is stale, the other alone is dealt, of another family.
+  Asked by placesAnew.js, crisisCastsAnew.js, goneWords.js, removePerson.js, houseRemove.js, houseKept.js and setQuarrel.js. The last five were not in the order: they dealt both wants
+  again where one of them named what was gone, and the removal of a house left the old mark on the new line.
+- Below a maker's own change of the same person (their temperament, their secret, their tie), a picked want is dealt again where it no longer fits, as r1-voices has it. A typed one stands there too.
+- The mark of a typed want is told from a picked one by its words: a line of the want stored beside it was picked (typedWant in personAttribute.js, isLineOfIntent in wantsThatFit.js).
+- FOUND BY THE MERGE, and closed: a rumour of a debt that its maker wrote on, in a settlement saved before this lane, was dealt by the ends the tie is stored with. Since who owes is read from the
+  sentence, its number was found no more, and the maker's words were lost with it. The deal that r1-voices keeps for such rumours now reads the stored ends (townRumors.js, `beside`).
+  One witness of tests/domain/coherence/round1VoicesRumours.test.js named a debt that is born another kind of tie (class 5): another of the same place stands for it, and three of a debt stand beside it.
+- The sweep of round 2 asks that somebody in it holds a house whose own road or water is gone.
+- No new sentence is said, and no draw of a birth moves.
+
 ## Every new sentence
 
 {r} is the one the line names first, {s} the other.
@@ -98,11 +119,13 @@ src/domain/crisis/crisisCast.js:
 
 - npx vitest run tests/domain/coherence/round1Ties.test.js tests/domain/coherence/round1TiesWants.test.js tests/domain/people
 - npx vitest run tests/domain/coherence/round2Ties.test.js tests/domain/coherence/round2TiesWants.test.js tests/domain/institutions/ownRoute.test.js
+- npx vitest run tests/domain/coherence/round1TiesChosen.test.js tests/domain/coherence/round1VoicesChosen.test.js tests/domain/townEdit
 - The sweeps are red on the start commit. The rules stand once, in tests/helpers/round1TieRules.js and round1WantRules.js; the settlements in tests/helpers/round1Ties.js.
 - Read on the tree with the joined copy at 5a4a0a8f in: both sweeps of round 1, the named tests of every file touched, tests/lint, tests/architecture, tests/data and tests/copy
   but for the nine closed files. Read again with 666032f1 in, after the class of round 2: the four sweeps, tests/domain/townEdit, tests/domain/coherence and tests/domain/people, the
   named tests of the files that class touched, the spies' fence, both type gates, lint, the build and the boot smoke. With d86fb4d2 in: the four sweeps, tests/domain/people, the
   tests of rumours, voices and wants, the witnesses named below, the spies' fence, both type gates, lint, the build and the boot smoke.
+  With be706a27 and c7cb07c2 in: the same again, and every test that names a file this order touched.
 
 ## What is next
 

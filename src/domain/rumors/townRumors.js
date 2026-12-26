@@ -369,7 +369,8 @@ function mattersOf(facts, beside = true) {
         half: lose ? { matter: 'trouble', trouble: type, power: lose, rightPower: power, wrongIs: 'side', card: { kind: 'power', id: power } } : null });
     }
   }
-  for (const t of recordsOf(debtorFirst(s.relationships, s.npcs))) {
+  // who owes is read as the tie's sentence says it; the deal of before (`beside` false) read the tie's own ends
+  for (const t of recordsOf(beside ? debtorFirst(s.relationships, s.npcs) : s.relationships)) {
     const a = str(t.from); const b = str(t.to);
     if (!people.has(a) || !people.has(b)) continue;
     if (TIE_GROUP[str(t.type)] === 'rival') {
@@ -512,7 +513,7 @@ function dealtOf(facts, beside, kept = new Map()) {
       const other = others.length ? others[Math.floor(rumorDrawOf(facts, `rumors.false.other::${falseAt}`) * others.length)] : '';
       const at = Math.floor(rumorDrawOf(facts, `rumors.false::${falseAt}`) * FALSE_MATTERS.length);
       // IT STAYS WRONG: the one matter it would speak of is read, and passed over where the record holds it
-      const ties = recordsOf(debtorFirst(s.relationships, s.npcs));
+      const ties = recordsOf(beside ? debtorFirst(s.relationships, s.npcs) : s.relationships);
       // a debt is held where a tie makes the one named a debtor, or where their own card says they owe (CARD_SAYS_OWES)
       const holds = (/** @type {string} */ m) => (m === 'debt' && (ties.some((t) => str(t?.type) === 'debtor_creditor' && str(t.from) === target) || cardSaysOwes(s, facts.people.get(target)) || ties.some((t) => str(t.tension).includes(`that ${str(facts.people.get(target)?.name)} is in debt`))))
         // a small tale is held where the person's own card or a hidden tie of theirs bears it out, or their trade has no such fault

@@ -52,7 +52,7 @@ function onWhoStands(settlement) {
 
 /**
  * A want dealt again beside one its maker chose, which stands. Writes on `settlement`.
- * @param {Rec} settlement @param {ReadonlyMap<string, ReadonlyArray<'short' | 'long'>>} half whose, and which @param {any} stream
+ * @param {Rec} settlement @param {ReadonlyMap<string, ReadonlyArray<'short' | 'long'>>} half whose, and which @param {{ fork: (label: string) => { random: () => number } }} stream
  */
 export function goalsBesideChosen(settlement, half, stream) {
   for (const [id, parts] of half) {
@@ -64,7 +64,7 @@ export function goalsBesideChosen(settlement, half, stream) {
 
 /**
  * The goals that say what is no longer so dealt again: both of a person's, or the one alone where the other is their maker's choice.
- * @param {Rec} settlement @param {(card: Record<string, any>, part: 'short' | 'long') => boolean} says does this want say it? @param {any} stream
+ * @param {Rec} settlement @param {(card: Rec, part: 'short' | 'long') => boolean} says does this want say it? @param {Stream} stream
  * @returns {ReadonlySet<string>} whose were asked for again
  */
 export function goalsAnew(settlement, says, stream) {
@@ -78,7 +78,7 @@ export function goalsAnew(settlement, says, stream) {
   return asked;
 }
 
-/** @param {Rec} settlement @param {Rec[]} people @param {ReadonlySet<string>} ids @param {any} stream */
+/** @param {Rec} settlement @param {Rec[]} people @param {ReadonlySet<string>} ids @param {Stream} stream */
 function wholeGoalsAnew(settlement, people, ids, stream) {
   const relationships = list(settlement.relationships);
   const keep = new Set(people.map((p) => String(p.id)).filter((pid) => !ids.has(pid)));

@@ -12,8 +12,7 @@ import { withPeopleShown } from '../../../src/domain/people/linesThatFit.js';
 import { isLineOfIntent } from '../../../src/domain/people/wantsThatFit.js';
 import { applyTownChange } from '../../../src/domain/townEdit/door.js';
 import { rulerChoicesOf } from '../../../src/domain/townEdit/rulerChoose.js';
-import { personAttributeOptions } from '../../../src/domain/townEdit/personAttribute.js';
-import { typedWant } from '../../../src/domain/townEdit/wantsThatStand.js';
+import { personAttributeOptions, typedWant } from '../../../src/domain/townEdit/personAttribute.js';
 import { applyUserEdit } from '../../../src/domain/userEdits.js';
 import { personOf } from '../../../src/components/new/tabs/peopleView.js';
 import { buildViewModel } from '../../../src/pdf/lib/viewModel.js';
@@ -131,6 +130,20 @@ describe('a want its maker set', () => {
       expect(after.goal.intent.short.family).not.toBe(after.goal.intent.long.family);
     }
     expect(read).toBeGreaterThan(2);
+  });
+
+  test('picked, and aimed at one it does not name, it stands when they go', () => {
+    let read = 0;
+    for (const s of towns) for (const f of s.powerStructure.factions) {
+      const [first, second] = [1, 2].map((rank) => s.npcs.find((/** @type {any} */ n) => n.memberships?.some((/** @type {any} */ m) => m.power === f.faction && m.rank === rank)));
+      const line = read < 3 && second && offered(s, first.id, 'long').find((o) => /^Stay at the head of/.test(o));
+      if (!line) continue;
+      const mine = setGoal(s, first.id, 'long', { value: line });
+      if (cardOf(mine, first.id).goal.intent.long.target?.id !== second.id) continue;
+      read += 1;
+      expect(cardOf(step(mine, { kind: 'remove-person', id: second.id }), first.id).goal.long).toBe(line);
+    }
+    expect(read).toBeGreaterThan(0);
   });
 
   test('typed, it is never dealt again: over a want of one who goes, and naming them, which is told', () => {

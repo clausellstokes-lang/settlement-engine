@@ -16,7 +16,9 @@ import { heldCardLine } from '../../data/people/personMention.js';
 import { DESC_LATE_SIBLINGS, DESC_VARIANT_SIBLINGS } from '../../data/institutionDescVariants.js'; import { asThePoolsSpell } from '../display/poolSpelling.js';
 import { speakTierNoun } from '../display/stateProse/stateProseKernel.js';
 import { tierNounFor } from '../display/stateProse/weaveBlock.js';
-import { PARTS, typedWant } from './wantsThatStand.js';
+import { isChosen } from '../people/chosenLines.js';
+import { typedWant } from './personAttribute.js';
+import { PARTS } from './wantsThatStand.js';
 import { goalsAnew, secretsAnew } from './wordsAnew.js';
 
 /** @typedef {Record<string, any>} Rec */
@@ -68,7 +70,7 @@ export function powerWordsLeave(settlement, then, stream) {
   const now = new Set(powerNamesOf(settlement));
   const gone = anyOf(then.filter((name) => !now.has(name)));
   if (!gone) return { lines: [], left: [] };
-  return peopleSpeakAnew(settlement, (p, part) => [p.goal?.[part], p.goal?.intent?.[part]?.target?.id].some((w) => gone.test(String(w ?? ''))),
+  return peopleSpeakAnew(settlement, (p, part) => [p.goal?.[part], isChosen(p, `goal.${part}`) ? '' : p.goal?.intent?.[part]?.target?.id].some((w) => gone.test(String(w ?? ''))),
     (secret) => gone.test(`${secret.what ?? ''} ${secret.stakes ?? ''}`), stream, 'words_of_gone_power');
 }
 
