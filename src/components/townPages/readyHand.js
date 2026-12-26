@@ -69,3 +69,13 @@ export function handOfWords(offered, chosen, dealt) {
 
 /** The die pressed over such a line: five others, none of the line's among them. @param {ReadonlyArray<string>} offered @param {ReadonlyArray<string>} chosen @param {Dealt | undefined} dealt @returns {Dealt | null} */
 export const otherWords = (offered, chosen, dealt) => othersThan(keepHand(handOfWords(offered, chosen, dealt), dealt), offered);
+
+/** @typedef {{ ok: boolean, options?: readonly string[], rows?: ReadonlyArray<{ behaviour?: unknown }> }} Listed what the lister of a person's lines answers (`domain/townEdit/personAttribute.js`) */
+/**
+ * Whether a line is listed for the settlement as it is printed and for the one as it is stored, and would lay the same words from either: the page
+ * reads the first, the door writes on the second. @param {string} line @param {Listed} shown @param {Listed} stored @returns {boolean}
+ */
+export function listedAlike(line, shown, stored) {
+  const [a, b] = [shown, stored].map((l) => (l.ok ? l.options ?? [] : []).indexOf(line));
+  return a >= 0 && b >= 0 && shown.rows?.[a]?.behaviour === stored.rows?.[b]?.behaviour;
+}

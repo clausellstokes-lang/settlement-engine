@@ -38,9 +38,6 @@ function wantsForNoPart(card, type, parts) {
   return part === 'guilty' ? !mine.length : !mine.includes(part);
 }
 
-/** Is the want of this person their maker's own? @param {Rec} card */
-const wroteTheWant = (card) => Object.keys(card?._userEdits ?? {}).some((path) => path.startsWith('goal'));
-
 /** Every name the step changed, as it was and as it is: a person's by their id, a power's by the pairs its kind hands on. @param {Rec} before @param {Rec} after @param {ReadonlyArray<ReadonlyArray<string>> | null} renamed */
 function namesGiven(before, after, renamed) {
   const now = new Map(list(after.npcs).map((p) => [String(p.id), p.name]));
@@ -77,8 +74,8 @@ export function crisisCastsAnew(before, after, stream = '', renamed = null) {
   const seed = s._seed ?? s.id;
   for (const type of moved.keys()) {
     const parts = partsInCrisis(s, crisesStanding(s).find((e) => String(e.type) === type) ?? {});
-    const stale = new Set(list(s.npcs).filter((p) => !wroteTheWant(p) && wantsForNoPart(p, type, parts)).map((p) => String(p.id)));
-    if (stale.size && seed != null && seed !== '') goalsAnew(s, stale, createPRNG(String(seed)).fork('town-edit').fork('crisis-cast').fork(stream).fork(type));
+    // a want its maker chose stands: the crisis it speaks of does
+    if (seed != null && seed !== '') goalsAnew(s, (p, part) => part === 'short' && wantsForNoPart(p, type, parts), createPRNG(String(seed)).fork('town-edit').fork('crisis-cast').fork(stream).fork(type));
     layCrisisWants(s, { crisis: type });
   }
   return /** @type {T} */ (s);

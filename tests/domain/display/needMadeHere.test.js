@@ -45,8 +45,9 @@ describe('a need the town makes is not printed as needed (R2)', () => {
       const made = [...(eco.primaryExports || []), ...(eco.activeChains || [])
         .filter((/** @type {any} */ c) => ['running', 'operational', 'entrepot', 'vulnerable', 'magically_sustained'].includes(c.status))
         .flatMap((/** @type {any} */ c) => [c.resource, ...(c.outputs || []), c.label])].filter(Boolean).map(String);
-      const needed = importsAsPrinted(t).needed;
-      expect(needed.filter((n) => made.some((m) => needMetBy(n, m))), seed).toEqual([]);
+      // ROUND 2, wealth: a good an institution lacks by its own mark is held by its own name, not by its family: glassware is no glass sand
+      const { needed, wanted } = importsAsPrinted(t), named = made.map((m) => m.replace(/\s*\(transit\)/i, '').toLowerCase());
+      expect(needed.filter((n) => (wanted.includes(n) ? named.includes(n.toLowerCase()) : made.some((m) => needMetBy(n, m)))), seed).toEqual([]);
     }), 'a need printed that the town makes');
   }, 240000);
 });

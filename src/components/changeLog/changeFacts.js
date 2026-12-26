@@ -98,6 +98,7 @@ const whole = (op, rows, name) => rows.filter(([, words]) => words).map(([label,
 
 /** The rumours a maker added, changed and took out between two records. @param {any} before @param {any} after @returns {{ acts: Act[], own: Line[] }} */
 function rumoursMoved(before, after) {
+  [before, after] = [withPeopleShown(before), withPeopleShown(after)]; // what is so of a rumour is read off the lines the pages print
   const [was, now] = [rumourEditsOf(before), rumourEditsOf(after)];
   const made = new Set([...townRumorsOf(before), ...townRumorsOf(after)].map((r) => String(r.id)));
   const [gone, stillGone] = [new Set(was.removed || []), new Set(now.removed || [])];
@@ -123,7 +124,7 @@ const PERSON_LINES = Object.freeze([
   ['secret', W.secretHead, (_t, c) => withStop(typeof c.secret === 'string' ? c.secret : text(c.secret?.what))],
   ['presentation', W.dealing, (_t, c) => text(c.presentation?.behaviour)],
   ['hook', W.hook, (_t, c) => text(list(c.plotHooks)[0])],
-  ['constraint', W.constraint, (t, c) => text(constraintShown(npcOnImportsOf(t, c).activeConstraint, t))],
+  ['constraint', W.constraint, (t, c) => text(constraintShown(npcOnImportsOf(t, c).activeConstraint, t, c))],
   ['tie', W.tie, (t, c) => { const told = personAttributeOptions(t, c.id, 'tie'); return text(told.ok && told.current ? personOf(t, told.current)?.name : ''); }],
 ]);
 

@@ -24,13 +24,13 @@ const birthConfig = (c) => ({ ...newBirth(c), _seatLawVersion: 2 });
 
 const COUNCIL = 'present in council discussions through intermediaries';
 const SHADOWS = 'Criminal network operating in shadows; controls illicit trade and profits from the gap between law and enforcement.';
-const LESSER = 'Minor landed families with limited political reach; present in civic life but rarely decisive.';
-const OUTPACED = 'Gentry families with land nearby; active in local politics, but not as rich as the merchants.';
-const COMPETITIVE = 'Noble families with land and old privileges; active in local politics.'; // SLIPS POWER 2026-12-25: nothing hereditary beside a member who came by road
+const LESSER = 'Minor landed families with limited political reach, and those who live by their favour; present in civic life but rarely decisive.';
+const OUTPACED = 'Gentry families with land nearby, and those who live by their favour; active in local politics, but not as rich as the merchants.';
+const COMPETITIVE = 'Noble families with land and old privileges, and those who live by their favour; active in local politics.'; // SLIPS POWER 2026-12-25: nothing hereditary beside a member who came by road
 const LOCAL = 'Merchants with local reach; a consistent civic presence without yet being the dominant commercial voice.';
 const LEADING = 'Merchants with local reach; a consistent civic presence, though other powers set the course here.';
 const CRIME = 'Criminal organizations have captured significant influence; corruption is systemic, not exceptional.';
-const NOBLE = 'Landed noble families whose hereditary rights, land rents, and marriage networks give them structural influence the seat cannot easily override.';
+const NOBLE = 'Landed noble families, and those who live by their favour; hereditary rights, land rents, and marriage networks give them structural influence the seat cannot easily override.';
 const TRADE = 'Dominant commercial class; their capital and networks give them leverage even formal institutions must respect.';
 
 /** @param {string} seat @param {Array<[string, number, string, string?]>} rows name, power, label, desc */

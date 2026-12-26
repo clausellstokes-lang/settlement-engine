@@ -26,6 +26,7 @@ import { importanceOf } from '../../generators/people/standing.js';
 import { layUnity, withoutUnity } from '../../generators/people/unity.js';
 import { withRulerPlaceCut } from '../factions/legitimacyPlace.js';
 import { keepOneDominant, powerLabelOf } from '../factions/powerBands.js';
+import { allegiancePowerFor } from '../people/allegiance.js';
 import { isVeiledPower } from '../people/cardVeil.js';
 import { powerOrderOf, structuralStandingOf } from '../people/membership.js';
 import { stressPowerRowOf } from '../people/stressPowerFaces.js';
@@ -142,6 +143,19 @@ const goalStands = (/** @type {Rec} */ card, /** @type {Rec} */ intent, /** @typ
 };
 
 /**
+ * WHOM A HIDDEN ALLEGIANCE NAMES, WHEN A POWER COMES BACK: one that left the list handed its people to another (gonePowers.js); once it stands again and
+ * the house they answer to is its own, they answer to it. @param {Rec} before @param {Rec} s its people are written
+ */
+function servedToday(before, s) {
+  const had = named(before);
+  const came = new Set([...named(s).keys()].filter((name) => !had.has(name)));
+  for (const p of came.size ? s.npcs : []) {
+    const power = p.allegiance?.power && p.allegiance.house ? allegiancePowerFor(s.npcs, String(p.allegiance.house), s) : null;
+    if (power && power !== p.allegiance.power && came.has(power)) p.allegiance = { ...p.allegiance, power };
+  }
+}
+
+/**
  * @param {Rec} before the record at the step's start, its figures without the unity @param {Rec} after the record the step leaves, figures likewise
  * @param {{ own?: ReadonlySet<string>, ownQuarrels?: ReadonlySet<string>, stream?: string, laid?: boolean, work?: boolean, left?: import('./delta.js').LeftLine[] }} [opts] `own`: the ties the maker wrote words on; `ownQuarrels`: the conflicts likewise; `stream`: the step's word;
  *   `laid`: the record held a unity when the step began, which the door laid aside; `work`: the step is one the forge works (crisisWeighed.js);
@@ -170,15 +184,22 @@ export function placesAnew(before, after, { own = new Set(), ownQuarrels = new S
     weighedInCrisis(before, s, work);
     titleAsHeld(s);
     bandsFollow(before, s);
+    servedToday(before, s);
     if (places.size) {
       if (s.powerStructure) {
         const hall = withHallCapture(s, s.npcs, { rederive: true });
         if (!same(hall, s.powerStructure)) s.powerStructure = hall;
       }
       const people = new Map(s.npcs.map((/** @type {Rec} */ p) => [String(p.id), p]));
-      const stale = s.npcs.filter((/** @type {Rec} */ p) => !p._userEdits?.goal && !Object.keys(p._userEdits ?? {}).some((k) => k.startsWith('goal')) && ['short', 'long'].some((v) => !goalStands(p, p.goal?.intent?.[v], people)));
+      const powers = new Set(rowsOf(s).map((f) => nameOf(f)));
+      const stale = (/** @type {Rec} */ p, /** @type {'short' | 'long'} */ v) => !goalStands(p, p.goal?.intent?.[v], people);
+      const gone = (/** @type {string} */ words, /** @type {Rec} */ intent) => {
+        const target = String(intent.target?.id);
+        const name = people.has(target) || powers.has(target) ? '' : String(list(before.npcs).find((x) => String(x.id) === target)?.name ?? target).replace(/\s*\(.*\)$/, '').trim();
+        return name !== '' && words.includes(name);
+      };
       const seed = s._seed ?? s.id;
-      if (stale.length && seed != null && seed !== '') goalsAnew(s, new Set(stale.map((/** @type {Rec} */ p) => String(p.id))), createPRNG(String(seed)).fork('town-edit').fork('places').fork(stream));
+      if (seed != null && seed !== '') goalsAnew(s, stale, createPRNG(String(seed)).fork('town-edit').fork('places').fork(stream), gone);
     }
   } else if (!laid) return after;
   return reasonsToday(before, withPowersWords(before, layUnity(s), laid));
@@ -260,6 +281,7 @@ export function withPlaceLines(stored, ended, placed, lines) {
     const next = now.get(name);
     for (const field of next ? new Set([...Object.keys(f), ...Object.keys(next)]) : []) if (!FIGURES.includes(field) && !same(f[field], next?.[field])) change({ kind: 'power', name }, field, 'people_of_power');
   }
+  if (ended.history !== placed.history && !same(ended.history, placed.history)) change({ kind: 'part', name: 'history' }, 'currentTensions', 'people_of_power');
   if (!same(stored.townPlaces, placed.townPlaces)) change({ kind: 'part', name: 'townPlaces' }, null, 'people_of_power');
   houseLines(ended, placed).forEach((l) => change(l.thing, String(l.field), String(l.cause)));
   castLines(ended, placed).forEach(tell);

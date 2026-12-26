@@ -43,6 +43,7 @@ import { andList, composeCrisisPage, CRISIS_PAGE_COPY, stakeRowsOf } from '../do
 import { castByRole, stakeLines, unprintedFacts } from '../pdf/lib/crisisPrint.js';
 // TAIL-CRISIS-7 (K26): a stake row is a sentence; its power takes its name from the one leaf ("The Guard split").
 // ROUND THREE, ruling (a): every house this journal prints is printed by its label, the one display leaf.
+import { houseNamedPlainly } from '../domain/display/houseNamedPlainly.js';
 import { houseLabelsInTextShownIn, institutionDisplayNameShownIn, institutionHouseLabelShownIn } from '../domain/display/institutionDisplayNameShown.js'; // the seam, read through the door (NAMES BUILD 5, unit 2)
 import { tradeListsAsPrinted, revenuesOffTheLists, plainGoodName } from '../domain/display/tradeListDisplay.js';
 import { goodNamePrinted } from '../domain/display/goodNamesPrinted.js'; // SPELLING 5 (E): a good's printed name, at the print site
@@ -198,7 +199,7 @@ function crisisJournalPage(settlement, audience) {
     s.stakes.length ? md('', `### ${CRISIS_PAGE_COPY.stakes}`,
       stakeRowsOf(s.stakeLines.rows).map(r => `- **${esc(andList(r.names))}** ${CRISIS_PAGE_COPY.stake[r.stake]}: ${esc(r.reason)}.`),
       s.stakeLines.untouched ? `- ${esc(s.stakeLines.untouched)}` : null) : null,
-    s.castHeld || s.levers.length ? md('', `### ${CRISIS_PAGE_COPY.levers}`, s.levers.length ? orderByName(s.levers, l => institutionHouseLabelShownIn(l.institution, settlement)).map(l => `- ${esc(institutionHouseLabelShownIn(l.institution, settlement))}${l.holderName ? `, held by ${esc(l.holderName)}` : ''}`) : `- ${CRISIS_PAGE_COPY.noLevers}`) : null,
+    s.castHeld || s.levers.length ? md('', `### ${CRISIS_PAGE_COPY.levers}`, s.levers.length ? orderByName(s.levers, l => institutionHouseLabelShownIn(l.institution, settlement)).map(l => `- ${esc(houseNamedPlainly(l.institution, settlement))}${l.holderName ? `, held by ${esc(l.holderName)}` : ''}`) : `- ${CRISIS_PAGE_COPY.noLevers}`) : null,
     s.seeFirst.length ? md('', `### ${CRISIS_PAGE_COPY.seeFirst}`, s.seeFirst.map(f => `- **${esc(f.label)}**: ${esc(f.text)}`)) : null,
     s.ifNothingIsDone ? md('', `### ${CRISIS_PAGE_COPY.ifNothing}`, esc(s.ifNothingIsDone)) : null,
   ))) || null;
@@ -341,11 +342,12 @@ function institutionsPage(vm, settlement = vm.raw) {
     lede(ordinaryLine),
     ordinaryLine ? '' : null,
     // the groups A to Z as printed, the houses A to Z in each; every mark is found by the house itself (LISTS 174)
-    orderByGroup(detailed, { nameOf: i => institutionHouseLabelShownIn(i, settlement), groupOf: i => printedGroupingOf(cap(humanize(i.category))), catchAll: ['Other'] }).map(({ label: cat, members }) => md(
+    // the name is asked of the record's own house: the slice's is the label already, which a people's own name is no longer found by
+    orderByGroup(detailed, { nameOf: i => institutionHouseLabelShownIn(rowOf.get(i) || i, settlement), groupOf: i => printedGroupingOf(cap(humanize(i.category))), catchAll: ['Other'] }).map(({ label: cat, members }) => md(
       `## ${esc(cat)}`,
       // The institution label seam (ODQ 934.13): the VTT journal is a reader surface like
       // any other, and it printed the raw catalogue key beside a PDF that did not.
-      members.map(i => `- **${esc(institutionHouseLabelShownIn(i, settlement))}**${stateOf(i) ? ` *(${esc(stateOf(i))})*` : ''}${descOf(i) ? `: ${esc(descOf(i))}` : ''}`),
+      members.map(i => `- **${esc(institutionHouseLabelShownIn(rowOf.get(i) || i, settlement))}**${stateOf(i) ? ` *(${esc(stateOf(i))})*` : ''}${descOf(i) ? `: ${esc(descOf(i))}` : ''}`),
       '',
     )),
   );

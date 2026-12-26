@@ -66,7 +66,7 @@ export const MAJOR_KINDS = Object.freeze({
   noble: 'noble', merchant: 'economy', craft: 'economy', military: 'military', religious: 'religious', arcane: 'magic', criminal: 'criminal',
 });
 
-const LANDED = 'Minor landed families with limited political reach; present in civic life but rarely decisive.';
+const LANDED = 'Minor landed families with limited political reach, and those who live by their favour; present in civic life but rarely decisive.';
 const NO_STANDING_CRIME = 'Criminal network operating in shadows; controls illicit trade and profits from the gap between law and enforcement.';
 /** What the card of a power raised by its houses alone says, by its name; a small place's Organized Crime has a line of its own.
  * @type {Readonly<Record<string, string>>} */

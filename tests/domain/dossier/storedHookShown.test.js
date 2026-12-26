@@ -32,6 +32,7 @@ const GUILD_HOOK = 'Someone is sabotaging both guilds to destabilize the market 
 // RE-AIMED 2026-12-25 (slips-power): a hook of an event some years past is told as past (historyBesideItself.js :: eventHookBeside); the record stores it as it was drawn
 const GUILD_TOLD = eventHookBeside(GUILD_HOOK, { yearsAgo: 13 });
 const GUILD_PRINTED = withStop(GUILD_TOLD);
+const LOYALTY_STORED = 'Three guards went missing on night patrol in the same district, and the report calls them deserters.';
 const LOYALTY_HOOK = /^Three guards went missing on night patrol in the same district/;
 const LOYALTY_IN_TEXT = /Three guards went missing on night patrol in the same district/; // unanchored: for a chapter read as JSON
 const texts = (hooks) => hooks.map((h) => h.text);
@@ -45,6 +46,8 @@ describe('S-A site 2: a stored hook re-answered on the final record', () => {
     hamlet = bornTown('C', 'dp-hamlet-26', 'dp-hamlet-26', { _seatLawVersion: 2 });
     // RE-AIMED 2026-12-22 (the grid's law): was dp-town-107, which no longer stores the loyalty hook; dp-town-582 does, under the same row
     town = bornTown('V', 'dp-town-107', 'dp-town-582');
+    // RE-AIMED 2026-12-25 (round 2, after, class 3): a birth ends with the line that holds, so none stores the refused one; it is laid as a settlement saved before keeps it
+    town.npcs = town.npcs.map((/** @type {any} */ n) => (n.id === 'npc_town_watch' ? { ...n, plotHooks: [LOYALTY_STORED] } : n));
     before = JSON.stringify([hamlet, town]);
   }, 120000);
 

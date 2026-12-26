@@ -92,7 +92,8 @@ describe('TAIL-TIES-3 batch 1', () => {
     // also seats a faith card heading the first religious power (the faith's contested row below; village-1, the lowest
     // contested, seats none). Was r2r-village-48 and r2r-hamlet-32
     // RE-KEYED 2026-12-25, the lowest of each in the contested condition: plague_onset-thorp-1 -> 3, r2r-hamlet-4 -> 9, r2r-town-113 -> 31 (its crew's line too)
-    const failures = collectSeedFailures(['r2s-plague_onset-thorp-3', 'r2r-village-47', 'r2r-hamlet-9', 'r2r-town-31'], (seed) => {
+    // RE-KEYED 2026-12-25 (round 2, after, class 1: a birth's lines are asked on its finished record, where the seat of 9 is failing and not only doubted): r2r-hamlet-9 -> 10
+    const failures = collectSeedFailures(['r2s-plague_onset-thorp-3', 'r2r-village-47', 'r2r-hamlet-10', 'r2r-town-31'], (seed) => {
       const printed = (town(seed).npcs || []).map((/** @type {any} */ n) => `${n.structuralPosition ?? ''} ${n.activeConstraint ?? ''} ${n.goal?.short ?? ''}`).join(' | ');
       for (const word of NOT) expectAbsentWithAnchor(printed, word, contestedWords(printed), seed); // RE-KEYED BY IDENTITY (PEOPLE-1 B1): the contested pools' own words
     });
@@ -110,7 +111,8 @@ describe('TAIL-TIES-3 batch 1', () => {
     // the contested condition; r2r-thorp-5 is the lowest r2r-thorp of 200 lit in it (the writer's getPrimaryCondition), and
     // Banbh Ryan its seat-holder's card (was Thecla Schulz of r2r-thorp-30). RE-AIMED 2026-12-14 by NAME FORMS MEET 1 (the second
     // lane met, N-96 (a)): the Celtic-inspired row names the same card, npc_shepherd_collective, anew (was Banbh Ryan)
-    const thecla = card('r2r-thorp-5', 'Síthmaith ingen Meallán').structuralPosition;
+    // RE-KEYED 2026-12-25 (round 2, after, class 1): r2r-thorp-5 -> 8, the lowest in the contested condition on its finished record (the seat of 5 is failing)
+    const thecla = card('r2r-thorp-8', "Kitbuqa of the Qatagin").structuralPosition;
     expect(thecla).toMatch(/^Holds the seat\b/);
     expect(memberOf('government__contested__dominant', thecla), String(thecla)).toBe(true);
   });

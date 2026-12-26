@@ -100,7 +100,7 @@ describe('TAIL-TIES-2 batch 1', () => {
   it('NOT (T6): under one ruler no tie line is about a vote; the tie keeps its kind; KEEP: a ruling body\'s town still prints it', () => {
     const NOT = [
       // RE-KEYED 2026-12-25, the lowest where the line is drawn with its rule lifted: village-11 -> 3, village-180 -> 21
-      ['r2r-village-3', 'who cast the single vote that gave', 'peer_rivalry'], ['r2r-village-68', 'who cast the single vote that gave', 'peer_rivalry'],
+      ['r2r-village-3', 'who cast the single vote that settled', 'peer_rivalry'], ['r2r-village-68', 'who cast the single vote that settled', 'peer_rivalry'],
       // RE-KEYED BY IDENTITY (TAIL-CLOSE-TESTS-C): r2r-hamlet-4 and r2r-village-16 left the case when the powers' declared move
       // d6880513 ("Headman's Authority" only where the roster holds a headman's house) made both an Elder Council's town, so a
       // ruling body stands there. The same tiers, still under one ruler, each holding a mutual_leverage tie (census r2r arm):
@@ -120,8 +120,10 @@ describe('TAIL-TIES-2 batch 1', () => {
     // power (BAR3-PEOPLE batch 1, the chair's P5: a vote only from a seat; it takes its twin there); the same line, the same
     // ruling-body state, from a seated voter: r2r-hamlet-42.
     // RE-KEYED 2026-12-25 to the lowest hamlet a body rules that draws each: 12 -> 41, 10 -> 15, 1 -> 57
+    // 2026-12-25 (SLIPS PEOPLE): the vote settled "the last question", since a rival of any trade may have won it and not a contract alone; the same tie of the same town
     // RE-KEYED 2026-12-25 (R1 TIES: a vote is cast by one who sits in the council, and by nobody else): the lowest hamlet where one does, 41 stays, 15 -> 115, 57 -> 86
-    const kept = collectSeedFailures([['r2r-hamlet-41', 'who cast the single vote that settled'], ['r2r-hamlet-115', 'for a vote against'], ['r2r-hamlet-86', 'they have not lost a vote that mattered']], ([seed, frag]) => {
+    // RE-KEYED 2026-12-25 (R2 PERSONS: whoever rules is not after a patron's favour, and does not back openly one whom the hall hunts): the lowest hamlet where neither is so, 41 -> 1098, 86 -> 145, 115 stays
+    const kept = collectSeedFailures([['r2r-hamlet-1098', 'who cast the single vote that settled'], ['r2r-hamlet-115', 'for a vote against'], ['r2r-hamlet-145', 'they have not lost a vote that mattered']], ([seed, frag]) => {
       const s = town(seed);
       expect(rulingBodyOf(s), seed).toBe(true);
       expect(ties(s).some((t) => tieText(t).includes(frag)), `${seed}: ${frag}`).toBe(true);

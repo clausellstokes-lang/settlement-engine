@@ -27,9 +27,9 @@ const CHURCH_CHARITY = 'Major church institutions hold structural influence. Lan
 const MARGINS = 'The clergy stand at the margins of civic life; people respect them, but they have little say in politics.';
 const SAME_PEOPLE = 'The ruling class and the merchant class are the same people; commercial decisions are political decisions and civic access is purchased.';
 const LOCAL = 'Merchants with local reach; a consistent civic presence without yet being the dominant commercial voice.';
-const GREAT = 'Hereditary great families with land grants, court appointments, and dynastic marriage networks; structurally embedded in governance even when not formally in power.';
-const MILITARISED = "Militarized noble families whose landholdings double as fortified estates; they provide the settlement's heavy cavalry and expect political weight in return.";
-const LESSER = 'Minor landed families with limited political reach; present in civic life but rarely decisive.';
+const GREAT = 'Hereditary great families with land grants, court appointments, and dynastic marriage networks, and those who live by their favour; structurally embedded in governance even when not formally in power.';
+const MILITARISED = "Militarized noble families, and those who live by their favour; their landholdings double as fortified estates, and they provide the settlement's heavy cavalry and expect political weight in return.";
+const LESSER = 'Minor landed families with limited political reach, and those who live by their favour; present in civic life but rarely decisive.';
 const ARMY = 'Standing army with genuine political weight; command appointments are patronage, and the council knows it.';
 // BAR2-PEOPLE (PP6, 2026-11-15; the chair's ruling PT3): RE-KEYED BY IDENTITY, the same line reworded to claim neither funding
 // nor order (it is written at the power step, before the safety profile; was "Well-funded city watch; it keeps order reliably ...")

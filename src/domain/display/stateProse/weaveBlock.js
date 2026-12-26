@@ -65,7 +65,8 @@
  * repeat a noun. (2) A pronoun takes its referent from what precedes it, so on a line whose
  * predecessor ended on some other noun, "It" can be read as that noun. That is a real cost of
  * the ruling and it is written down rather than left to be discovered; what it was weighed
- * against is a sentence that tells the reader a town is a town.
+ * against is a sentence that tells the reader a town is a town. SINCE 2026-12-25 the pronoun is
+ * taken only where the settlement was the subject just before (`settlementSpokenOf`).
  *
  * ⭐⭐ AND SINCE ODQ §934.22 item 3, ONE MORE THING HAPPENS HERE, TO EVERY LINE. The weave's
  * stand-down only ever touched an opening NAME. The browser pass found the other half of the
@@ -224,6 +225,27 @@ function namesAnyTierNoun(text) {
   return TIER_ORDER.some((tier) => words.has(tier));
 }
 
+/** Where one sentence ends and the next begins. */
+const BETWEEN_SENTENCES = /(?<=[.?…]["”’)]*)\s+/u;
+
+/**
+ * WHAT "IT" WOULD POINT TO (R2 PERSONS, class 11; docs/chair/2026-12-25/round-2/STATE-persons.md): whether the last sentence of the
+ * paragraph so far has the settlement for its subject. "A free company keeps a hall at Kilcross and hires out its swords." followed by
+ * "It keeps a chartered hall" reads as the company's hall. A sentence that opens on "It" speaks of what the one before it speaks of, so
+ * the answer is sought further back; a possessive ("The town's watch ...") has another subject. This is the cost the head comment
+ * wrote down under (2), paid here.
+ * @param {string} said @param {string} name @param {string} noun @returns {boolean}
+ */
+function settlementSpokenOf(said, name, noun) {
+  const sentences = said.split(BETWEEN_SENTENCES);
+  while (sentences.length > 0) {
+    const last = String(sentences.pop());
+    if (/^It(?=[\s'’])/u.test(last)) continue;
+    return [name, `The ${noun}`].some((subject) => { const m = openingNameMatcher(subject).exec(last); return m !== null && m[1] === undefined; });
+  }
+  return false;
+}
+
 /**
  * @typedef {object} WovenBlock
  * @property {string} paragraph the sentences as one paragraph, joined by single spaces
@@ -270,9 +292,9 @@ export function weaveBlock(lines, options = {}) {
   // writes the straight apostrophe (`Kilcross's market lives off through-traffic`, U+0027
   // measured), the typographic one appears elsewhere in the estate's copy, and a weave that
   // normalised either into the other would be changing a character it was told not to.
+  /** what the paragraph says so far, as it is printed */ let said = '';
   const woven = kept.map((line, index) => {
-    if (index === 0 || !opening) return line;
-    return line.replace(
+    const now = index === 0 || !opening ? line : line.replace(
       opening,
       /** @param {string} match @param {string|undefined} possessive */
       (match, possessive) => {
@@ -288,10 +310,13 @@ export function weaveBlock(lines, options = {}) {
         // THE PRONOUN BRANCH (the chair's rulings): a line that already names ANY settlement
         // tier takes "It"/"Its" instead, so the weave can produce neither "The town is a town"
         // nor "The village is a town".
-        if (namesAnyTierNoun(rest)) return possessive ? 'Its' : 'It';
+        // Only where the settlement is what was spoken of last (R2 PERSONS, class 11); else the line keeps the name it was written with.
+        if (namesAnyTierNoun(rest)) return !settlementSpokenOf(said, name, noun) ? match : possessive ? 'Its' : 'It';
         return `The ${noun}${possessive || ''}`;
       },
     );
+    said = said ? `${said} ${now}` : now;
+    return now;
   });
   return Object.freeze({
     paragraph: thorpePrinted(woven.join(' ')),

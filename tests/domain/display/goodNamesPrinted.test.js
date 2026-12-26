@@ -41,7 +41,7 @@ const IMPORTERS = [
   'src/foundry/journalPages.js',
   'src/components/admin/usage/pickedNames.js', // the developer page (USAGE 1): a picked good, by the name printed
   // the changing pages: what a change adds and takes, and the names a settlement holds; the Compendium's own lists; the kinds of goods, A to Z
-  'src/components/townPages/changeSummary.js', 'src/components/townPages/heldNames.js',
+  'src/components/townPages/changeSummary.js', 'src/components/townPages/heldNames.js', 'src/components/townPages/saidOnPages.js',
   'src/components/townPages/TownResourcesPage.jsx', // PLACE: what a resource gives, by the name printed
   'src/components/changeLog/changeFacts.js', // the maker's change log: a good that came or went, by the name printed (CHRONICLE 1)
   'src/components/changeLog/createdLines.js', // CHRONICLE 2: a good forced or excluded on Create, told by its printed name

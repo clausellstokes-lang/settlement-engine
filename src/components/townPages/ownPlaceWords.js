@@ -4,8 +4,8 @@ import { placeOf, resourceStateOf } from '../../domain/townEdit/placeFit.js';
 import { readEdits } from '../../domain/editKit/editEntry.js';
 import { partKindOf, PART_KINDS } from '../../domain/editKit/partFields.js';
 import { resourceDisplayName } from '../../domain/display/resourceDisplayName.js';
-import { orderByName } from '../../design/organic/lookOrder.js';
-import { namedPage, ownNamesLine } from '../../copy/townPages.js';
+import { FIELDS_APART, ownNamesLine } from '../../copy/townPages.js';
+import { pagesSaying } from './heldNames.js';
 import { placeShown } from './placeShown.js';
 
 /**
@@ -38,8 +38,8 @@ export function ownPlaceWords(before, after, edits) {
   const written = readEdits(edits).map((e) => ({ part: partOf(e.part), words: e.html.replace(/<[^>]*>/g, ' ') }));
   return wasSaid(before, after).flatMap(({ name, words }) => {
     const tests = [...new Set(words)].flatMap((w) => { const whole = wholeNameTest(w); return whole ? [new RegExp(whole.source, 'iu')] : []; });
-    const parts = [...words.flatMap((w) => namesStanding(after, w, { anyCase: true }).own), ...written.filter((e) => tests.some((t) => t.test(e.words))).map((e) => e.part)];
-    const pages = orderByName([...new Set(parts.map(namedPage).filter(Boolean))], (p) => String(p)).map(String);
+    const parts = [...words.flatMap((w) => namesStanding(after, w, { anyCase: true, apart: FIELDS_APART }).own), ...written.filter((e) => tests.some((t) => t.test(e.words))).map((e) => e.part)];
+    const pages = pagesSaying(parts);
     return pages.length ? [ownNamesLine(name, pages)] : [];
   });
 }

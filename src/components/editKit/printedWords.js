@@ -34,7 +34,7 @@ const SAID = Object.freeze({
   'guard.guardEffectivenessDesc': (_words, _part, s) => deriveGuardAssessment(s, { audience: 'owner' }),
   'order.safetyDesc': (_words, _part, s) => safetyLineSaidOnce(deriveSafetyLine(s, { audience: 'owner' }), s, { audience: 'owner' }),
   'crimePattern.desc': (words, _part, s) => crimeLineShown(words, s),
-  'person.activeConstraint': (words, part, s) => constraintShown(npcOnImportsOf(s, { ...part, activeConstraint: words }).activeConstraint || words, s),
+  'person.activeConstraint': (words, part, s) => constraintShown(npcOnImportsOf(s, { ...part, activeConstraint: words }).activeConstraint || words, s, part),
   'income.desc': (_words, part, s) => incomeDescShown(s, part, ordinaryIncomeLineOf),
 });
 const HOOKS = new Set(['plotHooks', 'hook', 'line']);

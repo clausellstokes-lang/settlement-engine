@@ -27,7 +27,7 @@ export const LINES_SAID_BEFORE = Object.freeze({
   stakes: Object.freeze({
     'The taverns would buy their ale somewhere else': 'The buyers would get their ale somewhere else',
     'The flood was real, but the reserves were already gone. One date is missing from the paperwork': 'The damp was real, but the reserves were already gone. One date is missing from the paperwork',
-    'The families who lost people in that raid are still asking how the raiders got through': 'The travellers who were robbed on the road are still asking how the raiders got through',
+    'The families who lost people in that raid are still asking how the raiders got through': 'The people who were robbed are still asking how the raiders got through',
     'The last dream was about this place': 'The last dream was of their own funeral',
     'It is not asleep any more': 'It has begun to call them by name',
     'It has been seen at the edge of the fields': 'Twice since, it has come to their own door at night',
@@ -36,11 +36,23 @@ export const LINES_SAID_BEFORE = Object.freeze({
   hooks: Object.freeze({
     'Each time they measure, something in the settlement is drawing in more magic.': 'Each time they measure, something in their own house is drawing in more magic.',
   }),
-  /** the trade secrets that were given a condition of the place when this list was made @type {ReadonlyArray<string>} */
+  /** the trade secrets that were given a condition of the place when this list was made; read by nobody since every secret is asked of its own row (linesThatFit.js :: stillBorne) @type {ReadonlyArray<string>} */
   newlyDeclared: Object.freeze([
     'Buys cheap iron and sells the work as good steel', // ROUND 2, trade 15
     "Sells yesterday's fish as this morning's, washed and packed in fresh ice, and has made people sick more than once",
     'Owes the boats for a month of fish and has told each one the others were paid first',
+    // R2 PERSONS, class 6: each names another keeper of the place
+    'Pays the miller to send the best flour to the bakery and the poorer flour to every other oven',
+    'Mixes damp wood and earth into the sacks so they weigh more',
+    'Holds the best stalls in the market by paying the man who assigns them, every month, in coin',
+    'Takes the offerings left at the grove and sells them in the market',
+    'Arrests the people who complain loudest about the watch',
+    'Owes a great deal to a brewer who has been taking the debt in cheap malt',
+    'Lent money to a weaver at a rate that has taken half of everything the weaver earns for years',
+    "Owes rent on the rope walk for two years, and has been paying the landlord's steward instead of the landlord",
+    'Kept treating a fever with a remedy they had been warned against, and lost three patients in a week',
+    'Owes so much to a lender that the yard and everything in it already belongs to someone else on paper',
+    'Owes a lender more than the forge is worth',
   ]),
   /** how a trade deals, by its old words @type {Readonly<Record<string, string>>} */
   dealings: Object.freeze({
@@ -95,6 +107,7 @@ export const LINES_SAID_BEFORE = Object.freeze({
     "Collect the tribute the dragon demands before it comes to collect it itself.": "Pay the tribute they promised a distant dragon, before it sends for them.",
     "Collect the tribute a distant dragon demands before it comes for it itself.": "Pay the tribute they promised a distant dragon, before it sends for them.",
     "Keep this place safe from what the omen warns of.": "Keep those they love safe from what the omen warns of.",
+    "Collect the tribute a distant dragon demands before the dragon comes to fetch it.": "Pay the tribute they promised a distant dragon, before it sends for them.",
     "Find the thing the dragon sent them to find, and tell no one why.": "Find the thing a dragon once sent them to look for, and tell no one why.",
     "Learn where the dragon's old enemy is hiding, as they were told to.": "Learn where a dragon's old enemy is hiding, as the dragon told them to.",
     "Keep the dragon's mark on them hidden from everyone here.": "Keep the mark a dragon once put on them hidden from everyone here.",

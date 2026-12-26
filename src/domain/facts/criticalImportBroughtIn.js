@@ -75,7 +75,7 @@ export function meets(need, imp) {
   if (needWords.some((w) => LUXURY_NEED.includes(w)) && LUXURY_WARE.test(imp.replace(/\([^)]*\)/g, ' '))) return true; // ROUND 1, wealth: a luxury by its own name meets the class word
   if (WORKED_GOOD.test(imp)) return false;
   const asked = familiesOf(needWords);
-  for (const [w, fams] of Object.entries(WIDE_WORDS)) if (needWords.includes(w)) for (const f of fams) asked.add(f);
+  if (!asked.size) for (const [w, fams] of Object.entries(WIDE_WORDS)) if (needWords.includes(w)) for (const f of fams) asked.add(f);
   if (!asked.size) return false;
   const have = familiesOf(wordsOf(imp));
   return [...asked].some((f) => have.has(f));

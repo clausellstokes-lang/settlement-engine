@@ -48,7 +48,7 @@ export default function TownResourcesPage({ saveId, onClose }) {
     const after = selectTownEdit(get())?.town?.settlement;
     if (!laid.length || !after) { setShown(null); return; }
     const told = toldWhole(tellTogether(laid), () => false, base, after, (steps, a, b) => summary(steps, a, b, { withRole: true }), { altogether: true, things: true });
-    setShown({ ...told, left: [...ownPlaceWords(base, after, open.row?.dossier_edits), ...told.left] });
+    setShown({ ...told, named: [...ownPlaceWords(base, after, open.row?.dossier_edits), ...(told.named ?? [])] });
   });
 
   const { terrain, route } = useMemo(() => placeOf(base ?? {}), [base]);

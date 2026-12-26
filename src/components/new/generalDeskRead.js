@@ -255,6 +255,8 @@ export function generalDeskLines(settlement, options = {}) {
   const publicDossier = options.publicDossier === true;
   // The audience follows kernel law 2's fail-closed default: an unstated audience reads as
   // the player's, so it is stated.
+  /** A finished sentence that speaks of a grave, as it is said where the dead are burned. @param {string | null} said */
+  const rite = (said) => riteLineShown(said, settlement);
   const prose = publicDossier ? GENERAL_STATE_PROSE_SILENT : generalStateProse(
     r,
     {
@@ -372,7 +374,7 @@ export function generalDeskLines(settlement, options = {}) {
       // ONE LINE PER CONFLICT, index-paired with the caller's own rows: the desk keeps a null
       // IN PLACE for a quarrel it cannot key on, so the pairing cannot slip.
       conflictLines: Object.freeze(prose.overview.conflicts
-        .map((rung) => line(CONFLICTS_MOUNT, rung))),
+        .map((rung) => rite(line(CONFLICTS_MOUNT, rung)))),
       warningLines: Object.freeze(prose.overview.warnings
         .map((rung) => line(WARNINGS_MOUNT, rung)).filter(Boolean)),
       originLines: Object.freeze(prose.overview.origin
@@ -383,13 +385,13 @@ export function generalDeskLines(settlement, options = {}) {
         line(MARKET_MOUNT, prose.overview.commerce),
         line(MARKET_MOUNT, prose.overview.warehouses),
         line(INSTITUTIONS_MOUNT, prose.overview.institutions),
-        greatHouseLine(line(INSTITUTIONS_MOUNT, prose.overview.cathedral), settlement),
+        rite(greatHouseLine(line(INSTITUTIONS_MOUNT, prose.overview.cathedral), settlement)),
         line(INSTITUTIONS_MOUNT, prose.overview.monastery),
       ].filter(Boolean).map(siteClause)),
       situationLine: line(SITUATION_MOUNT, prose.overview.situation),
       connectionLines: Object.freeze(prose.overview.notableConnection
         .map((rung) => line(CONNECTION_MOUNT, rung)).filter(Boolean)),
-      populationLine: line(POPULATION_MOUNT, prose.overview.populationDirection),
+      populationLine: rite(line(POPULATION_MOUNT, prose.overview.populationDirection)),
     }),
     history: Object.freeze({
       identityLines: Object.freeze(identity
@@ -433,4 +435,5 @@ export function generalDeskLines(settlement, options = {}) {
 import { scoresAsShown } from '../../domain/facts/beastsReadiness.js'; // P9 (RULING G22): the scores as printed (the beasts grade read against the need); at the end of the file, so no cited line moves
 import { tradeListsAsPrinted } from '../../domain/display/tradeListDisplay.js'; // PDF-CURE ROUTES 4: the printed imports' one home; at the end of the file, so no cited line moves
 import { chainsOnPage, waresPassHere } from '../../domain/display/chainsOnPage.js'; // E5: the chains a page prints
+import { riteLineShown } from '../../domain/display/riteOfTheDead.js'; // a quarrel over a grave, where the dead are burned; at the end of the file, so no cited line moves
 import { supplyOfChain } from '../../domain/display/supplyShown.js';

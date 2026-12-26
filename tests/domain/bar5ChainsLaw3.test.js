@@ -33,6 +33,7 @@ import { chainOutputsShown, importsAsPrinted } from '../../src/domain/display/tr
 import { crisisOfMarkKind, rowStoppedBy, stoppingCrisesOf } from '../../src/domain/display/crisisStoppedRow.js';
 import { housesShortOfInput } from '../../src/domain/display/supplyLack.js';
 import { serviceRowsOf } from '../../src/domain/dossier/entityLinks.js';
+import { accountMarksOf } from '../../src/domain/facts/accountMarks.js';
 import { liveHouseOf } from '../../src/domain/facts/presence.js';
 import { RESOURCE_CHAINS } from '../../src/data/goods/chains.js';
 import { collectSeedFailures, expectNoSeedFailures } from '../helpers/seedFailures.js';
@@ -98,7 +99,9 @@ function idleCraftInstances(/** @type {any} */ s, blind = false) {
     // own trade is the route, `houseInputAtHand.js :: ROUTE_HOUSE_TAGS`) is named in the hand-back, not read here
     if (String(inst.category || '') !== 'Crafts') continue;
     if (chainsOfHouse(inst.name, RESOURCE_CHAINS).length > 1) continue; // NAMED EXCLUSION, M-S: a house of several inputs is short only if none reaches it
-    if (blind || !short.has(inst.name)) out.push(`needed ${good}: ${inst.name}`);
+    // ROUND 2, wealth: the list names what the institutions' own marks lack, so a potter whose mark says it is short of clay is told, though a siege's mark stands before it
+    const told = (accountMarksOf(s) ?? []).some((m) => m.state !== 'bought' && m.house === inst.name && m.nouns.includes(good));
+    if (blind || (!short.has(inst.name) && !told)) out.push(`needed ${good}: ${inst.name}`);
   }
   return out;
 }

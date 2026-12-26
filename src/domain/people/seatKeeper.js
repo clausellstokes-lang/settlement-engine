@@ -74,7 +74,7 @@ export function keeperHonorificOf(card, settlement) {
   if (seated) return seated;
   const culture = /** @type {KeeperSettlement | null} */ (settlement)?.culturalIdentity?.key ?? null;
   const seed = `${String(c.id || c.name || '')}::${String(inst.key || '')}`;
-  const honorific = savedFaceHonorific(inst.title, c.title, seed) ?? honorificOfTitle(inst.title, honorificSexOf(c), seed, { culture }); // 127-14: the sex from the stored title; 127-17 (6): a saved town's old title, its old honorific
+  const honorific = savedFaceHonorific(inst.title, c.title, seed) ?? honorificOfTitle(inst.title, honorificSexOf(c), seed, { culture, tier: /** @type {{ tier?: unknown } | null} */ (settlement)?.tier }); // 127-14: the sex from the stored title; 127-17 (6): a saved town's old title, its old honorific
   return caretakerFormOf(honorific, governmentOf(settlement));
 }
 

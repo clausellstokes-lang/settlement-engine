@@ -448,7 +448,7 @@ export const threatPrinted = threatLabelPrinted;
 import { orderForceOf } from '../facts/orderForce.js'; import { crimeWaveStands } from '../facts/lawBand.js';
 import { nothingLaidByShown, owesDebtShown } from './solvencyShown.js';
 import { INSTITUTION_KIND_PATTERNS } from '../facts/institutions.js'; import { liveInstitutions } from '../institutions/institutionRoster.js';
-import { institutionDisplayNameShownIn } from './institutionDisplayNameShown.js';
+import { houseNamedPlainly } from './houseNamedPlainly.js';
 
 /**
  * CAN THE PLACE SEE OFF A RAID (17, 32, 121)? The answer the Invasion & War row gives in every branch above: yes where its band is
@@ -473,7 +473,7 @@ export function raidSeenOff(r) {
  */
 export function sickHouseWord(r) {
   const names = liveInstitutions(/** @type {never} */ (r)).map((i) => String(/** @type {{ name?: unknown }} */ (i)?.name ?? '')).filter((n) => INSTITUTION_KIND_PATTERNS.hospital.test(n))
-    .map((n) => String(institutionDisplayNameShownIn(n, /** @type {never} */ (r)) || n));
+    .map((n) => String(houseNamedPlainly(n, /** @type {never} */ (r)) || n));
   if (!names.length || names.some((n) => /hospital/i.test(n))) return 'hospital';
   return names[0].charAt(0).toLowerCase() + names[0].slice(1);
 }

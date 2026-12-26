@@ -212,7 +212,7 @@ function listsAfter(held, offered, first, second, barred, good) {
 const LEFT_OUT = Object.freeze(/** @type {const} */ ({
   needs: { row: 'needed', of: (/** @type {Rec} */ s) => labels(rec(rec(s.resourceAnalysis).imports).critical),
     laid: (/** @type {Rec} */ s, /** @type {string[]} */ list) => ({ ...s, resourceAnalysis: { ...rec(s.resourceAnalysis), imports: { ...rec(rec(s.resourceAnalysis).imports), critical: list } } }) },
-  local: { row: 'local', of: (/** @type {Rec} */ s) => labels(rec(s.economicState).localProduction),
+  local: { row: 'won', of: (/** @type {Rec} */ s) => labels(rec(s.economicState).localProduction),
     laid: (/** @type {Rec} */ s, /** @type {string[]} */ list) => ({ ...s, economicState: { ...rec(s.economicState), localProduction: list } }) },
 }));
 

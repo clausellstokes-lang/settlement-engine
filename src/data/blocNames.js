@@ -343,7 +343,7 @@ export const BLOC_LINES = Object.freeze({
   merchant: 'Merchants who act together and want a larger share of the trade here, and of the say that goes with it.',
   craft: 'Masters who act together and want better terms for their trades, and more of a say in the place.',
   arcane: 'Mages who act together and want a say of their own in how magic is used here.',
-  noble: 'Landed families who act together to keep their rights, and want more of a say in the place.',
+  noble: 'Landed families and those who live by their favour, who act together to keep their rights and want more of a say in the place.',
   religious: 'Believers who act together and want the faith to count for more in how the place is run.',
   military: 'A second armed company that wants a share of keeping order here, and of the say that goes with it.',
   criminal: 'A rival criminal network that wants a share of the black market and its takings, and contests them with the established one.',

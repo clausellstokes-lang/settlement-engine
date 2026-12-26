@@ -26,7 +26,7 @@ import NameField from './NameField.jsx';
 import TraitField from './TraitField.jsx';
 import ReadyTexts from '../editKit/ReadyTexts.jsx'; import { useSuggestionTally } from '../editKit/useSuggestionTally.js'; import { asCode } from '../../lib/suggestionTally.js';
 import { useHashNames, HashHint } from '../editKit/useHashNames.jsx';
-import { handNow, handOfWords, keepHand, otherHand, otherWords } from './readyHand.js';
+import { handNow, handOfWords, keepHand, listedAlike, otherHand, otherWords } from './readyHand.js';
 import { olderConstraintOf, saveOverOlderWords } from './olderWords.js';
 import WhatChanges, { anyDrawn } from './WhatChanges.jsx';
 import { toldWhole } from './toldWhole.js';
@@ -39,6 +39,7 @@ import { traitLine } from '../../data/people/traitWords.js';
 import '../../styles/editKit.css';
 import '../../styles/editKitPage.css';
 import './townPages.css';
+import { withPeopleShown } from '../../domain/people/linesThatFit.js'; // as every page prints the people and their ties
 
 /**
  * townPages/TownPersonPage.jsx: A PERSON'S ONE PAGE (TOWN PAGES 4; the twenty-third chair's rulings of 10:56 and 11:03 UTC on
@@ -171,7 +172,8 @@ export default function TownPersonPage({ kind, saveId, onClose, summarize }) {
   const [aside, setAside] = useState(/** @type {null | { changes: Record<string, unknown>[], town: any }} */ (null));
   const laidAside = useRef(aside); // the same, for a press that waits its turn
   const putAside = (/** @type {typeof aside} */ now) => { laidAside.current = now; setAside(now); };
-  const shownTown = useTelling(aside ? aside.town : town); // SAMPLE WORDS: the words that stand on their entry
+  const storedTown = aside ? aside.town : town;
+  const shownTown = useTelling(withPeopleShown(storedTown)); // SAMPLE WORDS: the words that stand on their entry
   const townName = town?.name || '';
   const custom = useMemo(() => (base ? holdsCustomContent(base) : false), [base]);
   const card = useMemo(() => (personKey == null ? null
@@ -217,6 +219,9 @@ export default function TownPersonPage({ kind, saveId, onClose, summarize }) {
       const from = all.ok && mine.size > listed.options.length ? all : listed;
       const rowOf = new Map((from.rows || []).map((/** @type {any} */ r, /** @type {number} */ i) => [from.options[i], r]));
       let ready = from.options.filter((/** @type {string} */ o) => mine.has(o));
+      // OFFERED IS WHAT BOTH HOLD: the page reads the settlement as it is printed, the door writes on it as it is stored, so a line only one of the two lists is not offered
+      const kept = shownTown === storedTown ? null : domain.options(storedTown, card.id, attribute, part ? { part } : {});
+      if (kept) ready = ready.filter((/** @type {string} */ o) => o === listed.current || listedAlike(o, from, kept));
       let stands = key === 'constraint' && older !== null ? older : listed.current;
       if (key === 'presentation') {
         // HOW THEY DEAL (row 434): read by its line, pressed by its row's own key; one choice for one printed line, the one in use before the rest
@@ -229,7 +234,7 @@ export default function TownPersonPage({ kind, saveId, onClose, summarize }) {
       out[key] = { ...listed, ready, inUse: ready.includes(stands) ? stands : null, rowOf };
     }
     return out;
-  }, [domain, shownTown, card, older]);
+  }, [domain, shownTown, storedTown, card, older]);
 
   // OPENED AT A SECTION (QUILLS 1): the quill of a hook on Plot Hooks brings the page's Hook into view, and its ready texts, once, when the page's parts stand
   const partsStand = Object.keys(lists).length > 0;

@@ -18,6 +18,7 @@ import { pickVariantMixed } from '../../kernel/proseHash.js';
 import { pickKeyOf } from '../display/pickKey.js';
 import { sharesOf } from '../seat/seatState.js';
 import { lineSaidAnew } from '../display/linesSaidAnew.js';
+import { isChosen } from './chosenLines.js';
 import { lineOfTheForce } from './linesOfVolunteers.js';
 
 /** @typedef {{ power?: unknown, rank?: unknown }} Membership */
@@ -42,6 +43,8 @@ const OF_LITTLE_WORD = Object.freeze(/** @type {Record<string, string>} */ ({
 }));
 const LEAVES_JUDGING = 'Holds the seat, and leaves judging to the court.';
 const JUDGES_TOO = 'Holds the seat, and deals with whatever comes to its door.';
+/** Every line this file puts in the place of another. */
+export const OTHER_PLACE_LINES = Object.freeze([...FIRST_OF_A_TRADE_LINES, ...Object.values(OF_LITTLE_WORD), JUDGES_TOO]);
 /** The person runs or keeps a smaller house; the leading house, "with many smaller houses behind it", does not. */
 const SMALLER_HOUSE = /^(?:Runs|Keeps)\b.*\bsmaller houses?\b/;
 /** The limits of a smaller house: each says that others in the trade are bigger, or come first. */
@@ -70,8 +73,8 @@ const isATrade = (settlement, power) => (Array.isArray(settlement?.powerStructur
   .some((/** @type {any} */ f) => (f?.faction ?? f?.name) === power && !f.of && (f.category === 'economy' || f.category === 'crafts'));
 /** One of these lines, always the same one for a person: a trade's head bears one id in most places, so the settlement's own key tells the places apart. @param {readonly string[]} lines @param {PlacedCard} c @param {any} settlement @param {string} what */
 const pickedFor = (lines, c, settlement, what) => pickVariantMixed(lines, `${String(pickKeyOf(settlement, settlement?._seed ?? ''))}::${what}::${String(c.id ?? c.name ?? '')}`) ?? lines[0];
-/** Did a maker write this field? @param {PlacedCard} c @param {string} field */
-const written = (c, field) => !!c._userEdits && Object.hasOwn(c._userEdits, field);
+/** Is this line its maker's (`chosenLines.js`)? @param {PlacedCard} c @param {string} field */
+const written = (c, field) => isChosen(/** @type {Record<string, unknown>} */ (c), field);
 /** Does the person stand first of a trade while the line was dealt for a smaller house? A settlement saved between has the new line already. @param {PlacedCard} c @param {any} settlement @param {string} said */
 const firstOfATrade = (c, settlement, said) => (SMALLER_HOUSE.test(said) || FIRST_OF_A_TRADE_LINES.includes(said)) && isATrade(settlement, firstOf(c));
 
@@ -119,7 +122,7 @@ export function cardRowShown(card, settlement) {
   return {
     place,
     limit: first && !written(c, 'activeConstraint') && LIMIT_OF_A_SMALLER.test(String(c.activeConstraint)) ? pickedFor(LIMITS_OF_THE_FIRST, c, settlement, 'cardLimit') : written(c, 'activeConstraint') ? c.activeConstraint : lineOfTheForce(c.activeConstraint, settlement), // ROUND 2, force (8): by who bears the arms, as the place
-    want: first && !written(c, 'goal.short') && WANT_OF_A_SMALLER.test(String(want)) ? pickedFor(WANTS_OF_THE_FIRST, c, settlement, 'cardWant') : written(c, 'goal.short') || written(c, 'goal') ? want : lineOfTheForce(want, settlement),
+    want: first && !written(c, 'goal.short') && WANT_OF_A_SMALLER.test(String(want)) ? pickedFor(WANTS_OF_THE_FIRST, c, settlement, 'cardWant') : written(c, 'goal.short') ? want : lineOfTheForce(want, settlement),
   };
 }
 /** The limits that may stand on a card: the first of a trade takes none of a smaller house. @param {string[]} lines @param {unknown} card @param {unknown} settlement @returns {string[]} */

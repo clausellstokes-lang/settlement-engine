@@ -190,7 +190,9 @@ describe('RULING 123-C2-1: a saved palm town keeps the grain its own record says
     expect(s.economicState.localProduction, 'the record says it makes grain').toContain('grain');
     expect(s.economicState.primaryExports).toContain('Desert grain');
     expect(localProductionAsPrinted(s)).toContain('grain');
-    expect(tradeListsAsPrinted(s).local).toEqual(localProductionAsPrinted(s));
+    // ROUND 2, wealth: a good sold as the settlement's own takes the place of the record's word for the same ware, by the name the Exports print
+    expect(tradeListsAsPrinted(s).won).toEqual(localProductionAsPrinted(s));
+    expect(tradeListsAsPrinted(s).local).toEqual(expect.arrayContaining(['grain', 'Date harvest']));
   }, 120000);
   test('V dp-hamlet-102 born today: no grain from its palms, none printed', () => {
     const s = V('dp-hamlet-39');

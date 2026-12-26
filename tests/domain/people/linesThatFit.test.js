@@ -12,7 +12,10 @@ import { RARE_SECRET_ROWS } from '../../../src/data/rareSecrets.js';
 import { STRESS_INSTITUTION_EFFECTS } from '../../../src/data/stressInstitutionEffects.js';
 import { TITLE_SECRETS } from '../../../src/data/people/titleSecretsPresentations.js';
 import { rareRowOf } from '../../../src/generators/people/rareSecrets.js';
+import { toPublicSafe } from '../../../src/domain/display/publicSafe.js';
+import { openOwnWords } from '../../../src/domain/editKit/ownWords.js';
 import { MAKERS_WORDS } from '../../../src/domain/display/makersWords.js';
+import { collectSeedFailures, expectNoSeedFailures } from '../../helpers/seedFailures.js';
 import { peopleLinesThatFit, withPeopleShown } from '../../../src/domain/people/linesThatFit.js';
 import { rootsOf } from '../../../src/domain/voices/roots.js';
 import { bondsOf } from '../../../src/domain/voices/bonds.js';
@@ -183,4 +186,51 @@ describe('a tie the record remembers another way', () => {
     expect((s.townPlaces?.ties ?? []).length, 'the record remembers a tie').toBeGreaterThan(0);
     expect(placeFaults(s)).toEqual([]);
   }, 60000);
+});
+
+describe('what the second readers found (2026-12-25)', () => {
+  const one = (more) => peopleLinesThatFit(townWhere([person('ada', 'the toll-keeper', 'government', 'early sixties', { name: 'Ada Schmidt', ...more })], [], false)).npcs[0];
+  test("a reader's copy says the ties in the maker's own words: nobody's sex is served, and no sentence is made anew without it", async () => {
+    await loadGenerationLawPayloads();
+    let ties = 0;
+    for (const settType of ['hamlet', 'town', 'city']) {
+      const s = generateSettlementPipeline(birthConfig({ settType }), null, { seed: `reader-${settType}`, customContent: {} });
+      const maker = new Map(withPeopleShown(s).relationships.map((r) => [r.id, `${r.description} ${r.tension}`]));
+      const copy = toPublicSafe(s, { full: false });
+      expect(copy.npcs.every((c) => !c.gender)).toBe(true);
+      const served = { ...copy, relationships: s.relationships };
+      for (const r of withPeopleShown(served).relationships) { ties += 1; expect(`${r.description} ${r.tension}`).toBe(maker.get(r.id)); }
+    }
+    expect(ties).toBeGreaterThan(50);
+  }, 60000);
+  test('a second reading of a birth says the same as the first', async () => {
+    await loadGenerationLawPayloads();
+    const moved = collectSeedFailures(['rdr-metropolis-2', 'rdr-metropolis-6', 'rdr-city-6', 'rdr-town-3'], (seed) => {
+      const s = generateSettlementPipeline(birthConfig({ settType: seed.split('-')[1] }), null, { seed, customContent: {} });
+      expect(peopleLinesThatFit(s), seed).toBe(s);
+    });
+    expectNoSeedFailures(moved, 'nothing moves at a second reading');
+  }, 60000);
+  test("the maker's words for a tie stand on a served copy", () => {
+    const words = 'Ada and Berta were sworn sisters once.';
+    const stored = town([smith, lord], [tie('peer_rivalry', 2, smith, lord, { description: `\ue000${words}` })]);
+    const { settlement } = openOwnWords(stored);
+    expect(settlement[MAKERS_WORDS]).toEqual([words]);
+    expect(withPeopleShown(settlement).relationships[0].description).toBe(words);
+  });
+  test("a secret written in the card's own editor stands, whatever it says", () => {
+    const what = 'Has embezzled for three years from the place they run';
+    const young = { physical: { age: 'early twenties', feature: 'bitten fingernails' }, secret: { what, stakes: 'x' } };
+    expect(one(young).secret.what).not.toBe(what); // anchored: the same card with the mark of the editor keeps it on the next lines
+    for (const path of ['secret.what', 'secret.stakes']) expect(one({ ...young, _userEdits: { [path]: { value: what, originalValue: 'y' } } }).secret.what).toBe(what);
+    expect(one({ ...young, _userEdits: { 'secret.what': { picked: true } } }).secret.what).toBe(what);
+  });
+  test('no two rows of a kind say the same where the two do not share a work', () => {
+    for (const [key, kind] of Object.entries(STRESS_ECONOMIC_EFFECTS)) {
+      for (const side of ['desc', 'tension']) {
+        const twins = kind[side].lines.map((row) => (typeof row?.twin === 'function' ? row.twin(smith, lord) : null)).filter(Boolean);
+        expect(new Set(twins).size, `${key} ${side}`).toBe(twins.length);
+      }
+    }
+  });
 });

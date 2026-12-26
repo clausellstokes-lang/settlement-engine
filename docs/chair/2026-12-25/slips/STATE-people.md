@@ -1,6 +1,6 @@
 # STATE: people, their ties, wants, secrets, hooks and rumours
 
-Lane lane/slips-people-2026-12-25, cut from lane/join-7-2026-12-25 at ccb8a3b1; that lane is merged in at d64e82af5. The list is people.md beside this file.
+Lane lane/slips-people-2026-12-25, cut from lane/join-7-2026-12-25 at ccb8a3b1; that lane is merged in at 9211ccf9. The list is people.md beside this file.
 
 ## What stands
 
@@ -24,6 +24,79 @@ their kinds, their strengths and every number stand as the seed gives them.
 - The kind of tie is called "Mentor and pupil" on the page, in the compendium and in the search.
 - What was said anew is looked up by its old words or its number in src/data/people/linesSaidBefore.js.
 
+## One mark for a maker's line (the chair's word of 2026-12-26)
+
+THE MARK. A line of a person's card that its maker chose or typed is marked in the card's own ledger of edits (`_userEdits`), at the line's own
+path, by src/domain/people/chosenLines.js: markChosen, markAgain, unmark, isChosen, withChosenKept, and isPicked, which says that the line was
+taken from the list and not typed. It came with lane/r1-voices-2026-12-25, merged in at 5442a76a. The question of the wants (`mayDealAgain`,
+and wantWriters.walker.test.js beside it) came with lane/r1-ties-2026-12-25, merged in at cf9afd11, and stands as that lane wrote it.
+
+GONE, both of them. Nothing had shipped, so nothing is moved over:
+
+- `handLines` on a card, which was this lane's;
+- `townPlaces.chosen` of lane/r2-after-2026-12-25, merged in at f73f8ef1. Its `townPlaces.lines` stays: what a line was before the settlement
+  gave it no more.
+
+EACH WANT IS ASKED ALONE. A mark at `goal.short` says nothing of `goal.long`. Whoever asks names the half; a mark at `goal` is one on both.
+
+A LINE LEFT EMPTY BY HAND is typed, and is marked: nothing is dealt into its place. So with a want, a limit, a secret and a manner; not with a
+hook, for the next hook of the list stands there then.
+
+THE RULE, for every kind of line:
+
+- a typed line stands word for word, always; where it names a person, an institution or a power that is gone, the step says so under "What is
+  left" (src/domain/townEdit/ownWordsLeft.js, asked by the door at every step's end);
+- a chosen line stands too, but where its own words name somebody or something that is gone: then it is dealt again, and the mark goes with the words;
+- a chosen line that the settlement no longer gives stands: the guard gone, a siege laid, the road cut, another temper.
+
+THE WALKER, tests/lint/chosenLineWriters.walker.test.js, lists every file of src that writes a want, a secret, a hook, a limit or a way of
+coming across, and every reader that prints one otherwise. Twelve files ask the mark; the others say why they need not. A new one reds until
+it asks or says why, and so does a second mark.
+
+THE WALK, tests/domain/coherence/chosenLinesWalk.test.js: twelve settlements of all sizes and twelve peoples, a line of every kind chosen for one
+person and typed for another, a chain of eleven kinds of change, and after each the page, Plot hooks, the PDF's record, the export, the
+session sheet and the settlement saved and opened again. It is red on 332ca612 in eight of the twelve.
+
+ONE CASE EACH, tests/domain/townEdit/chosenLinesPoints.test.js: a hook whose guard is gone; a manner and a limit at print; a chosen want when a
+crisis comes; a want for life beside a new want for now; a want beside a new secret; whom a change took away; an institution a typed line
+names; and that every line the person's page offers is taken by the door (listedAlike in src/components/townPages/readyHand.js).
+
+AND WITH THE STEP'S END, tests/domain/townEdit/oneMarkAfter.test.js and the case "taken back" of tests/helpers/round2AfterSweep.js:
+
+- one want chosen stays, and the other is dealt again beside it (linesToday.js hands goalsAnew each refused half);
+- a limit, chosen or typed, comes back with its institution, and so does its mark;
+- a chosen line that went because it named what was gone comes back with its mark once the name stands again (`mark` in `townPlaces.lines`);
+- a remembered line goes by today's names, in its words, its aim and its mark, when a person or a power is renamed or a size gives a power
+  another name (`rememberedByTodaysNames`, handed the powers' pairs by the door);
+- a remembered want that names a good, or the matter of a conflict, is asked for that good and that matter (`namedInWant` in wantsThatFit.js);
+- a place or a limit that no list has, today's or an older one, is its maker's own, marked or not (`isListedCardLine` in npcStructure.js);
+- the hooks, the secrets, the ways of dealing and their second sayings ask the mark before anything else; so a full copy, which has no
+  `townPlaces`, says the maker's line too, for the ledger travels with it;
+- a crisis, an institution, a ruler and a power are taken back, and every line and every mark is as it was.
+
+CURED ON THE WAY: the door takes what the page lists where the unity of a power's people moves its figure (`asItStands` in door.js); the wants of a
+conflict that is over are asked half by half (houseCrisis.js); one who comes to be first of a trade is dealt no limit of a smaller house.
+
+TOUCHED IN OTHER LANES' FILES for this, a line or a small function each: townEdit/linesToday.js, generators/people/wantsStand.js (the memo of a
+warrant is kept by whom it is for), generators/npcStructure.js, townEdit/houseCrisis.js, townEdit/placesAnew.js (`servedToday`: whoever answered to a
+power that left answers to it again when it stands again), townEdit/peaceEnds.js (the names from newNames.js), townEdit/door.js. No new sentence is said.
+
+A LIMIT OF THE MEMORY, known and left: after two refusals in a row of one line only the first of the lines is remembered, and it is the first that
+comes back.
+
+WHAT THE JOIN MUST KEEP when it takes this lane in place of four:
+
+- chosenLines.js with isPicked and markAgain, and `{ picked: true }` at the six places of `apply` in src/domain/townEdit/personAttribute.js;
+- the questions in the twelve files of the walker;
+- a chosen want for life that shares the family of a new want for now stands and is named as what is left (personAttribute.js, `clash`);
+- the third argument of constraintShown (the card), at its five callers;
+- cardPlaceShown.js asks the one mark where it read the ledger by itself; ownLineHolds.js knows the noble families' lines as round 1 says them;
+- ownWordsLeft in door.js; the fourth argument of secretsAnew (does the secret name what is gone); `renamed` handed to linesToday;
+- linesThatFit.js: waysStillBorne took the place of the trade lane's dealingThatFits, for it asks the same of every way of dealing, the
+  standing trade among them; dealingsThatFit after it asks the temper;
+- goalsAnew takes a question of a card and a half, never a set of people: houseCrisis.js and linesToday.js call it so;
+- in display/moodOfPlace.js the dogs' lines come before the lines of a trade, which may say one of them otherwise.
+
 ## What is next
 
 Nothing of this list is open. The chair closes the registers and the goldens named under "What is red and why".
@@ -37,7 +110,7 @@ Nothing of this list is open. The chair closes the registers and the goldens nam
 
 ## What is red and why
 
-Each red file was laid beside the join lane, first at 148fa09c and then at ba8463c66, test name by test name. What is not named here was red there with the same names.
+Each red file was laid beside the join lane, at 148fa09c, at ba8463c66 and at d64e82af5, test name by test name. What is not named here was red there with the same names.
 
 Tests set to the new truth, each with its reason on the line:
 
@@ -50,13 +123,26 @@ Tests set to the new truth, each with its reason on the line:
 - tests/generators/pdfCureMentorElderFirst.test.js: the elder of two is named as the mentor again, which the chair has ruled stays.
 - tests/generators/people/standing.test.js is green again by a cure, not by the test: a tie that the record remembers another way
   (src/generators/people/tiesFollow.js) keeps the line it says, and what is remembered follows it.
-- tests/lint/presumedThings.shared.mjs: the count of goalSecretRefusals.js, two fewer, since the brewer's line names no taverns.
+- tests/lint/presumedThings.shared.mjs: the count of goalSecretRefusals.js, three fewer, since the brewer's line names no taverns and the famine's no flood.
 - tests/lint/boundCardLinesReaders.walker.test.js: linesThatFit.js is one more reader through the helper it asks for.
 - tests/domain/bar4PeopleKinds.test.js: a teacher's line is written the elder first, so one row says it the other way round and one witness moved.
+- tests/generators/bar3People2Rows.test.js: good-humoured and wrathful are contrary on the one table, so another pair of the same town stands as the witness.
+- tests/generators/tailTies2Batch1.test.js: the line on the single vote as it is now said.
+- tests/domain/townEdit/personAttributeConstraint.test.js and tests/helpers/townEditProof.js: beside a chosen line the card says that it is the
+  maker's; the mark is told with the line and has no line of its own.
 - tests/data/contraryTraits.test.js: births ask the one table, and no temper stands beside a flaw it denies.
 - tests/domain/rumors/rumourEdits.test.js: two rivals are rivals, not enemies, so the verdict on their bad blood is "Half right".
 - tests/generators/people/reflexiveSlot.test.js: the want of one who would serve the leaders of a power, as it is now said.
 - tests/lint/personMentionCase.walker.test.js: the "them" of sentence "never charges them for the answer" is classed by hand.
+- tests/domain/personRenameReachesSentences.test.js: the tie it renames says "envies ...'s friends" now, for nobody wants a post they could never hold.
+- tests/generators/people/titleLinesNeedWhatTheyOffer.test.js, tests/generators/powerVerbAgreement.test.js, tests/generators/tailNarrativeRows.test.js:
+  a secret is asked whether it fits the person, so one witness in each moved to another town of its family.
+- tests/generators/tailTiesBatch1.test.js: a tie is asked whether the two can bear it, so one witness of the old debt moved; two of the council line with the ties lane's votes.
+- tests/generators/people/titleLinesClaimTheTrade.test.js, tests/generators/people/boundCardLines.test.js: a secret is asked whether it fits the
+  person, so one witness moved and one more birth is read.
+- tests/ui/townPagesTraits.test.jsx: the card's own ledger marks the line that was typed; the flaw put in and taken out leaves no mark.
+- tests/helpers/round1WantRules.js: a debtor's want as it is now said, and today's words of the family trouble.
+- tests/domain/people/wantsThatFit.test.js: the want of a truce as it is now said, and a want chosen on the person's page.
 
 The ledgers docs/census/declarations/npcData.STRESS_ECONOMIC_EFFECTS.json and institutionDescVariants.INSTITUTION_DESC_VARIANTS.json
 hold the reworded lines letter for letter; no declaration in them moved. The compendium (generated) and the search say "Mentor and pupil"; the entry's address stands.
@@ -75,8 +161,10 @@ For the chair to close, the lane has not touched them:
   through linesThatFit.js. Until it is struck tests/lint/writerReach.walker.test.js stops as it loads.
 - tests/domain/storedTitleHonorific127.test.js: src/domain/people/linesThatFit.js reads `gender` twice (a beard on a woman's card; the title in the culture's words, handed to titleShownIn).
 - tests/lint/factLayers.walker.test.js: one reader more, src/domain/people/linesThatFit.js.
-- tests/lint/domainAnyCastBaseline.test.js: one file more, src/domain/people/linesThatFit.js.
-- tests/lint/tuningRegister.walker.test.js: one named number more, POSTED_AT in src/domain/voices/roots.js, and the numbers of roots.js and bonds.js have one more dependent.
+- tests/lint/domainAnyCastBaseline.test.js: three files more, src/domain/people/linesThatFit.js, src/domain/dossier/hookNames.js and src/domain/editKit/ownWords.js. The counts of rumorWords.js, rumourEdits.js, personGrounds.js and roots.js moved with the six classes.
+- tests/lint/tuningRegister.walker.test.js: three named numbers more, POSTED_AT and byRoad (a share, so it wants the unit of one) in src/domain/voices/roots.js and YEARS_BY_THEN in
+  src/domain/people/linesThatFit.js, and the numbers of roots.js and bonds.js have one more dependent.
+- tests/lint/observedShapeReaders.walker.test.js: one read more, of `movement` on a power, in src/domain/voices/roots.js.
 - tests/lint/presumedThings.register.json and presumedThings.widened.register.json hold nine rows with nothing behind them now. Four are of
   lines said anew: the go-between of the hamlet (its new words want the row, for the same reason) and three on the brewer's taverns. Five are
   of lines that stand unchanged and had their declarations already, which the scan counts now that linesThatFit.js reads them: the caravans and
@@ -115,6 +203,22 @@ The sweep is tests/domain/coherence/slipsPeople.test.js; the detectors are `clas
    already. The pages of Institutions and Resources repeat no sentence, only marks such as a price or what a siege has stopped.
 
 What was said before these six is looked up in src/data/people/linesSaidBefore.js, so a saved settlement prints the new words.
+
+## The second readers
+
+CURES OF THE SECOND READERS: DONE at fcd5f54b1
+
+1. A line the maker chose is the line that is printed: see "One mark for a maker's line" above.
+2. A reader's copy names nobody's sex and not all of a person's places, so no tie gives way there and none is made anew that would need a sex: the
+   served sentence stands. Births read the same for maker and reader. In a settlement saved before this lane a reader may still meet the
+   stored sentence of a tie where the maker's page says the new one.
+3. A served record says which of its lines are the maker's (openOwnWords in src/domain/editKit/ownWords.js), so the page and the search leave them.
+4. The page of a rumour, the rows of the sharing choice, "What changes" and a person's page read the people as every other page prints them.
+5. A secret written in the card's own editor is known by the keys that editor writes.
+6. Three second sayings of those who share a calling have words of their own: sentences 155 to 157.
+7. The last branch of a rumour's debt reads what the tie holds, and the reason beside the count of goalSecretRefusals.js is right.
+
+The test is tests/domain/townEdit/chosenLinesStand.test.js, with the last cases of tests/domain/people/linesThatFit.test.js.
 
 ## For the chair to weigh
 
@@ -249,7 +353,7 @@ src/data/people/linesSaidBefore.js, where no guild stands:
 64. Must keep the smaller trading houses content.
 
 src/data/institutionDescVariants.js and institutionDescColour.js, the fence of a hamlet:
-65. Stolen property passes through the hamlet without fuss. Everyone knows the go-between, and nobody mentions it to a stranger.
+65. Stolen property passes through the hamlet without fuss. Everyone knows the go-between, and nobody mentions it to an outsider.
 
 src/domain/relationships/cardTies.js and src/generators/power/settlementNarrative.js, the kind of a tie:
 66. Mentor and pupil
@@ -274,14 +378,14 @@ src/data/rumors/rumorLines.js (from R1-rumor-lines.tsv), what is so of two said 
 80. {person} and {other} are at odds over who gives the orders.
 81. {person} and {other} have a hold on each other.
 82. There is a secret between {person} and {other}.
-83. {person} is a rival of {other}, not of {wrong}.
-84. {person} is at odds with {other} over who gives the orders, not with {wrong}.
-85. {person} and {other} have a hold on each other. {wrong} has no part in it.
-86. There is a secret between {person} and {other}. {wrong} has no part in it.
+83. The rivalry in this tale is between {person} and {other}.
+84. The quarrel in this tale is between {person} and {other}, over who gives the orders.
+85. The hold in this tale is the one that {person} and {other} have on each other.
+86. The secret in this tale is between {person} and {other}.
 87. {power} and {otherPower} are at odds.
 88. {power} and {otherPower} compete.
-89. The trouble is between {power} and {rightPower}, not {otherPower}.
-90. The rivalry is between {power} and {rightPower}, not {otherPower}.
+89. The trouble in this tale is between {power} and {rightPower}.
+90. The rivalry in this tale is between {power} and {rightPower}.
 
 src/data/people/goalFamilies.js, wants:
 
@@ -317,7 +421,7 @@ In the file named with each:
 114. {A}'s rivals have started asking {B} questions, since the two are family. (src/data/npcData.js, a tie of family)
 115. Sold off the settlement's emergency stores three months ago and reported them lost to the damp (src/data/stressInstitutionEffects.js)
 116. The damp was real, but the reserves were already gone. One date is missing from the paperwork (src/data/stressInstitutionEffects.js)
-117. The travellers who were robbed on the road are still asking how the raiders got through (src/data/people/titleSecretsPresentations.js)
+117. The people who were robbed are still asking how the raiders got through (src/data/people/titleSecretsPresentations.js)
 118. The last dream was of their own funeral (src/data/rareSecrets.js)
 119. It has begun to call them by name (src/data/rareSecrets.js)
 120. Twice since, it has come to their own door at night (src/data/rareSecrets.js)
@@ -358,3 +462,9 @@ src/domain/voices/roots.js, where a person comes from; {how} is by road, by the 
 152. Had trouble in another place, and came here {how} {when}.
 153. Came {how} {when}, to get away from trouble elsewhere.
 154. Left somewhere else in a hurry {when}, and came here {how}.
+
+src/data/people/widenedTieLines.js, a shared calling where the two do not do the same work:
+
+155. {A} and {B} answer for each other when people find fault with either.
+156. {A} and {B} lend each other a hand with whatever one of them cannot do alone.
+157. People who ask {A} for help are often sent on to {B}, who sends as many back.

@@ -21,6 +21,7 @@ import { CRISIS_ROWS } from '../../data/governmentGrid.js';
 import { reflexiveOf } from '../../data/people/personMention.js';
 import { castWantFactsOf, castWantOf } from '../../domain/crisis/castWants.js';
 import { veiledCardIdFor } from '../../domain/people/cardVeil.js';
+import { isChosen } from '../../domain/people/chosenLines.js';
 import { firstRankMembershipOf, membershipsOf, powerOrderOf } from '../../domain/people/membership.js';
 import { seatPowerOf } from '../../domain/seat/governmentRecord.js';
 import { crisisSecretTestOf, intentKeyOf } from './goals.js';
@@ -45,11 +46,11 @@ const REBELS_OF = Object.freeze(/** @type {Record<string, (born: string) => bool
 }));
 
 /**
- * Written by the maker: the pencil's mark, or a want without the mark of a deal. Whoever only stepped in for the crisis was dealt none.
+ * The maker's own: a want for now they chose or typed (`domain/people/chosenLines.js`), or one without the mark of a deal. Whoever only stepped in for the crisis was dealt none.
  * @param {Rec} card
  */
 const makersOwn = (card) => (card.goal ? !card.goal.intent?.short : !card.temporary)
-  || Object.keys(card._userEdits ?? {}).some((path) => path === 'goal' || path.startsWith('goal.'));
+  || isChosen(card, 'goal.short');
 
 /**
  * Who has a part in this crisis; a power that holds one has its first person speak for it.

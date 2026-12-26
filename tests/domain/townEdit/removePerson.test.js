@@ -14,6 +14,7 @@ import { seatCandidatesOf } from '../../../src/domain/dossier/seatHolder.js';
 import { forgeTowns, frozenSave } from './townEditTowns.js';
 import { butFigures, placeFaults } from '../../helpers/placesHold.js';
 import { placesAnew, withoutUnity } from '../../../src/domain/townEdit/placesAnew.js';
+import { linesToday } from '../../../src/domain/townEdit/linesToday.js';
 import { expectAbsentWithAnchor } from '../../helpers/anchoredNegatives.js';
 
 let towns;
@@ -183,7 +184,8 @@ describe('town editor: remove a person', () => {
     expect(alone.ok).toBe(true);
     // RE-AIMED 2026-12-24 (RANKS B): the door then puts everybody in their place, once, whatever the change was (placesAnew.js)
     const bare = withoutUnity(s);
-    expect(JSON.stringify(placesAnew(bare, removeKind.apply(structuredClone(bare), { kind: 'remove-person', id }).settlement, { stream: 'remove-person', laid: bare !== s }))).toBe(JSON.stringify(door.town.settlement));
+    // round 2: and then asks the lines of the others again (linesToday.js)
+    expect(JSON.stringify(linesToday(s, placesAnew(bare, removeKind.apply(structuredClone(bare), { kind: 'remove-person', id }).settlement, { stream: 'remove-person', laid: bare !== s }), { change: { kind: 'remove-person', id } }))).toBe(JSON.stringify(door.town.settlement));
     expect(door.delta.slice(0, alone.delta.length)).toEqual(alone.delta);
     expect(alone.left).toEqual(door.left);
   });

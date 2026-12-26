@@ -356,7 +356,7 @@ export function FactionRow({ settlement, r: row, i, last = false, isExp, onToggl
           <span style={{ fontSize: chromeFontSize(FS.xxs, mobile), color: c }}>{'↳'}</span>
           <span style={{ fontSize: proseFontSize(FS.xxs, mobile), color: swatch.inkMag3 }}>{memberCount} member{memberCount !== 1 ? 's' : ''}
             {ranked.map(({ npc, rank }) => (
-              <span key={npc.id || npc.name}>{` · ${RANK_WORD[rank]} `}<EntityLink id={entityIdFor('npc', npc, npc.name)} type="npc" fallback={npc.name} style={{ color: swatch.inkMag }} /></span>
+              <span key={npc.id || npc.name}>{ranked.some((x) => x.rank === 1) ? ` · ${RANK_WORD[rank]} ` : ' · '}<EntityLink id={entityIdFor('npc', npc, npc.name)} type="npc" fallback={npc.name} style={{ color: swatch.inkMag }} /></span>
             ))}
           </span>
         </div>

@@ -40,7 +40,7 @@ import {
   cardPowerParts, governingNameOf, cardOfficeOf, caretakerFormOf, groupCardsByFirstPower,
   UNRANKED_GROUP, NO_POWER_GROUP,
 } from '../../../domain/people/cardPowers.js';
-import { cardInstitutionDoorOf, cardRoleWordWithheldOf } from '../../../domain/people/cardDoor.js';
+import { cardInstitutionDoorOf, cardRoleWordWithheldOf, saidBeside } from '../../../domain/people/cardDoor.js';
 import { seatKeeperOf, seatedKeeperForm } from '../../../domain/people/seatKeeper.js';
 import { BORN_IN_LINE, bornToTheTitle, personShownOf, rulerNameShown, rulerTitleOn, seatTitleOnCard } from '../../../domain/seat/rulerTitleShown.js';
 import { shownHonorificOf } from '../../../domain/people/seatKeeperDisplay.js';
@@ -148,8 +148,10 @@ export function personOf(npc, { page, town, reader, placeNames, canAuthorNpc, ed
   const cardPowerTail = titled ? powerTailOf(personShownOf(page, npc), governingNameOf(town), false)
     : powerTailOf(npc, governingNameOf(town), !!npc?.id && seatKeeperOf(town)?.id === npc.id, { title: seatTitleOnCard(town, npc), keeperForm: seatedKeeperForm(town) });
   const cardLineTail = cardDoor || cardPowerTail;
-  const honorific = titled ? '' : shownHonorificOf(npc, town, page) || cardRoleWordWithheldOf(npc, page);
-  const nativeRole = cardDoor || born ? '' : NPC_ROLE_ARCHETYPES.includes(npc.role) ? humanizeNpcFacet(npc.role) : officeAsHeld(personShownOf(page, npc)) || '';
+  const ownHonorific = titled ? '' : shownHonorificOf(npc, town, page) || cardRoleWordWithheldOf(npc, page);
+  const ownRole = cardDoor || born ? '' : NPC_ROLE_ARCHETYPES.includes(npc.role) ? humanizeNpcFacet(npc.role) : officeAsHeld(personShownOf(page, npc)) || '';
+  const besideName = cardDoor ? '' : titled || npc.title; // R2 PERSONS, class 7: what the line prints beside the name already is said once
+  const nativeRole = saidBeside(ownRole, besideName) ? '' : ownRole, honorific = saidBeside(ownHonorific, besideName) ? '' : ownHonorific;
   const showRoleArchetype = roleArchetype && String(roleFacet) !== String(npc.role || '');
   const hasSubline = Boolean(born || nativeRole || showRoleArchetype || cardLineTail || honorific);
   const goalFacet = npcFacetOf(npcGoalShownOf(page, npc), 'goal');

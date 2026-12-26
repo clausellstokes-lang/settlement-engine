@@ -54,7 +54,7 @@ function honorificReadOf(card, settlement) {
   if (!inst) return { honorific: '', sexless: false };
   const c = recordOf(card);
   const place = settlement && typeof settlement === 'object'
-    ? { coastal: waterOf(/** @type {import('../facts/terrain.js').TerrainRecord} */ (settlement)).coast, culture: resolveSettlementCulture(/** @type {object} */ (settlement)) }
+    ? { coastal: waterOf(/** @type {import('../facts/terrain.js').TerrainRecord} */ (settlement)).coast, culture: resolveSettlementCulture(/** @type {object} */ (settlement)), tier: recordOf(settlement).tier }
     : {};
   const seed = `${String(c.id || c.name || '')}::${inst.name}`;
   const sex = honorificSexOf(c); // 127-14: the sex from the stored title (both pages alike); AR-17: or none in hand
@@ -85,3 +85,13 @@ export function faceNameOf(card, settlement) {
 }
 
 import { honorificSexOf, SEX_NOT_IN_HAND } from '../../data/holderTitleForms.js'; // CULTURE-TRUE 127 (127-14); AR-17
+
+/**
+ * Whether a role is the same words as the title that a card's line prints beside the name already (R2 PERSONS, class 7): a person of no
+ * house and no power has the one for the other, and it is said once.
+ * @param {unknown} role @param {unknown} title @returns {boolean}
+ */
+export function saidBeside(role, title) {
+  const words = (/** @type {unknown} */ v) => (typeof v === 'string' ? v.trim().toLowerCase() : '');
+  return words(role) !== '' && words(role) === words(title);
+}

@@ -156,6 +156,9 @@ function olderLackOfChain(s, line, seen) {
   return { state: 'short', nouns: from.map((id) => wareNameOf(FEEDER_GOOD[id])).filter((noun) => noun !== null) };
 }
 
+/** The states of a chain that works (`chainUnderCrisis.js`'s own set). */
+const WORKS = new Set(['running', 'operational', 'entrepot']);
+
 /**
  * A chain as its card prints it, on every surface: the chain the card draws, its state, the word beside its name ('' where it prints
  * none) and the crisis's mark where one stands in the word's place.
@@ -165,8 +168,10 @@ function olderLackOfChain(s, line, seen) {
  */
 export function chainLineShown(settlement, chain) {
   const s = rec(settlement);
-  const shown = settlement ? chainCardUnderCrisis(s, /** @type {any} */ (chain), /** @type {C} */ (/** @type {any} */ (chainAsShown)(chain, s))) : chain;
-  const crisis = settlement ? chainCrisisKind(s, /** @type {any} */ (chain), shown) : null;
+  const drawnAs = settlement ? chainCardUnderCrisis(s, /** @type {any} */ (chain), /** @type {C} */ (/** @type {any} */ (chainAsShown)(chain, s))) : chain;
+  const crisis = settlement ? chainCrisisKind(s, /** @type {any} */ (chain), drawnAs) : null;
+  // lowered for a crisis of which nothing here bears the mark: it runs, and what it lacks is its institutions' to say
+  const shown = settlement && !crisis && drawnAs?.status === 'impaired' && WORKS.has(String(chain?.status ?? '')) && stoppingCrisesOf(s).length > 0 ? { ...drawnAs, status: chain.status } : drawnAs;
   const mark = crisis ? crisisMarkText(s, crisis) : null;
   if (crisis && mark) return { chain: shown, state: STOPPED_WORD[crisis] ?? null, word: '', mark, lack: null };
   const status = String(shown?.status ?? '');

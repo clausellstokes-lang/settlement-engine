@@ -34,7 +34,7 @@ import { isViabilityItem } from '../../domain/display/viabilityFilter.js';
 // SEAM-PDF item 3 (2026-11-17; BAR6-ECON's C88465): the complexity label as the Economics tab prints it (no "Subsistence" beside a
 // purse past survival), the one reading (`labelBands.js :: complexityLabelShown`), at every print of it below.
 import { complexityLabelShown } from '../../domain/display/labelBands.js';
-import { choiceShown, outlookItemShown } from '../../domain/display/outlookShown.js';
+import { choicesShown, outlookItemShown } from '../../domain/display/outlookShown.js';
 import { criticalIssuesOf, stressEffectsOf, viabilityIssueText } from '../../domain/display/validationOnPage.js';
 // BAR7-CARDS (2026-11-17): the Outlook's impaired list and a person's house mark, read by the tabs' own leaves.
 import { stressEffectsShown } from '../../domain/display/impairedListShown.js';
@@ -369,10 +369,10 @@ function overviewSlice(active, ai, useAi) {
   }));
   const conflicts = (s?.conflicts || []).map(c => ({
     parties: c?.parties || [],
-    issue: c?.issue,
-    stakes: c?.stakes,
+    issue: riteLineShown(c?.issue, s),
+    stakes: riteLineShown(c?.stakes, s),
     intensity: normSeverity(c?.intensity),
-    description: c?.description,
+    description: riteLineShown(c?.description, s),
     hooks: cleanHooks(c?.plotHooks), pointPeople: pointLineWords(pointLineOf(s, c)), // who stands for each power, read as it is printed; nothing of it is stored
   }));
   const ec = s?.economicState || {};
@@ -539,10 +539,10 @@ function powerSlice(active) {
 
   const conflicts = (s?.conflicts || []).map(c => ({
     parties: c?.parties || [],
-    issue: c?.issue,
-    stakes: c?.stakes,
+    issue: riteLineShown(c?.issue, s),
+    stakes: riteLineShown(c?.stakes, s),
     intensity: normSeverity(c?.intensity),
-    description: c?.description,
+    description: riteLineShown(c?.description, s),
     hooks: cleanHooks(c?.plotHooks), pointPeople: pointLineWords(pointLineOf(s, c)), // who stands for each power, read as it is printed; nothing of it is stored
   }));
 
@@ -685,7 +685,7 @@ function viabilitySlice(active) {
     stressConsequences:    stressConsequences.map(c => outlookItemShown(c)),
     magicDependency:       !!dp?.magicDependency,
     activeMagicChains:     v?.activeMagicChains?.length ? v.activeMagicChains : activeMagicChains,
-    byDesignContradictions: (v?.byDesignContradictions?.length ? v.byDesignContradictions : byDesignContradictions).map(choiceShown),
+    byDesignContradictions: choicesShown(v?.byDesignContradictions?.length ? v.byDesignContradictions : byDesignContradictions),
     magicProfile,
   };
 }
@@ -1065,4 +1065,5 @@ import { crisisStoryOf } from '../../domain/crisis/crisisStory.js'; // at the en
 import { dealingShown } from '../../domain/display/dealingShown.js';
 import { chainsOnPage } from '../../domain/display/chainsOnPage.js'; // E5: the chains a page prints
 import { pointLineOf, pointLineWords } from '../../domain/display/pointPeopleLine.js'; // who stands for each power in a conflict; at the end of the file, so no cited line moves
+import { riteLineShown } from '../../domain/display/riteOfTheDead.js'; // a quarrel over a grave, where the dead are burned; at the end of the file, so no cited line moves
 import { stabilityShown } from '../../domain/display/stabilityWords.js'; // ROUND 2 (force): the word on order beside the badge as printed

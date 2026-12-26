@@ -10,8 +10,8 @@
  *     gives (`power/rosterText.js`, as at a birth);
  *   - A CRISIS: its stake goes, and a part it played is cast again on the powers that stand, or stands empty.
  *
- * ONE EXCEPTION, the standing rule: a conflict keeps it, by its name alone (`houseWorking.js :: goesWithItsPower`). The seat's own record
- * of the power that ruled before the Occupiers stays too: it comes back with it.
+ * A CONFLICT WITH IT ENDS at the step's end or passes with the seat (`peaceEnds.js`, the chair's word on R82 of 2026-12-25); only one its maker
+ * chose or wrote words on keeps it, by its name alone. The seat's own record of the power that ruled before the Occupiers stays: it comes back with it.
  *
  * WHERE A POWER JOINS with nobody of its own, its first person is set as a choice of who rules sets one (`rulerChoose.js :: seatAFirst`).
  * Every draw is on a stream of this step's own. The settlement handed in is not written; the same object comes back where nothing left.
@@ -28,6 +28,7 @@ import { nameOf } from '../rulingPower.js';
 import { leavingStream, powerWordsLeave } from './goneWords.js';
 import { castsToday, crisesStanding } from '../../generators/people/crisisCastToday.js';
 import { rememberNames } from './makersNames.js';
+import { makersWant } from './personAttribute.js';
 import { seatAFirst } from './rulerChoose.js';
 import { wholeNameTest } from './wholeName.js';
 import { isEdited } from '../userEdits.js';
@@ -167,11 +168,16 @@ export function gonePowerLines(kindMade, ended) {
   return { lines, left };
 }
 
-/** What a step leaves, less what its end put right: a membership of a power that left, a power with nobody of its own, a part in a crisis somebody has now. @param {import('./delta.js').LeftLine[]} left @param {Rec} ended @returns {import('./delta.js').LeftLine[]} */
+/** What a step leaves, less what its end put right: a membership of a power that left, a power with nobody of its own, a part in a crisis somebody has now, a want of the maker's choice that went after all; and none twice. @param {import('./delta.js').LeftLine[]} left @param {Rec} ended @returns {import('./delta.js').LeftLine[]} */
 export function stillLeft(left, ended) {
   const held = new Set(list(ended.npcs).flatMap((p) => list(p.memberships).map((m) => String(m.power))));
   const stands = new Set(namesOf(ended));
   const parts = new Set(crisesStanding(ended).flatMap((e) => list(e.cast?.roles).map((r) => `${String(e.type)}:${String(r.role)}`)));
-  return left.filter((l) => l.cause === 'role_empty' ? !parts.has(l.thing?.kind === 'crisis' ? `${String(l.thing.type)}:${String(l.where)}` : String(l.where)) : l.cause === 'membership_power_gone' ? held.has(String(l.where))
+  const cards = new Map(list(ended.npcs).map((p) => [String(p.id), p]));
+  const chosen = (/** @type {import('./delta.js').LeftLine} */ l, /** @type {number} */ i) => {
+    const card = cards.get(String(l.thing?.id));
+    return !!card && makersWant(card, l.where === 'goal.long' ? 'long' : 'short') && left.findIndex((x) => x.cause === l.cause && x.where === l.where && x.thing?.id === l.thing?.id) === i;
+  };
+  return left.filter((l, i) => l.cause === 'goal_unfit' && l.where ? chosen(l, i) : l.cause === 'role_empty' ? !parts.has(l.thing?.kind === 'crisis' ? `${String(l.thing.type)}:${String(l.where)}` : String(l.where)) : l.cause === 'membership_power_gone' ? held.has(String(l.where))
     : l.cause === 'no_member' ? stands.has(String(l.thing?.name)) : l.cause !== 'power_without_member' || !held.has(String(l.thing?.name)));
 }

@@ -15,6 +15,7 @@
  */
 import { bornNameOf } from '../../data/basePowerNames.js'; // POWER LAW 5: a base power's new name reads as its old name
 import { getInstFlags, getStressFlags, pick, randInt } from '../helpers.js';
+import { demandsOf, methodOf } from '../historyTemplate.js';
 
 // ─── priorityMult ─────────────────────────────────────────────────────────────
 // Convert a 0–100 priority/influence score to a 0–2 multiplier centred at 1.
@@ -110,17 +111,12 @@ export const generateTradeNarrative2 = (category, context) => {
 
   switch (category) {
     case 'economic': {
-      const demands = incomeSources.some(s => s.toLowerCase().includes('guild'))
-        ? 'guild recognition and fair wages'
-        : incomeSources.some(s => s.toLowerCase().includes('port'))
-          ? 'docking rights and fair tariffs'
-          : 'better working conditions';
       return {
         '{resource}': primaryExport.toLowerCase(),
         '{guild_name}': dominantGuild,
         '{route_type}': historyRouteType,
         '{destination}': historyDestination,
-        '{demands}': demands,
+        '{demands}': demandsOf(incomeSources),
         '{bank_name}': pick(['Golden Scales', 'Iron Vault', "Merchant's Crown", 'Silver Ledger']),
         '{frequency}': route === 'crossroads' ? 'weekly' : 'seasonal',
       };
@@ -134,13 +130,6 @@ export const generateTradeNarrative2 = (category, context) => {
           democratic: 'the popular assembly',
           council: 'the council',
         }[govType] || 'the governing authority';
-      const method = bornNameOf(dominantFaction).toLowerCase().includes('merchant')
-        ? 'economic pressure'
-        : bornNameOf(dominantFaction).toLowerCase().includes('military')
-          ? 'armed negotiation'
-          : bornNameOf(dominantFaction).toLowerCase().includes('guild')
-            ? 'guild coalition'
-            : 'legal manoeuvring';
       const faction = bornNameOf(dominantFaction).toLowerCase().includes('merchant')
         ? 'the merchant guilds'
         : bornNameOf(dominantFaction).toLowerCase().includes('military')
@@ -150,7 +139,7 @@ export const generateTradeNarrative2 = (category, context) => {
             : 'the common people';
       return {
         '{authority}': authority,
-        '{method}': method,
+        '{method}': methodOf(dominantFaction),
         '{faction}': faction,
         '{former_ruler}': pick(['the previous governing family', 'the regional empire', 'the old council']),
         '{family_name}': pick(['Aldermere', 'Greystone', 'Vanthorpe', 'Coldmoor']),

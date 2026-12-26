@@ -502,8 +502,15 @@ export const FIRSTPAINT2_LAZY_DOMAIN = [
   // WHO TAKES A TOLL (round 2 of 2026-12-25): asked by the forge, by the chains and by the lazy pages; it reads defenseFacts.js above, so by the derivation
   // it closed the same ring. @guarded-by tests/build/bootSmoke.test.js (stage 1).
   '/src/domain/facts/tollTaken.js',
+  // ROUND 2 of 2026-12-25, persons: the same ring by one more leaf that the forge and the lazy pages read: it reads data/npcData.js, which by the derivation
+  // rode `data-shared-lazy` and waited for `engine-shared-lazy`, which waits for it. @guarded-by tests/build/bootSmoke.test.js (stage 1).
+  '/src/domain/people/tieToldAlone.js',
   '/src/domain/voices/roots.js', // where a person comes from and whom they are married to: read by the lines of the people, by the lazy cards and the rumours
   '/src/domain/voices/bonds.js',
+  // The same ring (round 1 of 2026-12-25): the hooks of a crisis, which a generator reads, name a house and say a line of the dead by these two, and
+  // both read the houses' names, which ride here. @guarded-by tests/build/bootSmoke.test.js (stage 1).
+  '/src/domain/display/houseNamedPlainly.js',
+  '/src/domain/display/riteOfTheDead.js',
   '/src/domain/dossier/powerStrata.js',
   '/src/domain/dossier/seatHolder.js',
   '/src/domain/entities/factionRoleCatalog.js',
@@ -557,7 +564,7 @@ export const FIRSTPAINT2_LAZY_DOMAIN = [
   // facts/crisisKind.js is NOT pinned here since 2026-12-22: the seat's passage (seat/changeOfRuler.js, which the store reaches through
   // rulingPower.js and crisisLifecycle.js) reads it, so the first load holds it and it rides engine-core with its readers.
   '/src/domain/facts/defence.js',
-  '/src/domain/facts/factsOf.js',
+  '/src/domain/facts/factsOf.js', '/src/domain/facts/workHeldUp.js', '/src/domain/facts/theftForWant.js', // ROUND 2, wealth: two new leaves of factsOf.js, read by it and by lazy display modules alone, so they ride with it
   '/src/domain/facts/famine.js',
   '/src/domain/facts/guild.js',
   '/src/domain/facts/institutions.js',

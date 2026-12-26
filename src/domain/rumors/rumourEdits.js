@@ -66,7 +66,7 @@ function choiceOf(raw) {
   if (!c) return null;
   /** @type {RumourChoice} */ const out = {};
   if (typeof c.words === 'string' && c.words.trim()) out.words = c.words;
-  if (typeof c.truth === 'string' && c.truth.trim()) out.truth = c.truth;
+  if (typeof c.truth === 'string' && c.truth.trim()) out.truth = c.truth; // chosen or typed, printed as it is stored
   if (Number.isInteger(c.line) && c.line >= 0) out.line = c.line;
   const people = rec(c.people);
   if (people) {
@@ -159,9 +159,11 @@ export function rumourTruthOf(s, matter, ids, line = '') {
     if (with_) return { kind: 'false', so: 'so.true.bond', names: { person: a, other: with_ } };
     return { kind: 'false', so: 'so.false.nothing', names: { target: a } };
   }
-  // a dead wrong rumour's small matter: its note, as the set reads it (`townRumors.js :: composeRumors`)
+  // a dead wrong rumour's small matter: its note, as the set reads it (`townRumors.js :: composeRumors`). IT IS TRUE ONLY WHERE THE RECORD HOLDS THE THING
+  // ITSELF, somebody they are courting; the words of a card that speak of the like (`heldByTheCard.js`) pass a tale over and prove none
   const debtor = !!debtOf(a);
-  return { kind: 'false', so: npc?.secret || debtor ? 'so.false.something' : 'so.false.nothing', names: { target: a } };
+  const held = matter === 'sweetheart' && bondsOf(s).get(a)?.present?.kind === 'courting';
+  return { kind: held ? 'true' : 'false', so: npc?.secret || debtor ? 'so.false.something' : 'so.false.nothing', names: { target: a } };
 }
 
 /**
@@ -238,6 +240,6 @@ export function debtTruthOf(ties, a, b, line = '') {
     if (line === NAMES_NO_SIDE) return { kind: 'true', so: `so.debt.between${favour}`, names };
     return { kind: 'half', so: favour ? 'so.debt.back-favour' : 'so.half.debt', names };
   }
-  if (own.length) return { kind: 'false', so: 'so.true.debt', names: { person: a, other: str(own[0].to) } };
+  if (own.length) { const held = heldByTie(own[0]); return { kind: 'false', so: held === 'money' ? 'so.true.debt' : `so.debt.${held}`, names: { person: a, other: str(own[0].to) } }; }
   return { kind: 'false', so: 'so.false.debt', names: { target: a } };
 }

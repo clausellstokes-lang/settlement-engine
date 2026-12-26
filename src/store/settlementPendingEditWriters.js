@@ -13,6 +13,7 @@ import { recordCanonFlavorEntryImpl } from './settlementRenameHelpers.js';
 import { nameOf } from '../domain/rulingPower.js';
 import { stampMembershipsVeil, stampVeil } from '../domain/people/cardVeil.js';
 import { handPlacesOf } from '../domain/people/membership.js';
+import { writeWant } from '../domain/people/chosenLines.js';
 
 const TABLE_SOURCE = 'table';
 // The CLOSED set of engine events a table record may reach. Closedness is the
@@ -102,10 +103,7 @@ export function applyNpcOp(get, set, edit) {
           dominant: payload.value,
         };
       } else if (payload.facetKind === 'goal') {
-        npc.goal = {
-          ...(npc.goal || {}),
-          short: payload.value,
-        };
+        writeWant(npc, 'short', payload.value); // as the page of one person writes it: no want of the forge's beside it, and the maker's mark
       }
     } else if (kind === 'reassign-npc') {
       const target = payload.target;

@@ -9,6 +9,7 @@ import { applyTownChange } from '../../../src/domain/townEdit/door.js';
 import { crisesOf } from '../../../src/domain/townEdit/houseCrisis.js';
 import { CRISIS_WAS, withoutMemory } from '../../../src/domain/townEdit/firstPlace.js';
 import { unlistedDifferences } from '../../helpers/townEditProof.js';
+import { movedForNothing } from '../../helpers/linesOfAfter.js';
 import { forgeTowns, frozenSave } from './townEditTowns.js';
 import { expectPresentThenAbsent } from '../../helpers/anchoredNegatives.js';
 import { STRESS_TO_TENSION } from '../../../src/generators/history/historyPolicyData.js';
@@ -35,10 +36,13 @@ const heldPeople = (s, next, r) => {
 
 // RE-AIMED 2026-12-24 (583d8aac5e, the owner's order of 2026-12-23): the past is held; of the tensions of today, those the crisis brings come
 // with it and leave with it, and every other stands letter for letter
+// RE-AIMED 2026-12-25 (round 2, the lane "after", class 3): of such a trouble the hooks alone are asked again, since a crisis moves what they lean on;
+// one that the settlement still bears stays letter for letter (`movedForNothing`)
 const pastOf = ({ currentTensions: _today, ...past }) => past;
 const tensionsMoved = (s, next, type) => {
   const [was, now] = [s, next].map((x) => x.history.currentTensions);
-  const apart = (a, b) => a.filter((t) => !b.some((x) => JSON.stringify(x) === JSON.stringify(t)));
+  const bare = ({ plotHooks: _asked, ...rest }) => JSON.stringify(rest);
+  const apart = (a, b) => a.filter((t) => !b.some((x) => bare(x) === bare(t)));
   const ofTheCrisis = (t) => t.type === STRESS_TO_TENSION[type] || !!t.specificIssue;
   return { now, came: apart(now, was), left: apart(was, now), ofTheCrisis };
 };
@@ -60,6 +64,7 @@ describe('the crisis kinds', () => {
       expect(pastOf(next.history), t.label).toEqual(pastOf(s.history));
       const { came, left, ofTheCrisis } = tensionsMoved(s, next, type);
       expect(left, t.label).toEqual([]);
+      expect(movedForNothing(s, next), t.label).toEqual([]);
       expect(came.filter((x) => !ofTheCrisis(x)), t.label).toEqual([]);
       expect(r.delta.filter((l) => l.op === 'add' && l.thing.kind === 'tension' && l.cause === 'crisis_added').length, t.label).toBe(came.length);
       heldPeople(s, next, r);

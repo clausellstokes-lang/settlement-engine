@@ -1,6 +1,7 @@
 /**
  * A POWER THAT LEFT THE LIST IS NAMED NO MORE (SAMPLE CURES S2, 2026-12-23). Whatever step made it leave, at the step's end nobody is a member
- * of it, a person's other shares close up to one, and no line of the record names it as a power of the place; a conflict alone keeps its name.
+ * of it, a person's other shares close up to one, and no line of the record names it as a power of the place; a conflict with it ends, or
+ * passes to the new holder of the seat (the chair's word on R82, 2026-12-25).
  */
 import { beforeAll, describe, expect, test } from 'vitest';
 import { expectPresentThenAbsent } from '../../helpers/anchoredNegatives.js';
@@ -59,8 +60,17 @@ describe('the Elders and the Officials leave with the seat', () => {
       expect(after.npcs.map((p) => p.id)).toEqual(s.npcs.map((p) => p.id));
       expect(after.powerStructure.factions.filter((f) => !f.desc).map((f) => f.faction)).toEqual(s.powerStructure.factions.filter((f) => !f.desc).map((f) => f.faction));
       closedUp(s, after, plain);
-      // a conflict keeps the power, by its name alone
-      expect(after.conflicts).toEqual(s.conflicts);
+      // SET TO THE CHAIR'S WORD ON R82 (2026-12-25; it held "a conflict keeps the power, by its name alone"): a conflict ends when one of its
+      // parties is no longer a power of the place (the plain holder, or a power of the working that left with it), or passes to the new
+      // holder of the seat with its matter; every conflict between two powers that are still listed stands as it stood
+      const listed = new Set(after.powerStructure.factions.map((f) => f.faction));
+      expect(after.conflicts.filter((c) => !c.parties.every((name) => listed.has(name))), power).toEqual([]);
+      expect(after.conflicts.filter((c) => !c.parties.includes(power) || s.conflicts.some((x) => JSON.stringify(x) === JSON.stringify(c))), power).toEqual(s.conflicts.filter((c) => c.parties.every((name) => listed.has(name))));
+      for (const c of after.conflicts.filter((x) => !s.conflicts.some((y) => JSON.stringify(y) === JSON.stringify(x)))) {
+        const old = s.conflicts.find((x) => x.issue === c.issue);
+        expect([old?.parties.map((name) => (name === plain ? power : name)), old?.stakes, old?.intensity], `${power}: ${c.issue}`).toEqual([c.parties, c.stakes, c.intensity]);
+      }
+      expect(after.powerStructure.conflicts, power).toEqual(after.conflicts);
     }
   }, 120_000);
 

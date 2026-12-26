@@ -41,6 +41,8 @@ const SEEDS = ['dp-city-1', 'dp-city-101', 'dp-village-0', 'dp-city-15', 'dp-cit
   'dp-town-732',
   // RE-KEYED 2026-12-25: dp-town-27 -> dp-town-245, for row 8 (the food on a neighbour's step): no birth above draws it today; the lowest dp-town that does
   'dp-town-245',
+  // THE FLOOR STANDS, THE SAMPLE GROWS (2026-12-25): no birth above draws row 4 today, since a secret is asked whether it fits the person; the lowest dp-town that does
+  'dp-town-13',
   'dp-city-70', 'dp-hamlet-77', 'dp-village-34']; // the last three, 2026-12-22 (the names by people, the grid of governments): the lowest that hold rows 5, 9 and 10 today; RE-AIMED 2026-12-22 by NAMES WIRE 4 (the owner's order, one people a town): the lowest dp-city that holds the "cannot bring ... to sell it" row, which the renamed towns no longer draw
 /** @type {Record<string, any>} */ const towns = {};
 beforeAll(async () => {

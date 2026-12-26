@@ -1,6 +1,6 @@
 import { withConflictRelations } from './factionDynamics.js'; import { powersAtTheEnd } from './power/tiesToday.js'; import { wordsAtFinalShares } from './density/applyDensityLaw.js'; import { settleInsurgencyToRecord } from './stressNarrative.js'; import { settleSeatWhyToRecord } from '../domain/seat/whyThisGovernment.js'; // P19; the powers' words after the last move of a share
 import { settleArcaneToPractitioners, settleClergyToFinalRoster } from './power/claimStanding.js'; // TAIL-POWERS-B-4 P31 (1); TAIL-CONTENT-CLOSE-1
-import { settleCardPlacesToRecord, settleConstraintsToRecord } from './npcStructure.js'; import { settleTroubleHooksToRecord } from './history/troubleHooksOf.js'; import { mintedLordsAtStanding } from './people/castPowers.js'; import { settleSeatHolderToRecord } from './power/factionStanding.js'; // SEAT-10 U6 (E65): the final-record pass
+import { settleCardLinesToRecord, settleCardPlacesToRecord, settleConstraintsToRecord } from './npcStructure.js'; import { settleTroubleHooksToRecord } from './history/troubleHooksOf.js'; import { mintedLordsAtStanding } from './people/castPowers.js'; import { settleSeatHolderToRecord } from './power/factionStanding.js'; // SEAT-10 U6 (E65): the final-record pass
 import { settleStandingToRoster, standingForceOf, standingRosterOf } from './power/rosterText.js'; import { settleCrisisMoves } from './power/crisisBonds.js';
 import { seatPassingWares } from './computeActiveChains.js';
 import { weighedProsperityOf, weighFinalRecord, withoutForcedToggles } from './weightPass.js'; // TOWN WEIGHT 2: the rule of weight on the final record
@@ -68,6 +68,8 @@ import { boundReflexives } from '../data/people/personMention.js'; import { deal
  * @param {Object}  [options]
  * @param {string}  [options.seed]  - Seed for deterministic generation. Auto-generated if omitted.
  * @param {Function} [options.onStep] - Callback after each step: (name, ctx, patch) => void
+ * @param {{ people?: number, stores?: number }} [options.held] - A town worked again (townEdit/houseWorking.js): the number of people its record
+ *   holds, never drawn anew, and the months in store of one whose famine already runs, never drawn on for a year again
  * @param {Function} [options.onComplete] - Callback after the full pipeline finishes,
  *   receives the final accumulated context. The store captures this as `lastCtx`
  *   (used for diagnostics / the pipeline rail). Existing callers that ignore this
@@ -155,7 +157,7 @@ export function generateSettlementPipeline(config = {}, importedNeighbour = null
   };
 
   const prosperityAlone = options.prosperityAlone === true;
-  const run = () => runPipeline(initialContext, rng, { onStep: options.onStep, pins: /** @type {{ pins?: Record<string, unknown> }} */ (options).pins, ...(prosperityAlone ? { until: 'generateNarratives' } : {}) });
+  const run = () => runPipeline(initialContext, rng, { onStep: heldFigures(options), pins: /** @type {{ pins?: Record<string, unknown> }} */ (options).pins, ...(prosperityAlone ? { until: 'generateNarratives' } : {}) });
 
   const finalCtx = options.customContent !== undefined
     ? withCustomContent(options.customContent, run)
@@ -217,7 +219,7 @@ export function generateSettlementPipeline(config = {}, importedNeighbour = null
 
   const standingsWrittenOn = standingRosterOf(finalCtx.settlement?.powerStructure?.factions);
   if (!Object.hasOwn(/** @type {{ pins?: Record<string, unknown> }} */ (options).pins ?? {}, 'powerStructure')) finalCtx.settlement = settleCrisisMoves(finalCtx.settlement); // the grid's law: the houses asked again, with their people's ties and the powers' quarrels
-  if (/** @type {{ unweighed?: boolean }} */ (options).unweighed !== true) weighFinalRecord(finalCtx.settlement, () => generateSettlementPipeline(withoutForcedToggles(config), importedNeighbour, { seed, customContent: options.customContent, prosperityAlone: true, passing: options.passing }), /** @type {{ pins?: Record<string, unknown> }} */ (options).pins ?? null); // TOWN WEIGHT 2 (the chair's ruling (B) of 2026-12-19): the rule of weight; the second run only where a forced institution weighs; TOWN SECOND 1 (the chair's ruling of 05:25 UTC on 2026-12-20): not where the town editor's institution kinds ask with `unweighed`, whose seam lays the rule once
+  if (/** @type {{ unweighed?: boolean }} */ (options).unweighed !== true) weighFinalRecord(finalCtx.settlement, () => generateSettlementPipeline(withoutForcedToggles(config), importedNeighbour, { seed, customContent: options.customContent, prosperityAlone: true, passing: options.passing, held: options.held }), /** @type {{ pins?: Record<string, unknown> }} */ (options).pins ?? null); // TOWN WEIGHT 2 (the chair's ruling (B) of 2026-12-19): the rule of weight; the second run only where a forced institution weighs; TOWN SECOND 1 (the chair's ruling of 05:25 UTC on 2026-12-20): not where the town editor's institution kinds ask with `unweighed`, whose seam lays the rule once
   if (finalCtx.settlement?.powerStructure?.seat && !Object.hasOwn(/** @type {{ pins?: Record<string, unknown> }} */ (options).pins ?? {}, 'powerStructure')) { // the grid's law: the standing sentences on the last figures (Organized Crime's is laid last)
     finalCtx.settlement.powerStructure = settleStandingToRoster(finalCtx.settlement.powerStructure, standingsWrittenOn, standingForceOf(finalCtx.settlement.institutions));
   }
@@ -233,10 +235,10 @@ export function generateSettlementPipeline(config = {}, importedNeighbour = null
   const conflictBefore = finalCtx.settlement?.powerStructure?.recentConflict;
   if (finalCtx.settlement?.powerStructure) finalCtx.settlement.powerStructure = powersAtTheEnd(finalCtx.settlement, { held: Object.hasOwn(/** @type {{ pins?: Record<string, unknown> }} */ (options).pins ?? {}, 'powerStructure') }); // and the grid's law: every tie, the word for stability and the levy's sentence on the finished record (power/tiesToday.js)
   if (conflictBefore && finalCtx.settlement.pressureSentence === conflictBefore) finalCtx.settlement.pressureSentence = finalCtx.settlement.powerStructure.recentConflict; // a pressure line that is the recent conflict follows it
-  settleCastsToRecord(finalCtx.settlement); if (!Object.hasOwn(/** @type {{ pins?: Record<string, unknown> }} */ (options).pins ?? {}, 'npcs')) { layCrisisWants(finalCtx.settlement); settleCardPlacesToRecord(finalCtx.settlement); } // who a crisis touches, and that crisis in what they want, on the finished record
+  settleCastsToRecord(finalCtx.settlement); if (!Object.hasOwn(/** @type {{ pins?: Record<string, unknown> }} */ (options).pins ?? {}, 'npcs')) { settleWantsToRecord(finalCtx.settlement); layCrisisWants(finalCtx.settlement); settleCardLinesToRecord(finalCtx.settlement); settleCardPlacesToRecord(finalCtx.settlement); } // who a crisis touches, and that crisis in what they want, on the finished record
   settlePriceLines(finalCtx.settlement); // the stored sentences that state a price, on the stored prices; after the prices are worked
   settleIncomesToRecord(finalCtx.settlement); // an income the finished lists do not bear out leaves; nothing below or above reads it again
-  seatPassingWares(finalCtx.settlement?.economicState, finalCtx.settlement?.config, finalCtx.goodsToggles); // what passes through, last of all: nothing counts it, and the maker can take it off
+  seatPassingWares(finalCtx.settlement?.economicState, finalCtx.settlement?.config, finalCtx.goodsToggles); settleStreetToExports(finalCtx.settlement); // what passes through, last of all: nothing counts it, and the maker can take it off; and the street beside that list
   if (finalCtx.settlement && !['npcs', 'relationships'].some((key) => Object.hasOwn(/** @type {{ pins?: Record<string, unknown> }} */ (options).pins ?? {}, key))) finalCtx.settlement = peopleLinesThatFit(finalCtx.settlement); // the lines of the people and their ties, true of them, on the finished record; a held cast stays as held
   if (typeof options.onComplete === 'function') {
     try { options.onComplete(finalCtx); } catch (e) { console.warn('[pipeline] onComplete threw:', e); }
@@ -808,9 +810,24 @@ export function regenHistoryPipeline(settlement, handedConfig, options = {}) {
 import { seatedRulerOf } from '../domain/seat/seatOffice.js'; // GOVERNMENT ONE 7: whose first the seat's person is; at the end, so no cited line moves
 import { personShownOf } from '../domain/seat/rulerTitleShown.js'; import { titleAsHeld } from '../domain/seat/titleAsHeld.js'; // R90: a sentence of a birth names the ruler by the official title, in the ruler's form
 import { settleCastToFinalShares } from '../domain/crisis/castAtFinalShares.js'; import { settleCastsToRecord } from './people/crisisCastToday.js'; // the cast's words on a power's weight, and under the grid's law the cast read once more on the finished record; at the end, so no cited line moves
-import { layCrisisWants } from './people/crisisWants.js'; // what a crisis's people want because of it
+import { settleWantsToRecord } from './people/wantsStand.js'; import { layCrisisWants } from './people/crisisWants.js'; // what a crisis's people want because of it
 import { settlePriceLines } from './settlePriceLines.js'; // the sentences that state a price; at the end, so no cited line moves
 export const dealTroubleHooks = settleTroubleHooksToRecord; // a changed place deals a trouble's hooks again (domain/townEdit/houseWorking.js)
 import { peopleLinesThatFit } from '../domain/people/linesThatFit.js'; // at the end of the file, so no cited line moves
 import { layUnity, withoutUnity } from './people/unity.js'; // a power's figure by the unity of its people, laid again where the people are
-import { settleIncomesToRecord } from './economy/settleIncomesToRecord.js'; // the incomes beside the finished lists; at the end, so no cited line moves
+import { settleStreetToExports } from './narrative/streetAtFinalExports.js'; import { settleIncomesToRecord } from './economy/settleIncomesToRecord.js'; // the incomes beside the finished lists; at the end, so no cited line moves
+
+/**
+ * The callback after each step, with what a town worked again holds laid over what its settings would give it (`options.held`).
+ * @param {{ onStep?: Function, held?: { people?: number, stores?: number } }} options @returns {Function | undefined}
+ */
+function heldFigures({ onStep, held }) {
+  if (!held) return onStep;
+  return (/** @type {string} */ name, /** @type {Record<string, any>} */ ctx, /** @type {unknown} */ patch) => {
+    if (name === 'resolveConfig') {
+      if (Number.isFinite(held.people)) ctx.population = held.people;
+      if (Number.isFinite(held.stores) && ctx.effectiveConfig) ctx.effectiveConfig._storesHeld = held.stores;
+    }
+    onStep?.(name, ctx, patch);
+  };
+}

@@ -600,7 +600,7 @@ describe('K12-S3: THE GENERATOR\'s LATER MENTION FOLLOWS THE RENAME (the thirtee
   // (`data/people/personMention.js :: secondMentions`). Where the generator's own function reproduces the sentence from the
   // full name, the later mention takes the form that function gives the NEW name; anywhere else the sentence is left to the rule.
   /** @param {any} s @param {string} needle */ const lineWith = (s, needle) => strings(s).find((t) => t.includes(needle));
-  it('C dp-thorp-135: "... Kolbrand Torfason\'s position, and Torfason would like ..." follows: "... Odalric Venn\'s position, and Venn would like ..."; back byte for byte', () => {
+  it('C dp-thorp-135: "... Kolbrand Torfason\'s friends, and Torfason would like ..." follows: "... Odalric Venn\'s friends, and Venn would like ..."; back byte for byte', () => {
     const s = born.T5200; const line = lineWith(s, ', and Torfason would like');
     expect(line, 'the premise: the later mention').toBeTruthy();
     const rec = clone(s); applyNpcRenameToSettlement(rec, 'Kolbrand Torfason', NEW);
@@ -612,7 +612,7 @@ describe('K12-S3: THE GENERATOR\'s LATER MENTION FOLLOWS THE RENAME (the thirtee
     // The reader counted 36 later mentions in those homes on its sample (31 in the prominent tie, 5 in the pressure sentence); since
     // K12-S6 every other tested one rode an edge's rule. C dp-thorp-135's own sentence, set in the two homes that hold no id.
     const s = born.T5200; const line = String(lineWith(s, ', and Torfason would like'));
-    expect(line, 'the premise: the later mention').toContain('Kolbrand Torfason\'s position');
+    expect(line, 'the premise: the later mention').toContain('Kolbrand Torfason\'s friends'); // RE-AIMED 2026-12-25: old "wants ...'s position", new "envies ...'s friends", why: nobody wants a post they could never hold (slips/people)
     const rec0 = clone(s); rec0.relationships = []; rec0.pressureSentence = line;
     rec0.prominentRelationship = { npc1: 'Kolbrand Torfason', npc2: 'Someone Else', full: line, phrasing: line, tension: line };
     const rec = clone(rec0); applyNpcRenameToSettlement(rec, 'Kolbrand Torfason', NEW);

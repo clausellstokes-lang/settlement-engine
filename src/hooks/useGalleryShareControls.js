@@ -9,6 +9,7 @@
 
 import { useEffect, useMemo, useState } from 'react';
 import { updateGalleryMetadata } from '../lib/gallery.js';
+import { withTiesLaid } from '../domain/people/linesThatFit.js';
 import { SHARE_SETTINGS as W, shareErrorWords } from '../copy/shareSettings.js';
 import { SHARING } from '../copy/sharing.js';
 import {
@@ -37,19 +38,21 @@ export default function useGalleryShareControls({
   // The visitor's copy (before the veil) and the curate model: computed only while "Hidden from readers" is
   // drawn (`watching`), since the projection walks the whole settlement.
   const visitorCopy = useMemo(() => (
-    watching && settlement ? galleryPayloadFor(settlement, { shareDm, memberOverrides }) : null
+    watching && settlement ? galleryPayloadFor(withTiesLaid(settlement), { shareDm, memberOverrides }) : null
   ), [watching, settlement, shareDm, memberOverrides]);
   // THE LIFT (N-145): the liftable rumours of the maker's own record, told, read while "Hidden from readers" is drawn; the
   // rumours' words are reached by a dynamic import alone, so the dialog's chunk does not carry them
+  const liftedAlready = [...liftedRumorIdsOf(memberOverrides)].sort().join('|');
   const [rumorRows, setRumorRows] = useState(/** @type {Array<{ id: string, telling: string, heard: string }>} */ ([]));
   useEffect(() => {
     let live = true;
     if (!watching || !settlement) return undefined;
-    import('../domain/rumors/rumorWords.js').then(({ townRumorWordsOf, rumorLiftable }) => {
-      if (live) setRumorRows(townRumorWordsOf(settlement).filter((w) => rumorLiftable(settlement, w.id)).map((w) => ({ id: w.id, telling: w.telling, heard: w.heard })));
+    Promise.all([import('../domain/rumors/rumorWords.js'), import('../domain/rumors/rumoursKept.js'), import('../domain/people/linesThatFit.js')]).then(([{ townRumorWordsOf, rumorLiftable }, { withRumoursKept }, { withPeopleShown }]) => {
+      const town = withRumoursKept(withPeopleShown(settlement), liftedAlready.split('|')); // as the Rumours tab reads it
+      if (live) setRumorRows(townRumorWordsOf(town).filter((w) => rumorLiftable(town, w.id)).map((w) => ({ id: w.id, telling: w.telling, heard: w.heard })));
     }).catch(() => { if (live) setRumorRows([]); });
     return () => { live = false; };
-  }, [watching, settlement]);
+  }, [watching, settlement, liftedAlready]);
   const veilModel = useMemo(() => (
     visitorCopy && drawn.marked ? curateModelWithRumors(visitorCopy, drawn.deltas, rumorRows) : null
   ), [visitorCopy, drawn, rumorRows]);
@@ -65,7 +68,7 @@ export default function useGalleryShareControls({
     return {
       mode: nextMode,
       at: new Date().toISOString(),
-      snapshot: nextMode === VEIL_MODES[0] && settlement ? galleryPayloadFor(settlement, { shareDm: dm, memberOverrides }) : null,
+      snapshot: nextMode === VEIL_MODES[0] && settlement ? galleryPayloadFor(withTiesLaid(settlement), { shareDm: dm, memberOverrides }) : null,
     };
   }
 

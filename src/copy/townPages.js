@@ -128,6 +128,7 @@ export const TOWN_PAGE_WORDS = Object.freeze({
   changed: 'Changed',
   removed: 'Removed',
   leftAsItWas: 'What is left',
+  stillNamed: 'Still named', // over the names that some words still say, each with its pages; the other lines of what is left keep their own label
   leaveTitle: 'Leave this page?',
   leaveBody: 'Your changes are not saved and will be lost.',
   keep: 'Keep editing',
@@ -200,7 +201,8 @@ const PART_PAGE = Object.freeze({
   availableServices: 'Services',
   settlementReason: 'Overview',
   pressureSentence: 'Overview',
-  prominentRelationship: 'Relationships',
+  prominentRelationship: 'Overview', // its "Notable connection"; the tie itself is a row of `relationships`
+  coherenceNotes: 'Overview',
   structuralViolations: 'Outlook',
   structuralSuggestions: 'Outlook',
   stressors: 'Crisis',
@@ -220,13 +222,49 @@ export function partPage(part) {
 }
 
 /** The pages whose words can still say a removed name, beyond those above (REMOVING 1): the people's, their ties', the Overview's. */
-const WORDS_PAGE = Object.freeze({ npcs: 'NPCs', relationships: 'Relationships', arrivalScene: 'Overview', culturalIdentity: 'Overview', culturalNotes: 'Overview', rumours: 'Rumours', rumors: 'Rumours' });
+const WORDS_PAGE = Object.freeze({ npcs: 'NPCs', relationships: 'Relationships', traditions: 'Traditions', culturalNotes: 'Overview', rumours: 'Rumours', rumors: 'Rumours' });
 /** @param {string} part @returns {string | null} the page whose words these are */
 export const namedPage = (part) => WORDS_PAGE[/** @type {keyof typeof WORDS_PAGE} */ (part)] || partPage(part);
+/**
+ * WHERE A FIELD IS PRINTED THAT DOES NOT STAND ON ITS PART'S PAGE ALONE (`part.field`, the longest that fits): every hook stands on Plot hooks, a conflict and
+ * a tension on Overview too, the state of order on Defence. An empty list: no page a maker opens prints it as it is stored.
+ * @enforced-by tests/ui/stillNamedPages.test.jsx
+ */
+const HOOKS = Object.freeze(['Plot hooks']);
+const NOWHERE = Object.freeze([]);
+const FIELD_PAGES = Object.freeze({
+  'npcs.plotHooks': HOOKS,
+  'npcs.goal.long': NOWHERE,
+  'npcs.personality': NOWHERE,
+  'npcs.physical': NOWHERE,
+  goneInstitutions: NOWHERE,
+  'conflicts': Object.freeze(['Overview', 'Power']),
+  'conflicts.plotHooks': HOOKS,
+  'conflicts.desc': NOWHERE,
+  'powerStructure.conflicts': Object.freeze(['Overview', 'Power']),
+  'powerStructure.conflicts.plotHooks': HOOKS,
+  'powerStructure.conflicts.desc': NOWHERE,
+  'history.currentTensions': Object.freeze(['History', 'Overview']),
+  'history.currentTensions.plotHooks': HOOKS,
+  'history.historicalEvents.plotHooks': HOOKS,
+  'economicState.safetyProfile': Object.freeze(['Defence']),
+  'economicState.safetyProfile.compound': NOWHERE,
+  'economicState.safetyProfile.economicDragDesc': NOWHERE, // Economics says it by its own reader (townPages/saidOnPages.js)
+  'economicState.safetyProfile.plotHooks': HOOKS,
+  'economicViability.plotHooks': HOOKS,
+});
+/** The fields a reader of the names tells apart from their part (townEdit/namesStanding.js). */
+export const FIELDS_APART = Object.freeze(Object.keys(FIELD_PAGES));
+/** @param {string} place a part, or a field of FIELDS_APART @returns {readonly string[]} the pages that print its words */
+export function pagesThatSay(place) {
+  if (Object.hasOwn(FIELD_PAGES, place)) return FIELD_PAGES[/** @type {keyof typeof FIELD_PAGES} */ (place)];
+  const page = namedPage(place);
+  return page ? [page] : [];
+}
 /** A run of names as a reader says it. @param {string[]} names */
 const runOf = (names) => (names.length < 2 ? names.join('') : `${names.slice(0, -1).join(', ')} and ${names[names.length - 1]}`);
 /** A removed name that words still say (REMOVING 1). @param {string} name @param {string[]} pages */
-export const stillNamedLine = (name, pages) => `${name}, still named on ${runOf(pages)}`;
+export const stillNamedLine = (name, pages) => `${name}, on ${runOf(pages)}`;
 /** The same in a maker's own words, which are never touched. @param {string} name @param {string[]} pages */
 export const ownNamesLine = (name, pages) => `Your own words on ${runOf(pages)} still name ${name}.`;
 /** A person's page asks it (REMOVING 1). @param {string} name */
@@ -396,6 +434,8 @@ export function leftPlace(cause, thing, town, where = '') {
     case 'stand_in_left': return { left: `${thing}, though the crisis is over` };
     case 'handler_none': return { left: `${thing}, who still answers to someone in secret, with nobody between them` };
     case 'secret_empty': return { left: `${thing}, now with no secret` };
+    // a want the maker chose, which fits its person no more, stands as it was chosen; one of the forge's that found no other is told by the page itself
+    case 'goal_unfit': return where ? { left: `${thing}, with the want you chose` } : null;
     case 'role_empty': return { left: 'One role in the crisis stays empty.' };
     case 'lever_empty': return { left: `${where.slice(where.indexOf(':') + 1)}, still counted in the crisis, with nobody to speak for it` };
     case 'no_market': return { left: `${town} is left with no market.` };

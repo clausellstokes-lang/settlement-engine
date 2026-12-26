@@ -39,7 +39,7 @@ import { compareCodepoint } from '../deterministicSort.js';
 import { getSpatialLedger, hasSpatialLedger } from '../spatial/distanceRead.js';
 import { strongestBond, bondedPeersAbove } from '../worldPulse/npcLadderState.js';
 import { npcCredibilityScoreOf, hasNpcCredibilityLedger } from '../worldPulse/npcCredibility.js';
-import { wantOnPrices } from './wantOnPrices.js';
+import { wantOnPrices } from './wantOnPrices.js'; import { isChosen } from '../people/chosenLines.js';
 import { waresBroughtBy } from '../supply/goodsTownInputs.js';
 import { houseWordsPrinted } from './printedNames.js';
 import { allegianceOf, handlerNameableOf } from '../people/allegiance.js'; // ALLEGIANCE-CAR1: the hidden allegiance's one reader (J-1); FAITH-CURE D-3b: AR-28's belt
@@ -332,12 +332,16 @@ export function npcGoalShownOf(settlement, npc) {
   const goal = card && card.goal && typeof card.goal === 'object' ? /** @type {Record<string, unknown>} */ (card.goal) : null;
   if (!goal) return npc;
   const withheld = crossedGoalHalvesOf(settlement).get(String(card?.id ?? ''));
-  const short = houseWordsPrinted(wantOnPrices(/** @type {string} */ (cardRowShown(card, settlement).want), settlement)); // with the place and the limit of the same row
-  const long = houseWordsPrinted(wantOnPrices(goal.long, settlement));
+  const own = /** @type {{ key?: unknown } | null | undefined} */ (card?.institution)?.key;
+  const intent = /** @type {Record<string, unknown> | null | undefined} */ (goal.intent);
+  // what its maker picked or typed stands word for word; words with no intent of the forge's beside them are no line of the forge's to say otherwise
+  const said = (/** @type {'short' | 'long'} */ part) => (isChosen(/** @type {Record<string, unknown>} */ (card), `goal.${part}`) ? goal[part] : houseWordsPrinted(intent?.[part] ? wantOnPrices(words[part], settlement, own) : words[part]));
+  const words = { short: cardRowShown(card, settlement).want, long: goal.long }; // the want for now with the place and the limit of the same row
+  const [short, long] = [said('short'), said('long')];
   if (!withheld?.size && short === goal.short && long === goal.long) return npc;
   /** @type {Record<string, unknown>} */
   const shown = { ...goal, short, ...(long === goal.long ? {} : { long }) };
-  for (const k of withheld ?? []) shown[k] = '';
+  for (const k of withheld ?? []) if (!isChosen(/** @type {Record<string, unknown>} */ (card), `goal.${k}`)) shown[k] = ''; // what its maker chose is theirs to say
   return /** @type {T} */ ({ ...card, goal: shown });
 }
 
@@ -384,7 +388,7 @@ export function npcOnImportsOf(settlement, npc) {
   if (position !== stored) over.structuralPosition = position;
   if (constraint !== card?.activeConstraint) over.activeConstraint = constraint;
   if (half && !comesIn(half[1], settlement)) over.structuralPosition = String(position).replace(HOLDS_AND_BUYS_IN, '.');
-  if (whole && !comesIn(whole[1], settlement)) over.activeConstraint = '';
+  if (whole && card && !isChosen(card, 'activeConstraint') && !comesIn(whole[1], settlement)) over.activeConstraint = ''; // one its maker chose stands
   return Object.keys(over).length ? /** @type {T} */ ({ ...card, ...over }) : npc;
 }
 

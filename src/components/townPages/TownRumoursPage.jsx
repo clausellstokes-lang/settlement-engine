@@ -25,11 +25,12 @@ import ReadyTexts from '../editKit/ReadyTexts.jsx'; import { useSuggestionTally 
 import { useHashNames, HashHint } from '../editKit/useHashNames.jsx';
 import { handNow, otherHand, keepHand } from './readyHand.js';
 import { takeBackRemoved, owedOf, oweTakeBack, noLongerHeld } from './rumourTakeBack.js';
-import { liftedRumorIdsOf } from '../../domain/display/rumorLift.js'; import { carriedAfter } from '../../store/lineAfter.js';
+import { liftedRumorIdsOf } from '../../domain/display/rumorLift.js'; import { withRumoursKept } from '../../domain/rumors/rumoursKept.js'; import { carriedAfter } from '../../store/lineAfter.js';
 import { TOWN_PAGE_WORDS as W, refusalLine } from '../../copy/townPages.js';
 import '../../styles/editKit.css';
 import '../../styles/editKitPage.css';
 import './townPages.css';
+import { withPeopleShown } from '../../domain/people/linesThatFit.js'; // as every page prints the people and their ties
 
 /**
  * townPages/TownRumoursPage.jsx: ONE RUMOUR, OR A NEW ONE (RUMOURS EDIT 1; the owner's words of about 21:07 UTC on 2026-12-21, "so DMs
@@ -98,7 +99,8 @@ function RumourSitting({ kind, saveId, onClose, onAgain }) {
   const [asking, setAsking] = useState(/** @type {null | (() => void)} */ (null));
   const closedRef = useRef(false);
 
-  const base = row && rec(row.settlement) ? row.settlement : null;
+  // a rumour the share shows its readers stays the one it was (`rumoursKept.js`)
+  const base = row && rec(row.settlement) ? withRumoursKept(withPeopleShown(row.settlement), liftedRumorIdsOf(row.gallery_member_overrides)) : null;
   const stored = useMemo(() => rumourEditsOf(base), [base]);
   const made = useMemo(() => new Map((base ? townRumorsOf(base) : []).map((r) => [r.id, r])), [base]);
   const fresh = !kind.startsWith(ONE);
@@ -121,7 +123,7 @@ function RumourSitting({ kind, saveId, onClose, onAgain }) {
     return { edits, added, ...(removed.length ? { removed } : {}) };
   }, [stored, made, own, id]);
   /** The rumour as the settlement tells it with a choice laid over, null where it tells none. @param {Choice} c */
-  const toldBy = useCallback((c) => (base ? townRumorWordsOf({ ...base, dmNotes: { ...(rec(base.dmNotes) || {}), rumours: laid(c, false) } }).find((w) => w.id === id) ?? null : null), [base, laid, id]);
+  const toldBy = useCallback((c) => (base ? townRumorWordsOf({ ...base, dmNotes: { ...(rec(base.dmNotes) || {}), rumours: { ...laid(c, false), kept: rec(base.dmNotes)?.rumours?.kept } } }).find((w) => w.id === id) ?? null : null), [base, laid, id]);
   // THE SETTLEMENT'S OWN WORDS AND TRUTH of the rumour, with nothing the maker wrote over them: null for a rumour of the maker's own
   const { pool, line, people } = choice;
   const plain = useMemo(() => toldBy({ pool, line, people }), [toldBy, pool, line, people]);

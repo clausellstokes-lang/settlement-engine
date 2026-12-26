@@ -807,7 +807,7 @@ describe('EP-0 · the closure record, re-run rather than transcribed', () => {
     expect({ lines, files: hits.length }).toEqual({ lines: 72, files: 30 });
   });
 
-  test('`createPRNG(` sites: 52 in src/domain, 76 whole-src; `generateSeed()` 12 hits / 9 call sites', () => {
+  test('`createPRNG(` sites: 53 in src/domain, 78 whole-src; `generateSeed()` 12 hits / 9 call sites', () => {
     const count = (pred, re) => ALL_FILES.filter(pred)
       .reduce((n, f) => n + read(f).split('\n').filter((l) => re.test(l)).length, 0);
     // ── RE-RECORDED 2026-08-30 BY TE-STRIP-4 (ODQ §725/§772): a SHRINK on both halves, TWICE,
@@ -864,7 +864,9 @@ describe('EP-0 · the closure record, re-run rather than transcribed', () => {
     // RE-RECORDED 2026-12-25: 49 -> 52 in src/domain, three sites of townEdit, each a root of its own from the settlement's seed, forked 'town-edit':
     // crisisCastsAnew.js (a goal whose crisis took another cast, 'crisis-cast') and houseAdd.js (one root for an added institution, its name) at
     // 625a1c4eb5, peaceEnds.js (what a conflict that ends leaves, 'peace') at 5f3d830683. Not one draw of the world's sequence is consumed.
-    expect(count((f) => f.startsWith('src/domain/'), /createPRNG\(/)).toBe(52);
+    // 52 -> 53 on 2026-12-25 (round 2, after): one site, townEdit/linesToday.js, the root of the stream on which a want the settlement refuses is dealt again at a
+    // step's end, createPRNG of the settlement's seed, forked 'town-edit', 'lines-today' and the change's kind.
+    expect(count((f) => f.startsWith('src/domain/'), /createPRNG\(/)).toBe(53);
     // 45 → 46 on 2026-09-19: the store's size-gate draw (src/store/settlementGenerateAction.js,
     // lane 35 car 11) aims a capped account's 'random' size on its OWN stream —
     // createPRNG(`${seed}:size-gate`) — before the pipeline runs, so not one draw of the
@@ -900,7 +902,9 @@ describe('EP-0 · the closure record, re-run rather than transcribed', () => {
     // reading draws the luck the birth drew. Not one draw of the world's sequence is consumed.
     // 72 -> 76 on 2026-12-25: the three of the domain figure above, and src/generators/computeActiveChains.js (c344c98df5): whether a ware passes
     // through, forked 'passingTrade' and the chain off the settlement's own seed. Not one draw of the world's sequence is consumed.
-    expect(count(() => true, /createPRNG\(/)).toBe(76);
+    // 76 -> 78 on 2026-12-25 (round 2, after): the site of the domain figure above, and src/generators/people/wantsStand.js, a birth's few refused wants dealt
+    // again on its finished record, forked 'wants-on-the-finished-record'. Not one draw of the birth's own sequence is consumed.
+    expect(count(() => true, /createPRNG\(/)).toBe(78);
     // ⚠ THE INSTRUCTIVE ONE: a bare hit count over a symbol that also appears in prose and in
     // its own definition over-reports by 60%. HITS and CALL SITES are recorded separately.
     const hits = ALL_FILES.reduce((n, f) => n + read(f).split('\n').filter((l) => l.includes('generateSeed()')).length, 0);

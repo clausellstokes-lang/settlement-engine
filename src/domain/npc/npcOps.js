@@ -25,6 +25,7 @@
 import { createPRNG } from '../../kernel/prng.js';
 import { makeReceipt } from '../trace.js';
 import { stampMembershipsVeil, stampVeil } from '../people/cardVeil.js';
+import { writeWant } from '../people/chosenLines.js';
 import {
   validateNpcFacet, goalChainForRole, npcFacetOf,
   NPC_ALIGNMENTS, NPC_TEMPERAMENTS, NPC_ROLE_ARCHETYPES, ROLE_GOAL_CHAIN,
@@ -59,7 +60,7 @@ export function applyEditNpcFacet(npc, facetKind, value) {
   if (facetKind === 'temperament') {
     next.personality = { ...(npc.personality || {}), dominant: value };
   } else if (facetKind === 'goal') {
-    next.goal = { ...(npc.goal || {}), short: value };
+    writeWant(next, 'short', String(value));
   }
   return { ok: true, reason: null, npc: next };
 }

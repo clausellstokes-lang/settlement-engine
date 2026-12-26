@@ -52,9 +52,10 @@ import * as KIND_TABLE from './kindTable.js';
  * @typedef {Object} TownChangeKind
  * @property {string} kind the change's word, as `change.kind` names it
  * @property {(settlement: Record<string, unknown>, change: TownChange, saved?: Record<string, unknown>) => KindResult | WorkedAnew} apply `saved`: a copy of the record as it was
- *   saved, handed to a kind with an `atTheEnd`; the first stands without the unity of the powers' people (placesAnew.js)
+ *   saved, handed to a kind with an `atTheEnd` or `asItStands`; the first stands without the unity of the powers' people (placesAnew.js)
  * @property {(row: Record<string, unknown>, change: TownChange) => LeftLine[]} [leftOnRow] optional: what the change
  *   leaves on the saved row (the share's hides), read by the door alone on a copy of the row, joined after `left`
+ * @property {boolean} [asItStands] optional: the kind takes what its page lists from the saved record, so it is handed that record too
  * @property {(before: any, after: any) => any} [atTheEnd] optional: the record once every step's end is laid on it (the way back to a first place)
  */
 
@@ -109,7 +110,7 @@ export function runTownChange(kinds, save, change) {
   let result;
   try {
     // a kind that knows the way back to a first place reads it in the record as it was saved, the unity included
-    const saved = typeof kind.atTheEnd === 'function' ? deepClone(settlement) : undefined;
+    const saved = typeof kind.atTheEnd === 'function' || kind.asItStands ? deepClone(settlement) : undefined;
     const answer = kind.apply(deepClone(bare), /** @type {TownChange} */ (deepClone(change)), /** @type {any} */ (saved));
     if (answer && 'anew' in answer) {
       const { from, changes, told, otherwise } = answer.anew;
@@ -155,12 +156,12 @@ export function runTownChange(kinds, save, change) {
   // CRIME 5, step (vii): AN OLD TOWN MOVES AT ITS FIRST EDIT that works it over; the crime lane's rule laid before the step's end
   // a kind that hands the settlement back as it once stood (`asItWas`: firstPlace.js) hands it back whole: every step's end was laid on it then
   const asItWas = result.asItWas === true;
-  const ruled = WORKING_KINDS.has(word) && !asItWas ? crimeRuleAt(/** @type {any} */ (result.settlement)) : result.settlement;
+  const ruled = standingBefore(/** @type {any} */ (settlement), WORKING_KINDS.has(word) && !asItWas ? crimeRuleAt(/** @type {any} */ (result.settlement)) : /** @type {any} */ (result.settlement), word); // and what the place was before a crisis is what the record said then
   const ended = /** @type {import('./backsFeed.js').Rec} */ (asItWas ? ruled : stepEnd(/** @type {import('./backsFeed.js').Rec} */ (bare), /** @type {import('./backsFeed.js').Rec} */ (ruled), renamed));
   // EVERYBODY IN THEIR PLACE (the owner's word of 2026-12-24): the ranks, the ties that lean on them and the unity of the powers, by one function
   /** @type {LeftLine[]} what a conflict that ended in peace leaves for the maker (peaceEnds.js) */
   const atPeace = [];
-  const settled = asItWas ? ended : /** @type {import('./backsFeed.js').Rec} */ (crisisCastsAnew(settlement, houseLinesAnew(stood, powerCardsAnew(stood, powerTiesAnew(stood, placesAnew(bareThen, ended, { own: wordedTiesOf(row), ownQuarrels: wordedQuarrelsOf(row), stream: word, laid: bare !== settlement, work: WORKING_KINDS.has(word), left: atPeace }), wordedPowerTiesOf(row, renamed)))), word, renamed));
+  const settled = asItWas ? ended : /** @type {import('./backsFeed.js').Rec} */ (linesToday(stood, crisisCastsAnew(settlement, houseLinesAnew(stood, powerCardsAnew(stood, powerTiesAnew(stood, placesAnew(bareThen, ended, { own: wordedTiesOf(row), ownQuarrels: wordedQuarrelsOf(row), stream: word, laid: bare !== settlement, work: WORKING_KINDS.has(word), left: atPeace }), wordedPowerTiesOf(row, renamed)))), word, renamed), { change: /** @type {any} */ (change), renamed }));
   // R119 (the owner, 17:01 UTC on 2026-12-22): a name that moved is followed by every word that links to it, the maker's own and the history's
   const followed = wordsFollowInRecord(settlement, settled);
   const goneLines = gonePowerLines(ruled, ended);
@@ -179,7 +180,7 @@ export function runTownChange(kinds, save, change) {
   // a power its new size calls otherwise is one power under two names (placeChange.js): the record's list holds the one no more and the other now
   const calledAnew = renamed && !asItWas ? result.delta.filter((l) => l.op !== 'change' && l.thing.kind === 'power' && renamed.some((/** @type {[string, string]} */ [from, to]) => l.thing.name === (l.op === 'add' ? to : from)) && !placed.some((x) => lineKey(x) === lineKey(l))) : [];
   const delta = [...placed, ...calledAnew];
-  return { ok: true, town: { ...row, settlement: whole }, delta, left: stillLeft([...left.filter((l) => !told.has(String(l.where))), ...goneLines.left, ...atPeace], settled) };
+  return { ok: true, town: { ...row, settlement: whole }, delta, left: stillLeft([...left.filter((l) => !told.has(String(l.where))), ...goneLines.left, ...atPeace, ...ownWordsLeft(/** @type {any} */ (stood), /** @type {any} */ (whole), left)], settled) };
 }
 
 /** @type {Map<string, TownChangeKind>|null} */
@@ -197,6 +198,7 @@ export function applyTownChange(save, change) {
 }
 import { gonePowerLines, stillLeft } from './gonePowers.js'; // a power that left the list; at the end, so no cited line moves
 import { powersThatStayed, stepEnd, stepEndLines, throughRenames } from './backsFeed.js'; // TOWN SECOND 5: the step's end; at the end of the file, so no cited line moves
+import { ownWordsLeft } from './ownWordsLeft.js'; // a maker's line that names what is gone; at the end, so no cited line moves
 import { WORKING_KINDS, crimeRuleAt, crimeRuleLines } from './crimeRule.js'; // CRIME 5, step (vii): at the end, so no cited line moves
 import { followLines, wordsFollowInRecord } from '../editKit/wordsFollowNames.js'; // R119: at the end, so no cited line moves
 import { wordedQuarrelsStay } from './houseWorking.js'; // R121: a conflict its maker wrote words on stays; at the end, so no cited line moves
@@ -205,3 +207,5 @@ import { powerCardsAnew } from './powerCards.js'; // every power's card says whe
 import { houseLinesAnew } from './houseLinesAnew.js'; // an institution's description says what is so today; at the end, so no cited line moves
 import { crisisCastsAnew } from './crisisCastsAnew.js'; // whoever a standing crisis touches is who stands there today; at the end, so no cited line moves
 import { powerTiesAnew, wordedPowerTiesOf } from './powerTiesAnew.js'; // the ties between the powers, the word for stability and the recent conflict are today's; at the end, so no cited line moves
+import { linesToday } from './linesToday.js'; // what a birth asks once of a person's lines and a trouble's is asked again; at the end, so no cited line moves
+import { standingBefore } from './standingBefore.js'; // what a place was before a crisis; at the end, so no cited line moves

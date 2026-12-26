@@ -15,6 +15,12 @@ import { liveInstitutions } from '../institutions/institutionRoster.js';
 export const CLOTH_SHORT_LINE = 'Little cloth is made here while the cloth trade is short of what it needs.';
 export const CLOTH_WORKED_LINE = 'Cloth is woven or finished here.';
 
+/** The lines on the wool of the place and on its catch, which `incomeLinesHad.js` holds against the goods. */
+export const WOOL_LOCAL_LINE = 'Local flocks give the wool. Weavers and fullers here turn it into cloth that sells across the region.';
+export const WOOL_LOCAL_WORKED_LINE = 'Local flocks provide raw wool, and some of it is worked into cloth here.';
+export const FISH_EXPORT_LINE = 'Catch landed and sold fresh or preserved. Much of the salt fish goes to other settlements in the region.';
+export const FISH_LANDED_LINE = 'Catch landed here and sold fresh or preserved.';
+
 /** The metal lines read by `METAL_WORK_LINES` (each says metal is smelted or worked here, or that the forges burn). */
 /** The metalwork line where coal stands and no iron does (COHERENCE-AGREE cure 7); it says the iron is bought in. */
 export const LOCAL_COAL_LINE = 'Local coal fires the forges, but the iron is bought in, so the work depends on the trade route.';

@@ -188,7 +188,7 @@ export function ChainRow({ chain, instNames, primaryExports, mobile }) {
       ),
     };
   });
-  const hasExport = outputs.some(o => o.isExport) || (isExportable && !outputs.length);
+  const hasExport = outputs.some(o => o.isExport); // only where the export list names one of its wares
 
   // Upstream imports needed
   const importedUpstream = facts.importedUpstream;

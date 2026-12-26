@@ -1014,7 +1014,10 @@ export function carryCanonicalWords(served, source) {
     for (const path of ['prominentRelationship.phrasing', 'pressureSentence']) {
       // The settlement's own root ledger, read through the edit module's one reader.
       const record = getEditRecord(/** @type {import('../userEdits.js').EditableEntity} */ (source), path);
-      if (!isPlainRecord(record) || record.originalValue !== pr.tension) continue;
+      // the line may have been the tie's second sentence alone, or both of them (people/tieToldAlone.js): neither outlives the edit
+      const both = isPlainRecord(record) && record.originalValue === `${pr.full} ${pr.tension}`;
+      if (!isPlainRecord(record) || (record.originalValue !== pr.tension && !both)) continue;
+      if (both) delete pr.full;
       const now = valueAtPath(served, path);
       if (typeof now === 'string') pr.tension = now; else delete pr.tension;
       break;

@@ -795,7 +795,7 @@ function smallPlaceLineFor(key, prosperity) {
  *                                 When it records a meaningful deficit, the isolated
  *                                 wording acknowledges the gap instead of seeding the
  *                                 AI pass with a self-sufficiency claim.
- * @param {{ hasDocks?: boolean, hasTravellerHouse?: boolean, prosperity?: string }} [roster] - #10: the roster's docks/wharf flag; an explicit false
+ * @param {{ hasDocks?: boolean, hasTravellerHouse?: boolean, hasLanding?: boolean, prosperity?: string }} [roster] - #10: the roster's docks/wharf flag; an explicit false
  *                                 takes the terrain's arm, absent keeps the port arm.
  * @returns {string[]} Array of reason strings (shown as bullet list)
  */
@@ -832,7 +832,7 @@ export const generateSettlementReason = (tier, route, neighbor, _config = {}, fo
     hasDocks: roster?.hasDocks,
     supportChannels,
     specialResources: _config.specialResources ?? null,
-    seed: _config._seed ?? null, siege: siegeInForce, plague: Array.isArray(_config.stressTypes) && _config.stressTypes.includes('plague_onset'), tier, hasTravellerHouse: roster?.hasTravellerHouse, hasFoodImport: foodBalance ? Number(foodBalance.importCoverage) > 0 : undefined, isolationSupport: _config._isolationSupport ?? null, // R2-CODE-A-4 (#154, #ww-1227, #7): the rows a siege, the size or the roster refuses; what a shortfall with nothing brought in holds; one line so no cited line moves
+    seed: _config._seed ?? null, siege: siegeInForce, plague: Array.isArray(_config.stressTypes) && _config.stressTypes.includes('plague_onset'), tier, hasTravellerHouse: roster?.hasTravellerHouse, hasLanding: roster?.hasLanding, hasFoodImport: foodBalance ? Number(foodBalance.importCoverage) > 0 : undefined, isolationSupport: _config._isolationSupport ?? null, // R2-CODE-A-4 (#154, #ww-1227, #7): the rows a siege, the size or the roster refuses; what a shortfall with nothing brought in holds; one line so no cited line moves
   }));
 
   // Tier-specific context. THE OWNER'S STYLE LAW (W5 HIS 2026-11-07, STYLE-AUDIT §2a #11 and §2b-5):
@@ -1161,7 +1161,7 @@ export const generateCoherence = (settlement, coherenceRng = null, pins = null, 
   // SECRETS-1 (2026-11-17, the owner's word; ruling RS1): the very rare secrets, dealt beside the goals by the seed's keyed hash, no draw taken
   // GOALS-2 (the chair's rulings of 12:05 and 12:37 UTC): the deal, the rare deal, then ONE post-pass by each card's final
   // secret (the want refused beside the card's own secret, no other card touched; people/goals.js)
-  const dealtGoals = npcsHeld ? mergedNpcs : dealGoals(settlement, mergedNpcs, relationships, coherenceRng?.fork ? coherenceRng : getActiveRng());
+  const dealtGoals = npcsHeld ? mergedNpcs : dealGoals(settlement, mergedNpcs, relationships, coherenceRng?.fork ? coherenceRng : getActiveRng(), { asDrawn: true });
   const goaledNpcs = npcsHeld ? mergedNpcs : dealingLinesOfTown(refuseWantsBesideSecrets(settlement, dealRareSecrets(settlement, dealtGoals, relationships, { seed: seed ?? settlement._seed }), relationships, { receiptsOf: dealtGoals }).map(boundReflexives), seed ?? settlement._seed); // E8b, then E13b: after the last draw
   const withTies = { ...settlement, npcs: goaledNpcs, relationships };
 

@@ -182,6 +182,8 @@ export const INSTITUTION_WORDS = Object.freeze([
   'fishingLanding', 'rootCellar', 'shepherd', 'craftGuild',
   // WORDS-2 E6 (the tenth chair's leave, RULING G9 (3); vetoable by the owner): the steward's own house, for L12
   'lordsSteward',
+  // R2 PERSONS, class 6: the brewer a maltster's line names
+  'brewery',
 ]);
 
 /** The terrain classes (`steps/resolveConfig.js`). */
@@ -282,6 +284,7 @@ export const ROUTE_WORDS = Object.freeze(['road', 'river', 'port', 'crossroads',
  * @property {boolean} [foodBroughtIn] `foodBroughtIn.js :: foodBroughtInOf`
  * @property {boolean} [growsNearlyAll] `growsMoreThanEats.js :: growsNearlyAllOf`
  * @property {boolean} [loweredByCrisis] `display/prosperityInCrisis.js :: loweredByCrisisOf`
+ * @property {boolean} [workHeldUp] @property {boolean} [handsIdle] `workHeldUp.js` @property {boolean} [theftForWant] `theftForWant.js` @property {boolean} [minorSourceFailed] `foodByYield.js`
  * @property {boolean} [monsterFrontier] BAR6-DEFDESK: `monsterFrontier.js`
  * @property {boolean} [crimeWave] BAR6-CRIME: `lawBand.js :: crimeWaveStands`
  * @property {boolean} [rivalRings] BAR7-DESKS: `rivalRings.js :: rivalRingsStand`
@@ -493,7 +496,7 @@ export const FACT_DIMENSIONS = Object.freeze({
   // house whose own service is building stands and is not short (`tradeAtWork.js :: BUILDING_HOUSE_IDS`, by catalogue id);
   // false where none stands. "Nothing new goes up" presumes its absence.
   // `livestock`: a house that keeps, drives or slaughters animals has them, or their goods are sold: full pens presume it
-  'trade at work': dim({ shape: 'presence', home: 'tradeAtWork', keys: ['fish', 'kilns', 'clay kilns', 'charcoal kilns', 'stone', 'arcane', 'dairy', 'cloth', 'ironwork', 'herbs', 'spice', 'cut stone', 'woodwork', 'leather', 'dyed cloth', 'ironwork in full', 'fish taken here', 'building', 'livestock'],
+  'trade at work': dim({ shape: 'presence', home: 'tradeAtWork', keys: ['fish', 'kilns', 'clay kilns', 'charcoal kilns', 'stone', 'arcane', 'dairy', 'cloth', 'ironwork', 'herbs', 'spice', 'cut stone', 'woodwork', 'leather', 'dyed cloth', 'ironwork in full', 'fish taken here', 'building', 'livestock', 'milling', 'baking'],
     reader: (/** @type {FactsLike} */ f, /** @type {string|null} */ key) => (typeof f.tradeAtWork === 'function' && key ? f.tradeAtWork(key) : undefined) }),
   // ROUND 2, trade 15 (vetoable by the owner, new vocabulary): `trade at a stand: <trade>`: every house of the trade here is stopped, by the account of goods or by a
   // siege (`tradeAtWork.js :: tradeAtAStandOf`). A line that tells of work under way presumes its absence; a trade that is only short goes on.
@@ -725,6 +728,13 @@ export const FACT_DIMENSIONS = Object.freeze({
   // ROUND 1, wealth (new vocabulary, vetoable by the owner): a crisis in force has lowered the word for prosperity, as the header says it ("Comfortable
   // before the famine; ..."). A line that says what the place always is ("short more often than not") excludes it.
   'lowered by crisis': dim({ shape: 'presence', home: 'loweredByCrisis', reader: (/** @type {FactsLike} */ f) => bool(f.loweredByCrisis) }),
+  // ROUND 2, wealth (new vocabulary, vetoable by the owner): `work held up` = more than a third of the institutions that work with goods are short or stopped,
+  // `hands idle` = one has stopped or a ground is given up (both `workHeldUp.js`); `theft for want` = the crime page tells of food stolen by people with too
+  // little (`theftForWant.js`); `minor source failed` = the source a famine failed is not the one that gives the place most of its food (`foodByYield.js`).
+  'work held up': dim({ shape: 'presence', home: 'workHeldUp', reader: (/** @type {FactsLike} */ f) => bool(f.workHeldUp) }),
+  'hands idle': dim({ shape: 'presence', home: 'handsIdle', reader: (/** @type {FactsLike} */ f) => bool(f.handsIdle) }),
+  'theft for want': dim({ shape: 'presence', home: 'theftForWant', reader: (/** @type {FactsLike} */ f) => bool(f.theftForWant) }),
+  'minor source failed': dim({ shape: 'presence', home: 'minorSourceFailed', reader: (/** @type {FactsLike} */ f) => bool(f.minorSourceFailed) }),
   crime: dim({ shape: 'band', home: 'crime', order: CRIME_WORDS, reader: (/** @type {FactsLike} */ f) => f.crime }),
   // BAR6-CRIME (LAW 9's `9a.wave`, BRIEF-BAR6 (b) and B6; vetoable by the owner, on the veto list as new vocabulary): `crime
   // wave` = the live tensions hold a crime wave (`lawBand.js :: crimeWaveStands`, the one reading). A line that says crime is

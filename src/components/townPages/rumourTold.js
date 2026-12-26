@@ -6,6 +6,7 @@ import { wholeNameTest } from '../../domain/townEdit/wholeName.js';
 import { powerNameAfterArticle } from '../../data/people/powerSentenceName.js';
 import { orderByName } from '../../design/organic/lookOrder.js';
 import { nowReads, TOWN_PAGE_WORDS as W } from '../../copy/townPages.js';
+import { withPeopleShown } from '../../domain/people/linesThatFit.js'; // as every page prints the people and their ties
 
 /**
  * townPages/rumourTold.js: WHAT A RUMOUR BRINGS WITH IT (WHAT CHANGES, 2026-12-25): which of its lines come, move or go, where it is heard, and the NPCs and
@@ -14,8 +15,9 @@ import { nowReads, TOWN_PAGE_WORDS as W } from '../../copy/townPages.js';
  * @enforced-by tests/ui/whatChangesPages.test.jsx
  */
 
-/** @param {any} town @param {string} id */
-function read(town, id) {
+/** @param {any} stored @param {string} id */
+function read(stored, id) {
+  const town = withPeopleShown(stored);
   const told = townRumorWordsOf(town).find((w) => w.id === id);
   const names = told ? rumourNamesOf(town, id) : null;
   if (!told || !names) return null;

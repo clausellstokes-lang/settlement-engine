@@ -305,13 +305,13 @@ export const RUMOR_LINES = deepFreeze({
     { id: "RUM.so.true.secret.1", text: "{person} holds a secret." },
   ],
   "so.half.secret": [
-    { id: "RUM.so.half.secret.1", text: "{person} holds the secret, not {wrong}." },
+    { id: "RUM.so.half.secret.1", text: "The secret in this tale is {person}'s." },
   ],
   "so.true.crime": [
     { id: "RUM.so.true.crime.1", text: "It is {house}.", marks: ["dm-only"] },
   ],
   "so.half.crime": [
-    { id: "RUM.so.half.crime.1", text: "It is {house}; nothing ties {wrongHouse} to the crime.", marks: ["dm-only"] },
+    { id: "RUM.so.half.crime.1", text: "The crime in this tale belongs to {house}.", marks: ["dm-only"] },
   ],
   "so.true.trouble": [
     { id: "RUM.so.true.trouble.1", text: "{trouble} profits {power}." },
@@ -323,13 +323,13 @@ export const RUMOR_LINES = deepFreeze({
     { id: "RUM.so.true.cold-tie.1", text: "{person} and {other} are at odds." },
   ],
   "so.half.cold-tie": [
-    { id: "RUM.so.half.cold-tie.1", text: "{person} is at odds with {other}, not with {wrong}." },
+    { id: "RUM.so.half.cold-tie.1", text: "The bad blood in this tale is between {person} and {other}." },
   ],
   "so.true.cold-power": [
     { id: "RUM.so.true.cold-power.1", text: "There is bad blood between {power} and {otherPower}." },
   ],
   "so.half.cold-power": [
-    { id: "RUM.so.half.cold-power.1", text: "The bad blood is between {power} and {rightPower}, not {otherPower}." },
+    { id: "RUM.so.half.cold-power.1", text: "The bad blood in this tale is between {power} and {rightPower}." },
   ],
   "so.cold.rivals": [
     { id: "RUM.so.cold.rivals.1", text: "{person} and {other} are rivals." },
@@ -344,16 +344,16 @@ export const RUMOR_LINES = deepFreeze({
     { id: "RUM.so.cold.secret.1", text: "There is a secret between {person} and {other}." },
   ],
   "so.cold.half.rivals": [
-    { id: "RUM.so.cold.half.rivals.1", text: "{person} is a rival of {other}, not of {wrong}." },
+    { id: "RUM.so.cold.half.rivals.1", text: "The rivalry in this tale is between {person} and {other}." },
   ],
   "so.cold.half.orders": [
-    { id: "RUM.so.cold.half.orders.1", text: "{person} is at odds with {other} over who gives the orders, not with {wrong}." },
+    { id: "RUM.so.cold.half.orders.1", text: "The quarrel in this tale is between {person} and {other}, over who gives the orders." },
   ],
   "so.cold.half.hold": [
-    { id: "RUM.so.cold.half.hold.1", text: "{person} and {other} have a hold on each other. {wrong} has no part in it." },
+    { id: "RUM.so.cold.half.hold.1", text: "The hold in this tale is the one that {person} and {other} have on each other." },
   ],
   "so.cold.half.secret": [
-    { id: "RUM.so.cold.half.secret.1", text: "There is a secret between {person} and {other}. {wrong} has no part in it." },
+    { id: "RUM.so.cold.half.secret.1", text: "The secret in this tale is between {person} and {other}." },
   ],
   "so.cold-powers.tense": [
     { id: "RUM.so.cold-powers.tense.1", text: "{power} and {otherPower} are at odds." },
@@ -362,10 +362,10 @@ export const RUMOR_LINES = deepFreeze({
     { id: "RUM.so.cold-powers.competitive.1", text: "{power} and {otherPower} compete." },
   ],
   "so.cold-powers.half.tense": [
-    { id: "RUM.so.cold-powers.half.tense.1", text: "The trouble is between {power} and {rightPower}, not {otherPower}." },
+    { id: "RUM.so.cold-powers.half.tense.1", text: "The trouble in this tale is between {power} and {rightPower}." },
   ],
   "so.cold-powers.half.competitive": [
-    { id: "RUM.so.cold-powers.half.competitive.1", text: "The rivalry is between {power} and {rightPower}, not {otherPower}." },
+    { id: "RUM.so.cold-powers.half.competitive.1", text: "The rivalry in this tale is between {power} and {rightPower}." },
   ],
   "so.true.debt": [
     { id: "RUM.so.true.debt.1", text: "{person} owes {other}." },

@@ -254,7 +254,9 @@ describe('several temperaments and several flaws at once', () => {
     press(container, 'flaw', word);
     await atRest(container);
     expect(steps().map((x) => x.change.attribute), 'the other step alone').toEqual(['hook']);
-    expect(cardNow(person.id)).toEqual({ ...person, plotHooks: ['Wants the bell mended', ...person.plotHooks.slice(1)] });
+    const { _userEdits: marks, _authored, ...card } = cardNow(person.id);
+    expect(card).toEqual({ ...person, plotHooks: ['Wants the bell mended', ...person.plotHooks.slice(1)] });
+    expect(Object.keys(marks)).toEqual(['plotHooks.0']); // the card's ledger marks the one line typed by hand, so that no page says it otherwise; the flaw put back leaves no mark
     fireEvent.change(lineOf(container, 'hook'), { target: { value: person.plotHooks[0] } });
     fireEvent.blur(lineOf(container, 'hook'));
     await atRest(container);

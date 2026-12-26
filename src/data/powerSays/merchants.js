@@ -637,5 +637,16 @@ export default /** @type {import('../../domain/display/powerSays.js').SpeakerLin
       "They always want to know what we're planning, and there's no harm in telling them.",
       "They're hoping to be taken seriously, so they come in now and then and buy something.",
     ],
+    'raised': [
+      "Before all this we'd never had to ask what they wanted. We ask now.",
+      "We've given them a page in the accounts, a small one, till we see how long this lasts.",
+      "Nobody can tell us if they'll still be here when the trouble's over, so we don't promise anything long.",
+    ],
+  },
+  // where the houses for the dead are named for burning (`domain/display/riteOfTheDead.js`), the line on the left is said as the one on the right
+  burned: {
+    "They see to the burials and we see to everything else, and we don't get under each other's feet.": "They see to the funerals and we see to everything else, and we don't get under each other's feet.",
+    "When there's a burial they send word what they need, and we leave off everything else.": "When there's a funeral they send word what they need, and we leave off everything else.",
+    "You can't go to a burial without hearing from them about our prices.": "You can't go to a funeral without hearing from them about our prices.",
   },
 }));

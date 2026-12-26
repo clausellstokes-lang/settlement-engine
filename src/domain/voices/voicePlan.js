@@ -463,7 +463,7 @@ function composePlan(s, options) {
       if (d.tie) pageTies.add(d.tie);
       if (d.pool === MISSING_HOME_POOL) homeSaid = true;
     }
-    const note = /** @type {{ note?: string | null }} */ (/** @type {unknown} */ (drawn.line)).note; /* RUMORS 1: a whisper's suspicion carries the maker's note (N-107 point 2 (f)) */ return { kind: card.kind, id: card.id, tab: card.tab, lineId: drawn.line.id, text: /** @type {string} */ (drawn.text), speaker: speakerOf(npc, s), liar: note ? { inTruth: note } : null };
+    const note = /** @type {{ note?: string | null }} */ (/** @type {unknown} */ (drawn.line)).note; /* RUMORS 1: a whisper's suspicion carries the maker's note (N-107 point 2 (f)) */ return { kind: card.kind, id: card.id, tab: card.tab, lineId: drawn.line.id, text: riteLineShown(/** @type {string} */ (drawn.text), s), speaker: speakerOf(npc, s), liar: note ? { inTruth: note } : null };
   };
 
   /** @param {VoiceCard} card @param {Set<string>} tempers @returns {boolean} the card won a speaker (the cap counts it) */
@@ -532,7 +532,7 @@ function composePlan(s, options) {
   }
   return { quotes, outcome, speakers, order, cards };
 }
-import { officeAsHeld } from '../../data/officeHolderForms.js'; import { titleShownIn } from '../display/churchLinesElsewhere.js'; // SOUTH ASIAN BUILD 2, U1b (3); CULTURE-TRUE 127 (127-33): the one print door of a person's office; at the end of the file, so no cited line moves
+import { officeAsHeld } from '../../data/officeHolderForms.js'; import { riteLineShown, titleShownIn } from '../display/churchLinesElsewhere.js'; // SOUTH ASIAN BUILD 2, U1b (3); CULTURE-TRUE 127 (127-33): the one print door of a person's office; at the end of the file, so no cited line moves
 export { rootsLineOf } from './roots.js'; // PEOPLE VOICES 1 (N-96 point 2): the card's roots line rides the quote's own lazy import; at the end of the file, so no cited line moves
 export { bondLineOf } from './bonds.js'; // PEOPLE VOICES 2 (N-108 point 1 (b)): the card's bond line rides the same lazy import
 import { personShownOf } from '../../domain/seat/rulerTitleShown.js'; // R90: the ruler by the official title, never by the trade

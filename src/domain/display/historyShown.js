@@ -19,7 +19,7 @@
  *
  * @enforced-by tests/domain/display/historyShown.test.js
  */
-import { HISTORICAL_EVENTS_DATA } from '../../data/historyData.js';
+import { HISTORICAL_EVENTS_DATA, ownEventWords } from '../../data/historyData.js';
 import { HISTORY_DESC_VARIANTS, SMALL_PLACE_CRIME_WAVE } from '../../data/historyDescVariants.js';
 import { historyDescsBefore } from '../../data/historyDescBefore.js';
 import { eventIdFor } from '../dossier/entityLinks.js';
@@ -32,12 +32,14 @@ import { effectOfToday } from './effectsOfToday.js';
 import { stressTypesOf } from '../people/stressPowerFaces.js';
 import { effectHere, sidesHere } from './tensionSidesHere.js'; import { crisisLineHere } from './crisisLinesHere.js';
 import { isEdited } from '../userEdits.js'; import { isMakersWords } from './makersWords.js'; import { asThePoolsSpell } from './poolSpelling.js';
+import { madeFrom } from './storedRecord.js';
 
 /** @typedef {Record<string, unknown>} Row */
+/** @typedef {{ templateType?: unknown, description?: unknown }} EventRow */
 
 /** The two plural names, and the name each prints by. @type {Readonly<Record<string, string>>} */
 export const EVENT_NAMES_SHOWN = Object.freeze({ 'The Plague Years': 'The Plague', 'The Heresy Trials': 'The Heresy Trial' });
-const NAMES_RE = /\b(Plague) Years\b( are\b)?|\b(Heresy Trial)s\b( are\b)?/g; // with the verb the plural name took, which follows the name to one thing (generators/narrative/siegeCapability.js :: eventVerb)
+const NAMES_RE = /(\band (?:the )?)?(?:\b(Plague) Years\b|\b(Heresy Trial)s\b)( are\b)?/g; // with the verb the plural name took (facts/shapingEvent.js :: isOrAre): it follows the name to one thing where the event stands alone as the subject, never after "and"
 
 /** The forged lines in another spelling, each by enough of its words to be that line and no other. */
 /** @type {ReadonlyArray<readonly [RegExp, string]>} */
@@ -51,13 +53,14 @@ const SPELLINGS = Object.freeze([
   [/\bagricultural market center\b/g, 'agricultural market centre'],
   [/\bthe neighboring kingdom\b/g, 'the neighbouring kingdom'],
   [/\bto audit officials afterward\b/g, 'to audit officials afterwards'],
+  [/\barmed negotiation\b/g, 'armed coercion'], // R2 PERSONS, class 1: the tension of today called it so already
 ]);
 
 const SMALL_NUMBERS = Object.freeze(['', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine']);
 
 /** @param {string} line @returns {string} the line spelled as the site spells, an event by its one name */
 function spelled(line) {
-  let out = line.replace(NAMES_RE, (_, plague, are, trial, their) => `${plague || trial}${are || their ? ' is' : ''}`);
+  let out = line.replace(NAMES_RE, (_, and, plague, trial, are) => `${and || ''}${plague || trial}${are ? (and ? are : ' is') : ''}`);
   for (const [from, to] of SPELLINGS) out = out.replace(from, to);
   return out.replace(/\b(for|lingered) ([1-9]) seasons\b/gi, (_, lead, n) => `${lead} ${SMALL_NUMBERS[Number(n)]} season${n === '1' ? '' : 's'}`);
 }
@@ -144,7 +147,7 @@ function kindOf(type) {
     const slots = [];
     const source = line.split(/(\{\w+\})/).map((part) => {
       if (/^\{\w+\}$/.test(part)) { slots.push(part); return '(.+?)'; }
-      return part.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      return part.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/\btown\b/g, '(?:thorp|hamlet|village|town|city|metropolis)'); // a stored line speaks the place's own size
     }).join('');
     return { re: new RegExp(`^${source}$`), slots };
   }) } : null;
@@ -152,14 +155,18 @@ function kindOf(type) {
   return kind;
 }
 
-/** @param {Row} tension @returns {string} the tension's sentence, in the present */
-function toldToday(tension) {
+/**
+ * @param {Row} tension @param {unknown} timeline the past events: what the tension's own event was over, and by what means, is told of both alike
+ * @returns {string} the tension's sentence, in the present
+ */
+function toldToday(tension, timeline) {
   const line = String(tension.description);
   const kind = kindOf(String(tension.type || ''));
   for (const { re, slots } of kind?.past || []) {
     const m = re.exec(line) || re.exec(spelled(line)) || re.exec(asThePoolsSpell(spelled(line))); // a settlement born before 2026-12-22 holds two lines in the other spelling
     if (!m) continue;
-    const said = slots.reduce((out, slot, i) => out.replace(slot, m[i + 1]), kind?.live || '');
+    const own = ownEventWords(String(tension.type || ''), /** @type {EventRow[]} */ (timeline));
+    const said = slots.reduce((out, slot, i) => out.replace(slot, () => own[slot] ?? m[i + 1]), kind?.live || '');
     return /\{\w+\}/.test(said) ? line : said; // a name the old sentence does not hold: the line stays as it stands
   }
   return line;
@@ -262,12 +269,12 @@ export function withHistoryShown(settlement) {
     ...('eventsTimeline' in h ? { eventsTimeline: mapped(h.eventsTimeline, each) } : {}),
     ...('legacyAnnotations' in h ? { legacyAnnotations: mapped(h.legacyAnnotations, (row) => turned(row, (line, key) => (key === 'annotation' ? legacyNoteBeside(spelled(line), row, standsToday(s)) : spelled(line)), () => false)) } : {}),
     ...('currentTensions' in h ? { currentTensions: mapped(h.currentTensions, (row) => ofToday(turned(row, (line, key) => (isMakersWords(s, line) ? line :
-      key === 'description' ? placeLineShown(dangerBeside(eventLineBeside(spelled(toldToday(row)), {}, h), s), s) : key === 'lastingEffects' ? effectBeside(spelled(line), {}, standsToday(s)) : key === 'type' ? line : spelled(line)), (key) => isEdited(/** @type {never} */ (row), key)), h, s)) } : {}),
+      key === 'description' ? placeLineShown(dangerBeside(eventLineBeside(spelled(toldToday(row, h.historicalEvents)), {}, h), s), s) : key === 'lastingEffects' ? effectBeside(spelled(line), {}, standsToday(s)) : key === 'type' ? line : spelled(line)), (key) => isEdited(/** @type {never} */ (row), key)), h, s)) } : {}),
   };
   const told = Object.keys(history).some((key) => /** @type {Row} */ (history)[key] !== h[key]);
   const origin = originShown(s, /** @type {Row | null | undefined} */ (h.founding));
   const moved = told || Boolean(origin);
-  const out = moved ? /** @type {T} */ (/** @type {unknown} */ ({ ...s, ...(told ? { history } : {}), ...origin })) : settlement;
+  const out = moved ? madeFrom(/** @type {T} */ (/** @type {unknown} */ ({ ...s, ...(told ? { history } : {}), ...origin })), s) : settlement;
   MEMO.set(s, out);
   if (moved) MEMO.set(/** @type {object} */ (/** @type {unknown} */ (out)), out);
   return out;

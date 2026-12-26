@@ -132,7 +132,7 @@ describe('W2-FIX-DATA-4: round two\'s medium lines in this lane\'s files', () =>
     // anchored: the same arrival scene is shown directly above to print its indebted hook
     expect(String(town.arrivalScene)).not.toMatch(/Every forge you pass/);
     // RE-KEYED BY IDENTITY (DEBT-1, 2026-11-17): Plaviets (rw3-hamlet-calm-1) keeps its smith, and its sense beat now draws
-    // another true smith line ("A few finished spearheads lie unsold on a workshop bench"); the same claim in a hamlet whose draw
+    // another true smith line ("A few finished spearheads lie on a workshop bench"); the same claim in a hamlet whose draw
     // is the smith's blade: rw3-hamlet-calm-57
     // RE-KEYED 2026-12-23 (RUN 24; the forge's figures set for the opening, SAMPLE CURES S1 to S18 and the six commits of the tuning): rw3-hamlet-calm-57 ->
     // -141, the lowest rw3-hamlet-calm whose arrival prints the blade beside a smith that stands

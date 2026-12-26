@@ -7,7 +7,7 @@ import { beforeAll, describe, expect, it } from 'vitest';
 import { GOODS_TABLE } from '../../../src/data/goodsTable.js';
 import { birthConfig, loadGenerationLawPayloads } from '../../../src/domain/density/densityCreateBoundary.js';
 import { goodsAccountOf, goodsBalanceOf, workGoods } from '../../../src/domain/supply/goodsAccount.js';
-import { goodsPlanOf, goodsTownOf, namesOnly, struckLines, WARES } from '../../../src/domain/supply/goodsTownInputs.js';
+import { goodsPlanOf, goodsTownOf, namesOnly, struckLines, WARES, waresOfLabel } from '../../../src/domain/supply/goodsTownInputs.js';
 import { PRICE_STEPS } from '../../../src/domain/display/priceWords.js';
 import { supplyOfHouse } from '../../../src/domain/display/supplyShown.js';
 import { chainOutputsShown, tradeListsAsPrinted } from '../../../src/domain/display/tradeListDisplay.js';
@@ -49,7 +49,11 @@ const rowsOf = (s) => {
     gaps: s.resourceAnalysis.gaps.map((g) => `${g.institution}: ${g.chain}`),
   };
 };
-const newRows = (before, after) => Object.entries(rowsOf(after)).flatMap(([list, rows]) => rows.filter((row) => !rowsOf(before)[list].includes(row)).map((row) => `${list}: ${row}`));
+// ROUND 2, wealth (the chair's word of 2026-12-25): what an institution's own mark says it lacks stands among the needs, so the good taken off may join there;
+// and a ware that is made here keeps one name, the exports' own while it is sold and the record's when it is not. Neither is a new line.
+const saidAnew = (before, after, list, row) => (list === 'needed' && tradeListsAsPrinted(after, { audience: 'owner' }).wanted.includes(row))
+  || (list === 'local' && rowsOf(before).local.some((was) => !rowsOf(after).local.includes(was) && waresOfLabel(was).some((ware) => waresOfLabel(row).includes(ware))));
+const newRows = (before, after) => Object.entries(rowsOf(after)).flatMap(([list, rows]) => rows.filter((row) => !rowsOf(before)[list].includes(row) && !saidAnew(before, after, list, row)).map((row) => `${list}: ${row}`));
 
 let village; let town; let city; let herding; let besieged;
 beforeAll(async () => {
@@ -147,7 +151,7 @@ describe('down the whole line', () => {
       expect(chainsOnPage(without).flatMap((c) => chainOutputsShown(c, without, { audience: 'owner' })).includes(ware)).toBe(!stands);
       for (const [was, now, audience] of [[city, without, 'owner'], [served(city), served(without), 'player']]) {
         const [before, after] = [told(was, audience), told(now, audience)];
-        for (const list of ['exports', 'imports', 'needed', 'local', 'passes']) expect(after[list].filter((row) => !before[list].includes(row)), `${label}, ${audience}, ${list}`).toEqual([]);
+        for (const list of ['exports', 'imports', 'needed', 'local', 'passes']) expect(after[list].filter((row) => !before[list].includes(row) && !(list === 'needed' && after.wanted.includes(row))), `${label}, ${audience}, ${list}`).toEqual([]);
         expect(after.any).toBe(before.any);
       }
     }

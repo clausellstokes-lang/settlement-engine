@@ -26,6 +26,25 @@ export const renderHistoryTemplate = (template, tokens = {}) =>
   );
 
 /**
+ * WHAT A RISING ASKED FOR, AND HOW SOMEBODY TOOK POWER: one answer for both writers (R2 PERSONS, class 1). A past event
+ * (`history/historyEventStrands.js`) and the tension of today that remembers it are one story, and each filled these two
+ * slots from a table of its own. A dock is a harbour in both; `\b` keeps "export" and "transport" out of the ports.
+ * @param {ReadonlyArray<unknown>} [incomeSources] @returns {string}
+ */
+export const demandsOf = (incomeSources = []) => {
+  const incomes = incomeSources.map((source) => String(source || '').toLowerCase());
+  if (incomes.some((source) => source.includes('guild'))) return 'guild recognition and fair wages';
+  return incomes.some((source) => /\b(?:ports?|docks?|docking|harbours?)\b/.test(source)) ? 'docking rights and fair tariffs' : 'better working conditions';
+};
+/** @param {unknown} dominantFaction @returns {string} */
+export const methodOf = (dominantFaction) => {
+  const power = String(bornNameOf(/** @type {any} */ (dominantFaction)) || '').toLowerCase(); // POWER LAW 5: a base power's new name reads as its old name
+  if (power.includes('merchant')) return 'economic pressure';
+  if (power.includes('military') || power.includes('garrison')) return 'armed coercion';
+  return power.includes('guild') ? 'guild coalition' : 'legal manoeuvring';
+};
+
+/**
  * Build the complete token vocabulary used by current-tension templates.
  * Current tensions draw from the whole catalog, unlike category-specific
  * timeline events, so they need one total and settlement-grounded vocabulary.
@@ -36,10 +55,6 @@ export const buildCurrentTensionTokens = (context = {}) => {
     context.tradeCommodity ||
     context.primaryExports?.[0] ||
     'trade goods';
-  const incomeSources = (context.incomeSources || []).map(source =>
-    String(source || '').toLowerCase()
-  );
-  const dominantFaction = String(bornNameOf(context.dominantFaction) || '').toLowerCase(); // POWER LAW 5: a base power's new name reads as its old name
 
   const routeType = context.historyRouteType || {
     port: 'coastal',
@@ -74,28 +89,14 @@ export const buildCurrentTensionTokens = (context = {}) => {
         : 'wooden buildings and merchant stalls'
   );
 
-  const demands = incomeSources.some(source => source.includes('guild'))
-    ? 'guild recognition and fair wages'
-    : incomeSources.some(source => source.includes('port') || source.includes('dock'))
-      ? 'docking rights and fair tariffs'
-      : 'better working conditions';
-
-  const method = dominantFaction.includes('merchant')
-    ? 'economic pressure'
-    : dominantFaction.includes('military') || dominantFaction.includes('garrison')
-      ? 'armed coercion'
-      : dominantFaction.includes('guild')
-        ? 'guild coalition'
-        : 'legal manoeuvring';
-
   return {
     '{resource}': String(commodity).toLowerCase(),
     '{route_type}': routeType,
     '{location}': location,
     '{building_type}': buildingType,
     '{duration}': 'three',
-    '{demands}': demands,
-    '{method}': method,
+    '{demands}': demandsOf(context.incomeSources),
+    '{method}': methodOf(context.dominantFaction),
     '{quarter}': quarter,
   };
 };

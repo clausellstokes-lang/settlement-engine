@@ -47,6 +47,7 @@ import { toPublicSafe, veilPublicPayload } from '../domain/display/publicSafe.js
 import { governmentHeadOf } from '../domain/display/governmentHead.js';
 import { serializeWorldSnapshotPublic } from '../domain/display/worldSnapshotPublic.js';
 import { playersRecordAtRest } from '../domain/display/playersRecordAtRest.js';
+import { withTiesLaid } from '../domain/people/linesThatFit.js';
 import { playersChronicleAtRest } from '../domain/display/playersChronicleAtRest.js';
 import { slugify } from '../kernel/slugify.js';
 
@@ -132,7 +133,7 @@ export function buildWorldExport(world, options = {}) {
     // The ONE covert seam: full=true keeps the DM's own secrets/hooks/goals
     // (the server-mirrored toPublicSafe). A file made for players is made from
     // the same record as the players' page at rest.
-    const served = full ? toPublicSafe(dossier, { full }) : playersRecordAtRest(dossier);
+    const served = full ? toPublicSafe(dossier, { full }) : playersRecordAtRest(withTiesLaid(dossier));
     // The head of the Power page (the governments, ONE 9), read off the record this file serves and no other.
     const government = governmentHeadOf(served, { audience: full ? 'owner' : 'reader' });
     return {

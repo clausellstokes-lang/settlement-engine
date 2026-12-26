@@ -1322,7 +1322,8 @@ const PASSING_TRADE = Object.freeze(['Toll Revenue', 'Gate Tolls', 'Port Duties'
  * @param {string} phrase @param {SettlementQuickGuideSource} settlement @returns {string}
  */
 function livingAgainstIncomes(phrase, settlement) {
-  return passingTradeEarns(settlement) ? phrase : phrase.replace(', living on endowments and the caravan road', '').replace(/, on tribute\b.*$/, '');
+  return passingTradeEarns(settlement) ? phrase
+    : phrase.replace(', living on endowments and the caravan road', '').replace(/, on tribute\b.*$/, '').replace(', held by clan and caravan', ', held by clan');
 }
 
 /** Whether an income from passing trade stands and earns; under a siege none does. A record with no income rows is unread. @param {unknown} settlement @returns {boolean} */

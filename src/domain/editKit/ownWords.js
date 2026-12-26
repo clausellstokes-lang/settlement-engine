@@ -67,6 +67,13 @@ function unmarked(v) {
   return out ?? v;
 }
 
+/** The maker's words among a served record's strings, in plain words. @param {any} v @param {Set<string>} into */
+function wordsMarked(v, into) {
+  if (typeof v === 'string') { const m = marked(v); const words = m ? ownWordsText(m.html) : null; if (words) into.add(words); return into; }
+  if (v && typeof v === 'object') for (const x of Object.values(v)) wordsMarked(x, into);
+  return into;
+}
+
 /** @param {any} o @param {string[]} path */
 const at = (o, path) => path.reduce((x, k) => (x != null && typeof x === 'object' ? x[k] : undefined), o);
 
@@ -99,7 +106,9 @@ export function openOwnWords(settlement) {
       if (Array.isArray(items)) items.forEach((item, i) => take(item, listedPartAddress(kind, drawn[i]), k.fields));
     }
   }
-  return { settlement: plain, ownWords };
+  // the record says which of its lines are the maker's, as the maker's own page does: nothing checks, varies or tells them again
+  const words = [...wordsMarked(settlement, new Set())];
+  return { settlement: words.length && plain && typeof plain === 'object' ? /** @type {any} */ ({ ...plain, [MAKERS_WORDS]: words }) : plain, ownWords };
 }
 
 /** The fields a card's id is made of where it has none of its own: a rewritten one keeps the id its forged words gave it. */

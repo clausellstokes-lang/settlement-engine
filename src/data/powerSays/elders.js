@@ -362,5 +362,19 @@ export default /** @type {import('../../domain/display/powerSays.js').SpeakerLin
       "We hear them last, when everybody wants their supper.",
       "They sit together and leave together. We'd like to know what gets said on the way home.",
     ],
+    'raised': [
+      "We don't remember anybody like them having a say before. We've asked each other.",
+      "They get asked things we used to get asked. They don't look any better for it.",
+      "They came up in a hard time. We'll see who's sitting where when it's over.",
+    ],
+  },
+  // where the houses for the dead are named for burning (`domain/display/riteOfTheDead.js`), the line on the left is said as the one on the right
+  burned: {
+    "They'd run a road over our parents' graves to save half a day, if anybody let them.": "They'd run a road over our parents' stones to save half a day, if anybody let them.",
+    "They see to the births and the burials and leave us everything with a fence round it.": "They see to the births and the funerals and leave us everything with a fence round it.",
+    "They come to us when they need more ground for the graves.": "They come to us when they need more ground for the pyres.",
+    "There's old boundaries we'd never have settled if they didn't know who's buried where.": "There's old boundaries we'd never have settled if they didn't know whose stone is whose.",
+    "We see them at burials, mostly. They've good voices for it.": "We see them at funerals, mostly. They've good voices for it.",
+    "The same coat's been to every burial this year, on different people.": "The same coat's been to every funeral this year, on different people.",
   },
 }));

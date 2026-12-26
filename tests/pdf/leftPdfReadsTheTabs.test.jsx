@@ -44,6 +44,7 @@ import { markedDescription } from '../../src/domain/display/crisisStoppedRow.js'
 import { rowVentureMark, rowWordOf, supplyOfRow } from '../../src/domain/display/supplyShown.js';
 import { chainOutputsShown } from '../../src/domain/display/tradeListDisplay.js';
 import { houseMarkShown } from '../../src/components/new/npcComponents.jsx';
+import { incomeLineHad } from '../../src/domain/display/incomeLinesHad.js';
 import { impliedGroundsOnPage } from '../../src/domain/facts/houseInputAtHand.js';
 import { outlookOf } from '../../src/components/new/tabs/viabilityView.js';
 import { stressEffectsOf } from '../../src/domain/display/validationOnPage.js';
@@ -135,7 +136,7 @@ describe('LEFT-PDF L1: an income share is marked in the PDF and the journal as t
       /** @type {string[]} */ const bad = [];
       (x.vm.economics.incomeSources || []).forEach((/** @type {any} */ s, /** @type {number} */ i) => {
         const mark = incomeMarkShown(x.t, s);
-        const desc = typeof s.desc === 'string' ? s.desc.trim() : '';
+        const desc = typeof s.desc === 'string' ? String(incomeLineHad(s.desc.trim(), x.t)) : ''; // 2026-12-25: a line on the place's own goods as it stands today (incomeLinesHad.js)
         if (mark) {
           marked++;
           if (!x.pdf.includes(markedDescription(mark, desc))) bad.push(`PDF ${s.source}: the tab's "${mark}" not printed`);

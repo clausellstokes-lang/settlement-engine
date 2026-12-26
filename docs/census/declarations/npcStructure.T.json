@@ -341,7 +341,7 @@
     },
     {
       "id": "military__governance_fractured__dominant.constraint",
-      "text": "Cannot step in to keep order without taking a side in the fight over the seat.",
+      "text": "Cannot keep order without being said to take a side in the fight over the seat.",
       "needs": [],
       "excludes": [],
       "crisis": [],

@@ -2997,6 +2997,13 @@ export { secretOwes }; // its body stands in the leaf that says which end of a t
  * @type {Readonly<Record<string, readonly string[]>>}
  */
 export const FLAWS_DENIED_BY_TEMPERAMENT = FLAWS_CONTRARY_TO; // 2026-12-25: ONE TABLE for births and for what the editor offers (`people/contraryTraits.js`); it was a shorter one of its own
+const TAKES_MONEY_TO_BETRAY = /\bpaid to (?:lose|keep|look|report)\b|\bbeen paid\b|\bis paid by\b|\bfor a (?:share|fee|price)\b|\bin return for a share\b|\bfor a share of\b|\btakes a (?:monthly )?payment\b|\btakes a bribe\b|\bbribe\b|\bskim(?:s|ming)?\b|\bembezzl|\bpocketed\b|\bon the payroll of\b|\bkeeping the difference\b|\bkeeps the extra\b|\bkeeps back a share\b|\bfor whoever pays\b|\bbecause someone paid\b|\bsomeone paid them\b/i;
+const LIES_AND_FORGES = /\blies\b|\blied\b|\bforged\b|\bforging\b|\bfalsif|\bfraudulent|\bmade up\b|\bmaking up\b|\bfabricat/i;
+/** @param {...RegExp} kinds @returns {RegExp} */
+const anyOf = (...kinds) => new RegExp(kinds.map((k) => k.source).join('|'), 'i');
+const WRONGS_ALL = anyOf(TAKES_MONEY_TO_BETRAY, SELLS_PEOPLE_OUT, CHEATS_THOSE_WHO_PAY, ROBS_THOSE_IN_CARE);
+const WRONGS_THOSE_SERVED = anyOf(SELLS_PEOPLE_OUT, CHEATS_THOSE_WHO_PAY, ROBS_THOSE_IN_CARE);
+const DECEIVES = anyOf(LIES_AND_FORGES, CHEATS_THOSE_WHO_PAY);
 /**
  * BAR6-PEOPLE (LAW 10 rule 10e-temper; BRIEF-BAR6 fact (e); vetoable by the owner): A SECRET NEVER DENIES ITS HOLDER'S
  * TEMPERAMENT, AND THE SECRET STANDS (it is drawn after the temperament, from three pools: the title's lines, the faction
@@ -3010,14 +3017,20 @@ export const FLAWS_DENIED_BY_TEMPERAMENT = FLAWS_CONTRARY_TO; // 2026-12-25: ONE
  * DECEIT ONLY (a thing the holder forged, fabricated, falsified or lied about: the words "honest" yields to), never for the
  * secrets of money: a card that prints "Temperament: forthright" over a forged appointment or a lie about a battle read as a
  * contradiction on the page (runF's 10e-temper-manner, 5 of the 150), though the words are of manner.
+ * ROUND 1, PEOPLE 5: a secret is refused by the kind of its deed (`people/deedsOfSecrets.js`), and five more upright tempers refuse it.
  * @type {Readonly<Record<string, RegExp>>}
  */
 export const SECRETS_DENIED_BY_TEMPERAMENT = Object.freeze({
-  incorruptible: /\bpaid to (?:lose|keep|look|report)\b|\bbeen paid\b|\bis paid by\b|\bfor a (?:share|fee|price)\b|\bin return for a share\b|\bfor a share of\b|\btakes a (?:monthly )?payment\b|\btakes a bribe\b|\bbribe\b|\bskim(?:s|ming)?\b|\bembezzl|\bpocketed\b|\bon the payroll of\b|\bkeeping the difference\b|\bkeeps the extra\b|\bkeeps back a share\b|\bfor whoever pays\b|\bbecause someone paid\b|\bsomeone paid them\b/i,
-  honest: /\blies\b|\blied\b|\bforged\b|\bforging\b|\bfalsif|\bfraudulent|\bmade up\b|\bmaking up\b|\bfabricat/i,
-  'plain-dealing': /\blies\b|\blied\b|\bforged\b|\bforging\b|\bfalsif|\bfraudulent|\bmade up\b|\bmaking up\b|\bfabricat/i,
-  candid: /\blies\b|\blied\b|\bforged\b|\bforging\b|\bfalsif|\bfraudulent|\bmade up\b|\bmaking up\b|\bfabricat/i,
-  forthright: /\blies\b|\blied\b|\bforged\b|\bforging\b|\bfalsif|\bfraudulent|\bmade up\b|\bmaking up\b|\bfabricat/i,
+  incorruptible: WRONGS_ALL,
+  principled: WRONGS_ALL,
+  'fair-minded': WRONGS_ALL,
+  equitable: WRONGS_ALL,
+  conscientious: WRONGS_THOSE_SERVED,
+  dependable: WRONGS_THOSE_SERVED,
+  honest: DECEIVES,
+  'plain-dealing': DECEIVES,
+  candid: LIES_AND_FORGES,
+  forthright: LIES_AND_FORGES,
 });
 /** A secret the holder only knows of, not one of their own doing. @param {string} what */
 const onlyKnownOf = (what) => /^Knows\b/i.test(what) && !/\bhelped\b|\band has\b/i.test(what);
@@ -3145,7 +3158,8 @@ function tieAskRefused(row, a, b) {
 /** One of a gang, which keeps out of sight and has no seat anybody votes from. @param {any} card */
 const outOfSight = (card) => card?.category === 'criminal';
 import { hasCustomers, holdsPost, sameWork, workKnown, yearsBetween } from './people/workOf.js'; // at the end of the file, so no cited line moves
+import { FLAWS_CONTRARY_TO } from './people/contraryTraits.js'; // at the end of the file, so no cited line moves
+import { CHEATS_THOSE_WHO_PAY, ROBS_THOSE_IN_CARE, SELLS_PEOPLE_OUT } from './people/deedsOfSecrets.js'; // round 1, people 5; at the end of the file, so no cited line moves
 /** Who votes, or speaks as one who does, in a line that says so (`votes`): the first the line names, the second, or both. @param {any} row @param {any} a @param {any} b @returns {any[]} */
 export const votersOf = (row, a, b) => (row.votes === 'both' ? [a, b] : [row.votes === 's' ? b : a]);
 import { secretOwes } from './people/debtorOf.js'; // at the end of the file, so no cited line moves
-import { FLAWS_CONTRARY_TO } from './people/contraryTraits.js'; // at the end of the file, so no cited line moves

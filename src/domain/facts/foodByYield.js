@@ -64,3 +64,23 @@ export function foodSourcesByYield(record, read = {}) {
     && (read.ownGrainSold === true || keeps(s, FIELD_HOUSE));
   return fields ? ['grain', ...sorted] : sorted;
 }
+
+/** The rows that say the place lives by its fields (`economicState.incomeSources`). */
+const FIELD_INCOMES = Object.freeze(['Harvest', 'Agricultural Rents']);
+
+/**
+ * Whether the source a famine failed is NOT the one that gives the place most of its food (ROUND 2, wealth). The food record lists the sources of its
+ * grounds and leaves out the households' own fields, so it names the fishing where nine tenths of the living are the harvest. Fields give most where
+ * the first income is the harvest or its rents, or where a farm stands; else the sources are read by what each adds.
+ * @param {unknown} record the settlement's record @returns {boolean | undefined} undefined where there is no record
+ */
+export function minorSourceFailedOf(record) {
+  if (!record || typeof record !== 'object') return undefined;
+  const s = /** @type {FedRecord & { economicState?: { incomeSources?: unknown } | null }} */ (record);
+  const food = s.economicState?.foodSecurity?.foodRecord, failed = food?.failedSource;
+  if (typeof failed !== 'string' || givesBread(failed)) return false;
+  const first = (Array.isArray(s.economicState?.incomeSources) ? s.economicState.incomeSources : []).find((row) => row && !row.isCriminal);
+  if (FIELD_INCOMES.includes(String(first?.source)) || keeps(s, FIELD_HOUSE)) return true;
+  const most = foodSourcesByYield({ ...s, economicState: { ...s.economicState, foodSecurity: { ...s.economicState?.foodSecurity, foodRecord: { ...food, failedSource: null } } } })[0];
+  return most !== undefined && most !== failed;
+}

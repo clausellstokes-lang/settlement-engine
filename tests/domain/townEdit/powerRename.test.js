@@ -190,7 +190,7 @@ describe('a power renamed and named back', () => {
   const [NEW, AWAY] = ['The Quill Table', 'The Lamp Table'];
   /** The forge's lines that open with ordinary words a power is also called by, each with that name. */
   const LINES = [
-    ['Gentry', 'Gentry families with land nearby; active in local politics, but not as rich as the merchants.'],
+    ['Gentry', 'Gentry families with land nearby, and those who live by their favour; active in local politics, but not as rich as the merchants.'],
     ['Merchants', 'Merchants with local reach; they trade here, but have little say in how the place is run.'],
     ['Merchants', 'Merchants who act together and want a larger share of the trade here, and of the say that goes with it.'],
     ['Merchants', 'Merchants trade here in number but carry little weight in how the place is run; they speak up in small disputes and seldom beyond them.'],

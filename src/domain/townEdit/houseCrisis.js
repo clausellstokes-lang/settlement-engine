@@ -471,19 +471,22 @@ function applyCrisis(add, settlement, change, saved = settlement) {
   // an added crisis is in what its people want, as at the birth
   const newcomers = new Set(peopleLines.flatMap((l) => (l.op === 'add' && l.thing.kind === 'person' ? [l.thing.id] : [])));
   if (add) for (const id of layCrisisWants(settlement, { crisis: type })) if (!newcomers.has(id)) peopleLines.push({ op: 'change', thing: { kind: 'person', id }, field: 'goal', cause: 'words_of_crisis' });
+  // THE CONFLICTS THERE WERE: a crisis that comes keeps them; one that leaves gives them back, each on its own (crisisQuarrels.js). Laid before
+  // the words the crisis left are dealt again, so that a want is dealt of the conflicts that stand
+  const quarrelLines = add ? quarrelsKept(settlement, type, before) : quarrelsBack(settlement, type, before, String(held[held.length - 1]?.type ?? type));
   // THE WORDS THE CRISIS LEFT (REMOVING 1, (e) and (g)): its goals, its secrets, its line of the founding, its notes, its descriptions
   if (!add) {
     const words = crisisWordsLeave(settlement, before, type, { first, second });
     peopleLines.push(...words.lines);
     peopleLeft.push(...words.left);
   }
+  // a want that speaks of a conflict which stands no more is dealt again by its writer; what its maker wrote stays
+  peopleLines.push(...wantsOfQuarrelsGone(settlement, type));
   // the way back is laid at the step's end (`atTheEnd`), so its home is made here; a crisis more, or one gone, and it leads nowhere
   const remembers = !!settlement._config && add && !held.length && !ruledByTheGrid(rec(settlement.config));
   const forgets = !remembers && Object.hasOwn(rec(settlement._config), CRISIS_WAS);
   if (remembers) settlement._config = { ...rec(settlement._config), [CRISIS_WAS]: { type } };
   if (forgets) settlement._config = withoutMemory(settlement, CRISIS_WAS)._config;
-  // THE CONFLICTS THERE WERE: a crisis that comes keeps them; one that leaves gives them back, each on its own (crisisQuarrels.js)
-  const quarrelLines = add ? quarrelsKept(settlement, type, before) : quarrelsBack(settlement, type, before, String(held[held.length - 1]?.type ?? type));
   /** @type {Set<string>} */
   const seen = new Set();
   /** @type {DeltaLine[]} */
@@ -537,6 +540,25 @@ function applyCrisis(add, settlement, change, saved = settlement) {
   return { ok: true, settlement, delta, left: left.filter((l) => !(l.thing.kind === 'person' && departed.has(String(l.thing.id)))) };
 }
 
+/**
+ * The wants that speak of a conflict which stands no more (setQuarrel.js :: goalOfQuarrelGone), dealt again by their writer on a stream of
+ * the step's own. @param {Rec} settlement written in place @param {string} type @returns {DeltaLine[]}
+ */
+function wantsOfQuarrelsGone(settlement, type) {
+  /** @param {Rec} p @param {'short' | 'long'} part each want asked alone: one its maker chose stands, and the other is dealt beside it */
+  const says = (p, part) => goalOfQuarrelGone({ [part]: rec(p.goal)[part], intent: { [part]: rec(rec(p.goal).intent)[part] } }, settlement);
+  const stale = list(settlement.npcs).filter((p) => p.id != null && (says(p, 'short') || says(p, 'long')));
+  if (!stale.length) return [];
+  const was = new Map(stale.map((p) => [String(p.id), { goal: JSON.stringify(p.goal), note: p.stressNote }]));
+  goalsAnew(settlement, says, leavingStream(settlement, 'quarrel-gone', type));
+  // a want that a crisis gives brings its note, and one that takes its place takes the note away
+  return list(settlement.npcs).flatMap((p) => {
+    const old = was.get(String(p.id));
+    const moved = old ? [...(JSON.stringify(p.goal) !== old.goal ? ['goal'] : []), ...(p.stressNote !== old.note ? ['stressNote'] : [])] : [];
+    return moved.map((field) => ({ op: /** @type {const} */ ('change'), thing: { kind: 'person', id: String(p.id) }, field, cause: 'quarrel_goal_follows' }));
+  });
+}
+
 const atTheEnd = (/** @type {Rec} */ before, /** @type {Rec} */ after) => withTheWayBack(before, quarrelsUnder(after), CRISIS_WAS);
 export const addCrisis = { kind: ADD_CRISIS, apply: (/** @type {Rec} */ s, /** @type {Rec} */ c, /** @type {Rec} */ saved) => applyCrisis(true, s, c, saved), atTheEnd };
 export const removeCrisis = { kind: REMOVE_CRISIS, apply: (/** @type {Rec} */ s, /** @type {Rec} */ c, /** @type {Rec} */ saved) => applyCrisis(false, s, c, saved), atTheEnd };
@@ -546,3 +568,4 @@ const CRISIS_READS = Object.freeze([...CRISIS_PARTS, 'stress', 'institutions', '
 import { settleStanding } from '../../generators/people/settleStanding.js';
 import { asAtFirst, CRISIS_WAS, linesBetween, withoutMemory, withTheWayBack } from './firstPlace.js'; // an older settlement's way back; at the end, so no cited line moves
 import { quarrelsBack, quarrelsKept, quarrelsUnder } from './crisisQuarrels.js'; // the conflicts a crisis keeps and gives back; at the end, so no cited line moves
+import { goalOfQuarrelGone } from './setQuarrel.js'; import { goalsAnew } from './wordsAnew.js'; import { leavingStream } from './goneWords.js'; // a want of a conflict that is gone; at the end, so no cited line moves

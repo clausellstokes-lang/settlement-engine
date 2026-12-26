@@ -178,27 +178,27 @@ card.house	Institutions
 card.power	Power
 card.trade	Economics
 so.true.secret	{person} holds a secret.
-so.half.secret	{person} holds the secret, not {wrong}.
+so.half.secret	The secret in this tale is {person}'s.
 so.true.crime	It is {house}.	dm-only
-so.half.crime	It is {house}; nothing ties {wrongHouse} to the crime.	dm-only
+so.half.crime	The crime in this tale belongs to {house}.	dm-only
 so.true.trouble	{trouble} profits {power}.
 so.half.trouble	{trouble} profits {rightPower} and costs {power}.
 so.true.cold-tie	{person} and {other} are at odds.
-so.half.cold-tie	{person} is at odds with {other}, not with {wrong}.
+so.half.cold-tie	The bad blood in this tale is between {person} and {other}.
 so.true.cold-power	There is bad blood between {power} and {otherPower}.
-so.half.cold-power	The bad blood is between {power} and {rightPower}, not {otherPower}.
+so.half.cold-power	The bad blood in this tale is between {power} and {rightPower}.
 so.cold.rivals	{person} and {other} are rivals.
 so.cold.orders	{person} and {other} are at odds over who gives the orders.
 so.cold.hold	{person} and {other} have a hold on each other.
 so.cold.secret	There is a secret between {person} and {other}.
-so.cold.half.rivals	{person} is a rival of {other}, not of {wrong}.
-so.cold.half.orders	{person} is at odds with {other} over who gives the orders, not with {wrong}.
-so.cold.half.hold	{person} and {other} have a hold on each other. {wrong} has no part in it.
-so.cold.half.secret	There is a secret between {person} and {other}. {wrong} has no part in it.
+so.cold.half.rivals	The rivalry in this tale is between {person} and {other}.
+so.cold.half.orders	The quarrel in this tale is between {person} and {other}, over who gives the orders.
+so.cold.half.hold	The hold in this tale is the one that {person} and {other} have on each other.
+so.cold.half.secret	The secret in this tale is between {person} and {other}.
 so.cold-powers.tense	{power} and {otherPower} are at odds.
 so.cold-powers.competitive	{power} and {otherPower} compete.
-so.cold-powers.half.tense	The trouble is between {power} and {rightPower}, not {otherPower}.
-so.cold-powers.half.competitive	The rivalry is between {power} and {rightPower}, not {otherPower}.
+so.cold-powers.half.tense	The trouble in this tale is between {power} and {rightPower}.
+so.cold-powers.half.competitive	The rivalry in this tale is between {power} and {rightPower}.
 so.true.debt	{person} owes {other}.
 so.half.debt	It runs the other way: {other} owes {person}.
 so.debt.favour	{person} owes {other} a favour.

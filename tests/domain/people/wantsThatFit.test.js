@@ -4,6 +4,7 @@
  */
 import { describe, expect, test } from 'vitest';
 import { GOAL_FAMILY_LINES, GOAL_RESERVE_LINES } from '../../../src/data/people/goalFamilies.js';
+import { HANDLER_TIE_ARCHETYPES, STRESS_ECONOMIC_EFFECTS } from '../../../src/data/npcData.js';
 import { factsOf } from '../../../src/domain/facts/factsOf.js';
 import { KEY_OF_WANT, WANTS_DENIED_BY_TIE, wantsThatFit } from '../../../src/domain/people/wantsThatFit.js';
 import { intentKeyOf } from '../../../src/generators/people/goals.js';
@@ -36,6 +37,7 @@ describe('a stored want', () => {
     for (const card of [
       person('Informal elder consensus', 'Get the informal elder consensus a new roof.', solvency('Informal elder consensus')),
       person('Informal elder consensus', 'Get the informal elder consensus through the season without borrowing.', solvency('Informal elder consensus'), { _userEdits: { goal: { value: 'x' } } }),
+      person('Informal elder consensus', 'Get the informal elder consensus through the season without borrowing.', solvency('Informal elder consensus'), { _userEdits: { 'goal.short': { picked: true } } }), // chosen on the person's page
     ]) expect(settled(card)).toBe(card);
   });
   test('of a debt told from the wrong end is told from the right one, of the same person', () => {
@@ -48,8 +50,14 @@ describe('a stored want', () => {
     const intent = { family: 'POWER', kind: 'tense', key: 'expand_influence', target: { kind: 'power', id: 'Organized Crime' } };
     const pair = { pair: ['Elders', 'Organized Crime'], type: 'tense', narrative: 'The Elders leave Organized Crime alone because stamping it out would cost more than it saves. Organized Crime keeps its head down, because it needs the hall standing to feed off it.' };
     const card = person('Cooper', 'Answer the next move by Organized Crime against the Elders, quickly and in public.', intent);
-    expect(settled(card, { powerStructure: { factions: [], factionRelationships: [pair] } }).goal.short).toBe('Find out how many members of the Elders are still friendly with Organized Crime.'); // the want as slips-people says it now (2026-12-25)
+    expect(settled(card, { powerStructure: { factions: [], factionRelationships: [pair] } }).goal.short).toBe('Find out how many members of the Elders are still friendly with Organized Crime.');
     expect(settled(card, { powerStructure: { factions: [], factionRelationships: [{ ...pair, narrative: 'The Elders are hunting Organized Crime in earnest.' }] } })).toBe(card);
+  });
+  test('every word that denies one is said by a line of some tie', () => {
+    const said = Object.values({ ...HANDLER_TIE_ARCHETYPES, ...STRESS_ECONOMIC_EFFECTS }).flatMap((kind) => ['desc', 'tension'].flatMap((side) => (/** @type {any} */ (kind)[side]?.lines ?? []).flatMap((/** @type {any} */ row) => [typeof row === 'function' ? row : row?.line, row?.twin])
+      .filter((line) => typeof line === 'function').map((line) => String(line({ name: 'Ada Reed' }, { name: 'Ben Hollow' }, {})))));
+    expect(said.length).toBeGreaterThan(300);
+    for (const [want, denied] of Object.entries(WANTS_DENIED_BY_TIE)) for (const words of denied.source.split(/\|(?![^(]*\))/)) expect(said.some((line) => new RegExp(words).test(line)), `${want} ${words}`).toBe(true);
   });
   test('every line that a tie can deny is a line of a list, and every kind is counted as the forge counts it', () => {
     const lines = JSON.stringify([GOAL_FAMILY_LINES, GOAL_RESERVE_LINES]);

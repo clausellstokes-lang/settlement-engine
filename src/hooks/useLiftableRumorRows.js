@@ -5,16 +5,17 @@
  */
 import { useEffect, useState } from 'react';
 
-/** @param {any} settlement the maker's record @param {boolean} on @returns {Array<{ id: string, telling: string, heard: string }>} */
-export default function useLiftableRumorRows(settlement, on) {
+/** @param {any} settlement the maker's record @param {boolean} on @param {string} [lifted] the ids the share lifts already, parted by a bar @returns {Array<{ id: string, telling: string, heard: string }>} */
+export default function useLiftableRumorRows(settlement, on, lifted = '') {
   const [rows, setRows] = useState(/** @type {Array<{ id: string, telling: string, heard: string }>} */ ([]));
   useEffect(() => {
     let live = true;
     if (!on || !settlement) return undefined;
-    import('../domain/rumors/rumorWords.js').then(({ townRumorWordsOf, rumorLiftable }) => {
-      if (live) setRows(townRumorWordsOf(settlement).filter((w) => rumorLiftable(settlement, w.id)).map((w) => ({ id: w.id, telling: w.telling, heard: w.heard })));
+    Promise.all([import('../domain/rumors/rumorWords.js'), import('../domain/rumors/rumoursKept.js'), import('../domain/people/linesThatFit.js')]).then(([{ townRumorWordsOf, rumorLiftable }, { withRumoursKept }, { withPeopleShown }]) => {
+      const town = withRumoursKept(withPeopleShown(settlement), lifted.split('|')); // as the Rumours tab reads it
+      if (live) setRows(townRumorWordsOf(town).filter((w) => rumorLiftable(town, w.id)).map((w) => ({ id: w.id, telling: w.telling, heard: w.heard })));
     }).catch(() => { if (live) setRows([]); });
     return () => { live = false; };
-  }, [on, settlement]);
+  }, [on, settlement, lifted]);
   return rows;
 }
