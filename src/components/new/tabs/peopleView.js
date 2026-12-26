@@ -93,14 +93,21 @@ export function uniqueIndexOf(npcs, npcId) {
   return match;
 }
 
+/** The last heading of a reader's People page. */
+export const READERS_LAST_GROUP = 'Everyone else';
+
 /**
  * The groups as the live module derives them (groupCardsByFirstPower, called), each card under its group's label, then
  * BY GROUP, THEN A TO Z (the owner's word of 2026-12-12) through the helper, the two catch-alls last.
+ * ON A READER'S FACE THE TWO CATCH-ALLS ARE ONE (ROUND 3, COPIES): what a card there does not tell is no reason to say of anybody that they
+ * stand outside the powers, or hold no place in one. The one heading is true of all of them.
+ * @param {any[]} npcs @param {any} settlement @param {{ reader?: boolean }} [face]
  * @returns {{ label: string, members: any[] }[]}
  */
-export function groupsOf(npcs, settlement) {
-  const all = groupCardsByFirstPower(npcs, settlement).flatMap(({ key, cards }) => cards.map((npc) => ({ npc, label: key })));
-  return orderByGroup(all, { nameOf: (k) => k.npc.name, groupOf: (k) => k.label, catchAll: [UNRANKED_GROUP, NO_POWER_GROUP] })
+export function groupsOf(npcs, settlement, { reader = false } = {}) {
+  const labelOf = (/** @type {string} */ key) => (reader && (key === UNRANKED_GROUP || key === NO_POWER_GROUP) ? READERS_LAST_GROUP : key);
+  const all = groupCardsByFirstPower(npcs, settlement).flatMap(({ key, cards }) => cards.map((npc) => ({ npc, label: labelOf(key) })));
+  return orderByGroup(all, { nameOf: (k) => k.npc.name, groupOf: (k) => k.label, catchAll: [UNRANKED_GROUP, NO_POWER_GROUP, READERS_LAST_GROUP] })
     .map(({ label, members }) => ({ label, members: members.map((k) => k.npc) }));
 }
 
@@ -149,7 +156,9 @@ export function personOf(npc, { page, town, reader, placeNames, canAuthorNpc, ed
     : powerTailOf(npc, governingNameOf(town), !!npc?.id && seatKeeperOf(town)?.id === npc.id, { title: seatTitleOnCard(town, npc), keeperForm: seatedKeeperForm(town) });
   const cardLineTail = cardDoor || cardPowerTail;
   const honorific = titled ? '' : shownHonorificOf(npc, town, page) || cardRoleWordWithheldOf(npc, page);
-  const nativeRole = cardDoor || born ? '' : NPC_ROLE_ARCHETYPES.includes(npc.role) ? humanizeNpcFacet(npc.role) : officeAsHeld(personShownOf(page, npc)) || '';
+  const trade = cardDoor || born ? '' : NPC_ROLE_ARCHETYPES.includes(npc.role) ? humanizeNpcFacet(npc.role) : officeAsHeld(personShownOf(page, npc)) || '';
+  // THE POST ONCE (ROUND 3, COPIES): a card with no institution prints its post beside the name (NPCsTab.jsx), so the words that stand where an institution would never say it again
+  const nativeRole = !titled && !cardDoor && sameWords(trade, npc.title) ? '' : trade;
   const showRoleArchetype = roleArchetype && String(roleFacet) !== String(npc.role || '');
   const hasSubline = Boolean(born || nativeRole || showRoleArchetype || cardLineTail || honorific);
   const goalFacet = npcFacetOf(npcGoalShownOf(page, npc), 'goal');
@@ -195,6 +204,9 @@ export function personOf(npc, { page, town, reader, placeNames, canAuthorNpc, ed
     standingWords, dispositionShown, dealing, houseMark, publicTraits, compromiseLc, allegiance, allegianceGuild, allegianceHandler,
   };
 }
+
+/** @param {unknown} a @param {unknown} b the same words, whatever their capitals */
+const sameWords = (a, b) => !!a && String(a).trim().toLowerCase() === String(b ?? '').trim().toLowerCase();
 
 /** Ties by the kind printed, A to Z (those of no kind last), then by the other person's name. @param {any[]} ties */
 const tiesInOrder = (ties) => orderByGroup(ties, { nameOf: (t) => t.withName, groupOf: (t) => t.kind || 'Tie', catchAll: ['Tie'] }).flatMap((g) => g.members);

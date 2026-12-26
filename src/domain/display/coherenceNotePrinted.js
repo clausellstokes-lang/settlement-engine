@@ -7,7 +7,7 @@
 
 /** @type {ReadonlyArray<readonly [RegExp, string]>} */
 const PRINTED = Object.freeze([
-  [/^Settlement is under active siege\. Trade income above .+$/, 'The settlement is under siege. The trade income on the Economics page dates from before it; little or no trade gets through now.'],
+  [/^Settlement is under active siege\. Trade income above .+$/, 'The settlement is under siege. Little or no trade gets through now.'],
   [/^Settlement is under occupation\. Stated stability .+$/, 'The settlement is under occupation. Its stability is only what the occupier shows, and the people may not accept the occupier.'],
   [/^(.+) holds? (\d+)% of power in this transit hub\. .+$/, '$1 holds $2% of the power in this trading place. Part of what comes in and goes out is never declared, so more may be traded than the figures show.'],
   [/^(.+) controls? (\d+)% of power here\. Stated prosperity .+$/, '$1 holds $2% of the power here. The settlement is as prosperous as it looks, but a good part of its wealth is never taxed.'],

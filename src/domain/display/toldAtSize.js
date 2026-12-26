@@ -37,7 +37,7 @@ export function toldAtSize(was, now, names) {
 }
 
 /** The village another place is, where a thorp or a hamlet has none of its own. */
-const ANOTHER_VILLAGE = /\bthe (?:next )?village(?= house of worship|['’]s must serve|['’]s lies usually|['’]s, (?:a walk of|usually) )/;
+const ANOTHER_VILLAGE = /\bthe (?:next )?village(?= house of worship|['’]s must serve|['’]s lies usually|['’]s, (?:a (?:few|long|short|walk)|usually) )/;
 
 /** @type {Map<string, ReadonlyArray<(line: string) => string>>} */
 const TELLERS = new Map();

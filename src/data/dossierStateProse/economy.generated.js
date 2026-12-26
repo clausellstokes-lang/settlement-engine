@@ -7081,7 +7081,7 @@ export const DOSSIER_STATE_PROSE_ECONOMY = /* #__PURE__ */ Object.freeze({
           "marks": [
             "colour"
           ],
-          "text": "One source of income carries {settlement}, and the rest are small beside it.",
+          "text": "One source of income carries {settlement}, and nothing else comes near it.",
           "slots": [
             "settlement"
           ],

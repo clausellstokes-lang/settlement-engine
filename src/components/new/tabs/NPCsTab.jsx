@@ -231,7 +231,7 @@ export function Person({ npc, settlement, town, reader, placeNames, canAuthorNpc
  */
 export function peoplePageOf(npcs, settlement, { publicDossier = false, playerView = false, placeNames = null } = {}) {
   const reader = publicDossier || playerView;
-  return { reader, town: reader ? null : settlement, names: reader ? null : placeNames, groups: npcs?.length ? groupsOf(openCardsOf('npc', npcs), settlement) : [] };
+  return { reader, town: reader ? null : settlement, names: reader ? null : placeNames, groups: npcs?.length ? groupsOf(openCardsOf('npc', npcs), settlement, { reader }) : [] };
 }
 
 export function NPCsTab({ npcs, onRerollNPCs, rerollRests = false, settlement, narrativeNote, canAuthorNpc = false,

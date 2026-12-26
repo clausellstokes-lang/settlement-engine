@@ -111,7 +111,7 @@ export function flowFiltersOf({ chains: chainsAsRead, institutionalServices = []
   return {
     safeIncome, chains: sets.all.chains, lineOf: new Map(lines.map((line) => [line.chain, line])), filtered: chosen.chains, services: chosen.services, filters,
     lackingCount: count(sets.impaired),
-    countWords: flowCountWords([...lines, ...services].map(({ state }) => state)),
+    countWords: flowCountWords([...lines, ...services].map((card) => card.state ?? (flowFilterOf(card) === 'productive' ? 'active' : null))), // a card with no word is counted here as its filter counts it
     incomeStopped: (/** @type {any} */ income) => incomeKindShown(town, income) !== null || (!!town && incomeStateToday(town, income) === 'stopped'),
   };
 }

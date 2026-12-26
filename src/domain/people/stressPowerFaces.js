@@ -85,11 +85,14 @@ const hasAFirst = (/** @type {any[]} */ npcs, /** @type {string} */ power) => ra
  * What the page prints in place of a power's people: its own declared line, else, for a major power (never a bloc or a movement, which
  * lean on one), the one line for all of them. It is worked out from the record the page holds and from nothing else. A record whose
  * cards carry no memberships (an old save) says nothing, and so does a seat whose government is one person's.
- * @param {unknown} settlement @param {string} power the power's display name @returns {string}
+ * A READER'S FACE NEVER SAYS IT (ROUND 3, COPIES): the people a reader is shown are not all the people there are, so that nobody speaks for
+ * a power is no more than a guess there. It is said of no power on that face, whoever stands behind it.
+ * @param {unknown} settlement @param {string} power the power's display name @param {{ reader?: boolean }} [face] @returns {string}
  */
-export function leaderlessLineOf(settlement, power) {
+export function leaderlessLineOf(settlement, power, { reader = false } = {}) {
   const own = ownLeaderlessLineOf(settlement, power);
   if (own) return own;
+  if (reader) return '';
   const listed = rec(rec(settlement).powerStructure).factions;
   const faction = rec((Array.isArray(listed) ? listed : []).find((f) => nameOfRow(rec(f)) === power));
   if (isBlocOrMovement(faction) || ['folk', 'occupiers'].includes(gridPowerOf(factionArchetype(/** @type {any} */ (faction))))) return '';

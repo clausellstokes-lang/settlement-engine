@@ -14,6 +14,10 @@
  * assembly), so only the clause moves, and only where the line holds EXACTLY that function's own output; the answer is that
  * clause's twin, so the leaf can only make a page say less.
  *
+ * WHAT A READER IS TOLD OF THE GATES IS TRUE OF EVERY PLACE (ROUND 3, COPIES): "Everyone comes and goes by the gates, so smugglers
+ * have to get past the garrison" says that there is no other way in, which a reader's page cannot know. So on every reader's page
+ * alike the two gate clauses speak of the road alone; the maker's page keeps the birth's.
+ *
  * THE THREE STATES OF A READER'S PAGE (`ownWords.js`): a stamp that marks the field the game master's own: printed as written
  * (his words, his choice); a stamp that does not: the view-time re-reads, then this leaf (clause 3 is answered here BEFORE
  * the crime key's re-read, `guardLineUnderTheLaw.js :: safetyLineAsPrinted`, which keeps the last word); NO stamp (the
@@ -56,6 +60,17 @@ function gateClausesOn(text, roster) {
     }
   }
   return out;
+}
+
+/** The gate clauses that know no other way in, and what a reader's page says in their place, everywhere the same (ROUND 3, COPIES). */
+const NO_OTHER_WAY = /** @type {const} */ ([[/ Everyone comes and goes by the gates, so smugglers have to get past the [^.;:]+\./g, ' Everyone who comes by road comes through the gates.'],
+  [/ Everyone comes in by the gates, where the guard sees them\./g, ' Everyone who comes by road comes in by the gates, where the guard sees them.']]);
+/**
+ * The finished line on a reader's page, asked last of all (`defenseDisplay.js`), so a page whose place is reached by water keeps what is said of the water.
+ * @param {unknown} text @param {'owner' | 'reader' | undefined} [audience] the page's; unstated reads as a reader's @returns {unknown}
+ */
+export function wayInForReaders(text, audience) {
+  return answers(text, audience) ? NO_OTHER_WAY.reduce((said, [was, is]) => said.replace(was, is), /** @type {string} */ (text)) : text;
 }
 
 /** Every occurrence of `from` in `text` as `to`. @param {string} text @param {string} from @param {string} to */

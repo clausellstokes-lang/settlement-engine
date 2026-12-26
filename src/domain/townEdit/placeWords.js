@@ -33,7 +33,7 @@ function tableAt(noun) {
 }
 
 /** Where a thorp or a hamlet walks to the village nearby for what it lacks ("the nearest house of worship is the village's"), another place is named: in one that grew past that size it is the next village, and never the settlement itself. */
-const VILLAGE_NEARBY = /\bthe (?:next )?village(?= house of worship|['’]s must serve|['’]s lies usually|['’]s, (?:a walk of|usually) )/;
+const VILLAGE_NEARBY = /\bthe (?:next )?village(?= house of worship|['’]s must serve|['’]s lies usually|['’]s, (?:a (?:few|long|short|walk)|usually) )/;
 
 /** Every text under a value told again, but those at the paths its maker wrote. @param {any} v @param {(line: string) => string} tell @param {string} at @param {ReadonlySet<string>} own @returns {any} */
 function toldIn(v, tell, at, own) {

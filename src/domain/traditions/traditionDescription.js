@@ -551,7 +551,8 @@ function compose(recIn, settlementIn, audience, taken, face) {
       : (houseFor(HOUSES_BY_ELEMENT[element], settlement, reader) || houseFor(HOUSES_BY_ACT[act], settlement, reader));
     if (house) {
       const person = presiderOf(house.name, settlement, reader);
-      const power = !person && house.row.kind === 'place' && want ? powerFor(want, settlement, reader) : null;
+      // ROUND 3, COPIES: a reader is told the place alone. Who presides there is never theirs (S2 presider), and a power named in that person's stead said otherwise than the maker's page.
+      const power = !person && !reader && house.row.kind === 'place' && want ? powerFor(want, settlement, reader) : null;
       const key = house.row.kind === 'body' ? (person ? 'bodyPerson' : 'body') : (person ? 'placePerson' : (power ? 'placePower' : 'place'));
       // K10 (point 124c): a presider whose born name already holds the title in brackets is not followed by it again; the
       // frame's ", {title}," clause is left out (every person frame holds it so: traditionDescriptionTable.js HOUSE_FRAMES)

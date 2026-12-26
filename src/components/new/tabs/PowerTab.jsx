@@ -301,7 +301,7 @@ export function PowerRow({ settlement, row, i, reader, rowRef, noShare = false, 
   const memberCount = members.length;
   const selfId = factionIdFromName(f.faction || r.name); // the power's own card: its own name there stays text
   const ranked = members.map((npc) => ({ npc, rank: rankIn(npc, r.name) })).filter((x) => x.rank).slice(0, 3);
-  const leaderless = ranked.some((x) => x.rank === 1) ? '' : leaderlessLineOf(settlement, r.name); // nobody leads two powers: one may stand with members and no first
+  const leaderless = ranked.some((x) => x.rank === 1) ? '' : leaderlessLineOf(settlement, r.name, { reader }); // nobody leads two powers: one may stand with members and no first
   const [desc, crisisNote] = rowWordsOf(settlement, says.stands && !isMakersWords(settlement, f.desc) ? { ...f, desc: withoutRivalNotes(f.desc) } : f).map((words) => withoutShownSentences(words, shownAbove));
   const holds = r.powerRole === 'ruler';
   const address = (f.faction || f.name) ? cardPartAddress('faction', f) : null;
@@ -496,6 +496,7 @@ export function PowerTab({ powerStructure: r, settlement: s, narrativeNote, publ
     bringTo(at);
   }, [focusedEntity?.ts, focusIndex, toHead]);
 
+  const ownConflict = useOwnEdit()(POWER_CONFLICT, ['recentConflict']);
   if (!r) return <Surface as="article" className="lk-page lk-power-page"><p className="lk-power-caption">No powers recorded.</p></Surface>;
 
   const { factions: pf = [], publicLegitimacy: leg, criminalCaptureState: crimCapture } = r;
@@ -505,6 +506,8 @@ export function PowerTab({ powerStructure: r, settlement: s, narrativeNote, publ
   const drawnLens = drawnAtMount(LEGITIMACY_MOUNT, deskProse.legitimacyLens);
   const drawnStab = drawnAtMount(STABILITY_MOUNT, deskProse.stabilityHeader);
   const governanceAccount = governanceAccountRead(s, { publicDossier, playerView });
+  // ROUND 3, COPIES: the page leaves the forge's line out where another says it already; what its maker wrote there is said nowhere else, so it stands
+  const conflictWritten = !!ownConflict && !isTakenOut(ownConflict) ? r.recentConflict || '' : '';
   const accountShown = governanceAccount?.text ? beyondTheHead(s, governanceAccount.text, { publicDossier, playerView }) : '';
   const drawnCapture = drawnAtMount(UNDERSIDE_MOUNT, deskProse.captureReading);
   const undersideLines = [drawnAtMount(UNDERSIDE_MOUNT, deskProse.legitimacyReading), drawnCapture,
@@ -540,7 +543,7 @@ export function PowerTab({ powerStructure: r, settlement: s, narrativeNote, publ
           leg && (drawnBanner?.sentence || drawnLens?.sentence) && <RegisterLines lines={[drawnBanner?.sentence, drawnLens?.sentence]} settlementName={s?.name} tier={s?.tier} />,
           ...standing,
           drawnStab?.sentence && <RegisterLines lines={[drawnStab.sentence]} settlementName={s?.name} tier={s?.tier} />,
-          (accountShown || governanceAccount?.conflict) && <TheAccount key="account" account={accountShown} conflict={(governanceAccount.conflict && writtenFor(r, 'recentConflict')) || governanceAccount.conflict || ''} />,
+          (accountShown || governanceAccount?.conflict || conflictWritten) && <TheAccount key="account" account={accountShown} conflict={(governanceAccount?.conflict && writtenFor(r, 'recentConflict')) || governanceAccount?.conflict || conflictWritten} />,
         ]} />
       </div>
       <ThePowers settlement={s} powers={seatPowers} factionSupport={factionSupport} showCoupChip={!coupRiskSpoken && !noShare} reader={reader} />

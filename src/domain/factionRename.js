@@ -101,6 +101,7 @@ import { deepClone } from './clone.js';
 import { factionIdFromName } from '../lib/entities.js';
 import { factionDisplayNameOf } from './factionRefs.js'; // SERVER-VEIL 18: an earlier name read by the one rule
 // 124e-12 (2): THE ONE MATCHER of a power's name in text, shared with the rename's door (`powerNameHeld.js`)
+import { namesHolding, shortNamesMarked } from './shortNames.js';
 import { substitutePowerName, powerNameHits, ordinaryOpeningOf, WORD_STARTS, WORD_ENDS, escapeForRegex } from './powerNameMatch.js';
 import { governingFactionOf, nameOf } from './rulingPower.js';
 import { kindFromName, GUILD_NAMED, THIEVES_GUILD_NAMED } from './facts/powerKind.js'; import { bornNameOf } from '../data/basePowerNames.js';
@@ -850,9 +851,8 @@ const HOLD_TOKENS = Object.freeze({ move: false });
  * @returns {{ move: boolean, hold?: string[] }}
  */
 function tokenMoveOf(power, oldName, newName) {
-  const hold = governmentNamesHeld(power, oldName);
-  const moves = tokensMove(power, oldName, newName);
-  return hold.length ? { ...moves, hold } : moves;
+  const hold = [...new Set([...governmentNamesHeld(power, oldName), ...namesHolding((listOf(power?.factions) || []).filter(isRecord).map((r) => factionLabel(r)), oldName)])].sort((a, b) => b.length - a.length);
+  return { ...tokensMove(power, oldName, newName), ...(hold.length ? { hold } : {}) };
 }
 
 /** @param {StoredRecord | null} power @param {string} oldName @param {string} newName @returns {{ move: boolean }} */
@@ -1451,8 +1451,8 @@ function withLaterMentions(rule, record, oldName, newName) {
   const cards = (listOf(record.npcs) || []).filter(isRecord).filter((n) => typeof n.name === 'string' && n.name).map((n) => ({ name: String(n.name), gender: n.gender, role: n.role }));
   const renamed = cards.map((n) => (isSameName(n.name, oldName) ? { ...n, name: newName } : n));
   const held = storedNamesOf(record).filter((n) => n !== oldName);
-  const esc = (/** @type {string} */ t) => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-  const whole = (/** @type {string} */ t) => new RegExp(`(?<![\\p{L}\\p{N}])${esc(t)}(?![\\p{L}\\p{N}])`, 'gu');
+  const whole = (/** @type {string} */ t) => new RegExp(`(?<![\\p{L}\\p{N}])${escapeForRegex(t)}(?![\\p{L}\\p{N}])`, 'gu');
+  const free = (/** @type {string} */ w) => !held.some((h) => whole(w).test(h)); // a word no other stored name holds
   const ownPossessive = qualifiedPossessiveOf(oldName); // the person's own first mention may be its stripped possessive
   /** one sentence, its later mention followed where the gate holds @param {string} part @returns {string} */
   const one = (part) => {
@@ -1481,7 +1481,7 @@ function withLaterMentions(rule, record, oldName, newName) {
       if (secondMentions(full, cards) !== part) continue; // not the generator's later mention of this person: fail closed
       return secondMentions(String(rule(marked)).split(LATER).join(newName), renamed);
     }
-    return /** @type {string} */ (rule(part));
+    return String(rule(shortNamesMarked(part, words.filter(free), firstEnd, named, LATER))).split(LATER).join(laterMentionWords(newName).find(free) || newName);
   };
   return (v) => (typeof v === 'string' && (whole(oldName).test(v) || (!!ownPossessive && whole(ownPossessive).test(v))) ? v.split(SENTENCE_BREAK).map((part, i) => (i % 2 === 1 ? part : one(part))).join('') : rule(v));
 }

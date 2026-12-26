@@ -22,6 +22,7 @@
  * @enforced-by tests/components/CardVoice.test.jsx
  */
 import { MentionText } from '../ProseParagraph.jsx';
+import { useEventsNamed } from '../editKit/eventsNamed.js';
 import { OFF_THE_RECORD } from '../../copy/offTheRecord.js';
 import { townPrinted } from '../../domain/display/townPrinted.js';
 import { createContext, useContext, useEffect, useState } from 'react';
@@ -74,7 +75,7 @@ const ROOTS = Object.freeze({ marginTop: '0.35rem', fontSize: 'var(--oc-type-uiL
  */
 export default function CardVoice({ settlement: own = null, kind, id, dm = true, inset = 0, byline = true }) {
   const { audience, customTraditions, shared, settlement: given = null } = useContext(VoicesAudienceContext);
-  const settlement = own || given;
+  const settlement = useEventsNamed(own || given); // ROUND 3, COPIES: a voice names a past event as its maker does
   const owner = audience === 'owner' && !!settlement && !!id;
   const mod = useVoicesModule(owner);
   if (!owner || !mod) return null;

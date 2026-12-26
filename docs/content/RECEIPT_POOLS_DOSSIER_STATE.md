@@ -1837,7 +1837,7 @@ shape.
 2. `[street · colour]` Almost everyone at {settlement} lives off one source of income, directly or not.
 3. `[threshold · no hunger · prosperity: ≥ moderate]` {settlement} lives largely on one source of income. It is doing well enough now, but if that source has a bad year, the whole town has a bad year.
 4. `[visitor · colour]` It takes a visitor to {settlement} less than a day to see what the place lives on.
-5. `[counterforce · colour]` One source of income carries {settlement}, and the rest are small beside it.
+5. `[counterforce · colour]` One source of income carries {settlement}, and nothing else comes near it.
 6. `[unfolding · colour]` Most of what people earn at {settlement} comes in the end from the one source, passed from hand to hand.
 7. `[street · colour]` Asked what the place lives on, everyone at {settlement} gives the same answer.
 8. `[ledger · colour]` In {settlement}'s reckoning one source stands far above the rest.

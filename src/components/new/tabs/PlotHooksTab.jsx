@@ -29,6 +29,7 @@ import PartMarks, { FieldWords } from '../../editKit/PartMarks.jsx';
 import { editFor, isTakenOut } from '../../editKit/ownEdit.js';
 import { useEditKit } from '../../editKit/EditKitContext.jsx';
 import { useOwnWords } from '../../editKit/OwnWordsContext.jsx';
+import { ownEventName } from '../../editKit/eventsNamed.js';
 import { hookHome, hookPlace, hookSlots } from '../../../domain/editKit/hookSlots.js';
 import { ownWordsText } from '../../../domain/editKit/ownWords.js';
 
@@ -193,7 +194,9 @@ export default function PlotHooksTab({ settlement, publicDossier = false }) {
     const record = settlement || {};
     const own = ownHooksOf(record, (part, field) => editFor(kit, ownWords, part, field));
     const hooks = publicDossier === true ? collectPlotHooks(record, { own }) : withNames(collectPlotHooksShown(record, { own }), names);
-    return groupPlotHooksBySourcePage([...hooks.map((hook) => (hook.at ? { ...hook, place: hookPlace(record, hook.at) } : hook)), ...(kit.owner && kit.editing ? takenOutOf(record, own) : [])]);
+    // an event's hooks stand under the name its maker gave it (ROUND 3, COPIES)
+    const eventName = (hook) => (hook.at?.kind === 'event' ? ownEventName((part, field) => editFor(kit, ownWords, part, field), record.history?.historicalEvents?.[hook.at.index]) : null);
+    return groupPlotHooksBySourcePage([...hooks.map((hook) => (hook.at ? { ...hook, source: eventName(hook) ?? hook.source, place: hookPlace(record, hook.at) } : hook)), ...(kit.owner && kit.editing ? takenOutOf(record, own) : [])]);
   }, [settlement, publicDossier, names, kit, ownWords]); // SURVEY S-A: the owner's page re-answers stored hooks; a reader's prints them as stored
 
   if (!groups.length) {
