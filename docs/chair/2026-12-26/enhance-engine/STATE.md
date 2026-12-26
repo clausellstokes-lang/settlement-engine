@@ -37,7 +37,7 @@ Lane `lane/enhance-engine-2026-12-26`, cut from the join's head a3f2e27b. The se
 ## Open, in this order
 1. THE CONTINUATION is not proved (see THE TRIAL): the second telling goes on from the first, but says some sentences again. Its prompt is the next to mend:
    scripts/enhance-trial/run.ts and readers.ts with `--only town,later`.
-2. The first choice: its contradictions since the cure (readers.ts --what contradictions --tag cured), and smaller calls for it, since it thinks as long as the
+2. The first choice: the village's contradictions since the cure, and smaller calls for it, since it thinks as long as the
    third now (enhancePrice.ts, callLetters; its rooms are then to be measured anew, and its price falls or rises with them). Hamlet and city, blind.
 3. A run of the worst metropolis at the third choice against the clock; until then the town and the city stand for it.
 4. The gates of the end commit (types, strict types, lint, deno check and lint, the edge tests, the migration tests, build), then "ENHANCE ENGINE END:".
@@ -120,20 +120,22 @@ speed, a run would not fit: the longest calls of the texts and most last reading
 the credits comes back.
 
 ## THE TRIAL
-AS IT STANDS on 2026-12-26, 12:40 UTC. Blind: fifteen votes for each settlement, three models as readers, passages without a mark; passed at two in three.
+AS IT STANDS on 2026-12-26, 12:45 UTC. Blind: fifteen votes for each settlement, three models as readers, passages without a mark; passed at two in three.
 | | no name lost, no number changed, no stranger | blind, village | blind, town | contradictions, village and town | the new thing asked for |
 |---|---|---|---|---|---|
-| first choice (Apprentice) | PASS | PASS, 15 of 15, after its cure | PASS, 10 of 15, after its cure: just two in three | not read since its cure | PASS before its cure |
+| first choice (Apprentice) | PASS | PASS, 15 of 15, after its cure | PASS, 10 of 15, after its cure: just two in three | town: PASS, no new one, two old ones cured; village not read since its cure | PASS before its cure |
 | second choice (Scribe) | PASS | PASS, 14 of 15 | PASS, 14 of 15 | no certain new one, two arguable in the village; three old ones cured in each | five fitting places; one arguable contradiction |
-| third choice (Master Scribe) | PASS | PASS, 13 of 15 | PASS, 15 of 15 | PASS, no new one; four old ones cured in each | not read yet |
+| third choice (Master Scribe) | PASS | PASS, 13 of 15 | PASS, 15 of 15 | PASS, no new one; four old ones cured in each | PASS, six fitting places, nothing contradicted |
 - THE FIRST CHOICE IS THE WEAKEST. It wins, but in the town not as clearly as the other two, and it leaves about a third of the texts as they stood. Where it
   lost, the plain page's history told better what of the past is still open. Whether that is enough for a choice that is sold is the first chair's.
 - THE CURE OF THE FIRST CHOICE: left alone it adorned, and readers took the plain text (6 of 15 for the village). Told to say it plainly it came to 9; with one
   step of effort more (medium to high) to 15. Both are in: the rule for this choice alone (prompts.ts, SAY_IT_PLAINLY), the effort in enhancePrice.ts.
-- NOT PROVED YET: contradictions at the first choice since its cure; the continuation. Of the continuation two choices were read: both go
-  on from the first telling and tell of the new seat and the new rivals; the lost ware was told by the second choice and missed by the first (before its cure);
-  sentences come back that stood in the first telling, so by the letter of the order it FAILS. Part of the contradictions found there are the trial's own: it
-  swaps the seat and leaves the record's old line about the power that lost it.
+- WHAT ONLY THE GM MAY READ, read for the second and third choice in village and town: one certain line (the opening account of the town at the second choice
+  tells that people count their years by the Occupation); the others are the secret that the field of the town itself asked for, told as asked.
+- NOT PROVED: the continuation. All three choices were read: each goes on
+  from the first telling and tells of the new seat and the new rivals; the lost ware was told by the second and the third and missed by the first (before its
+  cure). But sentences come back that stood in the first telling, sixteen at the third choice and more at the others, so by the letter of the order it FAILS.
+  Part of the contradictions found there are the trial's own: it swaps the seat and leaves the record's old line about the power that lost it.
 - WHAT AN ENHANCEMENT TAKES, in credits, over twenty forged settlements of a size (src/config/pricing.js, ENHANCEMENT_EXAMPLES), and what it adds to go on from an
   earlier one:
   | | first | second | third | going on adds (first, second, third) |
