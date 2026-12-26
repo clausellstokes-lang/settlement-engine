@@ -11,7 +11,7 @@ import { namesExchangedIn } from '../../domain/editKit/namesExchanged.js';
 import { ownWordsText } from '../../domain/editKit/ownWords.js';
 import { printedFields } from './printedWords.js';
 import ReadyTexts from './ReadyTexts.jsx'; import { useSuggestionTally } from './useSuggestionTally.js'; import { asCode } from '../../lib/suggestionTally.js';
-import { withPrintedNames } from '../../domain/editKit/namesPrinted.js';
+import { withPrintedNames } from '../../domain/editKit/namesPrinted.js'; import { isNameField, isTyped } from '../../domain/editKit/typedByMaker.js'; import { namesOf, wordsCompared } from '../../domain/editKit/wordsCompared.js';
 import { buildDossierEntityIndex } from '../../domain/dossier/entityLinks.js';
 import { useHashNames, HashHint } from './useHashNames.jsx';
 import { visible } from './ownEdit.js';
@@ -130,7 +130,7 @@ export default function EditingPage({ address, saveId = null }) {
     const state = edit
       ? { ...DEFAULT_LOOK, html: sanitizeGalleryHtml(edit.html), ink: INKS.includes(edit.ink) ? edit.ink : 'ink' }
       : { html: generated, ...DEFAULT_LOOK };
-    return [f.field.join('.'), { generated, state }];
+    return [f.field.join('.'), { generated, state, typed: !!edit?.typed }];
   // eslint-disable-next-line react-hooks/exhaustive-deps
   })), [fields, address, place]);
   const [now, setNow] = useState(() => Object.fromEntries(Object.entries(start).map(([k, v]) => [k, v.state])));
@@ -277,7 +277,7 @@ export default function EditingPage({ address, saveId = null }) {
       const entries = Object.keys(start).filter((k) => makerAt(k)).map((k) => {
         const f = fields.find((x) => x.field.join('.') === k);
         const s = now[k];
-        return { field: f.field, html: s.html, font: s.font, size: s.size, ink: s.ink };
+        return { field: f.field, html: s.html, font: s.font, size: s.size, ink: s.ink, ...(typedAt(k, f.field) ? { typed: true } : {}) };
       });
       if (tie?.changed) {
         const done = await tie.save({ entries, closed: kit.cardEye(address).closed, savePart: kit.savePart }); if (done.ok) { usedTool('editing_page', 'save', { part: partCode(partKindOf(address)) }); counted(); }
@@ -299,6 +299,20 @@ export default function EditingPage({ address, saveId = null }) {
     }
   };
 
+  /**
+   * WHETHER A FIELD'S WORDS ARE THE MAKER'S OWN TYPING at this Save (domain/editKit/typedByMaker.js): a name never is; words that say what the field
+   * opened with are what they were, whatever colour they have now; others are held against the forged ones and every line suggested here.
+   * @param {string} k @param {Array<string|number>} field
+   */
+  const typedAt = (k, field) => {
+    if (isNameField(field)) return false;
+    const names = [...new Set([kit.record, record].flatMap(namesOf))];
+    const { was, now: words, given } = plainAt(k);
+    if (words === null) return visible(now[k].html) !== ''; // words that cannot be read for sure are no line of the site's
+    if (wordsCompared(was, names) === wordsCompared(words, names)) return start[k].typed;
+    // the forged words as the page prints them, and as the record keeps them
+    return isTyped(words, [given, fields.find((f) => f.field.join('.') === k)?.words, ...(offered.current.get(k) ?? [])], names);
+  };
   const setField = (k, patch) => setNow((n) => ({ ...n, [k]: { ...n[k], ...patch } }));
   /** Words put in whole: by the writing helper, and where that does not give them letter for letter, laid as the page's own. @param {string} k @param {string} html */
   const layWords = (k, html) => {
@@ -326,6 +340,8 @@ export default function EditingPage({ address, saveId = null }) {
   const leadOf = (f) => (fields.filter((g) => g.field[0] === f.field[0]).length > 1 ? fieldName(f.field, f.lead) : f.lead);
   // each list once: the field that is come back to has the list it had, and one of a list pressed changes nothing in it
   const lists = useRef({ record: kit.record, by: new Map() });
+  // every line a list of this page laid before the maker, by its field, the ones before the die's others among them
+  const offered = useRef(/** @type {Map<string, Set<string>>} */ (new Map()));
   useEffect(() => {
     if (lists.current.record !== kit.record) lists.current = { record: kit.record, by: new Map() };
     const at = fields.find((f) => f.field.join('.') === active);
@@ -336,6 +352,7 @@ export default function EditingPage({ address, saveId = null }) {
     const answer = (/** @type {{ texts: any[], more: boolean }} */ got) => {
       // a text that fills this one field is headed by the field's name; one that fills several is the page's one choice
       const alone = got.texts.every((text) => laysOf(text).length === 1);
+      for (const text of got.texts) for (const l of text.lay) { const k = l.field.join('.'); offered.current.set(k, (offered.current.get(k) ?? new Set()).add(l.words)); }
       by.set(want, { of: want, lead: alone && at.lead ? `${leadOf(at).charAt(0)}${leadOf(at).slice(1).toLowerCase()}` : null, ...got });
       if (live) setReady(by.get(want));
     };

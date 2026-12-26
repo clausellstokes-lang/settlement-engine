@@ -7,6 +7,7 @@
  *   CLOSED LID    the same eye shut, its lashes down: a part hidden from readers. It replaces the slashed eye everywhere
  *                 but the Realm map's switches (tabled with the map).
  *   QUILL         the owner's choice B, "a nib over the line it writes", by its five paths, letter for letter.
+ *   SIGNATURE     a name written on a line: words the maker typed (the owner's order of 2026-12-26, by its two paths). A sign and no button.
  *   CIRCLE ARROW  the rewind (Y-9). It belongs to the editing page (Z-5), which is held: drawn by no part yet.
  */
 
@@ -51,6 +52,21 @@ export function Quill({ className }) {
   return (
     <svg {...BOX} className={className} data-mark="quill">
       {QUILL_PATHS.map((d) => <path key={d} d={d} />)}
+    </svg>
+  );
+}
+
+/** The signature's two paths, letter for letter. */
+export const SIGNATURE_PATHS = Object.freeze([
+  'M3 16.4c3.2-2.6 6.9-8 6.5-11.4C9.2 2.6 7 3.4 6.6 7.8c-.4 4.4.2 8.6 2.3 8.4 2.6-.2 3.4-4.8 5.6-4.4 2 .4-.4 4.4 6.5 3.4',
+  'M3 21h18',
+]);
+
+/** @param {{ className?: string }} props */
+export function Signature({ className }) {
+  return (
+    <svg {...BOX} className={className} data-mark="signature">
+      {SIGNATURE_PATHS.map((d) => <path key={d} d={d} />)}
     </svg>
   );
 }

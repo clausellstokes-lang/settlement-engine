@@ -43,7 +43,8 @@ describe('edit-rumours, through the one door', () => {
     const out = /** @type {any} */ (edit(town, { edits: { [id]: { words: 'The miller waters the flour.', truth: 'He does not; his rival says so.' } } }));
     expect(out.ok).toBe(true);
     const next = out.town.settlement;
-    expect(next.dmNotes.rumours.edits[id]).toEqual({ words: 'The miller waters the flour.', truth: 'He does not; his rival says so.' });
+    // THE MAKER'S SIGNATURE (2026-12-26): a text the maker typed is named as theirs beside it
+    expect(next.dmNotes.rumours.edits[id]).toEqual({ words: 'The miller waters the flour.', truth: 'He does not; his rival says so.', typed: ['words', 'truth'] });
     expect(wordsOf(next, id)?.telling).toBe('The miller waters the flour.');
     expect(wordsOf(next, id)?.so).toBe('He does not; his rival says so.');
     expect(JSON.stringify(townRumorsOf(next))).toBe(JSON.stringify(made));
@@ -72,7 +73,8 @@ describe('edit-rumours, through the one door', () => {
     const [r, other] = townRumorsOf(town);
     expect(townRumorWordsOf(town).some((w) => w.id === r.id)).toBe(true);
     const s = /** @type {any} */ (edit(town, { edits: { [r.id]: { words: 'Gone.' }, [other.id]: { words: 'Kept.' } }, removed: [r.id] })).town.settlement;
-    expect(s.dmNotes.rumours).toEqual({ edits: { [other.id]: { words: 'Kept.' } }, added: [], removed: [r.id] });
+    // THE MAKER'S SIGNATURE (2026-12-26): a text the maker typed is named as theirs beside it
+    expect(s.dmNotes.rumours).toEqual({ edits: { [other.id]: { words: 'Kept.', typed: ['words'] } }, added: [], removed: [r.id] });
     expect(townRumorWordsOf(s).map((w) => w.id)).toEqual(townRumorWordsOf(town).map((w) => w.id).filter((id) => id !== r.id));
     expect(rumorLiftable(s, r.id)).toBe(false);
     expect(JSON.stringify(townRumorsOf(s))).toBe(JSON.stringify(townRumorsOf(town)));

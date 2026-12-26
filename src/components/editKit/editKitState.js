@@ -6,6 +6,7 @@ import { servedCardIdSetsOf, veilCardsOf } from '../../domain/display/unseenCapt
 import { readEdits, sameField } from '../../domain/editKit/editEntry.js';
 import { partAt, partKindOf } from '../../domain/editKit/partFields.js';
 import { withOwnWords } from '../../domain/editKit/ownWords.js';
+import { typedParts } from '../../domain/editKit/typedByMaker.js';
 import { isTextEye, textEyeStands } from '../../domain/editKit/textEyes.js';
 import { saveDossierPart, setDossierEye, writeSwitchToRow } from '../../lib/dossierEdits.js';
 import { isSaveActive } from '../../lib/saveAccess.js';
@@ -322,13 +323,14 @@ export function editKitOwnerOf({ saveId, entry, authId, libraryOwnerId }) {
 
 /**
  * @param {{ owner: boolean, signedIn?: boolean, onSignIn?: () => void, sharing?: any, saveId: string|null, overrides: unknown, edits: unknown, record?: unknown,
- *   updateSavedSettlement?: (id: string, partial: object) => void, setEye?: typeof setDossierEye,
+ *   shown?: unknown, updateSavedSettlement?: (id: string, partial: object) => void, setEye?: typeof setDossierEye,
  *   saveEdits?: typeof saveDossierPart, setSwitch?: typeof writeSwitchToRow, onChanged?: (half: any) => unknown, write?: unknown,
  *   onEye?: (press: { address: string, hide: boolean, before: { overrides: unknown, hideAll: any }, after: { overrides: unknown, hideAll: any }, way: string }) => void }} props `onEye`: an eye that landed (the Chronicle)
  *   `write` is no longer read: the eye's one writer is the server's function (`setEye`), G-P11.
+ *   `shown`: the record the page prints in its place, an enhanced text; null where it prints the saved one.
  *   `record`: the saved record, in which a part is found by its address (an edit whose part is not in it is drawn nowhere).
  */
-export function useEditKitState({ owner: ownerNow, signedIn = true, onSignIn, sharing = null, saveId, overrides, edits, record = null,
+export function useEditKitState({ owner: ownerNow, signedIn = true, onSignIn, sharing = null, saveId, overrides, edits, record = null, shown: printed = null,
   updateSavedSettlement, setEye = setDossierEye, saveEdits = saveDossierPart, setSwitch = writeSwitchToRow, onChanged, onEye }) {
   // THE SIGNED-OUT MAKER (the chair's word of 20:22 UTC): the maker of this page whose account signs out under it stays its
   // maker to the kit, so the page and every word typed stand; a press that would write opens the sign-in pop-up instead and
@@ -362,6 +364,7 @@ export function useEditKitState({ owner: ownerNow, signedIn = true, onSignIn, sh
     : { closed: closed.has(address), inert: false, why: null }), [heldBack, closed]);
   const list = useMemo(() => readEdits(edits), [edits]);
   const laid = useMemo(() => (owner && record && list.length ? withOwnWords(record, edits) : null), [owner, record, list, edits]);
+  const typed = useMemo(() => (owner && record ? typedParts({ settlement: record, dossier_edits: edits }, printed) : null), [owner, record, edits, printed]);
   const parts = useCallback((/** @type {string} */ address) => partAt(record, address) !== null, [record]);
 
   const toggleHide = useCallback(async (address) => {
@@ -457,6 +460,7 @@ export function useEditKitState({ owner: ownerNow, signedIn = true, onSignIn, sh
     hasPart: parts,
     editOf: (part, field) => list.find((e) => e.part === part && sameField(e.field, field)) || null,
     isEdited: (part) => list.some((e) => e.part === part),
+    typedAt: (part, field = null) => (field ? !!typed?.get(part)?.has(field.join('.')) : !!typed?.has(part)),
     secretEye: (address) => secretEyeState({ overrides: shown, address, hideAll: sharing?.hideAll, way: sharing?.way }),
     failedEye: (address) => (failed && failed.address === address ? failed.act : null),
     toggleHide,
@@ -469,5 +473,5 @@ export function useEditKitState({ owner: ownerNow, signedIn = true, onSignIn, sh
     savePart,
     // kept in the kit's frozen shape; with Edit mode always on for the maker it turns nothing on or off (unit (b))
     toggleEditing: () => { setFailed(null); setOpen(null); },
-  }), [owner, editing, key, cardEye, parts, list, failed, toggleHide, record, laid, open, openAddress, savePart, shown, sharing]);
+  }), [owner, editing, key, cardEye, parts, list, typed, failed, toggleHide, record, laid, open, openAddress, savePart, shown, sharing]);
 }

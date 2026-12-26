@@ -18,7 +18,9 @@
  */
 import { sameJson } from '../../kernel/sameJson.js';
 import { townRumorsOf, rumorFactsOf } from '../rumors/townRumors.js';
-import { rumorFrameOf, namedSlotsOf } from '../rumors/rumorWords.js';
+import { rumorFrameOf, namedSlotsOf, readyRumoursOf, townRumorWordsOf } from '../rumors/rumorWords.js';
+import { isTyped } from '../editKit/typedByMaker.js';
+import { namesOf, wordsCompared } from '../editKit/wordsCompared.js';
 import { RUMOR_LINES } from '../../data/rumors/rumorLines.js';
 import { liveInstitutions } from '../institutions/institutionRoster.js';
 import { typedWords } from './typedWords.js';
@@ -71,6 +73,47 @@ function checked(raw, pool, town, stored = {}) {
   return { choice: out };
 }
 
+/** @type {Record<'words' | 'truth', Set<string>> | null} */
+let lines = null;
+/** Every telling of the pools and every truth of one, its kind before it, as they are compared: a place for a name is a name's one sign. */
+function poolLines() {
+  if (lines) return lines;
+  const of = (/** @type {RegExp} */ pools) => Object.entries(RUMOR_LINES).filter(([pool]) => pools.test(pool)).flatMap(([, list]) => list.map((l) => l.text));
+  const said = (/** @type {string[]} */ texts) => new Set(texts.map((text) => wordsCompared(text, [])));
+  lines = { words: said(of(/^(?:tell|true|half|false)\./)), truth: said(of(/^kind\./).flatMap((kind) => of(/^so\./).map((so) => `${kind}. ${so}`))) };
+  return lines;
+}
+
+/**
+ * A choice with those of its texts named that its maker typed (`typed`). A text that says what was stored keeps what was known of it; another is held
+ * against what the settlement tells there itself and every rumour suggested for it.
+ * @param {Rec} settlement @param {string} id @param {Rec} choice @param {Rec | undefined} was the stored one
+ * @param {(choice: Rec) => Rec} alone the overlay that holds a choice and no other @returns {Rec}
+ */
+function withTyped(settlement, id, choice, was, alone) {
+  const fields = /** @type {const} */ (['words', 'truth']).filter((field) => choice[field]);
+  if (!fields.length) return choice;
+  // the readers keep what they made of a settlement by the object they were handed, and this one is still being written: they are handed another
+  const s = { ...settlement };
+  const names = namesOf(s);
+  const { words: _words, truth: _truth, ...bare } = choice;
+  /** @type {import('../rumors/rumorWords.js').RumorWords | null | undefined} */
+  let told;
+  const own = (/** @type {'words' | 'truth'} */ field) => {
+    if (told === undefined) told = townRumorWordsOf({ ...s, dmNotes: { rumours: alone(bare) } }).find((w) => w.id === id) ?? null;
+    return !told ? '' : field === 'words' ? told.telling : `${told.kind}. ${told.so}`;
+  };
+  /** @type {ReturnType<typeof readyRumoursOf> | undefined} */
+  let ready;
+  const typed = fields.filter((field) => {
+    if (was?.[field] && wordsCompared(was[field], names) === wordsCompared(choice[field], names)) return was.typed?.includes(field);
+    // the suggestions are worked out only for words that are no line of the pools with a name of the settlement in each place for one
+    return isTyped(choice[field], [own(field)], names) && !poolLines()[field].has(wordsCompared(choice[field], names))
+      && isTyped(choice[field], (ready ??= readyRumoursOf(s, id)).map((r) => r[field]), names);
+  });
+  return typed.length ? { ...choice, typed } : choice;
+}
+
 /**
  * @param {Rec} settlement the door's copy @param {Rec} change `{ kind, rumours: { edits, added, removed? } }`
  * @returns {{ ok: true, settlement: Rec, delta: import('./delta.js').DeltaLine[] } | { ok: false, code: string, detail?: number }}
@@ -99,7 +142,7 @@ function apply(settlement, change) {
     const frame = rumorFrameOf(settlement, r);
     const got = checked(/** @type {Rec} */ (raw), frame?.pool || '', town, held.edits[id]);
     if ('code' in got) return { ok: false, ...got };
-    if (Object.keys(got.choice).length && !removed.includes(id)) storedEdits[id] = got.choice;
+    if (Object.keys(got.choice).length && !removed.includes(id)) storedEdits[id] = withTyped(settlement, id, got.choice, held.edits[id], (choice) => ({ edits: { [id]: choice }, added: [] }));
   }
   /** @type {Rec[]} */ const storedAdded = [];
   const ids = new Set();
@@ -109,11 +152,12 @@ function apply(settlement, change) {
     ids.add(a.id);
     const pool = a.pool === undefined ? '' : a.pool;
     if (pool !== '' && !ADDABLE_POOLS.includes(/** @type {string} */ (pool))) return { ok: false, code: 'bad_pool' };
-    const got = checked(a, /** @type {string} */ (pool), town, held.added.find((h) => h.id === a.id));
+    const was = held.added.find((h) => h.id === a.id);
+    const got = checked(a, /** @type {string} */ (pool), town, was);
     if ('code' in got) return { ok: false, ...got };
     if (!pool && !got.choice.words) return { ok: false, code: 'bad_pool' };
     if (pool && got.choice.line === undefined) return { ok: false, code: 'bad_line' };
-    storedAdded.push({ id: a.id, ...(pool ? { pool } : {}), ...got.choice });
+    storedAdded.push(withTyped(settlement, a.id, { id: a.id, ...(pool ? { pool } : {}), ...got.choice }, was, (choice) => ({ edits: {}, added: pool ? [choice] : [] })));
   }
   const notes = rec(settlement.dmNotes) || {};
   settlement.dmNotes = { ...notes, rumours: { edits: storedEdits, added: storedAdded, ...(removed.length ? { removed: [...removed] } : {}) } };

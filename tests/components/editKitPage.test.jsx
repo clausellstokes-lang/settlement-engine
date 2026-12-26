@@ -71,8 +71,9 @@ describe('Save', () => {
     type(field('Description'), 'A <b>month</b> of water.');
     await act(async () => { fireEvent.click(pressOf('Save')); });
     expect(saveEdits).toHaveBeenCalledTimes(1);
-    expect(saveEdits).toHaveBeenCalledWith('s1', FLOOD, [{ field: ['description'], html: 'A <b>month</b> of water.', font: 'lora', size: 'body', ink: 'ink' }]);
-    expect(updateSavedSettlement).toHaveBeenCalledWith('s1', { dossier_edits: [{ part: FLOOD, field: ['description'], html: 'A <b>month</b> of water.', font: 'lora', size: 'body', ink: 'ink' }] });
+    // THE MAKER'S SIGNATURE (2026-12-26): the words are the maker's own typing, and the entry says so
+    expect(saveEdits).toHaveBeenCalledWith('s1', FLOOD, [{ field: ['description'], html: 'A <b>month</b> of water.', font: 'lora', size: 'body', ink: 'ink', typed: true }]);
+    expect(updateSavedSettlement).toHaveBeenCalledWith('s1', { dossier_edits: [{ part: FLOOD, field: ['description'], html: 'A <b>month</b> of water.', font: 'lora', size: 'body', ink: 'ink', typed: true }] });
     expect(container.querySelector('[data-edit-kit-page]')).toBeNull();
     await waitFor(() => expect(document.activeElement?.getAttribute('aria-label')).toBe('Edit The Long Flood'));
   });

@@ -36,7 +36,8 @@ describe('what a stored rumour named and is gone', () => {
     expect([next.ok, next.code ?? null]).toEqual([true, null]);
     const own = next.town.settlement.dmNotes.rumours.added;
     expect(own.map((/** @type {any} */ a) => a.id)).toEqual([id, 'rumour.own.next']);
-    expect(own[0]).toEqual({ id, words: 'The well was dug twice.', truth: 'It was.', place: '' });
+    // THE MAKER'S SIGNATURE (2026-12-26): a text the maker typed is named as theirs beside it
+    expect(own[0]).toEqual({ id, words: 'The well was dug twice.', truth: 'It was.', place: '', typed: ['words', 'truth'] });
     expect(toldBy(next.town.settlement, id)).toEqual(toldBy(without, id));
   });
 
@@ -47,7 +48,7 @@ describe('what a stored rumour named and is gone', () => {
     const without = must(named, { kind: 'remove-person', id: first });
     const next = save(without, another(without));
     expect([next.ok, next.code ?? null]).toEqual([true, null]);
-    expect(next.town.settlement.dmNotes.rumours.added[0]).toEqual({ id, words: 'Two of them share a debt.', people: { person: '', other: second } });
+    expect(next.town.settlement.dmNotes.rumours.added[0]).toEqual({ id, words: 'Two of them share a debt.', people: { person: '', other: second }, typed: ['words'] }); // the same: whoever leaves, the words stay the maker's own
     expect(toldBy(next.town.settlement, id)?.telling).toBe('Two of them share a debt.');
   });
 

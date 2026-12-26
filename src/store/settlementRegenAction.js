@@ -294,6 +294,9 @@ async function regenSectionBody(set, get, section, { remote = remoteFlagOpen(), 
     const result = eng ? eng.regenNPCsPipeline(settlement, cfg, { locks }) : /** @type {{ parts: Record<string, unknown> }} */ (served).parts;
     const { _preservation, ...parts } = result;
     preservation = _preservation;
+    // the lines their maker typed go with whoever was kept, under the id they have now
+    const { typedAfterForging } = await import('../domain/editKit/typedByMaker.js');
+    Object.assign(parts, typedAfterForging(settlement, /** @type {PreservationReport} */ (_preservation)));
     const landed = await foldRegeneratedRoster(get, set, parts, /** @type {PreservationReport} */ (_preservation), record);
     // H1 (LIFT 3): the share's hides could not be written first, so nothing landed: this lane's own failure line, nothing written
     if (landed && typeof landed === 'object') return hidesNotWritten(set, section);

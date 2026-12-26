@@ -4,7 +4,7 @@
  *
  * `save_dossier_part(town id, part, entries)` replaces exactly that part's entries on the row as it stands and returns the
  * row's whole list of edits after the write; `entries` is the part's fields as they stand after the save, each {field, html,
- * font, size, ink}; a field put back is not in it; an empty list puts the whole part back. For the signed-in maker of the town
+ * font, size, ink} and `typed` where the maker typed its words; a field put back is not in it; an empty list puts the whole part back. For the signed-in maker of the town
  * alone. The function's name and its parameters' names are the chair's working names until the server's builder relays its
  * own: they change here and nowhere else. RELAYED at 19:47 UTC: the two functions stand on the server's lane with the names below.
  *
@@ -18,7 +18,7 @@ export const SET_EYE_FUNCTION = 'set_dossier_eye';
 
 /**
  * @param {string} townId @param {string} part @param {Array<{ field: Array<string|number>, html: string, font: string,
- *   size: string, ink: string }>} entries
+ *   size: string, ink: string, typed?: true }>} entries  `typed`: the words are the maker's own typing (domain/editKit/typedByMaker.js)
  * @returns {Promise<unknown[]>} the row's whole list of edits after the write
  */
 export async function saveDossierPart(townId, part, entries) {

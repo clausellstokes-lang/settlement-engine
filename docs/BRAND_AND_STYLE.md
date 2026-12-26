@@ -1491,7 +1491,8 @@ an event.
 ### Editing words
 
 In a dossier that you may edit, an eye and a quill stand at the right of a passage: the eye keeps it off the page you share,
-the quill changes it. A closed eye and a gold quill stay afterwards: hidden, and changed by you. The editing page shows the
+the quill changes it. A closed eye and a gold quill stay afterwards: hidden, and changed by you. Words you typed yourself have a
+signature in the same gold, left of the eye: a sign, and no button. On a phone it stands in the quill's place. The editing page shows the
 passage as it will stand, over one hairline, with the tools in a row above. The tools are bold, italic, underlined, two
 lists, a link, clearing, and four inks: ink, sepia, red, slate (`src/styles/editKit.css`, `src/styles/editKitPage.css`).
 
@@ -1648,6 +1649,7 @@ The site speaks in words. A sign stands alone only where a word cannot.
 |---|---|---|
 | Thumb, person, magnifying glass | A vote, who made it, search. Each beside its word or its field. | `src/styles/inkMark.css` |
 | Eye, quill | Hide a passage from those you share with, change it. | `src/components/editKit/editMarks.jsx` |
+| Signature | Words the maker typed themselves. No button. | `src/components/editKit/editMarks.jsx` |
 | Die | Give me another: a name, a number of people, a role, a text. | `src/components/townPages/DieMark.jsx` |
 | ▴ and ▾ | Shut and open. | `src/styles/organicDevices.css` |
 | A short ruler, thick up to the value | A rating, always with its word before it. | `src/styles/organicDevices.css` |

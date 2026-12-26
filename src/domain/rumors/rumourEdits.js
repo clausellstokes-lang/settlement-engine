@@ -21,6 +21,8 @@
  * it holds none, and it is written only where it holds one. An Added holds its own id (`rumour.own.<n>`) and either the maker's `words` (with
  * `truth`) or a `pool` of ADDABLE_POOLS, a `line` and its `people`; and `place`.
  *
+ * `typed` (2026-12-26): which of `words` and `truth` the maker typed themselves (editKit/typedByMaker.js); written by the door alone, and only where one was.
+ *
  * Pure: no randomness, no clock, no write.
  * @enforced-by tests/domain/rumors/rumourEdits.test.js
  */
@@ -55,7 +57,7 @@ const rec = (v) => (v && typeof v === 'object' && !Array.isArray(v) ? /** @type 
 const str = (v) => (typeof v === 'string' ? v.trim() : '');
 
 /**
- * @typedef {{ words?: string, truth?: string, line?: number, people?: Record<string, string>, place?: string }} RumourChoice
+ * @typedef {{ words?: string, truth?: string, line?: number, people?: Record<string, string>, place?: string, typed?: Array<'words' | 'truth'> }} RumourChoice
  * @typedef {RumourChoice & { id: string, pool?: string }} AddedRumour
  * @typedef {{ edits: Record<string, RumourChoice>, added: AddedRumour[], removed?: string[] }} RumourEdits
  */
@@ -75,6 +77,8 @@ function choiceOf(raw) {
     if (Object.keys(named).length) out.people = named;
   }
   if (typeof c.place === 'string') out.place = c.place.trim();
+  const typed = Array.isArray(c.typed) ? /** @type {Array<'words' | 'truth'>} */ (['words', 'truth']).filter((field) => out[field] && c.typed.includes(field)) : [];
+  if (typed.length) out.typed = typed;
   return out;
 }
 

@@ -54,7 +54,7 @@ export const sameRecord = (a, b) => same(unstamped(a), unstamped(b));
 
 /** One part's entries of a row's list of edits, as its Save hands them. @param {unknown} edits @param {string} address */
 export const partEntriesOf = (edits, address) => readEdits(edits).filter((e) => e.part === address)
-  .map(({ field, html, font, size, ink }) => ({ field, html, font, size, ink }))
+  .map(({ part: _part, ...entry }) => entry)
   .sort((a, b) => (a.field.join('.') < b.field.join('.') ? -1 : 1));
 /** The pair of notes of a row. @param {any} notes @returns {Notes} */
 export const notesPairOf = (notes) => ({ dmNotes: String(notes?.dmNotes || ''), aiGuidance: String(notes?.aiGuidance || '') });

@@ -16,7 +16,7 @@ import { rowHalfOf } from '../../domain/townEdit/removalStep.js';
 import { cardEyeAddresses, cardEyeState, closeCardEyes, moveRowHalf } from '../editKit/editKitState.js';
 import { tellBroken } from '../../lib/brokenDossier.js';
 
-/** @typedef {{ field: Array<string|number>, html: string, font: string, size: string, ink: string }} Entry */
+/** @typedef {{ field: Array<string|number>, html: string, font: string, size: string, ink: string, typed?: true }} Entry */
 
 /**
  * @param {() => any} get @param {(fn: (draft: any) => void) => void} set

@@ -15,6 +15,8 @@
    don't do ink blots. The eye closes and the quil takes it to the edit page"), and never the shared Button's grey square */
 button.ek-mark:is(:hover, :active):not(:disabled) { background-color: transparent; }
 .ek-room { display: inline-block; inline-size: 2.75rem; block-size: 1px; }
+/* the signature: a sign, in the gold of the edited quill */
+.ek-mark--own { cursor: default; }
 /* the gold quill: the house's named gold for a mark on paper, the entry-point gold (`--_entry`, organicKit.css) */
 .ek-mark--gold { color: var(--_entry); }
 
@@ -57,12 +59,19 @@ p:has(.ek-marks--after)::before { content: ''; float: right; inline-size: 3rem; 
   :is(.ek-part, .lk-sechead) { --ek-head: 0px; }
 }
 .ek-marks--edit > :is(.ek-mark, .ek-room) { inline-size: 2.25rem; }
+/* THE SIGNATURE'S COLUMN, left of the eyes': room for it in the row that has it, and in no other (the owner's order of 2026-12-26). The two columns
+   at the right stand where they stand, with it or without it */
+[data-edit-kit="on"] .lk-sechead:has(.ek-mark--own),
+[data-edit-kit="on"] .ek-part:has(.ek-mark--own),
+[data-edit-kit="on"] .lk-entry:has(.ek-mark--own:not(p.ek-part .ek-mark--own)) { padding-right: 7.25rem; }
 /* A PARAGRAPH WITH MARKS OF ITS OWN runs to the column its marks stand in, and one without marks to the page's edge (the owner's word of 2026-12-25: a line runs
    the paper's full length unless something stands beside it) */
 [data-edit-kit="on"] :is(.lk-power-prose, .lk-defense-posture, .lk-entry__desc, .lk-prose, .lk-block):has(> .ek-part) { max-width: none; }
 [data-edit-kit="on"] :is(.lk-head, .lk-history-head, .lk-power-prose, .lk-defense-posture, .lk-entry__desc, .lk-prose, .lk-block) > p.ek-part { max-width: none; padding-right: 5rem; }
 [data-edit-kit="on"] .lk-entry__body:has(> .lk-entry__desc > p.ek-part) { max-width: none; }
 [data-edit-kit="on"] .lk-entry__desc > p.ek-part { margin-right: -5rem; }
+[data-edit-kit="on"] :is(.lk-head, .lk-history-head, .lk-power-prose, .lk-defense-posture, .lk-entry__desc, .lk-prose, .lk-block) > p.ek-part:has(.ek-mark--own) { padding-right: 7.25rem; }
+[data-edit-kit="on"] .lk-entry:has(.ek-mark--own:not(p.ek-part .ek-mark--own)) .lk-entry__desc > p.ek-part { margin-right: -7.25rem; }
 /* THE ROOM STANDS WHERE THE MARKS STAND (the same word): an entry or a part that holds no mark keeps none, and an entry whose marks are its own
    paragraphs' leaves it to those paragraphs, so the lines beside no mark run to the page's edge */
 [data-edit-kit="on"] :is(.lk-entry, .ek-part):not(:has(.ek-marks)) { padding-right: 0; }
@@ -73,6 +82,8 @@ p:has(.ek-marks--after)::before { content: ''; float: right; inline-size: 3rem; 
 [data-edit-kit="on"] .lk-account:has(.ek-marks--edit) { position: relative; padding-right: 3.5rem; }
 [data-edit-kit="on"] .lk-account:has(.ek-marks--edit) .lk-account__item { position: static; }
 .lk-account .ek-marks--edit { top: auto; margin-top: -0.5rem; }
+/* there the figures stand in one column, so the room for a signature is the account's */
+[data-edit-kit="on"] .lk-account:has(.ek-mark--own) { padding-right: 6.75rem; }
 
 /* ON A NARROW PAGE: the first row of a part's text alone leaves its marks room, and the other rows keep the page's width. */
 @container lkpage (max-width: 40rem) {
@@ -81,7 +92,12 @@ p:has(.ek-marks--after)::before { content: ''; float: right; inline-size: 3rem; 
   [data-edit-kit="on"] .ek-part { padding-right: 0; }
   [data-edit-kit="on"] p:has(.ek-marks--edit) { position: relative; --ek-head: 0px; }
   [data-edit-kit="on"] p:has(.ek-marks--edit)::before { content: ''; float: right; inline-size: 4.5rem; block-size: 1px; }
-  [data-edit-kit="on"] :is(.lk-head, .lk-history-head, .lk-power-prose, .lk-defense-posture, .lk-entry__desc, .lk-prose, .lk-block) > p.ek-part { padding-right: 0; margin-right: 0; }
+  /* and a signature its own column there */
+  [data-edit-kit="on"] .lk-sechead:has(.ek-mark--own) { padding-right: 7.25rem; }
+  [data-edit-kit="on"] :is(.ek-part, .lk-entry):has(.ek-mark--own) { padding-right: 0; }
+  [data-edit-kit="on"] p:has(.ek-mark--own)::before { inline-size: 6.75rem; }
+  [data-edit-kit="on"] :is(.lk-head, .lk-history-head, .lk-power-prose, .lk-defense-posture, .lk-entry__desc, .lk-prose, .lk-block) > p:is(.ek-part, .ek-part:has(.ek-mark--own)) { padding-right: 0; margin-right: 0; }
+  [data-edit-kit="on"] .lk-entry:has(.ek-mark--own:not(p.ek-part .ek-mark--own)) .lk-entry__desc > p.ek-part { margin-right: 0; }
 }
 
 /* A SECRET'S EYE stands at its own line, in the page's one column: the entry's first line holds the person's own marks */

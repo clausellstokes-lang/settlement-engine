@@ -13,6 +13,7 @@ import { createContext, useContext } from 'react';
  *   hasPart      (address) => whether the saved record holds exactly one part by that address (domain/editKit/partFields.js)
  *   editOf       (part, field) => the maker's edit of that field of that part, or null
  *   isEdited     (part) => whether any field of that part holds an edit
+ *   typedAt      (part, field?) => whether that part, or that one field of it, holds words the maker typed (domain/editKit/typedByMaker.js)
  *   secretEye    (address) => a secret's own eye as drawn: { closed, inert, why } (editKitState.js :: secretEyeState)
  *   failedEye    (address) => 'hide' or 'show' where that part's eye was just pressed and its write failed, else null
  *   toggleHide   (address) => closes or opens that part's eye, written where hides are kept (THE EYE'S ONE DOOR)
@@ -36,6 +37,7 @@ export const INERT_KIT = Object.freeze({
   hasPart: () => false,
   editOf: () => null,
   isEdited: () => false,
+  typedAt: () => false,
   secretEye: () => ({ closed: true, inert: true, why: null }),
   failedEye: () => null,
   toggleHide: () => {},

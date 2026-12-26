@@ -238,16 +238,18 @@ export default function RumorsTab({ settlement, saveId = null, playerView = fals
  * page gains a rumor, its kind or what is so. IN THE KIT (LOOK WORLD B 3): one entry a rumor, its telling the entry's
  * name, where it is heard its description, the maker's fold the kit's fold (no border and no ground of its own, as the
  * chair's ruling of 04:02 UTC on 2026-12-14 already held it).
+ * `typed`: the maker typed its words (the signature, left of the eye and the quill; at the end of its line where neither stands).
  * `onOpen`: among the search's results the telling is the way to the rumour on this page (DossierSearchResults.jsx).
- * @param {{ words: import('../../../domain/rumors/rumorWords.js').RumorWords, eye?: any, onEdit?: (() => void) | null, onOpen?: (() => void) | null }} props
+ * @param {{ words: import('../../../domain/rumors/rumorWords.js').RumorWords, eye?: any, onEdit?: (() => void) | null, onOpen?: (() => void) | null, typed?: boolean }} props
  */
-export function TownRumorCard({ words, eye = null, onEdit = null, onOpen = null }) {
+export function TownRumorCard({ words, eye = null, onEdit = null, onOpen = null, typed = false }) {
+  const sign = typed && !eye && !onEdit ? <RumourSign /> : null;
   return (
-    <Entry id={rumourAddressOf(words)} testId="town-rumor" className="lk-rumors-entry" name={onOpen ? <Verb onAction={onOpen}>{words.telling}</Verb> : words.telling}>
+    <Entry id={rumourAddressOf(words)} testId="town-rumor" className="lk-rumors-entry" name={onOpen ? <Verb onAction={onOpen}>{words.telling}</Verb> : sign ? <>{words.telling}{sign}</> : words.telling}>
       <p className="lk-rumors-detail">
         <MentionText text={words.heard} />
       </p>
-      <RumourEye shown={eye?.shown} onPress={eye?.onPress} onEdit={onEdit} />
+      <RumourEye shown={eye?.shown} onPress={eye?.onPress} onEdit={onEdit} typed={typed} />
       <div className="lk-rumors-truth">
         <DmTruth>
           <div>{words.kind && <><strong className="lk-rumors-strong">{words.kind}.</strong> </>}<MentionText text={words.so} /></div>
@@ -264,6 +266,7 @@ function TownRumors({ settlement, saveId = null, realmWords = 0 }) {
   const words = useMemo(() => townRumorWordsOf(settlement), [settlement]);
   const lift = useLiftEyes(saveId);
   const edit = useRumourQuills();
+  const typedOf = useTypedRumours();
   if (!words.length) return realmWords > 0 ? null : <NoRumours />;
   return (
     <section data-testid="town-rumors" className="lk-rumors-block">
@@ -271,7 +274,7 @@ function TownRumors({ settlement, saveId = null, realmWords = 0 }) {
         {`Rumours in ${settlement?.name || 'this settlement'}`}
       </SectionHead>
       <div>
-        {words.map(w => <TownRumorCard key={w.id} words={w} eye={lift.eyeOf(w.id)} onEdit={edit && (() => edit(w.id))} />)}
+        {words.map(w => <TownRumorCard key={w.id} words={w} eye={lift.eyeOf(w.id)} onEdit={edit && (() => edit(w.id))} typed={typedOf(w.id)} />)}
       </div>
       {lift.stale && <p className="lk-rumors-line" role="status">{SHARING.changes}</p>}
       {lift.error && <p className="lk-rumors-line" role="alert">{lift.error}</p>}
@@ -326,7 +329,7 @@ import useLiftableRumorRows from '../../../hooks/useLiftableRumorRows.js';
 import useRumorLiftPress from '../../../hooks/useRumorLiftPress.js';
 import { liftedRumorIdsOf, RUMOR_ADDRESS_PREFIX } from '../../../domain/display/rumorLift.js';
 import { SHARING } from '../../../copy/sharing.js';
-import RumourEye from './RumourEye.jsx';
+import RumourEye, { RumourSign, useTypedRumours } from './RumourEye.jsx';
 import { useTownPagesOpen } from '../../townPages/townPagesOpen.js';
 import { useBacksQuillShown } from '../../townPages/BacksQuill.jsx';
 

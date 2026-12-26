@@ -190,6 +190,7 @@ export default function SettlementDetail({
   const aiSettlement = useStore(s => s.aiSettlement);
   const aiDailyLife  = useStore(s => s.aiDailyLife);
   const narrated = !!(aiSettlement || aiDailyLife);
+  const showNarrative = useStore(s => s.showNarrative); // the enhanced text stands on the page (OutputContainer.jsx): what a signature is held against
 
   // Campaign-clock identity lock: NPC + faction names freeze once the settlement
   // is canonized. The store hydrates `phase` from the opened save, so the live
@@ -283,7 +284,7 @@ export default function SettlementDetail({
   useEffect(() => { if (savedName && detailName && savedName !== detailName) setDetail(d => renameDetailSettlement(d, savedName)); }, [savedName, detailName, setDetail]);
   const editKitState = useEditKitState({ owner: editKitOwner, signedIn: authenticatedOwnerId != null, onSignIn: () => openSignIn?.(true), sharing: editKitSharing,
     saveId, overrides: liveSaveEntry?.gallery_member_overrides,
-    edits: liveSaveEntry?.dossier_edits, record: currentSettlement, updateSavedSettlement, onChanged: rememberPart,
+    edits: liveSaveEntry?.dossier_edits, record: currentSettlement, shown: showNarrative ? aiSettlement : null, updateSavedSettlement, onChanged: rememberPart,
     onEye: React.useCallback(({ address, hide, before, after, way }) => gatherAfter(useStore.getState, saveId, (m) => m.eyePressed(currentSettlement, address, hide, before, after, way)), [saveId, currentSettlement]) });
   // the paid full editor and Edit mode never stand together: while the full editor is open, Edit mode's marks are off
   // and while the maker has put the marks away ("Hide marks" in the bookmark), the page reads clean: no eye, no quill, no sign
