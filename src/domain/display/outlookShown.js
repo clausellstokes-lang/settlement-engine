@@ -113,10 +113,11 @@ const OUTLOOK = Object.freeze({
     line: (t) => turned(t, /^The (\w+) is set on arms, but it has no walls, garrison, or barracks\.$/,
       (m) => `The ${m[1]} is set on arms, but it has no walls, garrison or barracks.`) },
   'Strong Faith Without Clergy': { name: 'Strong faith without clergy', impact: 'a strong faith with nowhere to gather can turn to unrest.' },
-  'Strong Magic: Informal Practice': { name: 'Strong magic without arcane houses', impact: 'it is hard to buy here.',
+  'Strong Magic: Informal Practice': { name: 'Magic without arcane houses', impact: 'magic is hard to buy here.',
     line: (t) => turned(t, /^Magic runs strong here, but a (\w+) is too small for formal arcane houses\./,
-      (m) => `Magic runs strong here, but a ${m[1]} is too small for an arcane house.`) },
-  'Strong Magic Without Arcane Houses': { name: 'Strong magic without arcane houses', impact: 'no mage keeps a shop here.' },
+      (m) => `A ${m[1]} is too small for an arcane house.`) }, // ROUND 3: the row answers what was wished for, and little magic may stand here
+  'Strong Magic Without Arcane Houses': { name: 'Magic without arcane houses', impact: 'no mage keeps a shop here.',
+    line: (t) => turned(t, /^Magic runs strong here, but no arcane house stands\.$/, () => 'No arcane house stands here.') },
   'Banking Without Economic Focus': { name: 'Banks without trade', impact: 'its banks find little to do.' },
 });
 

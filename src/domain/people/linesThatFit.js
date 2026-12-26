@@ -44,6 +44,7 @@ import { liveInstitutions } from '../institutions/institutionRoster.js';
 import { seatPowerOf, wayOf } from '../seat/governmentRecord.js';
 import { personShownOf, rulerTitleOn } from '../seat/rulerTitleShown.js';
 import { isEdited } from '../userEdits.js';
+import { withLeadTieToday } from './leadTieToday.js';
 import { wantsThatFit } from './wantsThatFit.js';
 import { bondsOf, secretIsOfHeart } from '../voices/bonds.js';
 import { familyNameOf, headsOldFamily, rootsOf, secretIsPast } from '../voices/roots.js';
@@ -581,7 +582,7 @@ export function withPeopleShown(settlement, options = {}) {
   const told = options.narrated === true;
   const memo = MEMO.get(settlement);
   if (memo && memo.told === told) return /** @type {T} */ (memo.out);
-  const out = withRolesOfTheCulture(peopleLinesThatFit(settlement, options));
+  const out = withRolesOfTheCulture(peopleLinesThatFit(withLeadTieToday(settlement), options));
   MEMO.set(settlement, { told, out });
   if (out !== settlement) MEMO.set(/** @type {object} */ (/** @type {unknown} */ (out)), { told, out });
   return out;

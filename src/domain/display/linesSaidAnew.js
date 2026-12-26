@@ -84,6 +84,9 @@ export const LINES_SAID_ANEW = Object.freeze(/** @type {Array<[string, string]>}
   // R1 CRISIS (9, 13): nobody over them, beside a first and a second of their own; no place in politics, beside a say that nobody can pass over
   ['Small groups of people who already knew one another, with nobody over them all.', 'Small groups of people who already knew one another, each knowing little of the rest.'],
   ['They have no place in politics yet, but they stick together', 'They hold no office yet, but they stick together'],
+  // "each too weak to win it", beside a power that could take the hall now (ROUND 3, copies)
+  ['No one holds a firm grip on the leadership, and those who would take it are each too weak to win it', 'No one holds a firm grip on the leadership, and those who would take it have not won it yet'],
+  ['Rival claimants, none strong enough to win', 'Rival claimants, none of whom has won'],
 ]));
 
 /** The old words that hold a name, and the new. @type {ReadonlyArray<readonly [RegExp, string]>} */
@@ -104,7 +107,7 @@ export const NAMED_LINES_SAID_ANEW = Object.freeze(/** @type {Array<[RegExp, str
   [/\bSomeone is looking for a legitimate authority to settle a dispute\. The only "authority" here is ([^.]+)\./, 'Someone wants a dispute settled, and does not trust $1 to do it fairly.'],
 ]));
 
-const HINT = /nobody over them all|no place in politics yet|outvote them|vote together|only one named here|slow and easily outbid|legitimate authority to settle|is never caught makes|rule for no lord|last word are all|hereditary land rights|land for generations|protection operation tolerated|hall's offices|under arms|quiet (?:season|times)|(?:ordinary year|no crisis to call)|rest of the council|no paid hands|but little say|speaks for the place to outsiders|ailing ruler|guard captain is on|has been meeting anyone|Let the rest of|Only the masters of|every quarrel this place|decided who holds power|no single master|They are steady|ordinary business to settle|in good years|people accept it|has not broken yet|day without trouble|quiet daily round|idle hands|nothing threatens|nothing happens, however|business is steady|secure hold|place is secure|comfortable and hard|nothing troubles people|order is well kept|keeps the poor quiet/;
+const HINT = /too weak to win it|none strong enough to win|nobody over them all|no place in politics yet|outvote them|vote together|only one named here|slow and easily outbid|legitimate authority to settle|is never caught makes|rule for no lord|last word are all|hereditary land rights|land for generations|protection operation tolerated|hall's offices|under arms|quiet (?:season|times)|(?:ordinary year|no crisis to call)|rest of the council|no paid hands|but little say|speaks for the place to outsiders|ailing ruler|guard captain is on|has been meeting anyone|Let the rest of|Only the masters of|every quarrel this place|decided who holds power|no single master|They are steady|ordinary business to settle|in good years|people accept it|has not broken yet|day without trouble|quiet daily round|idle hands|nothing threatens|nothing happens, however|business is steady|secure hold|place is secure|comfortable and hard|nothing troubles people|order is well kept|keeps the poor quiet/;
 
 /** @template T @param {T} line a stored line, or anything else, which comes back as it is @returns {T} */
 export function lineSaidAnew(line) {
