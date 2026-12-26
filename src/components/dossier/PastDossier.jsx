@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { readEdits } from '../../domain/editKit/editEntry.js';
+import { editsOverEnhanced } from '../../domain/enhancement/enhancedRecord.js';
 import { ComputerForm } from '../../hooks/useIsMobile.js';
 import { useStore } from '../../store/index.js';
 import OutputContainer from '../OutputContainer.jsx';
@@ -38,7 +39,7 @@ export default function PastDossier({ state, page = 'overview', onPage, bare = f
   const told = useRef(onPage);
   useLayoutEffect(() => { told.current = onPage; });
   const tell = useCallback((/** @type {string | null} */ drawn, /** @type {string[]} */ pages) => told.current?.(drawn, pages), []);
-  const kit = useMemo(() => keptKitOf(settlement, readEdits(dossierEdits)), [settlement, dossierEdits]);
+  const kit = useMemo(() => keptKitOf(settlement, readEdits(aiData?.narrativeMode === 'narrated' ? editsOverEnhanced(dossierEdits, aiData.enhancement) : dossierEdits)), [settlement, dossierEdits, aiData]);
   const past = useMemo(() => ({
     of: `past:${settlement?.id ?? settlement?._seed ?? ''}`,
     page,

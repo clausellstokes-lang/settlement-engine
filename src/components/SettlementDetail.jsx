@@ -61,6 +61,7 @@ import { EditKitContext } from './editKit/EditKitContext.jsx';
 import { HookNamesContext } from './dossier/HookNamesContext.jsx';
 import { hookNamesOf } from '../domain/dossier/hookNames.js'; import { handHookNames } from './changeLog/pagesReader.js';
 import { asOneChange, rememberChange, writeLine } from '../store/lastChange.js'; import { noteStood } from '../store/stoodBefore.js'; import { gatherAfter } from '../store/lineAfter.js';
+import { editsOverEnhanced } from '../domain/enhancement/enhancedRecord.js';
 import { useEditKitState, editKitOwnerOf, sharingWayOf, secretsSwitchOf } from './editKit/editKitState.js';
 
 // §67.2: the copy that stood here carried the canonical VALUES but was missing
@@ -281,9 +282,10 @@ export default function SettlementDetail({
   }), [remember, saveId]);
   const savedName = liveSaveEntry?.settlement?.name; const detailName = detail?.settlement?.name;
   useEffect(() => { if (savedName && detailName && savedName !== detailName) setDetail(d => renameDetailSettlement(d, savedName)); }, [savedName, detailName, setDetail]);
+  const enhancedView = useStore(s => s.showNarrative && !!s.aiSettlement);
   const editKitState = useEditKitState({ owner: editKitOwner, signedIn: authenticatedOwnerId != null, onSignIn: () => openSignIn?.(true), sharing: editKitSharing,
     saveId, overrides: liveSaveEntry?.gallery_member_overrides,
-    edits: liveSaveEntry?.dossier_edits, record: currentSettlement, updateSavedSettlement, onChanged: rememberPart,
+    edits: liveSaveEntry?.dossier_edits, record: currentSettlement, enhancement: enhancedView ? liveSaveEntry?.aiData?.enhancement ?? null : null, updateSavedSettlement, onChanged: rememberPart,
     onEye: React.useCallback(({ address, hide, before, after, way }) => gatherAfter(useStore.getState, saveId, (m) => m.eyePressed(currentSettlement, address, hide, before, after, way)), [saveId, currentSettlement]) });
   // the paid full editor and Edit mode never stand together: while the full editor is open, Edit mode's marks are off
   // and while the maker has put the marks away ("Hide marks" in the bookmark), the page reads clean: no eye, no quill, no sign
@@ -431,7 +433,7 @@ export default function SettlementDetail({
         faithUnlocked,
         variant,
         // row 1223: the maker's words, where there are any, laid last over what is printed
-        ...(editKitOwner && liveSaveEntry?.dossier_edits?.length ? { dossierEdits: liveSaveEntry.dossier_edits } : {}),
+        ...(editKitOwner && liveSaveEntry?.dossier_edits?.length ? { dossierEdits: useAi ? editsOverEnhanced(liveSaveEntry.dossier_edits, liveSaveEntry.aiData?.enhancement) : liveSaveEntry.dossier_edits } : {}),
       };
       if (kind === 'foundry') {
         await generateFoundryModule(currentSettlement, exportOpts);

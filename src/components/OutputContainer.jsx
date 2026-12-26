@@ -8,7 +8,7 @@ import FeatureErrorBoundary from './FeatureErrorBoundary.jsx';
 import { LAUNCH_TONE } from '../domain/dossier/launchTeasers.js';
 import useLaunchTones from './dossier/useLaunchTones.js';
 import { WAR_TAB_SHOWN, FAITH_TAB_SHOWN } from '../config/dossierWorldTabs.js'; import { SESSION_VIEW_SHOWN } from '../config/sessionView.js';
-import { askWhileClosed, holdEnhancementPage, openEnhancementPage, useCreditsOpen, useExportsStand } from '../store/enhanceDesk.js';
+import { askWhileClosed, holdEnhancementPage, lookAfterRun, openEnhancementPage, useCreditsOpen, useExportsStand } from '../store/enhanceDesk.js';
 import { navigate } from '../hooks/useRoute.js';
 import DossierSessionNotices from './dossier/DossierSessionNotices.jsx';
 import DossierActionBand from './dossier/DossierActionBand.jsx';
@@ -576,6 +576,7 @@ export default function OutputContainer({ settlement: propSettlement, readOnly =
     ? desiredGroup
     : (visibleGroupEntries[0]?.[0] || 'summary');
   const askClosed = selectedGroup === 'notes' && liveSaveEntry && !playerView ? rawSettlement : null; useEffect(() => { if (askClosed) askWhileClosed(String(saveId), askClosed); }, [askClosed, saveId]);
+  const looksAfter = creditsAreOpen && !!liveSaveEntry && !playerView && isConfigured; useEffect(() => { if (looksAfter) lookAfterRun(String(saveId)); }, [looksAfter, saveId]);
   const handleGroupClick = (gid) => {
     setActiveGroup(gid);
     const group = tabGroups[gid];

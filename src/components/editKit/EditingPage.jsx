@@ -126,7 +126,8 @@ export default function EditingPage({ address, saveId = null }) {
   // each field: its generated words (as markup), what it opened with, and what it holds now
   const start = useMemo(() => Object.fromEntries(fields.map((f) => {
     const edit = kit.editOf(address, f.field);
-    const generated = escape(partWordsShown(record, place, f.field, f.words)); // the very words the page prints (row 1210)
+    const enhanced = place === address ? kit.enhancedAt(address, f.field) : null;
+    const generated = escape(enhanced ?? partWordsShown(record, place, f.field, f.words)); // the very words the page prints (row 1210), in the enhanced view its text
     const state = edit
       ? { ...DEFAULT_LOOK, html: sanitizeGalleryHtml(edit.html), ink: INKS.includes(edit.ink) ? edit.ink : 'ink' }
       : { html: generated, ...DEFAULT_LOOK };

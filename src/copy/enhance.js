@@ -33,10 +33,13 @@ export const ENHANCE = Object.freeze({
   signedOut: 'Sign in to enhance this settlement.',
   signIn: 'Sign in',
   starts: 'Reading the settlement…',
+  writing: 'Writing…',
   leave: 'You can leave this page. The text is kept when it is done.',
   /** @param {string} when "12 Dec 2026, 09:03, Scribe" */
   last: (when) => `Last enhanced: ${when}`,
   done: 'Enhanced. The PDFs are under',
+  /** @param {number} n */
+  plainAgain: (n) => (n === 1 ? '1 text is plain again, because what it told of has changed.' : `${formatCount(n)} texts are plain again, because what they told of has changed.`),
   notKept: 'The PDFs of this enhancement were not kept. Save the full one now.',
 
   // the page "Exports"

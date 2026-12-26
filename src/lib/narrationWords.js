@@ -3,6 +3,8 @@
  * never by the first paint (store/aiSlice.js :: requestNarrative).
  */
 
+/** A run that was not finished and given back (generate-narrative/index.ts says the same). */
+export const NOT_FINISHED = 'The enhancement was not finished. Your credits are back.';
 /** A narration that did not start, or broke off with nothing arrived (sheet 10, row 1183). */
 export const NOT_NARRATED = 'The settlement was not enhanced. Try again.';
 /** It fell silent partway (1192); its text came back broken (1193). */

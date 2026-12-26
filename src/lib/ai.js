@@ -130,9 +130,11 @@ async function getAccessTokenSafe() {
 const keysUnderWay = new Map();
 const newKey = () => globalThis.crypto?.randomUUID?.() ?? `${Date.now().toString(36)}-${Math.random().toString(36).slice(2)}`;
 
+/** What the server refuses an enhancement with, nothing taken: the page has its own answer to each. */
+const REFUSALS = new Set(['continues_unknown', 'running', 'repeated', 'not_saved', 'purchases_not_open']);
 /** The server's word that the price rose since it was shown, or that the enhancement to go on from is gone; nothing was taken. @param {any} said */
 const priceNow = (said) => (said?.code === 'price_changed' && Number.isInteger(said.credits) ? { code: 'price_changed', credits: said.credits }
-  : said?.code === 'continues_unknown' ? { code: 'continues_unknown' } : null);
+  : REFUSALS.has(said?.code) ? { code: said.code } : null);
 
 /**
  * Generate an AI narrative for a settlement.
@@ -287,9 +289,9 @@ export async function generateNarrative(type, settlement, settlementId, opts = {
     ref[keys[keys.length - 1]] = value;
   };
 
-  // Whatever stops the run, the text that had arrived goes with the error.
+  // Whatever stops a progression, the text that had arrived goes with the error. An enhancement is made whole or not at all.
   const withText = (err) => {
-    if (err && !err.result && received.length > 0) {
+    if (type !== 'narrative' && err && !err.result && received.length > 0) {
       const copy = JSON.parse(JSON.stringify(settlement ?? {}));
       for (const [path, value] of received) setPath(copy, path, value);
       err.result = copy;
@@ -313,6 +315,7 @@ export async function generateNarrative(type, settlement, settlementId, opts = {
     // line matched no branch and was silently dropped, so a user who was out
     // a credit never saw the support reference. Surface it; non-fatal to the
     // stream (a terminal `error` line, if present, still throws below).
+    if (msg.refund === 'soon') return; // given back by itself within minutes: the line after it says what happened
     if (msg.refund) {
       try {
         opts.onRefundFailure?.({
@@ -328,7 +331,7 @@ export async function generateNarrative(type, settlement, settlementId, opts = {
     // Terminal error (function-level, e.g. thesis failed or all passes failed)
     if (msg.error && !msg.field) {
       fatalError = Object.assign(new Error(forReader(msg.error), { cause: new Error(String(msg.error)) }), {
-        refunded: msg.refunded === true, ...priceNow(msg),
+        refunded: msg.refunded === true, told: true, ...priceNow(msg),
         // A run that broke off carries its text as it stands.
         ...(msg.result && typeof msg.result === 'object' ? { result: scrubClerkRegister(msg.result) } : null),
       });

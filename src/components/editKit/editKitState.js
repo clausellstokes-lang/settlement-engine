@@ -6,12 +6,21 @@ import { servedCardIdSetsOf, veilCardsOf } from '../../domain/display/unseenCapt
 import { readEdits, sameField } from '../../domain/editKit/editEntry.js';
 import { partAt, partKindOf } from '../../domain/editKit/partFields.js';
 import { withOwnWords } from '../../domain/editKit/ownWords.js';
+import { editsOverEnhanced, enhancedTextAt } from '../../domain/enhancement/enhancedRecord.js';
 import { isTextEye, textEyeStands } from '../../domain/editKit/textEyes.js';
 import { saveDossierPart, setDossierEye, writeSwitchToRow } from '../../lib/dossierEdits.js';
 import { isSaveActive } from '../../lib/saveAccess.js';
 import { partEntriesOf } from '../../store/lastChange.js';
 import { writtenOnce } from './writtenOnce.js';
 import { tellBroken } from '../../lib/brokenDossier.js';
+
+/** The entries of one part as they are saved from the enhanced view: the maker's earlier words there, which its texts took the place of, stay under "Simulated" but where the same field is written anew. */
+const withKept = (/** @type {string} */ address, /** @type {any} */ entries, /** @type {unknown} */ edits, /** @type {any} */ enhancement) => {
+  if (!enhancement || !Array.isArray(entries)) return entries;
+  const over = editsOverEnhanced(edits, enhancement);
+  const hidden = (Array.isArray(edits) ? edits : []).filter((e) => e?.part === address && !over.includes(e));
+  return [...hidden.filter((h) => !entries.some((e) => sameField(e.field, h.field))), ...entries];
+};
 
 /** @param {unknown} record */
 const seedOf = (record) => /** @type {{ _seed?: unknown } | null | undefined} */ (record)?._seed;
@@ -321,14 +330,15 @@ export function editKitOwnerOf({ saveId, entry, authId, libraryOwnerId }) {
 }
 
 /**
- * @param {{ owner: boolean, signedIn?: boolean, onSignIn?: () => void, sharing?: any, saveId: string|null, overrides: unknown, edits: unknown, record?: unknown,
+ * @param {{ owner: boolean, signedIn?: boolean, onSignIn?: () => void, sharing?: any, saveId: string|null, overrides: unknown, edits: unknown, record?: unknown, enhancement?: any,
  *   updateSavedSettlement?: (id: string, partial: object) => void, setEye?: typeof setDossierEye,
  *   saveEdits?: typeof saveDossierPart, setSwitch?: typeof writeSwitchToRow, onChanged?: (half: any) => unknown, write?: unknown,
  *   onEye?: (press: { address: string, hide: boolean, before: { overrides: unknown, hideAll: any }, after: { overrides: unknown, hideAll: any }, way: string }) => void }} props `onEye`: an eye that landed (the Chronicle)
  *   `write` is no longer read: the eye's one writer is the server's function (`setEye`), G-P11.
+ *   `enhancement`: what the enhanced view that stands open is made of (row `ai_data.enhancement`); null in the simulated view
  *   `record`: the saved record, in which a part is found by its address (an edit whose part is not in it is drawn nowhere).
  */
-export function useEditKitState({ owner: ownerNow, signedIn = true, onSignIn, sharing = null, saveId, overrides, edits, record = null,
+export function useEditKitState({ owner: ownerNow, signedIn = true, onSignIn, sharing = null, saveId, overrides, edits, record = null, enhancement = null,
   updateSavedSettlement, setEye = setDossierEye, saveEdits = saveDossierPart, setSwitch = writeSwitchToRow, onChanged, onEye }) {
   // THE SIGNED-OUT MAKER (the chair's word of 20:22 UTC): the maker of this page whose account signs out under it stays its
   // maker to the kit, so the page and every word typed stand; a press that would write opens the sign-in pop-up instead and
@@ -360,8 +370,10 @@ export function useEditKitState({ owner: ownerNow, signedIn = true, onSignIn, sh
   const cardEye = useCallback((/** @type {string} */ address) => (heldBack.has(address)
     ? { closed: true, inert: true, why: /** @type {'default'} */ ('default') }
     : { closed: closed.has(address), inert: false, why: null }), [heldBack, closed]);
-  const list = useMemo(() => readEdits(edits), [edits]);
-  const laid = useMemo(() => (owner && record && list.length ? withOwnWords(record, edits) : null), [owner, record, list, edits]);
+  // THE ENHANCED VIEW: the maker's entries whose place has a new text are not drawn over it (domain/enhancement/enhancedRecord.js)
+  const drawn = useMemo(() => (enhancement ? editsOverEnhanced(edits, enhancement) : edits), [edits, enhancement]);
+  const list = useMemo(() => readEdits(drawn), [drawn]);
+  const laid = useMemo(() => (owner && record && list.length ? withOwnWords(record, drawn) : null), [owner, record, list, drawn]);
   const parts = useCallback((/** @type {string} */ address) => partAt(record, address) !== null, [record]);
 
   const toggleHide = useCallback(async (address) => {
@@ -441,12 +453,12 @@ export function useEditKitState({ owner: ownerNow, signedIn = true, onSignIn, sh
     if (!owner || !saveId || typeof address !== 'string') throw new Error('not the maker');
     // signed out: the site's own sign-in pop-up, no call; the page keeps its words (resolves to null, not a refusal)
     if (!signedIn) { onSignIn?.(); return null; }
-    const began = Date.now(); const list = await Promise.resolve(saveEdits(saveId, address, entries)).catch((/** @type {unknown} */ e) => { tellBroken('edit.words', e, seedOf(record)); endedAction('save_changes', 'failed', { reason: sendReason(e) }); throw e; }); endedAction('save_changes', 'done', { ms: Date.now() - began });
+    const began = Date.now(); const list = await Promise.resolve(saveEdits(saveId, address, withKept(address, entries, edits, enhancement))).catch((/** @type {unknown} */ e) => { tellBroken('edit.words', e, seedOf(record)); endedAction('save_changes', 'failed', { reason: sendReason(e) }); throw e; }); endedAction('save_changes', 'done', { ms: Date.now() - began });
     updateSavedSettlement?.(saveId, { dossier_edits: list });
     // the words have landed: remembered for "Undo" (UNDO 1), what the part held before and what it holds now
     await Promise.resolve(onChanged?.({ road: 'part', address, before: partEntriesOf(edits, address), after: partEntriesOf(list, address) })).catch(() => {});
     return list;
-  }, [owner, signedIn, onSignIn, saveId, saveEdits, updateSavedSettlement, edits, onChanged, record]);
+  }, [owner, signedIn, onSignIn, saveId, saveEdits, updateSavedSettlement, edits, enhancement, onChanged, record]);
 
   return useMemo(() => ({
     owner: !!owner,
@@ -456,6 +468,7 @@ export function useEditKitState({ owner: ownerNow, signedIn = true, onSignIn, sh
     cardEye,
     hasPart: parts,
     editOf: (part, field) => list.find((e) => e.part === part && sameField(e.field, field)) || null,
+    enhancedAt: (part, field) => (enhancement && record ? enhancedTextAt(record, enhancement, part, field) : null),
     isEdited: (part) => list.some((e) => e.part === part),
     secretEye: (address) => secretEyeState({ overrides: shown, address, hideAll: sharing?.hideAll, way: sharing?.way }),
     failedEye: (address) => (failed && failed.address === address ? failed.act : null),
@@ -469,5 +482,5 @@ export function useEditKitState({ owner: ownerNow, signedIn = true, onSignIn, sh
     savePart,
     // kept in the kit's frozen shape; with Edit mode always on for the maker it turns nothing on or off (unit (b))
     toggleEditing: () => { setFailed(null); setOpen(null); },
-  }), [owner, editing, key, cardEye, parts, list, failed, toggleHide, record, laid, open, openAddress, savePart, shown, sharing]);
+  }), [owner, editing, key, cardEye, parts, list, enhancement, failed, toggleHide, record, laid, open, openAddress, savePart, shown, sharing]);
 }
