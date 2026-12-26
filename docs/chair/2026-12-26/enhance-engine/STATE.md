@@ -4,11 +4,15 @@ Lane `lane/enhance-engine-2026-12-26`, cut from the join's head a3f2e27b. The se
 
 ## Done
 - Section 1: three choices, Claude alone, no peer (supabase/functions/_shared/enhancePrice.ts holds the one table of rates and choices).
+- Section 2: the maker's field is instruction as well as content; every rewritten line passes a gate (lineGate.ts) for the names and the numbers of its
+  simulated text, for strangers and for marks of a fence, and one that fails keeps its simulated text; the last reading closes the run.
 - Section 3: the quote, the press, the worked-out sum reserved.
 - Section 4: supabase/migrations/271_enhancements.sql, written, applied nowhere.
+- Section 5: create-checkout honours `returnTo` for signed-in credit packs (create-checkout/returnTo.ts).
 
 ## Open
-- Section 5 (the way back from checkout), section 2's trial of the words, section 6 (the trial).
+- Section 6: the trial (scripts/enhance-trial) is running once more on the changed words; its verdict per choice.
+- The end commit. Rulings asked: below.
 
 ## THE CONTRACT, for the page
 - QUOTE. `{"type":"quote","settlement":...}` answers `{"ok":true,"choices":[{"key","credits"} x3],"free":"quick"|null}`. 429 above its own light limit.
@@ -27,6 +31,36 @@ Lane `lane/enhance-engine-2026-12-26`, cut from the join's head a3f2e27b. The se
 - src/config/pricing.js exports ENHANCEMENT_CHOICES (key, model, modelLabel, effort), DEFAULT_ENHANCEMENT_CHOICE, FREE_FIRST_ENHANCEMENT_CHOICE.
 - Without 271: "The enhancement is unavailable for now. No credits were charged. Try again later."
 
+- CHECKOUT. create-checkout takes `"returnTo":"/settlements/<id>?page=..."`: a path of the site itself. It comes back there with
+  `checkout=success|cancelled&product=...` and, paid, `&session_id=...`. A path that already carries `checkout`, `product`, `session_id` or `dt`, or is
+  over 300 letters, is ignored, and the buyer comes back where they did before.
+
+## HOW A RUN IS MADE
+The thesis; then the fourteen parts put together in five calls that go out side by side and share one grounding (opening and history; stressors, powers and
+conflicts; houses, safety and coherence notes; people, friction and ties; page notes, compass and markers); then the last reading. A part with nothing to
+refine is not asked for. A call that is refused or cut at its limit leaves its parts with their simulated text; inside an answer each part stands or falls
+alone. No cache mark: calls that go out together cannot read what another writes, and a mark would only make each dearer.
+
+## THE TRIAL
+NO VERDICT YET. The last full round lost no name and changed no number, but showed two faults in the words (the last two of the list below). They are
+changed, and all three choices are being tried again. Pass or fail per choice will stand here.
+
+What was changed in the words, and why (generate-narrative/prompts.ts):
+- A conflict's sides reach the writer. The engine writes them as `parties`, the prompts asked for `factions`, so the writer was given a quarrel and not told
+  whose it is, and its lines named nobody. This reaches the other two kinds of run too.
+- "Every name and every number that stands in an item must stand in that item's own refined text": the gate had to refuse several lines of the larger
+  settlements for a dropped name. Far fewer since.
+- "Make no new claim about who holds how much power, what the settlement has, lacks, ..." and "Where two things you were shown disagree, write neither into a
+  text that did not hold it already": the one contradiction called certain in the first round came from an old note of the engine's (history's legacy
+  annotations) that disagrees with the powers' shares, copied into a line that had been clean.
+- The last reading names the kinds of contradiction that got past it, goes line by line, and mends what could be true only by a stretch.
+- "Carry a tone in the choice of words, never as a joke, a figure or an aside hung on line after line", and "each fact stays as quick to find as it was":
+  at the first choice the tone the maker had asked for came back at the end of nearly every line, and blind readers took the plain text for two settlements.
+- "Who wants, does, owes or hides what, to whom and by what means, stays as the item has it": twice a person's want or trick came back changed, which no
+  check of names and numbers can see. The last reading holds a want and a secret for facts too.
+- No step of effort and no other model was needed. One step up in effort for the last reading was tried on the texts that still held something: it found next
+  to nothing more.
+
 ## FOR THE FIRST CHAIR
 - `settlementId` that is not a saved settlement of the account: the run goes on, as it did before, and the closing line says `kept: false`. Refusing it
   would be safer for "everybody gets both dossiers"; the order names no such refusal, so none was made.
@@ -35,5 +69,19 @@ Lane `lane/enhance-engine-2026-12-26`, cut from the join's head a3f2e27b. The se
   (src/lib/narrationWords.js), and tests hold the two together. New sentences say "enhancement".
 - RED BEFORE THIS LANE, not touched: tests/security/hostedDefaultGrants.pglite.test.js. The register tests/security/functionGrantClasses.js has no
   row for 270's `set_example_address(uuid,text)`. With that one row laid in by hand (`'USER'`), the whole file is green, 271's function included.
+- RED BEFORE THIS LANE, the same on a3f2e27b, not touched: the engine's bundle under supabase/functions/_shared is older than src (deno check and the tests
+  of engine-generate and engine-version; aiOutputSchemaBundle and aiCharterBundle freshness; edgeSharedBundleReproducibility; engineGenerateBodyCap;
+  engineServiceStoreParity; engineBundleReplay), and "a hidden power has one writer and one category" of printedFiguresOnPlayersPage. `npm run
+  build:edge-shared` is somebody else's act. The five forged settlements of the trial come from that bundle, as the server carries it.
+- THE NINE CLOSED FILES. None was opened. sessionGateCensus may count the functions that ask the session gate: this lane adds no function and no gate.
+  migrations100to102AccessGates may count the grants or the last migration: 271 adds one function for signed-in accounts and one table. negativeAssertionAnchor's
+  walker reads every test: this lane adds tests/security/enhancements.pglite.test.js and tests/config/enhancementChoices.test.js. Please run the three.
+- THE ACCOUNT'S OWN DAY (247) now meets a larger reservation than a narration's was. A free account's day still holds a run of the dearest choice, and not
+  many of them. Whether its two numbers should move is the owner's.
+- "0 plot hooks available" stands in the engine's own line on viability. Beside the hooks an enhancement writes it reads as a contradiction, and the gate
+  keeps it, since a number may not be lost. Its cure is in src/generators, which this order closes.
+- A field written wholly in a script of many tokens a letter (Chinese, say) costs more than its letters are counted at. The tenth laid on and the text's own
+  unused room cover it in every case tried here; no such field was tried.
+- The Privacy page may want a line: a finished enhancement is kept with the settlement as it was sent, for as long as the settlement.
 - The download of one's own data is made by hand on request (the Privacy page says so); no code writes it, so no line was needed there. Whoever makes one
   should take settlement_enhancements along, as settlement_versions.
