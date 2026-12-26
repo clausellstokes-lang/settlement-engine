@@ -92,12 +92,12 @@ export const COMPENDIUM_DATA = Object.freeze({
     {"id":"magic-reliance","concept":"Reliance on magic","blurb":"How much in a settlement would fail without magic.","tab":"arcane","anchor":"magic","levels":[{"name":"None","reading":"No mage works here, and nothing depends on magic."},{"name":"Present","reading":"Somebody works magic, but nothing depends on it."},{"name":"Relied upon","reading":"Something depends on magic, such as the magical services or part of the food."},{"name":"Integral","reading":"Somebody works magic, and more depends on it than their own services. Where the magic level is High, any one thing is enough."}]}
   ],
   "operations": {
-    "count": 154,
+    "count": 156,
     "exemptCount": 70,
     "byKlass": {
       "canon": 4,
       "macro": 43,
-      "mechanical": 107
+      "mechanical": 109
     },
     "scopes": ["campaign","global","save"],
     "entries": [
@@ -153,6 +153,8 @@ export const COMPENDIUM_DATA = Object.freeze({
       {"opType":"setInstantKnobPin","label":"Pin a realm knob against Surprise me","description":"Keeps one of the Instant World's three knobs (size, tone, map kind) held while Surprise me rerolls the rest. A preference about this browser, not about any realm.","klass":"mechanical","slice":"displayPrefsSlice","targetScope":"global","receiptRef":null,"undoToken":null},
       {"opType":"setBookmarksSide","label":"Choose the side of the dossier bookmarks","description":"Puts the list of sections, and your actions, at the left or the right of a settlement's page on this browser.","klass":"mechanical","slice":"displayPrefsSlice","targetScope":"global","receiptRef":null,"undoToken":null},
       {"opType":"setDossierMarks","label":"Show or hide the marks","description":"Shows or hides the eyes and quills on your own settlements' pages on this browser. What readers see does not change.","klass":"mechanical","slice":"displayPrefsSlice","targetScope":"global","receiptRef":null,"undoToken":null},
+      {"opType":"setPrintSize","label":"Choose the size of the printed sheet","description":"Prints your settlements' PDFs on A4 or on US Letter from this browser.","klass":"mechanical","slice":"displayPrefsSlice","targetScope":"global","receiptRef":null,"undoToken":null},
+      {"opType":"setPrintPaper","label":"Choose the paper of the printed sheet","description":"Prints your settlements' PDFs on vellum or on plain white paper from this browser.","klass":"mechanical","slice":"displayPrefsSlice","targetScope":"global","receiptRef":null,"undoToken":null},
       {"opType":"setAdvanceAutoResolve","label":"Set the auto-resolve mode","description":"Chooses whether the world resolves major events on its own while time advances. When it is on, advancing time never stops to ask, and every major decision the world raises is settled on its own and recorded as a ruling. When it is off, time stops at the first major decision and those decisions wait for you. The choice is remembered for this browser.","klass":"mechanical","slice":"campaignWorldPulseSlice","targetScope":"global","receiptRef":null,"undoToken":null},
       {"opType":"queueEdit","label":"Queue an edit","description":"Adds a single pending edit to the settlement, to be committed later. The edit can be reverted on its own.","klass":"mechanical","slice":"settlementSlice","targetScope":"save","receiptRef":null,"undoToken":"revertSingleEdit"},
       {"opType":"revertSingleEdit","label":"Revert a single edit","description":"Removes one queued pending edit from the settlement.","klass":"mechanical","slice":"settlementSlice","targetScope":"save","receiptRef":null,"undoToken":null},

@@ -32,6 +32,7 @@ import { t } from '../../copy/index.js';
 import Button from '../primitives/Button.jsx';
 import { GroupLabel } from '../organic/Devices.jsx';
 import '../../styles/organicDevices.css';
+import { printSheetNow } from '../../lib/printSheet.js';
 
 
 /**
@@ -63,6 +64,10 @@ export default function ExportSheet({ open, onClose, onExport, onExportFoundry, 
   const hasFoundry = typeof onExportFoundry === 'function';
   const [format, setFormat] = useState('pdf');
   const effectiveFormat = hasFoundry ? format : 'pdf';
+  // THE SHEET (2026-12-26): kept on this device; the exporter reads it there itself, so nothing is handed to onExport.
+  const { sheetSize, paper } = printSheetNow(useStore(s => s.displayPrefs));
+  const setPrintSize = useStore(s => s.setPrintSize);
+  const setPrintPaper = useStore(s => s.setPrintPaper);
   // K2 IN PLACE: on opening, the part is brought into view and the mark goes to its title. No trap. Called before the `!open`
   // early return so hook order stays stable.
   const partRef = useRef(/** @type {HTMLElement | null} */ (null));
@@ -169,6 +174,14 @@ export default function ExportSheet({ open, onClose, onExport, onExportFoundry, 
           </div>
         )}
 
+        {/* a Foundry module has no paper */}
+        {effectiveFormat === 'pdf' && (
+          <>
+            <SheetChoice label="Size" picked={sheetSize} onPick={setPrintSize} options={[{ id: 'A4', label: 'A4' }, { id: 'LETTER', label: 'US Letter' }]} />
+            <SheetChoice label="Paper" picked={paper} onPick={setPrintPaper} options={[{ id: 'vellum', label: 'Vellum' }, { id: 'plain', label: 'Plain' }]} />
+          </>
+        )}
+
         <footer style={footerStyle}>
           <Button variant="secondary" size="sm" onClick={onClose} disabled={exporting}>
             Cancel
@@ -187,6 +200,29 @@ export default function ExportSheet({ open, onClose, onExport, onExportFoundry, 
         </footer>
       </div>
     </section>
+  );
+}
+
+/** One choice of the printed sheet: its name, and its words side by side, as the format and the text are chosen above. */
+function SheetChoice({ label, picked, onPick, options }) {
+  return (
+    <div style={{ padding: '0 12px 8px' }}>
+      <GroupLabel>{label}</GroupLabel>
+      <div data-blot-set style={{ display: 'flex', gap: 6 }}>
+        {options.map(opt => (
+          <Button
+            key={opt.id}
+            variant={picked === opt.id ? 'secondary' : 'ghost'}
+            size="sm"
+            onClick={() => onPick(opt.id)}
+            aria-pressed={picked === opt.id}
+            style={{ flex: 1 }}
+          >
+            {opt.label}
+          </Button>
+        ))}
+      </div>
+    </div>
   );
 }
 

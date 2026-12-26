@@ -9,6 +9,8 @@
  * that has some prints the chapter with ONLY those (the generated founding preview stays out, so §12 holds for generated
  * rows); a DM's rite has no window, so no "Kept in" line, and the headline that speaks of a founding rite is not printed
  * over them. No rites: no chapter, as before. A LIT town is unchanged, with the DM's rites or without.
+ * SET TO THE NEW TRUTH 2026-12-26 (docs/chair/2026-12-26/pdf-look/ORDER.md, ruling 7): one page "Traditions" for every case, as the
+ * site shows it, so an unlit town prints its founding preview too, with the DM's rites after it; the first two cases hold that.
  * The real exporter runs (the renderer's `pdf` captured, as cardVoicePdfSample does); PDF components are hook-free
  * functions, executed and read as text leaves (traditionsSection's idiom).
  * THE MUTANT: the exporter not handing the rows on (customTraditions dropped from the props) reds the first arm.
@@ -86,8 +88,8 @@ async function setup() {
   return { town, exported, chaptersOf, shownTraditionsOf, deriveFoundingTraditions };
 }
 
-describe('POINT 128 U3 (b): the PDF\'s Traditions chapter in an unlit town prints the DM\'s rites alone', () => {
-  it('C dp-city-4, unlit, two rites of the DM\'s: the chapter prints both, no "Kept in", no headline, no generated rite', async () => {
+describe('POINT 128 U3 (b): the PDF\'s Traditions chapter in an unlit town prints what its page shows, the DM\'s rites with it', () => {
+  it('C dp-city-4, unlit, two rites of the DM\'s: the chapter prints both after the founding preview, neither with a week, and no headline', async () => {
     const { town, exported, chaptersOf, shownTraditionsOf } = await setup();
     // PRECONDITION: an unlit town (no mirror), whose tab shows a generated founding preview beside the DM's rites
     expect(Array.isArray(town.traditions) && town.traditions.length > 0).toBe(false);
@@ -98,12 +100,15 @@ describe('POINT 128 U3 (b): the PDF\'s Traditions chapter in an unlit town print
     expect(doc.props.customTraditions).toEqual(CUSTOM.map((c) => ({ id: c.id, name: c.name, motifElement: c.motifElement, motifAct: c.motifAct, epithet: c.epithet })));
     const chapters = chaptersOf(doc);
     expect(chapters).toHaveLength(1);
-    const joined = collectText(chapters[0]).join(' | ');
+    const said = collectText(chapters[0]);
+    const joined = said.join(' | ');
     for (const c of CUSTOM) expect(joined).toContain(c.name);
     expect(joined).toContain('kept since the first tide turned');
-    expectAbsentWithAnchor(joined, 'Kept in', 'Lantern Night', 'a DM\'s rite has no window');
-    expectAbsentWithAnchor(joined, 'its founding rite', 'Lantern Night', 'the founding headline over the DM\'s rites');
-    for (const name of generated) expectAbsentWithAnchor(joined, name, 'The Salt Vigil', 'the generated founding preview stays out');
+    for (const name of generated) expect(joined.indexOf(name), `${name} stands before the DM's rites`).toBeLessThan(joined.indexOf(CUSTOM[0].name));
+    // the DM's rites stand last: nothing from the first of them on speaks of a week
+    expectAbsentWithAnchor(said.slice(said.indexOf(CUSTOM[0].name)).join(' | '), 'Kept in', 'The Salt Vigil', 'a DM\'s rite has no window');
+    expect(said.filter((w) => w.includes('Kept in')).length, 'the founding rites have theirs').toBeGreaterThan(0);
+    expectAbsentWithAnchor(joined, 'its founding rite', 'Lantern Night', 'the headline of a lit town\'s register');
     // a DM's rite's own card prints the quote the screen plans for it, keyed as the tab keys an unlit row (element.act):
     // Lantern Night alone is R3-6's plant on this town (its card speaks); beside the Salt Vigil the plan gives it none
     const lone = await exported(town, { customTraditions: [CUSTOM[0]] });
@@ -112,12 +117,15 @@ describe('POINT 128 U3 (b): the PDF\'s Traditions chapter in an unlit town print
     expect(collectText(chaptersOf(lone)).join(' | ')).toContain(String(lone.props.voiceQuotes[key].text));
   }, 120_000);
 
-  it('unlit with no rite of the DM\'s (none, or an empty library): no chapter, and the export does not fail', async () => {
-    const { town, exported, chaptersOf } = await setup();
+  it('unlit with no rite of the DM\'s (none, or an empty library): the founding preview alone, as its page shows it', async () => {
+    const { town, exported, chaptersOf, shownTraditionsOf } = await setup();
+    const generated = shownTraditionsOf(town, []).recs.map((r) => String(r.name));
     for (const options of [undefined, { customTraditions: [] }, { customTraditions: null }]) {
       const doc = await exported(town, options);
       expect(doc.props.customTraditions).toBeNull();
-      expect(chaptersOf(doc)).toEqual([]);
+      const said = collectText(chaptersOf(doc));
+      for (const name of generated) expect(said).toContain(name);
+      for (const c of CUSTOM) expect(said).not.toContain(c.name); // anchored: the founding rites are asserted on the same words above
     }
   }, 120_000);
 
