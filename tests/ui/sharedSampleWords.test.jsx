@@ -54,7 +54,7 @@ describe('the Gallery\'s page of a sample', () => {
   it('with its secrets shown: the written words, the pair, "Enhanced" at first', async () => {
     const { container } = await gallery(await sharedOf(TOWN));
     const bar = /** @type {HTMLElement} */ (container.querySelector('.lk-db'));
-    expect(within(bar).getAllByRole('button').map((b) => `${b.textContent} ${b.getAttribute('aria-pressed')}`)).toEqual(['Narrated true', 'Simulated false']);
+    expect(within(bar).getAllByRole('button').map((b) => `${b.textContent} ${b.getAttribute('aria-pressed')}`)).toEqual(['Enhanced true', 'Simulated false']);
     expect(container.textContent).toContain('Smoke comes first');
     expect(container.textContent).toContain('Cnocby keeps its own counsel.');
     expect(container.textContent).toContain('EnhancedAvailable at launch');

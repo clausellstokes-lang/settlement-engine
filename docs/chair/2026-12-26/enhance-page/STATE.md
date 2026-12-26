@@ -41,6 +41,14 @@
 11. A SWITCH THAT DOES NOTHING: Account, Preferences, "Narrate new settlements by default (uses credits)". It is stored and nothing reads it. It
    reads "Enhance new settlements by default" now. I would take it out: credits are spent in one place only.
 12. THE LOW CREDITS MAIL still says "Narrating a settlement costs ...", in my file and in the engine's alike. Who changes both?
+13. THE SERVER'S OWN SENTENCES reach the page as they are sent, and they still say the old word (supabase/functions/generate-narrative/index.ts:
+   "The settlement was not narrated. Try again.", "This settlement is too long to narrate. ...", "You have reached today's limit for narration. ...").
+   The engine's builder changes them; mine for the same failure is "The settlement was not enhanced. Try again."
+14. THE LEGAL PINS: tests/design/legalLinkInk.test.jsx holds a hash of each legal page. Both were red on this lane's base (the founder's sentence and
+   others were changed there without a new hash), so I did not write new ones over somebody else's change. The first chair renews both when the
+   legal words are ruled. tests/copy/pins/legal-*.txt carry my changed sentences.
+15. THE ENGINE TEST SERVER (e2e/support/engineServer.mjs) does not start on this branch: supabase/functions/_shared/engineBundle.js is older than
+   engine-generate/index.ts. The browser specs I changed were run with the engine in the page instead.
 9. THE ACCOUNT'S "AI model" governs this rewriting alone: profiles.model_preference is read by generate-narrative and by no other function. It goes.
 
 ## LEGAL (every changed sentence, old and new; the first chair reads each)

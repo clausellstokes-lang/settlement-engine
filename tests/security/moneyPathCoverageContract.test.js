@@ -68,7 +68,7 @@ describe('money-path coverage contract — all three legs present and load-beari
     requireAll(src, rel, [
       '4242 4242 4242 4242',    // the Stripe test card the checkout body fills — body-only
       'get_credit_balance',     // the ledger-backed balance the body polls
-      'Generate Narrative',     // the AI-spend chokepoint the body clicks
+      '/^Enhance for /',        // the AI-spend chokepoint the body clicks (the order's gold button, 2026-12-26)
       'settledBalance',         // driver helper the live bodies call
       'readBalance',            // driver helper the live bodies call
     ]);

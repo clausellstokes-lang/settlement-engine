@@ -88,13 +88,13 @@ describe('the maker reads it, and only the maker', () => {
     const page = await everyTab();
     expect(page).toContain('Summary');
     expect(page).not.toContain(WORD); // anchored: the settlement's own words are found in the same reading
-    for (const label of ['Chronicle', 'Versions', 'DM notes']) expect(page, label).not.toContain(`>${label}<`); // anchored: the settlement's own words are found in the same reading
+    for (const label of ['Chronicle', 'Versions', 'GM notes']) expect(page, label).not.toContain(`>${label}<`); // anchored: the settlement's own words are found in the same reading
     expect(asked()).toEqual([]);
   });
   it('a settlement that is not saved has no "Chronicle"', async () => {
     render(<OutputContainer settlement={TOWN()} />);
     await act(async () => { fireEvent.click(await screen.findByText('GM’s Tab')); });
-    expect(await screen.findByRole('tab', { name: 'DM notes' })).toBeTruthy();
+    expect(await screen.findByRole('tab', { name: 'GM notes' })).toBeTruthy();
     expect(screen.queryByText('Chronicle')).toBeNull(); // anchored: the Notes are open, above
   });
   for (const shareDm of [false, true]) {

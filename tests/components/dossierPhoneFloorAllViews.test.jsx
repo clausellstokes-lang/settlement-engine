@@ -121,6 +121,9 @@ const SHORT_PANELS = Object.freeze({
   // FIXTURE FACT (FIX 3, SEAT-FIX-3 (b)(2)): the maker's own DM notes, on a save that holds no notes, are the heading and the
   // Save notes control alone. The maker's walk only (the shared page draws no Notes).
   dm_notes: { text: 'GM notesSave notes', makerOnly: true },
+  // THE PAGE "Enhancement" TO A READER WHO IS NOT SIGNED IN, as this walk's is (the owner's order of 2026-12-26: "signed out", one line and one verb):
+  // its head, its field with its count, the quiet save and that line. Signed in it is far longer (tests/ui/narrationPriceOfTheModel.test.jsx).
+  ai_notes: { text: 'EnhancementWhat should it know or change?0 / 4,000SaveSign in to enhance this settlement. Sign in', makerOnly: true },
   // RE-AIMED 2026-12-24 (VERSIONS): at a phone's width Versions is read, not changed: on a save that holds no version it is the heading and
   // its two lines, letter for letter. The desk keeps the 100-character floor.
   versions: { text: `${VERSIONS.title}${VERSIONS.lead}${VERSIONS.none}`, makerOnly: true, phoneOnly: true },
@@ -913,7 +916,7 @@ const DESKTOP_BASELINE = Object.freeze({
   "World/History":       { measured: 21, sub14: 0 },
   "Summary/Crisis": { measured: 15, sub14: 0 }, // ADDED (FIX 3): the view is measured since the walk renders the maker's page and reads its short forms
   "GM’s Tab/GM notes": { measured: 2, sub14: 0 }, // ADDED (FIX 3): the view is measured since the walk renders the maker's page and reads its short forms
-  "GM’s Tab/Enhancement": { measured: 1, sub14: 0 }, // ADDED (FIX 3): the view is measured since the walk renders the maker's page and reads its short forms
+  "GM’s Tab/Enhancement": { measured: 6, sub14: 0 }, // 1 -> 6 (2026-12-26: the question over the field, the count, the save, the line to a reader not signed in, its verb) // ADDED (FIX 3): the view is measured since the walk renders the maker's page and reads its short forms
   "GM’s Tab/Versions": { measured: 3, sub14: 0 }, // 1 -> 3 (VERSIONS, 2026-12-24: the page's two lines, and the one of an empty list) // ADDED (FIX 3): the view is measured since the walk renders the maker's page and reads its short forms
 });
 
@@ -1131,7 +1134,7 @@ const MOBILE_BASELINE = Object.freeze({
   "World/History":       { prose: 21, chrome: 0, sub14: 0, sub12: 0 },
   "Summary/Crisis": { prose: 14, chrome: 0, sub14: 0, sub12: 0 }, // ADDED (FIX 3): the view is measured since the walk renders the maker's page and reads its short forms
   "GM’s Tab/GM notes": { prose: 2, chrome: 0, sub14: 0, sub12: 0 }, // ADDED (FIX 3): the view is measured since the walk renders the maker's page and reads its short forms
-  "GM’s Tab/Enhancement": { prose: 1, chrome: 0, sub14: 0, sub12: 0 }, // ADDED (FIX 3): the view is measured since the walk renders the maker's page and reads its short forms
+  "GM’s Tab/Enhancement": { prose: 6, chrome: 0, sub14: 0, sub12: 0 }, // ADDED (FIX 3): the view is measured since the walk renders the maker's page and reads its short forms
   "GM’s Tab/Versions": { prose: 4, chrome: 0, sub14: 0, sub12: 0 }, // 2 -> 4 (VERSIONS, 2026-12-24: the head and the page's three lines) // ADDED (FIX 3): the view is measured since the walk renders the maker's page and reads its short forms
 });
 

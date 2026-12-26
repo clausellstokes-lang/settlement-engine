@@ -73,7 +73,7 @@ describe('the export sheet is one ruled sheet in the new look', () => {
 
   test('a pick, the format, the source and the export still work', async () => {
     const { dialog, props } = await mountSheet();
-    fireEvent.click(within(dialog).getByRole('button', { name: /Narrated/ }));
+    fireEvent.click(within(dialog).getByRole('button', { name: /Enhanced/ }));
     fireEvent.click(within(dialog).getByRole('button', { name: /^Export / }));
     expect(props.onExport).toHaveBeenCalledWith('draft_brief', true);
     fireEvent.click(within(dialog).getByRole('button', { name: /Foundry module/ }));

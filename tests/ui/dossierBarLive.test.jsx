@@ -425,7 +425,7 @@ describe('THE BAR, LIVE: (1) and (2), what it is handed and what it decides', ()
     expect(WAY_BACK, 'no way back is drawn in the bar (X-2 point 3 (a))').toBeUndefined();
     // anchored: the same code is asserted above to hold the choice and the regenerating lines
     expect(code, 'no way back and no steps in the bar').not.toMatch(/onBack\?\.\(|lifecycle\.labels|<ol\b/);
-    expect(TOGGLE_WORDS).toEqual(['View without narrative', 'View Narrative']);
+    expect(TOGGLE_WORDS).toEqual(['View simulated', 'View enhanced']);
     const P = await loadPart();
     expect(P, 'the part is built').toBeTruthy();
   });
