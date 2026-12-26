@@ -667,7 +667,7 @@ async function main() {
   for (const [night, look] of [['', CARD_LOOKS.day], ['-night', CARD_LOOKS.night]]) {
     const pieces = brassPlate(await pixels(sharp, resolve(ROOT, look.strip)));
     for (const [name, { data, width, height }] of Object.entries(pieces)) {
-      emit(`public/brand/brass-${name}${night}.png`, await sharp(data, { raw: { width, height, channels: 4 } }).png(PALETTE).toBuffer());
+      emit(`public/brand/brass-${name}${night}.png`, await sharp(data, { raw: { width, height, channels: 4 } }).png(PALETTE).keepMetadata().toBuffer());
     }
   }
 

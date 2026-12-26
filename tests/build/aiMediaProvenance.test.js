@@ -164,7 +164,7 @@ const COHORT_A_COUNT = 23;
  * + the journey film with its road in blue, for the same night, worked out of the day's film frame by frame (scripts/derive-night-film.mjs)
  * + the card of a link by night, and the eight pieces of a shared settlement's card, all laid the same day (scripts/derive-brand-marks.mjs).
  */
-const PRESENT_COUNT = 85;
+const PRESENT_COUNT = 89;
 
 /**
  * The six that never lost their marking. They are called out separately because

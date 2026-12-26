@@ -530,7 +530,7 @@ describe('the derivation is deterministic and the committed bytes are its output
   });
 
   it('the run really produced files (the comparison is not comparing nothing)', () => {
-    expect(DERIVED.length).toBe(19);
+    expect(DERIVED.length).toBe(23);
     for (const rel of DERIVED) {
       expect(readFileSync(join(outA, rel)).length, `${rel} is empty`).toBeGreaterThan(1000);
     }
@@ -1017,7 +1017,7 @@ describe('the eager mark and the dossier cover draw the same seal', () => {
 describe('the register names every file the derivation ships', () => {
   it('the painted crops, the cards and their pieces are registered rows, and the compositions are declared', () => {
     const painted = DERIVED.filter((rel) => /^public\/(?:brand|cards)\/|og-craft/.test(rel));
-    expect(painted).toHaveLength(13);
+    expect(painted).toHaveLength(17);
     for (const rel of painted) {
       expect(register.assets[rel], `${rel} is not a register row`).toBeTruthy();
       expect(register.assets[rel].markers).toBe('present');
