@@ -18,7 +18,7 @@ Deno.test("the rates are the provider's, as read on the day the table names", ()
 
 Deno.test('three choices, Claude alone, and anything else means fine', () => {
   assertEquals(CHOICE_KEYS.map((k) => [k, ENHANCE_CHOICES[k].model, ENHANCE_CHOICES[k].effort]), [
-    ['quick', 'claude-sonnet-5-6', 'medium'], ['fine', 'claude-opus-5-6', 'medium'], ['finest', 'claude-opus-5-6', 'high'],
+    ['quick', 'claude-sonnet-5-6', 'high'], ['fine', 'claude-opus-5-6', 'medium'], ['finest', 'claude-opus-5-6', 'high'],
   ]);
   assertEquals(['quick', 'fine', 'finest'].map(enhanceChoiceOf), ['quick', 'fine', 'finest']);
   for (const other of [undefined, null, '', 'FINE', 'best', 3, {}, ['quick'], 'constructor', '__proto__']) assertEquals(enhanceChoiceOf(other), 'fine');
@@ -45,9 +45,9 @@ Deno.test('the sum counts every call whole: its letters a tenth dearer than meas
   // As the trial left them (2026-12-26): what a call may write, by hand.
   assertEquals(LETTERS_PER_TOKEN, 2.7);
   assertEquals(CHOICE_KEYS.map((k) => ENHANCE_CHOICES[k].room), [
-    { thesis: 850, texts: 3_200, notes: 2_300, reading: 6_850 }, { thesis: 400, texts: 3_900, notes: 2_050, reading: 4_800 }, { thesis: 900, texts: 4_800, notes: 3_400, reading: 4_200 },
+    { thesis: 1_300, texts: 5_250, notes: 4_700, reading: 6_850 }, { thesis: 400, texts: 3_900, notes: 2_050, reading: 4_800 }, { thesis: 900, texts: 4_050, notes: 3_500, reading: 4_200 },
   ]);
-  assertEquals(CHOICE_KEYS.map((k) => (['thesis', 'texts', 'notes', 'reading'] as const).map((kind) => effortOf(k, kind))), [['medium', 'medium', 'medium', 'low'], ['medium', 'medium', 'medium', 'low'], ['high', 'high', 'high', 'low']]);
+  assertEquals(CHOICE_KEYS.map((k) => (['thesis', 'texts', 'notes', 'reading'] as const).map((kind) => effortOf(k, kind))), [['high', 'high', 'high', 'low'], ['medium', 'medium', 'medium', 'low'], ['high', 'high', 'high', 'low']]);
 });
 
 Deno.test('credits: the sum over 0.10 dollars, rounded up, at least one, and never short by a rounding of the machine', () => {

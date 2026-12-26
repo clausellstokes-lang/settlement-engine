@@ -53,7 +53,9 @@ async function run(name: string, choice: string, tag: string) {
   const fetchHere = async (_url: unknown, init: any) => {
     const body = JSON.parse(init.body);
     const { content } = body.messages[0];
-    const prompt = typeof content === 'string' ? content : content.map((b: { text: string }) => b.text).join('');
+    // `--rule`: a sentence more for the writer of the texts, to be tried before it goes into the prompt
+    const prompt = (typeof content === 'string' ? content : content.map((b: { text: string }) => b.text).join(''))
+      .replace('RULES FOR EVERY TEXT:\n', (m: string) => m + (flag('rule') ? `- ${flag('rule')}\n` : ''));
     const said = await ask(prompt, body.model, effortNow || body.output_config.effort);
     const texts = [...prompt.matchAll(/^\{"n":(\d+),"about"/gm)].length;
     const kind = prompt.startsWith('You are the last reader') ? 'reading' : texts ? 'texts' : prompt.includes('<<<PART ') ? 'notes' : 'thesis';

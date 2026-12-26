@@ -916,7 +916,7 @@ describe('generate-narrative DM campaign context contract', () => {
     // A progression's parts one by one; an enhancement's texts page by page, and its notes.
     const refinementSites = [...src.matchAll(/dynamicPreservation,\s*confirmedAiGuidance,?\s*\)/g)];
     expect(refinementSites.length).toBe(1);
-    expect(src).toMatch(/textsPrompt\(texts, thesis, input, plan\.before, confirmedAiGuidance\)/);
+    expect(src).toMatch(/textsPrompt\(texts, thesis, input, plan\.before, confirmedAiGuidance, choice\)/);
     expect(src).toMatch(/notesPrompt\(parts, thesis, input, plan\.before, confirmedAiGuidance\)/);
     // The last reading is told what the DM asked for too.
     expect(src).toMatch(/readingPrompt\(input, plan, texts, written, i === 0 \? notes : null, confirmedAiGuidance\)/);

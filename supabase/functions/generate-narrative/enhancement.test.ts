@@ -341,7 +341,7 @@ scopedEnv.test('A PART THAT COULD NOT BE WRITTEN: its share of the credits comes
 // ── Claude alone ──
 
 scopedEnv.test("each call names its choice's model and effort and room to think, and nothing the models refuse", async () => {
-  for (const [choice, model, effort] of [['quick', 'claude-sonnet-5-6', 'medium'], ['fine', 'claude-opus-5-6', 'medium'], ['finest', 'claude-opus-5-6', 'high'], ['gpt', 'claude-opus-5-6', 'medium']]) {
+  for (const [choice, model, effort] of [['quick', 'claude-sonnet-5-6', 'high'], ['fine', 'claude-opus-5-6', 'medium'], ['finest', 'claude-opus-5-6', 'high'], ['gpt', 'claude-opus-5-6', 'medium']]) {
     const { w, press } = world();
     await press({ choice, quotedCredits: 60, modelPreference: 'anthropic_claude_haiku_4_5' });
     assertEquals(w.requests.length, 5); // the opening account; the texts and two for the notes; the last reading
@@ -351,6 +351,7 @@ scopedEnv.test("each call names its choice's model and effort and room to think,
       assertEquals(Object.keys(body).sort(), ['max_tokens', 'messages', 'model', 'output_config']);
       assertEquals(body.messages.map((m: Row) => m.role), ['user']);
     }
+    assertEquals(w.prompts.map((p) => p.includes('- Say it plainly')), [false, choice === 'quick', false, false, false]); // the first choice alone adorns where it is not told
     // The limit of each call is its text's limit and the choice's room to think.
     const { room } = ENHANCE_CHOICES[enhanceChoiceOf(choice)];
     assertEquals(w.requests.map((r) => r.body.max_tokens), [THESIS_TEXT_TOKENS + room.thesis, textsTokens(PLAN.texts) + room.texts, ...noteCallsOf(PLAN.notes).map((c) => notesTokens(c) + room.notes), readingTokens(PLAN.texts) + room.reading]);

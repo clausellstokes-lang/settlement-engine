@@ -1456,6 +1456,8 @@ const TEXT_IS: Readonly<Record<string, string>> = {
   person: 'a line on a person\'s card', tie: 'how these two people stand to each other',
 };
 
+const SAY_IT_PLAINLY = '- Say it plainly: who does it first, then what; one short main clause after another, no clause turned about, no ornament, no figure of speech. What you add is a thing the DM can use at once (what somebody does, wants, says, fears or pays), and it takes the place of weaker words instead of standing beside them: your text is never longer than the old one by more than a few words. The strain and the stake a text holds are its best part; they stay, as sharp as they were.';
+
 /**
  * THE TEXTS A MAKER COULD HAVE WRITTEN BY HAND, those of one or several pages in one call, so that the writer sees each beside its neighbours.
  * One line of JSON for each text, by its number: a line that cannot be read costs itself alone.
@@ -1466,6 +1468,8 @@ function buildTextsPrompt(
   summary: Record<string, unknown>,
   aiGuidance = '',
   run: SharedOfRun = {},
+  /** The writer of the first choice is told to say it plainly: left alone it adorns, and readers then prefer the plain text. */
+  plainly = false,
 ): string {
   return `${runHead(summary, aiGuidance, run)}
 ${thesisBlock(thesis)}
@@ -1473,7 +1477,8 @@ ${thesisBlock(thesis)}
 YOUR TASK NOW: write each of THE TEXTS below anew, so that a DM would rather have your words on the table than the ones that stand there: concrete, of this place alone, with one thing in it to see, hear, use or play. Each is printed where the old one stood, under its own heading and beside the others here.
 
 RULES FOR EVERY TEXT:
-- Every name and every number that stands in a text must stand in your text for it, word for word: a text that drops one is thrown away.
+${plainly ? `${SAY_IT_PLAINLY}
+` : ''}- Every name and every number that stands in a text must stand in your text for it, word for word: a text that drops one is thrown away.
 - What it says stays: who wants, does, owes, hides or did what, to whom, with what and by what means, how it ended, and how sure it is. You change how it is told, never what is told.
 - It keeps its form. A wish that begins with a verb begins with one; a few words stay few; a plot hook is something the players can walk into; a line without "I" gets none.
 - It keeps about its length: a line stays a line. Only a text of a few words may grow, to one short sentence.

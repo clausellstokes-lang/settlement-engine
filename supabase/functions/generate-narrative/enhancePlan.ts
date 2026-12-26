@@ -193,11 +193,11 @@ export function thesisPrompt(run: EnhancementInput, plan: { before: Before | nul
   return buildThesisPrompt(run.summary, guidance, chronicle, sharedOf(run, plan.before));
 }
 
-export function textsPrompt(texts: Text[], thesis: string, run: EnhancementInput, before: Before | null, guidance: string): string {
+export function textsPrompt(texts: Text[], thesis: string, run: EnhancementInput, before: Before | null, guidance: string, choice: EnhanceChoice = DEFAULT_CHOICE): string {
   const asked = texts.map((t): AskedText => ({
     n: t.n, about: t.about, is: t.is, text: t.words, ...(t.own ? { dms: true as const } : null), ...(t.gm ? { gm: true as const } : null), ...before?.texts.get(placeOf(t.part, t.field)),
   }));
-  return buildTextsPrompt(asked, thesis, run.summary, guidance, sharedOf(run, before));
+  return buildTextsPrompt(asked, thesis, run.summary, guidance, sharedOf(run, before), choice === 'quick');
 }
 
 export function notesPrompt(parts: AskedPart[], thesis: string, run: EnhancementInput, before: Before | null, guidance: string): string {
@@ -454,7 +454,7 @@ export function planEnhancement(run: EnhancementInput, choice: EnhanceChoice = D
   const head = opening.indexOf(CACHE_BREAKPOINT);
   const calls: PlannedCall[] = [
     { kind: 'thesis', letters: opening.length, writtenLetters: head, textTokens: THESIS_TEXT_TOKENS },
-    ...pages.map((p): PlannedCall => ({ kind: 'texts', letters: textsPrompt(p, thesis, run, before, guidance).length, readLetters: head, textTokens: textsTokens(p) })),
+    ...pages.map((p): PlannedCall => ({ kind: 'texts', letters: textsPrompt(p, thesis, run, before, guidance, choice).length, readLetters: head, textTokens: textsTokens(p) })),
     ...noteCallsOf(notes).map((c): PlannedCall => ({ kind: 'notes', letters: notesPrompt(c, thesis, run, before, guidance).length, readLetters: head, textTokens: notesTokens(c) })),
   ];
   // The last reading reads every text once: at the most each may be written to, beside its number and what it is about.

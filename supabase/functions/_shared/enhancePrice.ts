@@ -40,9 +40,9 @@ export type ChoiceProfile = {
 
 /** The three choices, cheapest first. Mirrored for the page in src/config/pricing.js (a test holds the two together). */
 export const ENHANCE_CHOICES: Readonly<Record<EnhanceChoice, Readonly<ChoiceProfile>>> = Object.freeze({
-  quick: Object.freeze({ model: 'claude-sonnet-5-6', effort: 'medium', readingEffort: 'low', room: Object.freeze({ thesis: 850, texts: 3_200, notes: 2_300, reading: 6_850 }), callLetters: 3_200 }),
+  quick: Object.freeze({ model: 'claude-sonnet-5-6', effort: 'high', readingEffort: 'low', room: Object.freeze({ thesis: 1_300, texts: 5_250, notes: 4_700, reading: 6_850 }), callLetters: 3_200 }),
   fine: Object.freeze({ model: 'claude-opus-5-6', effort: 'medium', readingEffort: 'low', room: Object.freeze({ thesis: 400, texts: 3_900, notes: 2_050, reading: 4_800 }), callLetters: 3_200 }),
-  finest: Object.freeze({ model: 'claude-opus-5-6', effort: 'high', readingEffort: 'low', room: Object.freeze({ thesis: 900, texts: 4_800, notes: 3_400, reading: 4_200 }), callLetters: 2_200 }),
+  finest: Object.freeze({ model: 'claude-opus-5-6', effort: 'high', readingEffort: 'low', room: Object.freeze({ thesis: 900, texts: 4_050, notes: 3_500, reading: 4_200 }), callLetters: 2_200 }),
 });
 export const CHOICE_KEYS = Object.freeze(['quick', 'fine', 'finest'] as const);
 export const DEFAULT_CHOICE: EnhanceChoice = 'fine';

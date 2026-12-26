@@ -1939,7 +1939,7 @@ export async function handleGenerateNarrative(
           await Promise.all([
             ...plan.pages.map(async (texts, i) => {
               try {
-                const answered = takeTexts(await ask('texts', textsPrompt(texts, thesis, input, plan.before, confirmedAiGuidance), textsTokens(texts), partsEnd), texts, gate, written);
+                const answered = takeTexts(await ask('texts', textsPrompt(texts, thesis, input, plan.before, confirmedAiGuidance, choice), textsTokens(texts), partsEnd), texts, gate, written);
                 textsAnswered += answered.taken + answered.kept;
                 calls[1 + i].failed = textsTokens(answered.absent) / textsTokens(texts);
                 partDone(pageKeys[i], answered.refused);
