@@ -161,7 +161,7 @@ describe('settlements-table ghost-column walker (written ⊆ read-back ∪ exemp
     expect(stale, `EXEMPT_UNREAD rows no longer written — delete them: ${stale.join(', ')}`).toEqual([]);
   });
 
-  it('writer census: only saves.js, gallery.js and galleryCovers.js touch the settlements table', () => {
+  it('writer census: only saves.js, gallery.js and galleryCovers.js write the settlements table; samplesInGallery.js reads an id of it', () => {
     // If a fourth file starts writing settlements rows, this walker no longer
     // covers the write surface — extend `writers` above before shipping it.
     const offenders = [];
@@ -175,6 +175,10 @@ describe('settlements-table ghost-column walker (written ⊆ read-back ∪ exemp
       }
     };
     walk(path.join(REPO, 'src'));
-    expect(offenders.sort()).toEqual(['src/lib/gallery.js', 'src/lib/galleryCovers.js', 'src/lib/saves.js']);
+    // 2026-12-25 (SAMPLE WORDS): the examples' file asks for the id of the caller's own row and writes through saves.js and gallery.js alone
+    const reader = 'src/lib/samplesInGallery.js';
+    const asks = fs.readFileSync(path.join(REPO, reader), 'utf8').split("from('settlements')").slice(1);
+    expect(asks.map((after) => after.startsWith(".select('id')"))).toEqual([true]);
+    expect(offenders.sort()).toEqual(['src/lib/gallery.js', 'src/lib/galleryCovers.js', reader, 'src/lib/saves.js'].sort());
   });
 });
