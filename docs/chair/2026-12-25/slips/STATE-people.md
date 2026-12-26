@@ -11,8 +11,32 @@ How the clashes were settled: the verdict on bad blood says r1-voices' words; th
 denies are this lane's; secretSaidAnew and the wants of a smaller house (WANTS_OF_A_SMALLER in cardPlaceShown.js, whole lines) are as those lanes wrote
 them; dealingThatFits of the trade lane stays gone, for waysStillBorne asks the same; imports are kept from both sides.
 
-UNDER WAY: the points of the reader (docs/chair/2026-12-26/reads/after.md and ties.md on lane/reads-2026-12-26), the power born with a share of nought,
-the rest of the comparison with the joined copy, then the end.
+THE POINTS OF THE READER (docs/chair/2026-12-26/reads/after.md and ties.md on lane/reads-2026-12-26):
+
+- after.md 1, cured by the reader's patch: at the print a want is asked what its own line needs or refuses (`admitted` in wantsThatFit.js), so no good times
+  stand under a siege, a famine or a plague.
+- after.md 2, cured by the patch: "Still named" names Overview by what Overview says. Its case of settlement 2, red on r2-after, is green on this tree.
+- after.md 6, stood cured here already: the page of one person reads the settlement through withPeopleShown (TownPersonPage.jsx), as the card does.
+- ties.md 1, cured (src/domain/worldPulse/successorNpc.js, wantInLifeOf): the mark of a want in life goes with its words to the successor. Typed words of an
+  older save, which bear no mark, are marked on the way, since the successor's own `replacedNpc` would hide that they were typed.
+- ties.md 2, cured (setQuarrel.js): a typed want that names the dispute and a power that fights it no more stands and is told.
+- ties.md 3, cured (successorNpc.js, OF_THE_RING): a want in life that only one of the ring has goes with the one who is ousted, unless its maker chose it.
+- ties.md 4, no fault: the list on People is not open to a maker. It is drawn where the page of one person cannot be opened (NpcLifecycleControls.jsx asks
+  useTownPagesOpen), and Edit mode exists only on a saved settlement's page, where it can. Nothing was changed.
+- The cycle of imports: newNamesOf stands in src/domain/townEdit/newNames.js and its three readers import it from there.
+
+A POWER BORN WITH A SHARE OF NOUGHT stays in the list with its share (src/domain/townEdit/pushedPowers.js). The first step gave it one point as a shift, for
+"every listed power holds one point at least"; the second took the shift back, and the power passed for one that a slider had raised. The forge's row is known
+by its `rawPower`, which no slider writes: it is never taken out there, and where its own share is nought it is given no point. Case: pushedPowers.test.js.
+
+UNDER WAY: the rest of the comparison with the joined copy, two fresh readings of today's work, then the end.
+
+LEFT FOR AFTER THE OPENING, one line each:
+
+- What two refusals in a row of one line remember: the first line alone comes back (see "A LIMIT OF THE MEMORY" below).
+- namesOnPages (heldNames.js) is slow in a metropolis, about as long as the change itself.
+- Traditions prints a feast's sign "Stone" and "Still named" does not name that page for the good stone.
+- A want dealt under another ruler or an occupation stays when the first ruler is back, where it still holds.
 
 FOR THE JOIN: `written` in src/domain/people/cardPlaceShown.js asks isChosen here already. lane/slips-power-2026-12-25 is not in this tree; where it brings
 that file, the question stays isChosen.
