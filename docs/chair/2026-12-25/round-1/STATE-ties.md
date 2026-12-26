@@ -114,6 +114,10 @@ want that went after all by the step's end is not told as standing, and none is 
 
 One finding of the house that leaves counts as naming it: where the record's own check finds that a want speaks of what the settlement no longer has, by another noun than the house's name.
 
+The joined copy at 483b509c is not merged in. It clashes with r1-voices, which this lane holds, in what a rumour's verdict says of a bad feeling told of the wrong two: r1-voices names nobody
+who is not in it, and the joined copy's new lines do. Keeping both sides would break r1-voices' own test. The files: gen-rumor-lines.mjs, R1-rumor-lines.tsv, rumorWords.js, cardsOf.js,
+linesThatFit.js, linesSaidBefore.js and one want of a dragon's tribute in goalFamilies.js. None of the nine points touches them. For the chair or r1-voices to settle.
+
 ## Every new sentence
 
 {r} is the one the line names first, {s} the other.
@@ -153,6 +157,9 @@ src/copy/townPages.js, in the list of what a change leaves:
   named tests of the files that class touched, the spies' fence, both type gates, lint, the build and the boot smoke. With d86fb4d2 in: the four sweeps, tests/domain/people, the
   tests of rumours, voices and wants, the witnesses named below, the spies' fence, both type gates, lint, the build and the boot smoke.
   With 7f91d9aa, ed3dd0b0 and, for the rumours, the chosen wants and the steps of an edit, 28e3f23a in: the same again, and every test that names a file this order touched.
+  The fourth order, with 5442a76a in: every test that names a file it touched, tests/domain/townEdit, coherence, people and npc, the pages of a town, the spies' fence, both type gates, the
+  build and the boot smoke. What is red there is red without it, name by name; engineTownChange.test.js waits for the bundle of the edge, as before.
+  tests/ui/townPagesTraits.test.jsx has one red that is of the mark itself: it compares a card with a typed hook to one without its mark. That is r1-voices' to set to the new truth.
 
 ## What is next
 
@@ -195,3 +202,5 @@ None. src/domain/rumors/townRumors.js, rumourEdits.js and src/domain/voices/pers
 - Class 5: the chair asked for the next of the ordinary list by a key made of the two people. Every kind of that list but one moves a conflict or an
   institution's bond to a power, which are figures of the page, so that one kind stands in all such places (or the secret it widens into).
 - Class 1: "or the stores are deep" is read of the granaries alone. A full granary says nothing of the smith's purse.
+
+R1 TIES END A FOURTH TIME: 957f94f65a holds the code and the cases; the commit after it adds this record alone.
