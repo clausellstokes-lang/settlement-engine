@@ -18,10 +18,11 @@
 - THE OWNER'S ORDER, 08:26 UTC: the work on contradictions pauses until the site is open. What is joined stays in; no further lane of it comes in before the opening (conflict-people, r2-persons, slips-defence,
   the newer r2-force, slips-power, slips-people, slips-economy, r3-crises, r3-lands, r3-copies, r2-after). BIRTHS ARE FROZEN AT THIS HEAD: no draw, no table of a birth and no seeded text is changed, unless a red
   test proves a real fault and the first chair is asked first.
-- THE HEAD THAT STANDS: lane/front-2026-12-25 at ddcceed445 and lane/links-2026-12-26 at 3e19b4caf8, each a true merge. No file of a birth, of the data or of the domain moved with either.
-  Green after each: the build, the boot check (no ring of chunks), the spies' fence with its number unmoved, validate:packets, the edges' record, the outlines; types, strict types and lint with the push.
-- STILL TO COME, each at the commit the first chair names, in this order: lane/pdf-frame-2026-12-26; lane/front-2026-12-25, second end; lane/enhance-engine-2026-12-26 and lane/enhance-page-2026-12-26;
-  lane/samples-2026-12-26. No birth may move from a3f2e27b3f on.
+- THE HEAD THAT STANDS, each lane a true merge: front ddcceed445, links 3e19b4caf8, the print pdf-frame 4fea7c78ef, front again 101e42a20d. No file of a birth moved with any of them.
+  Green after each: the build, the boot check (840 chunks, no ring), the spies' fence with its number unmoved, validate:packets, validate:edge; types, strict types and lint with the push. The Deno tests of
+  og-image were not run here, for no Deno stands on this machine; the lane ran them.
+- STILL TO COME, each at the commit the first chair names: lane/face-2026-12-26 with 272; lane/pdf-players-2026-12-26; lane/enhance-engine-2026-12-26 with 271 and lane/enhance-page-2026-12-26; the four example
+  settlements; what the reader of the print cures. No birth may move from a3f2e27b3f on.
 - AT WORK: the wide list of tests to its end, in three parts (what names a file the front lane changed; the other tests of the pages; the rest).
 - THE FILES OF property, simulation AND soak-harness THAT NO LIST HAD NAMED: all run. Nothing of theirs is red that was not red at 7f91d9aa15. Red there and here, all of them recorded settlements or figures
   counted over them, for the close: dmLayerGoldenIsolation, dossierProseManifest, editCorpusRatchet (six counts; its two promises hold), espionageDormancyFence, generatorGoldenMaster, generatorGoldenMasterLit,
@@ -201,6 +202,8 @@ Heads before, each with a green hook: 4c59e06211 (with sample-words), 94e40af359
 | r1-magic | b4c925180c | printedWords.js, SummaryTab.jsx, DefenseTab.jsx, OverviewTab.jsx, crimeKindsShown.js, generate-dossier-state-prose.mjs, wiring-census.json | a crime's line has one reader for the page, the print and the editor (crimeLineShown), with every step of slips-defence and r2-force in it before the one of magic; the arrival scene one reader (arrivalSceneShown), which asks the place's and the crisis's steps first |
 | front | ddcceed445 | SummaryTab.jsx, PowerStrata.jsx, both in their imports | both sides' imports; the crisis card keeps the story the crisis tells (r1-crisis) with the look's see-through colour; nine rows of the packets' record quote theme.js as it is now |
 | links | 3e19b4caf8 | nothing | |
+| pdf-frame | 4fea7c78ef | the brand guide, the census, the register of made pictures with its test, the brand's record, DefenseSecurity.jsx, EconomicsTrade.jsx, Institutions.jsx | as the lane's STATE-frame.md says: the print's form, with every crisis in force named and the words behind an export and an import; both sides' rows; the reader surfaces recorded anew: the print's cover, Overview and Defense moved, nothing else |
+| front | 101e42a20d | the register of made pictures with its test, the brand's record | both sides' rows; the record minted anew, for the lane's own held an older digest of og-image/card.js |
 
 ## Cures that are the join's own
 
