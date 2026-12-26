@@ -391,3 +391,4 @@ function AddingPage({ kind, saveId, onClose }) {
   );
 }
 import { useTelling } from '../dossier/useSampleWords.js';
+export { withSayings } from './saidOnPages.js'; // what the cards and the powers say, which this page waits for as it opens

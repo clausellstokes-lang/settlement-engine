@@ -11,6 +11,7 @@ import { seatCandidatesOf } from '../../../src/domain/dossier/seatHolder.js';
 import { applyTownChange } from '../../../src/domain/townEdit/door.js';
 import { governmentChoicesOf } from '../../../src/domain/townEdit/governmentChoose.js';
 import { rulerChoicesOf } from '../../../src/domain/townEdit/rulerChoose.js';
+import { quarrelIdOf } from '../../../src/domain/townEdit/peaceEnds.js';
 import { seatMemoryOf } from '../../../src/domain/townEdit/seatKept.js';
 
 const copy = (x) => JSON.parse(JSON.stringify(x));
@@ -83,6 +84,27 @@ describe('the seat comes back', () => {
       done += 1;
     }
     expect(done, 'NOT VACUOUS').toBeGreaterThan(9);
+  }, 120000);
+
+  test('a quarrel of the others that came under another ruler goes when the first one is seated again, but for one that is its maker\'s', () => {
+    const key = (/** @type {any} */ c) => JSON.stringify([[...c.parties].sort(), c.issue]);
+    let raised = 0;
+    for (const [at, s] of TOWNS.filter(([, x]) => x.powerStructure.seat.kind === 'government')) {
+      const under = crisis(choose(s, other(s)), 'famine');
+      const between = choose(s, other(s)).conflicts.map(key);
+      const came = under.conflicts.filter((/** @type {any} */ c) => !between.includes(key(c)) && !c.parties.includes(rules(s)));
+      if (!came.length) continue;
+      raised += 1;
+      const after = choose(under, rules(s));
+      expect(after.conflicts.map(key).filter((/** @type {string} */ k) => came.map(key).includes(k)), at).toEqual([]);
+      // chosen by its maker, or with words of its maker's on it, it stands
+      const theirs = { ...under, townPlaces: { ...under.townPlaces, madeQuarrels: came.map((/** @type {any} */ c) => ({ issue: c.issue })) } };
+      expect(choose(theirs, rules(s)).conflicts.map(key), `${at}, chosen`).toEqual(expect.arrayContaining(came.map(key)));
+      const row = { id: 'r', name: s.name, settlement: copy(under), dossier_edits: came.map((/** @type {any} */ c) => ({ part: `card:conflict:${quarrelIdOf(c)}`, text: 'Mine.' })) };
+      const written = applyTownChange(row, { kind: 'choose-ruler', power: rules(s) });
+      expect(written.town.settlement.conflicts.map(key), `${at}, written on`).toEqual(expect.arrayContaining(came.map(key)));
+    }
+    expect(raised, 'NOT VACUOUS').toBeGreaterThan(0);
   }, 120000);
 
   test('the Elders, on the list again, have their part of the whole where the others have moved', () => {

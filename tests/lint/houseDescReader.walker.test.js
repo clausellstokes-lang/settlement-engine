@@ -105,6 +105,7 @@ const audienceOf = (span) => {
     'src/domain/display/defenseDisplay.js': ['audience', 'options.audience'],
     'src/domain/display/guardLineUnderTheLaw.js': ['options.audience'],
     'src/foundry/journalPages.js': ["'owner'", "'owner'"], // the maker's own module, its page Defence (row 1589)
+    'src/components/townPages/saidOnPages.js': ["'owner'", "'owner'"], // which pages still name a thing taken out, told to the maker alone
     'src/components/editKit/printedWords.js': ["'owner'", "'owner'", "'owner'"], // the editing page of the maker's own settlement, as their page prints the two lines
   };
   it('ARM 3b (S-D-Y1-e): each caller of the own-words helper and the three rewriters states the audience its surface is', () => {

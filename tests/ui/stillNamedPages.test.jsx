@@ -1,6 +1,6 @@
 /** @vitest-environment jsdom */
 /**
- * stillNamedPages.test.jsx: EVERY PAGE THAT "STILL NAMED" NAMES DOES SAY THE NAME (docs/chair/2026-12-25/round-2/after.md, class 11). The one
+ * stillNamedPages.test.jsx: THE PAGES THAT "STILL NAMED" NAMES ARE THE PAGES THAT SAY THE NAME, NO MORE AND NO LESS (docs/chair/2026-12-25/round-2/after.md, class 11). The one
  * table of the pages (copy/townPages.js) is walked against the tabs of a dossier, and what "What changes" says after something is taken out is
  * read beside the printed pages of the settlement as it then stands.
  */
@@ -25,7 +25,8 @@ import { applyTownChange } from '../../src/domain/townEdit/door.js';
 import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
 import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
 import { DEFAULT_CONFIG } from '../../src/store/configSlice.js';
-import { wholeNameTest } from '../../src/domain/townEdit/wholeName.js';
+import { withSayings } from '../../src/components/townPages/saidOnPages.js';
+import { stillNamedApart } from '../helpers/stillNamedBothWays.js';
 
 window.matchMedia = vi.fn((q) => ({ media: q, matches: false, addEventListener() {}, removeEventListener() {}, addListener() {}, removeListener() {} }));
 afterEach(cleanup);
@@ -49,6 +50,16 @@ async function pageSays(container, page) {
   return null;
 }
 
+/** Every page of the dossier by the word on its tab, with its words. @param {Element} container @returns {Promise<Map<string, string>>} */
+async function everyPage(container) {
+  const tabs = (/** @type {string} */ name) => [...container.querySelectorAll(`[aria-label="${name}"] [role="tab"]`)];
+  await waitFor(() => expect(tabs('Dossier sections').length).toBeGreaterThan(0));
+  const names = new Set(tabs('Dossier sections').flatMap((_, g) => { fireEvent.click(tabs('Dossier sections')[g]); return tabs('Dossier pages').map((t) => (t.textContent || '').trim()); }));
+  const pages = new Map();
+  for (const name of names) pages.set(name, await pageSays(container, name) ?? '');
+  return pages;
+}
+
 const SIZES = ['village', 'town', 'city', 'hamlet', 'metropolis', 'thorp'];
 const CRISES = ['under_siege', 'famine', 'occupied', 'insurgency', 'plague_onset'];
 const FORGE = { ...DEFAULT_CONFIG, tradeRouteAccess: 'random_trade', culture: 'random_culture', monsterThreat: 'random_threat', _randomizePriorities: true, nearbyResourcesRandom: true, selectedStressesRandom: true };
@@ -63,7 +74,7 @@ const TAKEN = {
 const KINDS = Object.keys(TAKEN);
 
 describe('the pages under "Still named" are the pages where the words stand', () => {
-  beforeAll(async () => { await loadGenerationLawPayloads(); });
+  beforeAll(async () => { await loadGenerationLawPayloads(); await withSayings(null); });
   const read = { towns: 0, names: 0, pages: new Set() };
   for (let i = 0; i < 60; i += 1) {
     const what = KINDS[i % KINDS.length];
@@ -75,16 +86,15 @@ describe('the pages under "Still named" are the pages where the words stand', ()
       const done = applyTownChange({ id: 'save-1', settlement: born }, change);
       expect(done.ok, JSON.stringify(done).slice(0, 80)).toBe(true);
       const town = /** @type {any} */ (done).town.settlement;
-      const told = namesOnPages(born, town).filter((t) => t.said.length);
+      const told = namesOnPages(born, town);
       if (!told.length) return;
       mocks.store = storeFor(town, vi.fn);
       const { container } = render(<OutputContainer settlement={town} />);
-      /** @type {Map<string, string | null>} */ const pages = new Map();
-      for (const page of new Set(told.flatMap((t) => t.said))) pages.set(page, await pageSays(container, page));
-      const wrong = told.flatMap((t) => t.said.filter((page) => !t.words.some((w) => new RegExp(wholeNameTest(w)?.source ?? '$^', t.anyCase ? 'iu' : 'u').test(pages.get(page) ?? ''))).map((page) => `${t.words[0]}: ${page}`));
-      read.names += told.length; for (const page of pages.keys()) read.pages.add(page);
-      expect(wrong).toEqual([]);
-    }, 30000);
+      const pages = await everyPage(container);
+      expect(pages.size).toBeGreaterThan(15);
+      read.names += told.filter((x) => x.said.length).length; for (const page of told.flatMap((x) => x.said)) read.pages.add(page);
+      expect(stillNamedApart(told, town, pages)).toEqual([]);
+    }, 120000);
   }
   test('the sweep read names on enough pages to say something', () => {
     expect(read.towns).toBe(60);

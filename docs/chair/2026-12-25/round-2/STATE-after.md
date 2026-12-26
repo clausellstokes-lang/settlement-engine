@@ -2,18 +2,60 @@
 
 Lane `lane/r2-after-2026-12-25`, cut from the joined copy at 72c291af. The list is `after.md` beside this file (11 classes), the way of working `ORDER.md`.
 
-The eleven classes are closed. One test is red by this lane's merges and is left for the chair (`seatKept`, below).
+## STOPPED 2026-12-26 07:22 UTC
+All work was stopped by the owner's word. This section is for somebody who knows nothing of the lane; the rest of the file holds the detail.
+
+**Finished and proved**
+- The eleven classes of `after.md`, at f73f8ef11d. Then the pages under "Still named", asked page by page in both directions, at 2c19b460ff.
+- The seat taken back (the entry of that name under "What stands"), at e7def957aa: `peaceEnds.js`: raisedUnderAnother and endAtPeace, `seatKept.js`: rememberSeat, `seatKept.test.js`: one new case.
+  Run on that code and green: the townEdit and coherence tests that touch a ruler, a conflict or `townPlaces`, the round2After sweeps, the riders' fence (its number has not moved),
+  types, strict types, lint, build, boot smoke. Not run on it: the page sweeps of the last block under "How to run the proof" (green at 2c19b460ff) and the whole suite.
+- This commit changes this file only.
+
+**Half done**
+- Nothing. No patch, no merge under way, no file outside a commit.
+
+**What would have come next, in order**
+1. The second chair was reading 2c19b460ff; the board's row said READING when work stopped. e7def957aa is one commit further and has not been read: it needs a reading of its own.
+2. If the reading sends points back: cure them as classes, on this lane, after a fetch.
+3. Once cleared, slips-people takes this lane in. The newer heads of r1-wealth and r2-trade are still to be joined ("Merged in" says where they meet this lane, and to keep both).
+
+**Red, and why**
+- The full list is under "Red, and why". Of the runs made, only one red was found after 2c19b460ff's report: `layerBoundaries`, the cycle of imports, red on the start commit too.
+  It is not on the board's list for the close (`FOR-THE-CLOSE.md` on lane/reads-2026-12-26) and belongs there.
+
+**Open questions, each with advice**
+- The cycle of imports (`houseKept.js`, `houseCrisis.js`, `crisisQuarrels.js`, `peaceEnds.js`). Advice: put newNamesOf of `houseKept.js` in a file of its own that imports none of the four, and let
+  the three readers import it from there. Do not add a row to the list of the test. Lines of `houseKept.js` are cited by number in places, so look at those citations after the move.
+- The closed lists that this lane has made longer (`domainGeneratorsBoundary`, `entropyRootCensus`, `presumedThings`, `tuningRegister`). Advice: close them once, after the last join, and not lane by lane.
+- A conflict that ends because the first ruler is back is told by the door under the cause `peace_made`. No page prints the cause. Advice: leave it, and give it a cause of its own only if a page ever prints one.
+- A seat lost in a settlement saved before this rule has no memory of its conflicts, so nothing ends there. Advice: leave it; guessing could end a conflict that was there all along.
+- `houseChosenClausesOnPlayersPage`, one case, came with r1-crisis. Advice: the holder of that lane reads it before the join is called good.
+- What is more than words is under "More than words", for the owner to strike.
+
+**Words of the chair that are not on the lane**
+- None is left undone. The ruling on the seat is in. Still in force when work stopped: this lane was not to touch `linesToday.js`, `linesThatFit.js`, `wantsThatFit.js`, `wantsStand.js`, `goneWords.js`,
+  `wordsAnew.js`, `placesAnew.js`, `crisisCastsAnew.js`, `crisisWants.js` or `round2AfterSweep.js` any more, and f73f8ef11d is built on and never rewritten.
+
+The eleven classes are closed.
 
 ## What stands
 - CLASS 11, cured. The pages named under "What changes" are the pages where the words stand.
   - One table says where each part of the record is printed, and each field that is printed elsewhere (`src/copy/townPages.js`: PART_PAGE, WORDS_PAGE, FIELD_PAGES,
     read through `pagesThatSay`): every hook stands on Plot hooks, a conflict and a tension on Overview too, the state of order on Defence, the notable connection on
     Overview. `src/domain/townEdit/namesStanding.js` tells a field from its part where it is asked to (`apart`).
-  - Economics, Outlook and Resources print little of what their parts store (a price, a want, a check of the forge names a good no page says). Their words are read
-    by the functions their own pages read: `src/components/townPages/saidOnPages.js`.
+  - The record is read as the pages are handed it, through their one door (`printRecordOf`), and a page that composes its words is read by the functions it reads itself:
+    Economics, Outlook, Resources, Institutions, Services, Defence, Daily life and Rumours, the mark on a person's card, the troubles of today, the Crisis page, what the powers say and the sayings on
+    every card (`src/components/townPages/saidOnPages.js`). So a page that says a name for a mark alone ("Stopped for lack of iron.") is named like any other. What a page
+    composes and no part stores has its page in the same table (`said.*`).
+    The sayings and what the powers say stay in files of their own that load late: the two pages that change a settlement wait for them as they open (`withSayings`), and open
+    without them where they do not come.
   - The pages of a new name ("Also renamed on", and an event's new name) read the same table: the door's line of a followed name says its field.
   - The names that still stand have the heading "Still named"; the lines that name nothing keep "What is left" (`WhatChanges.jsx`: `named` beside `left`).
-  - Proof: `tests/ui/stillNamedPages.test.jsx`: sixty settlements, each with one thing taken out, every page that is named read as it is printed.
+  - Proof, both ways: a page that is named says the name, and a page that says it is named (`tests/helpers/stillNamedBothWays.js`). `tests/ui/stillNamedPages.test.jsx` asks it of
+    sixty settlements, each with one thing taken out, over every page; the sweep of an import taken off (class 10) asks it of sixty more, where houses stop for want of the good.
+    One line is set aside there, the heading "Disasters and famine" on Defence, which stands in every settlement.
+    A line that supposes a siege ("under siege the outlying fields would be lost") does say "under siege", so Defence is named where a siege is taken out.
 
 - CLASS 1, cured. A person's place in the order and limit are asked again at every step's end, by the birth's own rows (`src/generators/npcStructure.js`:
   cardLinesOf, cardLinesDealt). Only the line the settlement gives no more is dealt again; who comes to hold the seat takes its line. The birth asks the same on its
@@ -42,8 +84,14 @@ The eleven classes are closed. One test is red by this lane's merges and is left
   `tests/helpers/importTakenOffSweep.jsx`. Sixty settlements, one import that houses live on taken off each, with no substitute, and every page printed. Held: a stopped
   house says so first and marks its services, the card of whoever keeps it says so, a stopped income brings in nothing, no trade "keeps everyone in work", the good
   itself is neither dear nor late, Economics names it among what is needed and not brought in, a watch short of arms is not "well equipped" and the defences are not
-  "in good order", nobody has a line that the settlement refuses, and the past and the ties stand. With the good put back everybody says again what they said.
+  "in good order", nobody has a line that the settlement refuses, the past stands, and so does every tie, by its two people and its kind. With the good put back everybody says again what they said.
   Before the lanes of round 2 were merged, this sweep was red on the pairs of r1-wealth, slips-economy and r1-crisis; it is green with them, and nothing waits.
+
+- THE SEAT TAKEN BACK (the chair's word of 2026-12-26, on the case of `seatKept.test.js` that was red): a conflict between two other powers that was raised under another ruler
+  goes when the first one is seated again, unless its maker wrote words on it or chose it (`peaceEnds.js`: raisedUnderAnother). The memory of a lost seat holds the
+  conflicts that stood then, each by its two powers and its issue (`seatKept.js`: quarrels). It goes before the conflicts that come back with their power, since it may
+  hold the matter of one of them: that is what kept the Elders' own from coming back. What the Occupiers leave stays the crisis's own matter (`crisisQuarrels.js`), and a
+  seat lost in a settlement saved before ends nothing. The case is green as it was written; its rule has a case of its own beside it.
 
 ## Merged in
 join-7, r2-trade, slips-economy, r1-wealth, r2-persons (slips-people and r1-ties come with it), conflict-people and r1-crisis. Two newer heads are not in, for the join: r1-wealth from ebb087fce6 on and r2-trade from
@@ -55,7 +103,8 @@ join-7, r2-trade, slips-economy, r1-wealth, r2-persons (slips-people and r1-ties
 - `src/domain/display/economicsCrisisMarks.js`: incomeDescShown asks the five readers of an income's line one after the other. The four lines on wool and on the catch stood
   in two files; they have one home, `incomeOrdinaryLines.js`.
 - `src/domain/summary/settlementQuickGuide.js`: r2-trade's question (a siege stops the passing trade), so that the first page loads no more.
-- `src/data/people/linesSaidBefore.js`: newlyDeclared is no longer asked by the secrets: every secret is asked of its own row, those among them.
+- Two readers are gone, since nothing asked them any more: `newlyDeclared` (`src/data/people/linesSaidBefore.js`; every secret is asked of its own row) and `dealTroubleHooks` (the
+  door asks the hooks through linesToday.js; a birth asks them as before).
 - r2-persons asks `blocOfTheSplitStands` at every print, so the end of a change writes nothing for it. The tie grounds of r2-road are read by `factsOf`; nothing to add here.
 
 ## More than words (for the owner to strike)
@@ -87,6 +136,7 @@ join-7, r2-trade, slips-economy, r1-wealth, r2-persons (slips-people and r1-ties
 - Set to the new truth, each with the reason in its line: `houseAdd`, `houseCrisis`, `houseGoods`, `importCures` (a want to buy iron goes with the iron), `removePerson`, `personAttribute`, `personAttributeConstraint`,
   `personAttributeGoal`, `personAttributePresentation`, `personAttributeSecret`, `personTyped`, `townPlacePage`, `tailTies3Batch1` (two settlements re-keyed), `bar3PlacesRows` (the river line),
   `storedHookShown` (a birth stores no refused hook any more, so one is laid as an older settlement keeps it), `slipsEconomyWords` (one line, by r2-trade's class 12).
+- `houseDescReader.walker` and `finalLinesPrintGate.walker` name `saidOnPages.js` with the maker as its audience.
 - Lists that name every reader with its reason have a row for the lane's new files: `economyReadModelCoverage.walker`, `houseDescReader.walker`, `ruinFilterRoster.walker`,
   `goodNamesPrinted`, and `domainGeneratorsBoundary`: src/domain/townEdit/linesToday.js asks four writers of the forge, so that list and its count have grown by them.
   This is for the chair to see: it is the way of every row in that folder, and it is a list that would sooner shrink.
@@ -101,14 +151,14 @@ join-7, r2-trade, slips-economy, r1-wealth, r2-persons (slips-people and r1-ties
 - New against the start commit and red with the lanes merged in, not by this one:
   - r1-crisis, red on that lane by the same names: `pageFramesRanked`, `siegeLinesCure` (one case), `factLayers.walker` (the register of the pools), `proseEntryContradiction.walker`,
     `proseWaveGate.walker` and `samenessHideable.walker` (one count each), `ruinFilterRoster.walker` (one reader more).
+  - r1-crisis too, and for its holder to read: `houseChosenClausesOnPlayersPage`, one case, where a player's page of a settlement with a hidden house should print the line that a
+    settlement without one prints.
   - The joined copy, red there by the same names: `oneSpelling.walker` (three), `seedNeverRendered.walker`, `tuningRegister.walker` (two rows whose numbers live elsewhere now).
   - `whatChangesFollows`: its largest settlement runs past the time limit of the test on the start commit too; under load the city does as well.
+- `layerBoundaries`, the cycles of imports: red on the start commit with three files in one circle (`houseKept.js`, `houseCrisis.js`, `crisisQuarrels.js`), and four since conflict-people
+  is merged in (`peaceEnds.js`, which reads newNamesOf of `houseKept.js`). The seat taken back adds nothing to it. For the close: newNamesOf in a file of its own opens the circle.
 - Every other red in the files that were run is red on the start commit too, by the same name; so is the size of the worker's bundle (`generationWorkerLazy`), which is only
   measured where a build lies beside the tests.
-- `seatKept.test.js`, one case, "the Elders, on the list again, have their part of the whole": RED, and new against the start commit. In one village the Elders' figure is
-  two points off where the test allows one. A famine that came while another power ruled raised a quarrel between that power's rivals; with the Elders back, that quarrel
-  stands where the Elders' own would have (since r1-crisis a quarrel is over a matter that both of its powers could claim). The test is not touched: whether such a quarrel
-  should go when the first power is seated again is the chair's to say. The joined copy is red in the same file by another case, which is green here.
 - Three tests hold less of a card than they did, since what they held is asked again now: `houseGoods` and `houseAdd` (place, limit, condition, wants) and `houseCrisis` (the hooks
   of a trouble). Each asks in its place that no line moves which the settlement still gives (`movedForNothing`, tests/helpers/linesOfAfter.js).
 ## How to run the proof

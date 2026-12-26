@@ -13,6 +13,10 @@ import { institutionHouseLabelShownIn } from '../../src/domain/display/instituti
 import { tradeListsAsPrinted } from '../../src/domain/display/tradeListDisplay.js';
 import { SIZES, changedBy, forged, loadForge } from './changedSettlements.js';
 import { linesOf, refusedLines } from './linesOfAfter.js';
+import { printedGroupingOf } from '../../src/data/categoryVocabulary.js';
+import { stillNamedApart } from './stillNamedBothWays.js';
+import { withSayings } from '../../src/components/townPages/saidOnPages.js';
+import { namesOnPages } from '../../src/components/townPages/heldNames.js';
 
 /** The goods taken off, each in turn. */
 const GOODS = Object.freeze([/\biron\b/i, /\bgrain\b/i, /\btimber\b/i, /\bwool\b/i, /\b(?:hides?|leather)\b/i, /\bsalt\b/i]);
@@ -72,13 +76,14 @@ function goesOn(town, label, views) {
 
 /** @param {number} from @param {number} to @param {{ store: any }} mocks the store the pages read, mocked in the file */
 export function sweepOfImports(from, to, mocks) {
-  beforeAll(async () => { await loadForge(); });
+  beforeAll(async () => { await loadForge(); await withSayings(null); });
   for (let i = from; i < to; i += 1) test(`settlement ${i}, an import taken off`, async () => {
     const { before, after, label } = withoutItsImport(i);
     const lists = tradeListsAsPrinted(after, { audience: 'owner' });
     expect(lists.arriving, 'the good comes in no more').not.toContain(label);
     // what the good does not touch: the past, and whoever is tied to whom
-    expect(after.relationships.map((/** @type {any} */ t) => [t.id, t.to, t.type]).length).toBe(before.relationships.length);
+    const tied = (/** @type {any} */ s) => s.relationships.map((/** @type {any} */ t) => [t.id, t.from, t.to, t.type]);
+    expect(tied(after)).toEqual(tied(before));
     expect(after.history.historicalEvents.map((/** @type {any} */ e) => e.description)).toEqual(before.history.historicalEvents.map((/** @type {any} */ e) => e.description));
     // whoever's lines the settlement still gives says what they said
     expect(refusedLines(after)).toEqual([]);
@@ -88,6 +93,9 @@ export function sweepOfImports(from, to, mocks) {
     cleanup();
     expect(Object.keys(views).length).toBeGreaterThan(18);
     expect(goesOn(after, label, views).join('\n')).toBe('');
+    // "Still named" names the pages that say the good, those among them that say it for a mark alone, and no other
+    const printed = new Map(Object.entries(views).map(([view, lines]) => [printedGroupingOf(view.slice(view.indexOf('/') + 1)), lines.join('\n').replace(/(?<=[\p{Ll})])(?=\p{Lu})/gu, ' ')])); // the comma between two names is the page's sheet's own, and the walk reads none
+    expect(stillNamedApart(namesOnPages(before, after), after, printed)).toEqual([]);
     // put back, everybody says again what they said before
     const back = changedBy(after, { kind: 'add-import', label });
     if (back) expect(linesOf(back)).toEqual(linesOf(before));

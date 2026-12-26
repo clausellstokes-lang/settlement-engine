@@ -117,6 +117,7 @@ const audienceOf = (span) => {
     'src/utils/generateSettlementPDF.js': ["'owner'", "'owner'"], // the plain copy and the narrated one (row 1454)
     'src/components/SettlementDetail.jsx': ["'owner'", "'owner'"], // the plain copy and the narrated one (row 1454)
     'src/components/settlements/CampaignFolder.jsx': ["'owner'", "'owner'"],
+    'src/components/townPages/saidOnPages.js': ["'owner'"], // which pages still name a thing taken out, told to the maker alone
     'src/components/dossier/DossierSearchResults.jsx': ["'owner'"],
     // the search and, since 3027abe8ee, the field's example: one gate for both, the shared page's own record handed as it is; both ask with the page's viewer
     'src/components/dossier/DossierSearchBar.jsx': ["'owner'", "'owner'"],
