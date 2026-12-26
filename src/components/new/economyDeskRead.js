@@ -156,7 +156,7 @@ export function economyDeskRead(settlement, options = {}) {
   // ⭐ THE PUBLIC BRANCH (STYLE-RULINGS-2 B10(a), SW-B7b): a shared page prints the desk the
   // owner's player view drew at this call site, shipped as text at the owner's save
   // (`publicProse.js`); an absent or stale projection is the SILENT desk, never a re-draw.
-  return options.publicDossier ? publicEconomyDesk(settlement, options.publicSite) : economyStateProse(
+  const desk = options.publicDossier ? publicEconomyDesk(settlement, options.publicSite) : economyStateProse(
     settlement,
     {
       foodBalance: options.foodBalance ?? null,
@@ -185,4 +185,6 @@ export function economyDeskRead(settlement, options = {}) {
       tierNoun: options.tierNoun ?? tierNounFor(options.tier),
     },
   );
+  // the reader's face: a line of the maker's page alone, so the maker's look at the players' page and what a save ships leave it out alike
+  return options.playerView && !options.publicDossier ? Object.freeze({ ...desk, shadowEconomy: null }) : desk;
 }

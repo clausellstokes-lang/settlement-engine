@@ -14,6 +14,8 @@
  * assembly), so only the clause moves, and only where the line holds EXACTLY that function's own output; the answer is that
  * clause's twin, so the leaf can only make a page say less.
  *
+ * THE READER'S FACE (2026-12-26): on every reader's page alike the two gate clauses speak of the road alone; the maker's page keeps the birth's.
+ *
  * THE THREE STATES OF A READER'S PAGE (`ownWords.js`): a stamp that marks the field the game master's own: printed as written
  * (his words, his choice); a stamp that does not: the view-time re-reads, then this leaf (clause 3 is answered here BEFORE
  * the crime key's re-read, `guardLineUnderTheLaw.js :: safetyLineAsPrinted`, which keeps the last word); NO stamp (the
@@ -56,6 +58,17 @@ function gateClausesOn(text, roster) {
     }
   }
   return out;
+}
+
+/** The reader's face: the two gate clauses, and what every reader's page says in their place. */
+const NO_OTHER_WAY = /** @type {const} */ ([[/ Everyone comes and goes by the gates, so smugglers have to get past the [^.;:]+\./g, ' Everyone who comes by road comes through the gates.'],
+  [/ Everyone comes in by the gates, where the guard sees them\./g, ' Everyone who comes by road comes in by the gates, where the guard sees them.']]);
+/**
+ * The finished line on a reader's page, asked last of all (`defenseDisplay.js`), so a page whose place is reached by water keeps what is said of the water.
+ * @param {unknown} text @param {'owner' | 'reader' | undefined} [audience] the page's; unstated reads as a reader's @returns {unknown}
+ */
+export function wayInForReaders(text, audience) {
+  return answers(text, audience) ? NO_OTHER_WAY.reduce((said, [was, is]) => said.replace(was, is), /** @type {string} */ (text)) : text;
 }
 
 /** Every occurrence of `from` in `text` as `to`. @param {string} text @param {string} from @param {string} to */
@@ -123,7 +136,7 @@ function ownWordsKnown(record, audience) {
  * @param {unknown} text @param {unknown} record @param {'owner' | 'reader' | undefined} [audience] @returns {unknown}
  */
 export function guardLineKeptAsWritten(text, record, audience) {
-  return ownWordsKnown(record, audience) ? text : guardClausesAsShown(text, record, audience);
+  return ownWordsKnown(record, audience) ? text : wayInForReaders(guardClausesAsShown(text, record, audience), audience);
 }
 
 /**
@@ -131,5 +144,5 @@ export function guardLineKeptAsWritten(text, record, audience) {
  * @param {unknown} text @param {unknown} record @param {'owner' | 'reader' | undefined} [audience] @returns {unknown}
  */
 export function safetyLineKeptAsWritten(text, record, audience) {
-  return ownWordsKnown(record, audience) ? text : safetyClausesAsShown(footholdAsShown(text, record, audience), record, audience);
+  return ownWordsKnown(record, audience) ? text : wayInForReaders(safetyClausesAsShown(footholdAsShown(text, record, audience), record, audience), audience);
 }

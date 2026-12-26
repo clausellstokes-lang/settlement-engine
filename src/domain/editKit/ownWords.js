@@ -13,7 +13,7 @@ import { readEdits, sameField } from './editEntry.js';
 import { listedPartAddress, partAt, partFields, ITEM_LINE, PART_KINDS } from './partFields.js';
 import { hookSlots, HOOK_FIELDS } from './hookSlots.js';
 import { MAKERS_WORDS } from '../display/makersWords.js';
-import { oneLetter } from '../display/plainLetters.js';
+import { oneLetter } from '../display/plainLetters.js'; import { saysAgain } from './saysAgain.js';
 
 const NOT_SEEN = new RegExp('[\\u200b-\\u200f\\u2060\\ufeff\\u00ad\\uffff\\ue000-\\ue0ff]', 'g');
 const TURNED = new RegExp('[\\u202a-\\u202e\\u2066-\\u2069]');
@@ -107,8 +107,8 @@ const NAMING = new Set(['name', 'issue']);
 /** The fields a quarrel's composed account (`desc`) is made of. */
 const NAMING_OR_AT_STAKE = new Set(['issue', 'stakes']);
 
-/** Whether a line of the Overview says a tie's words again: letter for letter, or after an opening sentence. @param {unknown} line @param {unknown} tie @returns {boolean} */
-export const saysAgain = (line, tie) => typeof line === 'string' && typeof tie === 'string' && !!tie.trim() && line.trim().endsWith(tie.trim());
+/** Whether a line of the Overview says a tie's words again (its leaf: saysAgain.js). */
+export { saysAgain };
 
 /**
  * The record with each edit laid at its own field, in every home of its part; a field whose words the maker took out is left out,
