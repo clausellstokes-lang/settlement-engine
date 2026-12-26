@@ -2,34 +2,36 @@
 /**
  * generate-narrative/enhancePlan.ts: THE CALLS OF AN ENHANCEMENT.
  *
- * One run is: the thesis; then the parts, put together in a few calls that go out side by side and share one grounding;
- * then the last reading. This module says which calls a settlement asks for, builds each prompt, reads each answer line by
- * line through the gate, and takes the corrections of the last reading. The quote, the price at the press and the run all
- * stand on `planEnhancement`, so what is priced is what is sent.
+ * One run is: the thesis (the opening account); then, side by side, the texts its maker could have written by hand, page by page in as few calls as
+ * hold them, and one call for the notes and lists that have a place of their own; then the last reading. This module says which calls a settlement asks
+ * for, builds each prompt, reads each answer line by line through the gate, and takes the corrections of the last reading. The quote, the price at the
+ * press and the run all stand on `planEnhancement`, so what is priced is what is sent.
+ *
+ * WHICH TEXTS: every one its maker can write by hand, and no other (_shared/enhancedWordsBundle.js, the page's own table). Each is written from the words
+ * that are printed there now, and is named by its number in the run.
  *
  * Pure: no clock, no network, no database.
  */
-import { deepClone, getByPath, isEmptyPayload, safeJsonParse } from './jsonUtils.ts';
-import { stripTokens } from './entityRefWrapper.ts';
-import { faultsOf, type Gate, makeGate, namesOfRecord, plainName } from './lineGate.ts';
+import { getByPath, isEmptyPayload, safeJsonParse } from './jsonUtils.ts';
+import { stripTokens, wrapEntityRefsInProse } from './entityRefWrapper.ts';
+import { faultsOf, type Gate, type Held, makeGate, namesOfRecord, NOTHING_HELD, plainName } from './lineGate.ts';
 import {
-  buildLastReadingPrompt, buildPartsPrompt, buildThesisPrompt, REFINEMENT_PASSES,
+  type AskedText, buildLastReadingPrompt, buildPartsPrompt, buildTextsPrompt, buildThesisPrompt, type Earlier, REFINEMENT_PASSES, TEXT_IS, textsOfAnswer,
 } from './prompts.ts';
 import type { PassContext, ReadLine } from './prompts.ts';
+import { scrubRegister } from './register.ts';
 import { LETTERS_PER_TOKEN, type PlannedCall } from '../_shared/enhancePrice.ts';
+import { asLaid, makerTexts, partAt, PERSON_LINES, takenOver, withEnhancedWords } from '../_shared/enhancedWordsBundle.js';
 
-/** Which parts one call writes together: what belongs together is written by one hand. */
-export const PART_GROUPS: ReadonlyArray<readonly string[]> = [
-  ['opening', 'history'],
-  ['stressors', 'factions', 'conflicts'],
-  ['institutions', 'safety', 'coherenceNotes'],
-  ['npcs', 'frictionPoints', 'connectionsMap'],
-  ['tabNotes', 'dmCompass', 'identityMarkers'],
-];
+/** The parts that have a place of their own in an enhancement, all written by one call. */
+export const NOTE_PARTS = ['tabNotes', 'dmCompass', 'identityMarkers', 'frictionPoints', 'connectionsMap'] as const;
+/** The most letters of standing text one call writes anew: more, and it runs too long; fewer, and the writer sees too few neighbours. */
+const CALL_LETTERS = 6_500;
 
-/** The limits of the text the two other calls may write, in tokens. */
+/** The limit of the text the opening account may write, in tokens. */
 export const THESIS_TEXT_TOKENS = 600;
-export const READING_TEXT_TOKENS = 2_000;
+/** Tokens of an answer's line beside its text: its number and the marks around it. */
+const LINE_TOKENS = 14;
 /** The DM's field, and the longest chronicle digest the handler lets through: both are always counted whole. */
 const GUIDANCE_LETTERS = 4_000;
 const FULL_CHRONICLE = {
@@ -38,146 +40,239 @@ const FULL_CHRONICLE = {
 /** The thesis is not written yet when a run is priced: it is counted at the most its limit lets it be. */
 const THESIS_LETTERS = Math.ceil(THESIS_TEXT_TOKENS * LETTERS_PER_TOKEN * 1.5);
 
+type Field = Array<string | number>;
+/** One text of the run: `was` the record's words, `words` those that are printed there now, `card` the card it stands on, if on one. */
+export type Text = { n: number; part: string; field: Field; page: string; kind: string; was: string; words: string; own: boolean; card?: string; about: string; is: string; held: boolean };
 export type AskedPart = { key: string; payload: unknown };
+/** An earlier enhancement of the same settlement, as enhancement_to_continue (271) hands it out. */
+export type ToContinue = { data?: any; narration?: any; changes?: Array<{ at?: string; acts?: any[] | null; own?: any[] | null } | null> };
 export type EnhancementInput = {
   settlement: any;
+  /** The row's `dossier_edits`: the maker's own words. */
+  edits?: unknown;
   summary: Record<string, unknown>;
   dynamicPreservation: string;
   pinnedNpcIds?: string[];
+  held?: Held;
+  continues?: ToContinue | null;
 };
 
-/** The groups this settlement asks for, each with the parts that have something to refine. A part that cannot be read stays out. */
-export function askedGroups(settlement: any, ctx: PassContext): AskedPart[][] {
-  return PART_GROUPS.map((group) => group.flatMap((key) => {
+const rows = (v: unknown): any[] => (Array.isArray(v) ? v : []);
+const nameOf = (x: any) => (typeof x?.faction === 'string' && x.faction) || (typeof x?.name === 'string' && x.name) || undefined;
+const said = (parts: unknown[]) => parts.filter((x) => typeof x === 'string' && x.trim()).join(', ');
+
+// ── The texts of a settlement ───────────────────────────────────────────────
+
+const FOUNDING: Record<string, string> = { reason: 'why it was founded', foundedBy: 'who founded it', initialChallenge: 'its first trial', overcoming: 'how it came through', stressNote: 'what the founding left behind' };
+const LEADS = new Map<string, string>(PERSON_LINES.map((l: { field: Field; lead: string }) => [l.field.join('.'), l.lead]));
+
+/** What a text is about, and what it is, as the writer is told it. */
+function toldOf(settlement: any, part: string, field: Field, kind: string): { about: string; is: string } {
+  const card: any = partAt(settlement, part)?.part;
+  const key = String(field[0]);
+  const is = TEXT_IS[kind] ?? 'a text of the dossier';
+  switch (kind) {
+    case 'founding': return { about: 'the founding', is: FOUNDING[key] ?? is };
+    case 'event': return { about: said([card?.name, Number.isFinite(card?.yearsAgo) ? `${card.yearsAgo} years ago` : '']), is: key === 'plotHooks' ? 'a plot hook of it' : key === 'lastingEffects' ? 'what is left of it today' : 'what happened' };
+    case 'tension': return { about: said([card?.name, String(card?.type ?? '').replace(/_/g, ' '), rows(card?.factions).filter((x) => typeof x === 'string').join(' against ')]), is: key === 'plotHooks' ? 'a plot hook of it' : is };
+    case 'power': return { about: said([nameOf(card), card?.isGoverning ? 'who govern' : '', Number.isFinite(card?.power) ? `${card.power} parts of the power in a hundred` : '']), is };
+    case 'powerTie': return { about: said([rows(card?.pair).join(' and '), card?.type]), is };
+    case 'quarrel': return { about: `${rows(card?.parties).filter((x) => typeof x === 'string').join(' and ')}: ${card?.issue ?? ''}`, is: key === 'plotHooks' ? 'a plot hook of it' : 'what is at stake' };
+    case 'crimePattern': return { about: String(card?.type ?? ''), is };
+    case 'income': return { about: said([card?.source, Number.isFinite(card?.percentage) ? `${card.percentage}%` : '']), is };
+    case 'person': return { about: said([card?.name, card?.role]), is: `${LEADS.get(field.join('.')) ?? 'a line'}, on their card` };
+    case 'tie': return { about: said([`${card?.npc1Name ?? ''} and ${card?.npc2Name ?? ''}`, card?.typeName ?? card?.type]), is: key === 'tension' ? 'what strains it' : is };
+    default: return { about: 'the settlement', is };
+  }
+}
+
+/** Every text of the run, numbered in the order of the dossier. A person whom the maker has pinned keeps their lines. */
+export function textsOf(run: EnhancementInput): Text[] {
+  const pinned = new Set((run.pinnedNpcIds ?? []).map((id) => `card:npc:${id}`));
+  const held = run.held ?? NOTHING_HELD;
+  const cards = new Set(held.cards.map((h) => h.card));
+  const alone = new Set(held.texts);
+  return makerTexts(run.settlement, run.edits).filter((t: any) => !pinned.has(t.part)).map((t: any, i: number) => {
+    const card = t.part.startsWith('card:') ? t.part.slice(5) : undefined;
+    // an item's row of the table is its list, without the mark
+    const row = t.part.startsWith('item:') ? t.part.slice(0, -9) : t.part;
+    return { ...t, n: i + 1, ...(card ? { card } : null), ...toldOf(run.settlement, t.part, t.field, t.kind),
+      held: (!!card && cards.has(card)) || alone.has(row) || (t.kind === 'person' && t.field[0] === 'secret') || t.field[0] === 'plotHooks' || t.kind === 'defenseHook' || t.kind === 'outlookHook' };
+  });
+}
+
+/** The texts put together for the writer: pages kept whole where they fit, neighbours beside each other, a person or a tie never cut in two. */
+export function callsOf(texts: Text[]): Text[][] {
+  const out: Text[][] = [];
+  let open: Text[] = [], letters = 0;
+  const close = () => { if (open.length) out.push(open); open = []; letters = 0; };
+  for (let i = 0; i < texts.length;) {
+    let j = i;
+    while (j < texts.length && texts[j].part === texts[i].part) j++;
+    const one = texts.slice(i, j);
+    const size = one.reduce((sum, t) => sum + t.words.length, 0);
+    if (open.length && letters + size > CALL_LETTERS) close();
+    open.push(...one);
+    letters += size;
+    i = j;
+  }
+  close();
+  return out;
+}
+
+/** The most tokens a text may be written to: longer by a little more than half, a text of a few words up to a short sentence. */
+const roomOf = (t: Text) => Math.ceil(Math.max(t.words.length * 1.6, t.words.length + 60) / LETTERS_PER_TOKEN) + LINE_TOKENS;
+/** Longer than this is no text for that place, whatever it says. */
+const TOO_LONG = (words: string) => Math.max(words.length * 2.4, words.length + 160);
+export const textsTokens = (texts: Text[]): number => texts.reduce((sum, t) => sum + roomOf(t), 0);
+
+// ── An enhancement that goes on from an earlier one ─────────────────────────
+
+const placeOf = (part: string, field: Field) => `${part}|${field.join('|')}`;
+/** Whose changes a telling can speak of: what was shared, noted down or kept is none of the settlement's life. */
+const NOT_TOLD = new Set(['eye', 'share', 'way', 'switch', 'field', 'cover', 'link', 'snapshot', 'version', 'narration', 'notes', 'rumour', 'words', 'campaign']);
+const DONE: Record<string, string> = { add: 'new', remove: 'gone', change: 'changed', rename: 'renamed', choose: 'chosen', restore: 'back' };
+
+/** The log of changes in plain lines, the oldest first: what was done, to what, and what stood there before. */
+export function changesOf(changes: ToContinue['changes']): string[] {
+  const out: string[] = [];
+  const cut = (v: unknown) => String(stripTokens(String(v ?? ''))).replace(/\s+/g, ' ').trim().slice(0, 240);
+  for (const c of rows(changes)) {
+    const day = cut(c?.at).slice(0, 10);
+    for (const a of rows(c?.acts)) {
+      if (!a || NOT_TOLD.has(a.of) || !DONE[a.act]) continue;
+      out.push(`${day}: ${cut(a.of)} ${DONE[a.act]}: ${cut(a.name)}${a.other ? ` and ${cut(a.other)}` : ''}${a.was ? ` (before: ${cut(a.was)})` : ''}`);
+    }
+    for (const l of rows(c?.own)) if (l?.was || l?.now) out.push(`${day}: ${[l.name, l.label].map(cut).filter(Boolean).join(', ')}: ${cut(l.now) || 'nothing'}${l.was ? ` (before: ${cut(l.was)})` : ''}`);
+  }
+  return [...new Set(out)].slice(-60);
+}
+
+type Before = { earlier: Earlier; texts: Map<string, { earlier?: string; then?: string }> };
+/** What the earlier enhancement said, at each place of today's texts, and the record's words of then where they were others. */
+export function earlierOf(continues: ToContinue | null | undefined, texts: Text[]): Before | null {
+  if (!continues) return null;
+  const told = continues.narration ?? {};
+  const wrote = new Map<string, any>(rows(told.enhancement?.words).filter((w) => typeof w?.part === 'string' && Array.isArray(w.field)).map((w) => [placeOf(w.part, w.field), w]));
+  const stood = new Map<string, string>(makerTexts(continues.data ?? {}, []).map((t: any) => [placeOf(t.part, t.field), t.was]));
+  const at = new Map<string, { earlier?: string; then?: string }>();
+  for (const t of texts) {
+    const place = placeOf(t.part, t.field);
+    const earlier = wrote.get(place)?.text;
+    const then = stood.get(place);
+    if (typeof earlier !== 'string' && (then === undefined || then === t.was)) continue;
+    at.set(place, { ...(typeof earlier === 'string' ? { earlier } : null), ...(then !== undefined && then !== t.was ? { then } : null) });
+  }
+  const notes = Object.fromEntries(Object.entries(told.aiSettlement?.narrativeNotes ?? {}).filter(([, v]) => typeof v === 'string').map(([k, v]) => [k, String(stripTokens(v as string))]));
+  return { earlier: { opening: String(stripTokens(String(told.aiSettlement?.thesis ?? ''))), notes, changes: changesOf(continues.changes) }, texts: at };
+}
+
+// ── The prompts ─────────────────────────────────────────────────────────────
+
+/** Who is held back, by name, as every writer is told it. */
+const heldNames = (held?: Held) => [...new Set((held ?? NOTHING_HELD).cards.map((h) => h.name))];
+
+export function thesisPrompt(run: EnhancementInput, plan: { before: Before | null }, guidance: string, chronicle: Record<string, unknown> | null): string {
+  return buildThesisPrompt(run.summary, guidance, chronicle, heldNames(run.held), plan.before?.earlier ?? null);
+}
+
+export function textsPrompt(texts: Text[], thesis: string, run: EnhancementInput, before: Before | null, guidance: string): string {
+  const asked = texts.map((t): AskedText => ({
+    n: t.n, about: t.about, is: t.is, text: t.words, ...(t.own ? { dms: true as const } : null), ...(t.held ? { held: true as const } : null), ...before?.texts.get(placeOf(t.part, t.field)),
+  }));
+  return buildTextsPrompt(asked, thesis, run.summary, run.dynamicPreservation, guidance, heldNames(run.held), before?.earlier ?? null);
+}
+
+export function notesPrompt(parts: AskedPart[], thesis: string, run: EnhancementInput, before: Before | null, guidance: string): string {
+  return buildPartsPrompt(parts.map((p) => ({ ...p, instruction: REFINEMENT_PASSES[p.key].instruction })), thesis, run.summary, run.dynamicPreservation, guidance, heldNames(run.held), before?.earlier ?? null);
+}
+
+/** The notes and lists this settlement can have. One that cannot be read stays out. */
+export function askedNotes(settlement: any, ctx: PassContext): AskedPart[] {
+  return NOTE_PARTS.flatMap((key) => {
     try {
       const payload = REFINEMENT_PASSES[key].extract(settlement, ctx);
       return isEmptyPayload(payload) ? [] : [{ key, payload }];
     } catch { return []; }
-  })).filter((group) => group.length > 0);
+  });
+}
+export const notesTokens = (parts: AskedPart[]): number => parts.reduce((sum, p) => sum + REFINEMENT_PASSES[p.key].max_tokens, 0);
+
+// ── The answers ─────────────────────────────────────────────────────────────
+
+export type Refused = Array<{ address: string; faults: string[] }>;
+/** The new text of each text that has one, by its number. */
+export type Written = Map<number, string>;
+
+/** A writer's words as they would be laid: scrubbed as the page scrubs, no marks, plain letters. Null where they are no text for that place. */
+const cleaned = (text: string): string | null => asLaid(String(stripTokens(scrubRegister(text))).replace(/\s+/g, ' ').trim());
+
+/** What is wrong with `text` in the place of `t`. The names and numbers it must hold are those of the words it is written from. */
+function wrongWith(gate: Gate, t: Text, text: string | null): string[] {
+  if (!text) return ['empty'];
+  return [...(text.length > TOO_LONG(t.words) ? ['too long'] : []), ...faultsOf(gate, text, t.words, t.card)];
 }
 
-export function groupPrompt(group: AskedPart[], thesis: string, run: EnhancementInput, guidance: string): string {
-  return buildPartsPrompt(
-    group.map((p) => ({ ...p, instruction: REFINEMENT_PASSES[p.key].instruction })),
-    thesis, run.summary, run.dynamicPreservation, guidance,
-  );
+/** One call's answer, line by line. Throws where nothing of it could be read, or every line was refused: that part has failed. */
+export function takeTexts(answer: string, asked: Text[], gate: Gate, written: Written): { taken: number; kept: number; refused: Refused } {
+  const lines = textsOfAnswer(answer);
+  const refused: Refused = [];
+  let taken = 0, kept = 0;
+  for (const t of asked) {
+    const text = lines.get(t.n);
+    if (text === undefined) continue; // it did not come
+    const clean = text === null ? null : cleaned(text);
+    if (text === null || clean === t.words) { kept += 1; continue; } // it could not be bettered
+    const faults = wrongWith(gate, t, clean);
+    if (faults.length) refused.push({ address: placeOf(t.part, t.field), faults }); else { written.set(t.n, clean!); taken += 1; }
+  }
+  if (taken + kept === 0) throw new Error(refused.length ? `every text was refused: ${refused[0].faults.join('; ')}` : 'nothing of the answer could be read');
+  return { taken, kept, refused };
 }
 
-const textTokensOf = (group: AskedPart[]) => group.reduce((sum, p) => sum + REFINEMENT_PASSES[p.key].max_tokens, 0);
+const NOTE_HOME: Record<string, string> = { identityMarkers: 'identityMarkers', frictionPoints: 'frictionPoints', connectionsMap: 'connectionsMap', dmCompass: 'dmCompass', tabNotes: 'narrativeNotes' };
+export type Notes = Record<string, any>;
 
-// ── The lines of a settlement, by address ───────────────────────────────────
-
-type Line = ReadLine & { part: string };
-const rows = (v: unknown): any[] => (Array.isArray(v) ? v : []);
-const nameOf = (x: any) => (typeof x?.faction === 'string' && x.faction) || (typeof x?.name === 'string' && x.name) || undefined;
-
-/** Every line the parts write, with its address, in the order of the dossier. Lines that hold no text are left out. */
-export function linesOf(s: any): Line[] {
-  const out: Line[] = [];
+/** The lines of the notes, each by its address. */
+export function noteLines(notes: Notes): Array<ReadLine & { part: string }> {
+  const out: Array<ReadLine & { part: string }> = [];
   const at = (part: string, address: string, of?: string) => {
-    const text = getByPath(s, address);
+    const text = getByPath(notes, address);
     if (typeof text === 'string' && text.trim()) out.push({ part, address, ...(of ? { of } : null), text });
   };
-  at('thesis', 'thesis');
-  at('opening', 'arrivalScene');
-  at('opening', 'pressureSentence');
-  if (Array.isArray(s?.settlementReason)) s.settlementReason.forEach((_: unknown, i: number) => at('opening', `settlementReason.${i}`));
-  else at('opening', typeof s?.settlementReason === 'string' ? 'settlementReason' : 'settlementReason.primary');
-  at('opening', 'history.historicalCharacter');
-  at('opening', 'prominentRelationship.phrasing');
-  for (const k of ['reason', 'initialChallenge', 'overcoming', 'stressNote', 'foundedBy']) at('history', `history.founding.${k}`, `the founding: ${k}`);
-  rows(s?.history?.historicalEvents).forEach((e, i) => at('history', `history.historicalEvents.${i}.description`, [nameOf(e), Number.isFinite(e?.yearsAgo) ? `${e.yearsAgo} years ago` : ''].filter(Boolean).join(', ')));
-  rows(s?.history?.currentTensions).forEach((_, i) => at('history', `history.currentTensions.${i}.description`));
-  rows(s?.coherenceNotes).forEach((n, i) => at('coherenceNotes', typeof n === 'string' ? `coherenceNotes.${i}` : `coherenceNotes.${i}.note`));
-  const stress = Array.isArray(s?.stress) ? s.stress.map((t: any, i: number) => [t, `stress.${i}`]) : [[s?.stress, 'stress']];
-  for (const [t, path] of stress) for (const k of ['summary', 'crisisHook']) at('stressors', `${path}.${k}`, t?.label);
-  rows(s?.powerStructure?.factions).forEach((f, i) => at('factions', `powerStructure.factions.${i}.desc`, nameOf(f)));
-  rows(s?.powerStructure?.conflicts).forEach((c, i) => {
-    const sides = rows(c?.factions ?? c?.parties).filter((x) => typeof x === 'string').join(' and ');
-    for (const k of ['issue', 'stakes']) at('conflicts', `powerStructure.conflicts.${i}.${k}`, sides ? `${sides}: ${k}` : k);
-  });
-  at('conflicts', 'powerStructure.recentConflict');
-  rows(s?.institutions).forEach((x, i) => at('institutions', `institutions.${i}.desc`, nameOf(x)));
-  rows(s?.npcs).forEach((n, i) => {
-    at('npcs', `npcs.${i}.goal.short`, `${nameOf(n)}: goal`);
-    at('npcs', `npcs.${i}.secret.what`, `${nameOf(n)}: secret`);
-  });
-  at('safety', 'economicViability.summary');
-  for (const k of ['guardEffectivenessDesc', 'safetyDesc', 'economicDragDesc']) at('safety', `economicState.safetyProfile.${k}`);
-  rows(s?.economicState?.safetyProfile?.crimeTypes).forEach((c, i) => at('safety', `economicState.safetyProfile.crimeTypes.${i}.desc`, c?.type));
-  rows(s?.identityMarkers).forEach((_, i) => at('identityMarkers', `identityMarkers.${i}`));
-  rows(s?.frictionPoints).forEach((x, i) => at('frictionPoints', `frictionPoints.${i}.what`, x?.who));
-  rows(s?.connectionsMap).forEach((x, i) => at('connectionsMap', `connectionsMap.${i}.nature`, `${x?.from} to ${x?.to}`));
-  for (const k of ['hooks', 'redFlags']) rows(s?.dmCompass?.[k]).forEach((_, i) => at('dmCompass', `dmCompass.${k}.${i}`));
+  at('thesis', 'thesis', 'the opening account');
+  rows(notes?.identityMarkers).forEach((_, i) => at('identityMarkers', `identityMarkers.${i}`));
+  rows(notes?.frictionPoints).forEach((x, i) => at('frictionPoints', `frictionPoints.${i}.what`, x?.who));
+  rows(notes?.connectionsMap).forEach((x, i) => at('connectionsMap', `connectionsMap.${i}.nature`, `${x?.from} to ${x?.to}`));
+  for (const k of ['hooks', 'redFlags']) rows(notes?.dmCompass?.[k]).forEach((_, i) => at('dmCompass', `dmCompass.${k}.${i}`));
   at('dmCompass', 'dmCompass.twist');
-  for (const k of Object.keys(s?.narrativeNotes ?? {})) if (/^\w+$/.test(k)) at('tabNotes', `narrativeNotes.${k}`, `the page ${k}`);
+  for (const k of Object.keys(notes?.narrativeNotes ?? {})) if (/^\w+$/.test(k)) at('tabNotes', `narrativeNotes.${k}`, `the note at the head of the page ${k}`);
   return out;
 }
 
-/** Writes a line at an address that already holds a text; anywhere else, nothing. */
-function setLine(s: any, address: string, text: string): boolean {
-  const keys = address.split('.');
-  const last = keys.pop()!;
-  const home = keys.length ? getByPath(s, keys.join('.')) : s;
-  if (!home || typeof home !== 'object' || !Object.hasOwn(home, last) || typeof home[last] !== 'string') return false;
-  home[last] = text;
-  return true;
-}
-
-// ── One part's answer ───────────────────────────────────────────────────────
-
-/** The parts whose text exists only in an enhancement: a list whose refused lines are left out. */
-const MADE_WHOLE: Record<string, string> = {
-  identityMarkers: 'identityMarkers', frictionPoints: 'frictionPoints', connectionsMap: 'connectionsMap',
-  dmCompass: 'dmCompass', tabNotes: 'narrativeNotes',
-};
-
-export type TakenPart = { taken: number; refused: Array<{ address: string; faults: string[] }> };
-
-/**
- * One part's JSON, laid on the clone line by line. A line the gate refuses keeps its simulated text; one that has none is
- * left out. Throws where the answer is no JSON, or where nothing of it could be taken: that part has failed.
- */
-export function takePart(key: string, answer: string | undefined, settlement: any, clone: any, gate: Gate): TakenPart {
+/** One part of the notes, laid beside the others: a line the gate refuses is left out. Throws where nothing of it could be taken. */
+export function takeNotes(key: string, answer: string | undefined, notes: Notes, gate: Gate): { taken: number; refused: Refused } {
   if (!answer) throw new Error('the part did not come');
-  const spec = REFINEMENT_PASSES[key];
-  const scratch = deepClone(settlement);
-  const home = MADE_WHOLE[key];
-  if (home) delete scratch[home];
-  spec.apply(scratch, safeJsonParse(answer));
-  const refused: TakenPart['refused'] = [];
+  const scratch: Notes = {};
+  REFINEMENT_PASSES[key].apply(scratch, scrubRegister(safeJsonParse(answer)));
+  const refused: Refused = [];
+  const bad = new Set<string>();
   let taken = 0;
-  const held = new Map(linesOf(settlement).map((l) => [l.address, l.text]));
-  const lines = linesOf(scratch).filter((l) => l.part === key);
-  if (home) {
-    const bad = new Set<string>();
-    for (const l of lines) {
-      const faults = [...faultsOf(gate, l.text), ...strangersIn(key, getByPath(scratch, l.address.replace(/\.[^.]+$/, '')), gate)];
-      if (faults.length) { bad.add(l.address); refused.push({ address: l.address, faults }); } else taken += 1;
-    }
-    const kept = (list: unknown, path: string, tail = '') => rows(list).filter((_, i) => !bad.has(`${path}.${i}${tail}`));
-    if (key === 'identityMarkers') scratch.identityMarkers = kept(scratch.identityMarkers, 'identityMarkers');
-    else if (key === 'frictionPoints') scratch.frictionPoints = kept(scratch.frictionPoints, 'frictionPoints', '.what');
-    else if (key === 'connectionsMap') scratch.connectionsMap = kept(scratch.connectionsMap, 'connectionsMap', '.nature');
-    else if (key === 'tabNotes') for (const a of bad) delete scratch.narrativeNotes[a.split('.')[1]];
-    else if (scratch.dmCompass) {
-      const c = scratch.dmCompass;
-      scratch.dmCompass = {
-        hooks: kept(c.hooks, 'dmCompass.hooks'), redFlags: kept(c.redFlags, 'dmCompass.redFlags'),
-        twist: bad.has('dmCompass.twist') ? '' : c.twist,
-      };
-    }
-    if (taken > 0) clone[home] = scratch[home];
-  } else {
-    for (const l of lines) {
-      const source = held.get(l.address);
-      if (l.text === source) continue; // left as it was: by the writer's choice, or because it was not asked for
-      const faults = faultsOf(gate, l.text, source);
-      if (!faults.length && setLine(clone, l.address, l.text)) taken += 1;
-      else refused.push({ address: l.address, faults });
-    }
+  for (const l of noteLines(scratch).filter((x) => x.part === key)) {
+    const faults = [...faultsOf(gate, l.text), ...strangersIn(key, getByPath(scratch, l.address.replace(/\.[^.]+$/, '')), gate)];
+    if (faults.length) { bad.add(l.address); refused.push({ address: l.address, faults }); } else taken += 1;
+  }
+  const kept = (list: unknown, path: string, tail = '') => rows(list).filter((_, i) => !bad.has(`${path}.${i}${tail}`));
+  if (key === 'identityMarkers') scratch.identityMarkers = kept(scratch.identityMarkers, 'identityMarkers');
+  else if (key === 'frictionPoints') scratch.frictionPoints = kept(scratch.frictionPoints, 'frictionPoints', '.what');
+  else if (key === 'connectionsMap') scratch.connectionsMap = kept(scratch.connectionsMap, 'connectionsMap', '.nature');
+  else if (key === 'tabNotes') for (const a of bad) delete scratch.narrativeNotes[a.split('.')[1]];
+  else if (scratch.dmCompass) {
+    const c = scratch.dmCompass;
+    scratch.dmCompass = { hooks: kept(c.hooks, 'dmCompass.hooks'), redFlags: kept(c.redFlags, 'dmCompass.redFlags'), twist: bad.has('dmCompass.twist') ? '' : c.twist };
   }
   if (taken === 0) throw new Error(refused.length ? `every line was refused: ${refused[0].faults.join('; ')}` : 'nothing of the answer could be read');
+  notes[NOTE_HOME[key]] = scratch[NOTE_HOME[key]];
   return { taken, refused };
 }
 
@@ -186,25 +281,28 @@ const NOBODY = 'nobody of the record';
 function strangersIn(key: string, row: any, gate: Gate): string[] {
   if (key === 'connectionsMap') {
     const known = (name: string) => [name, plainName(name)].some((n) => gate.canon.has(n.toLowerCase()));
-    return [row?.from, row?.to, ...(row?.via ? [row.via] : [])].every((n) => typeof n === 'string' && known(n)) ? [] : [NOBODY];
+    const ends = [row?.from, row?.to, ...(row?.via ? [row.via] : [])];
+    return [...(ends.every((n) => typeof n === 'string' && known(n)) ? [] : [NOBODY]), ...ends.flatMap((n) => (typeof n === 'string' ? faultsOf(gate, n).filter((f) => f === 'held back') : []))];
   }
   if (key !== 'frictionPoints') return [];
   return [...faultsOf(gate, row.who), ...(gate.names.some(({ word }) => word.test(row.who)) ? [] : [NOBODY])];
 }
 
-/**
- * The thesis is new text, with no simulated one to fall back on: it is read sentence by sentence, and one the gate refuses is left out.
- * Throws where none is left: without a thesis there is no run.
- */
-export function takeThesis(text: string, gate: Gate): { thesis: string; refused: string[] } {
+/** A text that is new altogether, read sentence by sentence: one the gate refuses is left out. */
+export function takeSentences(text: string, gate: Gate): { text: string; refused: string[] } {
   const refused: string[] = [];
   const kept = text.split(/(?<=[.!?]["'”’]?)\s+/).filter((sentence) => {
     const faults = faultsOf(gate, sentence);
     refused.push(...faults);
     return faults.length === 0;
   });
-  if (!kept.length) throw new Error(`the thesis was refused: ${refused.join('; ')}`);
-  return { thesis: kept.join(' '), refused };
+  return { text: kept.join(' '), refused };
+}
+/** The opening account. Throws where no sentence of it is left: without it there is no run. */
+export function takeThesis(text: string, gate: Gate): { thesis: string; refused: string[] } {
+  const { text: thesis, refused } = takeSentences(scrubRegister(text), gate);
+  if (!thesis.trim()) throw new Error(`the thesis was refused: ${refused.join('; ')}`);
+  return { thesis, refused };
 }
 
 // ── The record and the last reading ─────────────────────────────────────────
@@ -216,7 +314,7 @@ export function factsOf(settlement: any, summary: Record<string, unknown>): Reco
   return {
     ...summary,
     ageInYears: s.history?.founding?.age ?? s.history?.age,
-    people: rows(s.npcs).slice(0, 40).map((n) => [n?.name, n?.role].filter(Boolean).join(', ')),
+    people: rows(s.npcs).slice(0, 100).map((n) => [n?.name, n?.role].filter(Boolean).join(', ')),
     powers: rows(s.powerStructure?.factions).slice(0, 12).map((f) => ({ name: nameOf(f), share: f?.power, governs: !!f?.isGoverning })),
     houses: rows(s.institutions).slice(0, 80).map((i) => i?.name),
     events: rows(s.history?.historicalEvents).slice(0, 12).map((h) => ({ name: h?.name, yearsAgo: h?.yearsAgo })),
@@ -226,49 +324,82 @@ export function factsOf(settlement: any, summary: Record<string, unknown>): Reco
   };
 }
 
-const plain = (l: Line): ReadLine => ({ address: l.address, ...(l.of ? { of: l.of } : null), text: String(stripTokens(l.text)) });
-
-/** The last reading's prompt over the clone as it stands; the lines the run left alone stand beside, not to be corrected. */
-export function readingPrompt(settlement: any, clone: any, facts: Record<string, unknown>, guidance: string, mostTextTokens: number): { prompt: string; addresses: Set<string> } {
-  const held = new Map(linesOf(settlement).map((l) => [l.address, l.text]));
-  const all = linesOf(clone);
-  const standing = all.filter((l) => held.get(l.address) === l.text).map(plain);
-  const lines: ReadLine[] = [];
-  // What was priced is the most that is sent (the texts would have to be written to their very limits to reach it).
-  let room = Math.floor(mostTextTokens * LETTERS_PER_TOKEN * 0.9);
-  for (const l of all.filter((x) => held.get(x.address) !== x.text).map(plain)) {
-    room -= JSON.stringify(l).length + 1;
-    if (room < 0) break;
-    lines.push(l);
-  }
-  return { prompt: buildLastReadingPrompt(facts, lines, standing, guidance), addresses: new Set(lines.map((l) => l.address)) };
+/** Texts no maker writes by hand, which the run leaves as they are and the new ones must stand beside. */
+function standingOf(s: any): ReadLine[] {
+  const out: ReadLine[] = [];
+  const at = (address: string, of?: string) => {
+    const text = getByPath(s, address);
+    if (typeof text === 'string' && text.trim()) out.push({ address, ...(of ? { of } : null), text: String(stripTokens(text)) });
+  };
+  const stress = Array.isArray(s?.stress) ? s.stress.map((t: any, i: number) => [t, `stress.${i}`]) : [[s?.stress, 'stress']];
+  for (const [t, path] of stress) for (const k of ['summary', 'crisisHook']) at(`${path}.${k}`, t?.label);
+  at('economicViability.summary', 'the outlook');
+  at('economicState.safetyProfile.economicDragDesc', 'what crime costs');
+  return out;
 }
 
-/** Lays the corrections on the clone: only at an address that was read, and only through the gate. Returns how many were taken. */
-export function takeCorrections(answer: string, settlement: any, clone: any, gate: Gate, addresses: Set<string>): TakenPart {
-  const parsed = safeJsonParse(answer);
-  const held = new Map(linesOf(settlement).map((l) => [l.address, l.text]));
-  const refused: TakenPart['refused'] = [];
+const numbered = (t: Text, text: string): ReadLine => ({ address: `t${t.n}`, of: said([t.about, t.is, t.held ? 'held' : '']), text });
+/** Tokens of corrections: a fixed room, and more where there is more to read. */
+export const readingTokens = (texts: Text[]) => Math.max(2_000, Math.min(6_000, texts.length * 8));
+
+/** The last reading's prompt over the whole dossier as it stands. */
+export function readingPrompt(run: EnhancementInput, plan: EnhancementPlan, written: Written, notes: Notes, guidance: string): { prompt: string; addresses: Set<string> } {
+  const lines: ReadLine[] = [
+    ...noteLines(notes).map(({ part: _part, ...l }) => ({ ...l, text: String(stripTokens(l.text)) })),
+    ...plan.texts.map((t) => numbered(t, written.get(t.n) ?? t.words)),
+  ];
+  return { prompt: buildLastReadingPrompt(plan.facts, lines, standingOf(run.settlement), guidance, heldNames(run.held)), addresses: new Set(lines.map((l) => l.address)) };
+}
+
+/** Lays the corrections: only at an address that was read, and only through the gate. */
+export function takeCorrections(answer: string, plan: EnhancementPlan, written: Written, notes: Notes, gate: Gate, addresses: Set<string>): { taken: number; refused: Refused } {
+  const refused: Refused = [];
   let taken = 0;
-  for (const c of rows(parsed?.corrections).slice(0, 200)) {
+  for (const c of rows(safeJsonParse(answer)?.corrections).slice(0, 200)) {
     if (typeof c?.address !== 'string' || typeof c.text !== 'string' || !addresses.has(c.address)) {
       refused.push({ address: String(c?.address).slice(0, 80), faults: ['no such line'] });
       continue;
     }
-    const faults = faultsOf(gate, c.text, held.get(c.address));
-    if (!faults.length && setLine(clone, c.address, c.text)) taken += 1;
-    else refused.push({ address: c.address, faults });
+    const n = /^t(\d+)$/.exec(c.address);
+    if (n) {
+      const t = plan.texts[Number(n[1]) - 1];
+      const text = cleaned(c.text);
+      const faults = wrongWith(gate, t, text);
+      if (faults.length) refused.push({ address: placeOf(t.part, t.field), faults }); else { written.set(t.n, text!); taken += 1; }
+      continue;
+    }
+    const text = scrubRegister(c.text);
+    const faults = faultsOf(gate, text);
+    const keys = c.address.split('.');
+    const home = keys.length > 1 ? getByPath(notes, keys.slice(0, -1).join('.')) : notes;
+    if (!faults.length && home && typeof home[keys.at(-1)!] === 'string') { home[keys.at(-1)!] = text; taken += 1; } else refused.push({ address: c.address, faults });
   }
   return { taken, refused };
+}
+
+// ── The settlement with its new words ───────────────────────────────────────
+
+/** `aiSettlement` and what the page keeps beside it: the settlement as it was sent, every new text in every home of its part, and the notes. */
+export function finished(run: EnhancementInput, plan: EnhancementPlan, written: Written, notes: Notes): { result: any; words: Array<{ part: string; field: Field; was: string; text: string }>; over: unknown[] } {
+  const words = plan.texts.flatMap((t) => { const text = written.get(t.n); return text === undefined || text === t.was ? [] : [{ part: t.part, field: t.field, was: t.was, text }]; });
+  const { publicProse: _stamped, ...record } = run.settlement;
+  const result: any = { ...withEnhancedWords(record, words), ...notes };
+  // names become links in the account and the notes alone: every other text is plain words, as an entry of the maker's is
+  const linked = wrapEntityRefsInProse(structuredClone({ ...result, npcs: rows(result.npcs).map((n) => ({ ...n, goal: undefined, secret: undefined })) }));
+  if (linked?.thesis) result.thesis = linked.thesis;
+  if (linked?.narrativeNotes) result.narrativeNotes = linked.narrativeNotes;
+  return { result, words, over: takenOver(run.edits, words) };
 }
 
 // ── The plan and its price ──────────────────────────────────────────────────
 
 export type EnhancementPlan = {
-  groups: AskedPart[][];
+  texts: Text[];
+  /** The texts each call writes. */
+  pages: Text[][];
+  notes: AskedPart[];
+  before: Before | null;
   facts: Record<string, unknown>;
-  /** The tokens all the texts together may be written to: what the last reading is priced to read. */
-  textTokens: number;
   calls: PlannedCall[];
   longestPrompt: number;
 };
@@ -277,27 +408,30 @@ export type EnhancementPlan = {
 export function planEnhancement(run: EnhancementInput): EnhancementPlan {
   const guidance = 'g'.repeat(GUIDANCE_LETTERS);
   const thesis = 't'.repeat(THESIS_LETTERS);
-  const groups = askedGroups(run.settlement, { pinnedNpcIds: run.pinnedNpcIds ?? [] });
+  const texts = textsOf(run);
+  const pages = callsOf(texts);
+  const notes = askedNotes(run.settlement, { pinnedNpcIds: run.pinnedNpcIds ?? [] });
+  const before = earlierOf(run.continues, texts);
   const facts = factsOf(run.settlement, run.summary);
   const calls: PlannedCall[] = [
-    { kind: 'thesis', letters: buildThesisPrompt(run.summary, guidance, FULL_CHRONICLE).length, textTokens: THESIS_TEXT_TOKENS },
-    ...groups.map((g): PlannedCall => ({ kind: 'parts', letters: groupPrompt(g, thesis, run, guidance).length, textTokens: textTokensOf(g) })),
+    { kind: 'thesis', letters: thesisPrompt(run, { before }, guidance, FULL_CHRONICLE).length, textTokens: THESIS_TEXT_TOKENS },
+    ...pages.map((p): PlannedCall => ({ kind: 'parts', letters: textsPrompt(p, thesis, run, before, guidance).length, textTokens: textsTokens(p) })),
+    ...(notes.length ? [{ kind: 'parts' as const, letters: notesPrompt(notes, thesis, run, before, guidance).length, textTokens: notesTokens(notes) }] : []),
   ];
-  const textTokens = calls.reduce((sum, c) => sum + c.textTokens, 0);
-  const standing = linesOf(run.settlement).map(plain);
+  // The last reading reads every text once: at the most each may be written to, beside its number and what it is about.
   calls.push({
     kind: 'reading',
-    letters: buildLastReadingPrompt(facts, [], standing, guidance).length,
-    promptTokens: textTokens,
-    textTokens: READING_TEXT_TOKENS,
+    letters: buildLastReadingPrompt(facts, texts.map((t) => numbered(t, '')), standingOf(run.settlement), guidance, heldNames(run.held)).length,
+    promptTokens: calls.reduce((sum, c) => sum + c.textTokens, 0),
+    textTokens: readingTokens(texts),
   });
-  return { groups, facts, textTokens, calls, longestPrompt: Math.max(...calls.map((c) => c.letters)) };
+  return { texts, pages, notes, before, facts, calls, longestPrompt: Math.max(...calls.map((c) => c.letters + (c.promptTokens ?? 0) * LETTERS_PER_TOKEN)) };
 }
 
-export function groupTextTokens(group: AskedPart[]): number { return textTokensOf(group); }
-
-/** The gate of a run: what the writers were shown is what they may name and count. */
+/** The gate of a run: what the writers were shown is what they may name and count, and what is held back is named by nobody else's text. What has
+ * changed since an earlier telling may be named too, without the days of the log, and never what is gone: nobody can say any more whether it was held back. */
 export function gateOf(run: EnhancementInput, plan: EnhancementPlan, guidance: string): Gate {
-  const shown = JSON.stringify([plan.facts, plan.groups.map((g) => g.map((p) => p.payload)), namesOfRecord(run.settlement)]);
-  return makeGate(run.settlement, shown, guidance);
+  const shown = JSON.stringify([plan.facts, plan.texts.map((t) => [t.about, t.words]), plan.notes.map((p) => p.payload), namesOfRecord(run.settlement),
+    (plan.before?.earlier.changes ?? []).filter((c) => !/^\S+: \S+ gone: /.test(c)).map((c) => c.replace(/^\S+: /, ''))]);
+  return makeGate(run.settlement, shown, guidance, run.held ?? NOTHING_HELD);
 }

@@ -438,17 +438,20 @@ describe('Tier 3.3 — generate-narrative spends once, and a narration writes no
     // request — a second spend would double-charge the run.
     const spendCalls = src.match(/\.rpc\(\s*['"]spend_credits['"]/g) || [];
     expect(spendCalls.length).toBe(1);
+    // An enhancement has a spend of its own, in the other arm of the same question.
+    expect(src.match(/\.rpc\(\s*['"]spend_credits_at['"]/g) || []).toHaveLength(1);
+    expect(src).toMatch(/= enhancement\s*\? await supabaseUser\.rpc\('spend_credits_at'[^\n]*\n\s*: await supabaseUser\.rpc\('spend_credits',/);
   });
 
   it('the narrative branch does not run the daily-life passes (DAILY_LIFE_FIELDS)', () => {
     // The page keeps no daily life from a narration, so the narrative path neither
     // iterates DAILY_LIFE_FIELDS nor builds their prompts. The type's own run does.
-    const narrativeMarker = src.indexOf('NARRATIVE: thesis + refinement passes');
+    const narrativeMarker = src.indexOf('THE ENHANCEMENT: the opening account; the texts and the notes');
     expect(narrativeMarker).toBeGreaterThan(-1);
     const narrativeBranch = src.slice(narrativeMarker, src.indexOf('persistAiUsageEvents(supabaseAdmin', narrativeMarker));
-    expect(narrativeBranch).toMatch(/REFINEMENT_PASSES/);
-    expect(narrativeBranch).not.toMatch(/DAILY_LIFE_FIELDS/); // anchored: the same branch is found to run the refinement passes on the line above
-    expect(narrativeBranch).not.toMatch(/buildDailyLifePrompt/); // anchored: the same branch is found to run the refinement passes above
+    expect(narrativeBranch).toMatch(/textsPrompt\(/);
+    expect(narrativeBranch).not.toMatch(/DAILY_LIFE_FIELDS/); // anchored: the same branch is found to write the texts on the line above
+    expect(narrativeBranch).not.toMatch(/buildDailyLifePrompt/); // anchored: the same branch is found to write the texts above
   });
 
   it('streams no daily-life beat under a dailyLife.<beat> field path', () => {
@@ -465,8 +468,8 @@ describe('Tier 3.3 — generate-narrative spends once, and a narration writes no
     expect(end).toBeGreaterThan(doneIdx);
     const tail = src.slice(doneIdx, end);
     expect(tail).toMatch(/aiUsage,\s*$/);
-    expect(tail).toMatch(/free: usedFreeNarrative/);
-    expect(tail).not.toMatch(/dailyLife/); // anchored: the same tail is found to hold aiUsage and the free flag above
+    expect(tail).toMatch(/enhancement: kept \?/);
+    expect(tail).not.toMatch(/dailyLife/); // anchored: the same tail is found to hold aiUsage and the kept enhancement above
   });
 
   it('a narration counts no daily-life beat among its failed fields', () => {
@@ -902,22 +905,23 @@ describe('generate-narrative DM campaign context contract', () => {
     expect(src).toMatch(/Do NOT invent new relationships, battles, NPCs, or events beyond this memory/);
   });
 
-  it('all six pass-through sites still feed the confirmed guidance', () => {
+  it('all seven pass-through sites still feed the confirmed guidance', () => {
     expect(src).toMatch(/buildDailyLifePrompt\(cfg\.instruction, summary, confirmedAiGuidance/);
-    expect(src).toMatch(/buildThesisPrompt\(summary, confirmedAiGuidance/);
+    expect(src).toMatch(/thesisPrompt\(input, plan, confirmedAiGuidance, confirmedChronicleContext\)/);
     expect(src).toMatch(/buildProgressionThesisPrompt\(\s*priorThesis,[\s\S]{0,120}confirmedAiGuidance,/);
-    // Both refinement call sites pass it last: a progression's parts one by one, an enhancement's put together.
-    const refinementSites = [...src.matchAll(/dynamicPreservation(?: \})?,\s*confirmedAiGuidance,?\s*\)/g)];
-    expect(refinementSites.length).toBe(2);
-    expect(src).toMatch(/groupPrompt\(group, thesis, \{ settlement, summary, dynamicPreservation \}, confirmedAiGuidance\)/);
+    // A progression's parts one by one; an enhancement's texts page by page, and its notes.
+    const refinementSites = [...src.matchAll(/dynamicPreservation,\s*confirmedAiGuidance,?\s*\)/g)];
+    expect(refinementSites.length).toBe(1);
+    expect(src).toMatch(/textsPrompt\(texts, thesis, input, plan\.before, confirmedAiGuidance\)/);
+    expect(src).toMatch(/notesPrompt\(plan\.notes, thesis, input, plan\.before, confirmedAiGuidance\)/);
     // The last reading is told what the DM asked for too.
-    expect(src).toMatch(/readingPrompt\(settlement, aiClone, plan\.facts, confirmedAiGuidance,/);
+    expect(src).toMatch(/readingPrompt\(input, plan, written, notes, confirmedAiGuidance\)/);
   });
 
   it('every prompt builder interpolates guidanceBlock', () => {
-    // thesis, refinement, progression-thesis, daily-life, the parts of an enhancement, its last reading — 6 builders.
+    // thesis, refinement, progression-thesis, daily-life, the texts of an enhancement, its notes, its last reading — 7 builders.
     const interpolations = [...src.matchAll(/\$\{guidanceBlock\(aiGuidance\)\}/g)];
-    expect(interpolations.length).toBe(6);
+    expect(interpolations.length).toBe(7);
   });
 });
 
@@ -1144,10 +1148,10 @@ describe('Tier 3.3 — create-checkout product catalog', () => {
   let src;
   beforeAll(() => { src = readFunction('create-checkout'); });
 
-  it('exposes active credit packs (25 / 60 / 132)', () => {
+  it('exposes active credit packs (25 / 60 / 130)', () => {
     expect(src).toMatch(/credits_25/);
     expect(src).toMatch(/credits_60/);
-    expect(src).toMatch(/credits_132/);
+    expect(src).toMatch(/credits_130/);
   });
 
   it('exposes premium subscription product', () => {
@@ -1186,7 +1190,7 @@ describe('Tier 3.3 — create-checkout product catalog', () => {
   it('CREDIT_AMOUNTS map matches PRICE_MAP keys', () => {
     expect(src).toMatch(/credits_25:\s*25/);
     expect(src).toMatch(/credits_60:\s*60/);
-    expect(src).toMatch(/credits_132:\s*132/);
+    expect(src).toMatch(/credits_130:\s*130/);
     expect(src).toMatch(/credits_150:\s*150/);
   });
 
@@ -1491,7 +1495,7 @@ describe('Tier 3.3 — product catalog drift between checkout + webhook', () => 
 
     // Each product MUST either be handled by the webhook, OR be a
     // credit pack (handled by the generic `credits > 0` branch).
-    const CREDIT_PACK_KEYS = ['credits_5', 'credits_10', 'credits_15', 'credits_25', 'credits_40', 'credits_50', 'credits_60', 'credits_132', 'credits_150'];
+    const CREDIT_PACK_KEYS = ['credits_5', 'credits_10', 'credits_15', 'credits_25', 'credits_40', 'credits_50', 'credits_60', 'credits_130', 'credits_150'];
     for (const key of productKeys) {
       if (CREDIT_PACK_KEYS.includes(key)) continue;
       expect(webhook, `webhook missing handler for ${key}`).toMatch(new RegExp(`['"]${key}['"]`));

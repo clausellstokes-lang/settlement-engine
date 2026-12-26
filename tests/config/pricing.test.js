@@ -294,7 +294,7 @@ describe('AI model preferences', () => {
 describe('getActivePacks()', () => {
   it('returns the new (repriced) packs', () => {
     const packs = getActivePacks();
-    expect(Object.keys(packs)).toEqual(['credits_25', 'credits_60', 'credits_132']);
+    expect(Object.keys(packs)).toEqual(['credits_25', 'credits_60', 'credits_130']);
   });
 
   it('every pack says its true price a credit and its true discount against the smallest (the chair\'s ruling of 2026-12-16, read row R17)', () => {
@@ -302,7 +302,7 @@ describe('getActivePacks()', () => {
     const oneOf = (p) => Number(p.price.slice(1)) / p.credits;
     expect(packs.map((p) => p.perCredit)).toEqual(packs.map((p) => `$${oneOf(p).toFixed(2)}`));
     expect(packs.map((p) => p.discount)).toEqual(packs.map((p, i) => (i ? `${Math.round((1 - oneOf(p) / oneOf(packs[0])) * 100)}% off` : null)));
-    expect(packs.map((p) => p.discount)).toEqual([null, '17% off', '24% off']);
+    expect(packs.map((p) => p.discount)).toEqual([null, '17% off', '23% off']);
     expect(packs.map((p) => p.name)).toEqual(packs.map((p) => `${p.credits} credits`));
   });
 
@@ -458,7 +458,7 @@ describe('ACTIVE_CHECKOUT_SKUS ↔ .env.example (the deployer-facing document)',
     // this file the dial's value is read.
     const dialInvariantSpine = ACTIVE_CHECKOUT_SKUS.filter((sku) => sku !== CARTOGRAPHER_ANNUAL.key);
     expect(dialInvariantSpine).toEqual([
-      'credits_25', 'credits_60', 'credits_132', 'premium', 'surveyor',
+      'credits_25', 'credits_60', 'credits_130', 'premium', 'surveyor',
     ]);
     // A chair is given, never sold (ABOLISHED_PRODUCTS, ODQ §118). The anchor is
     // `premium` — a sibling produced by the same derivation — so an emptied or

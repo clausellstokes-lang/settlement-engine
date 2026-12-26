@@ -28,12 +28,13 @@
  */
 import { assertEquals } from 'https://deno.land/std@0.224.0/assert/mod.ts';
 import { installScopedTestEnv } from '../_shared/scopedTestEnv.ts';
-import { asPressed, withEnhancements } from './testkit.ts';
+import { asPressed, noTables, with271 } from './testkit.ts';
 
 const scopedEnv = installScopedTestEnv({
   SUPABASE_URL: 'https://stub.supabase.co',
   SUPABASE_ANON_KEY: 'anon_dummy',
   SUPABASE_SERVICE_ROLE_KEY: 'service_role_dummy',
+  PURCHASES_OPEN: 'true',
   // DECLARED ABSENCES — these keys must be UNSET for this suite. They were module-top
   // `Deno.env.delete` calls, which leak in the opposite direction (stripping a value a later
   // suite relies on); `null` puts them under the same scoped apply/restore as a value.
@@ -70,6 +71,7 @@ function makeUserClient(
       return Promise.resolve({ data: null, error: null });
     },
   };
+  with271(client);
   return { rpc, userClient: () => client };
 }
 
@@ -77,7 +79,7 @@ function makeUserClient(
  *  `activeResult` drives the gate; every rpc is recorded so a test can assert that
  *  refund_credits was (or was NOT) called and with which spend_ledger_row.
  *
- *  `free` (migration 118) drives the free-first-narrative RPCs the handler calls on
+ *  `free` (migration 118) drives the free-first-narrative RPCs, which the handler called until 271 on
  *  the admin client: claim_free_narrative returns `free.claim` (true = this run is
  *  free, in place of spend_credits; false = already used, fall through to spend);
  *  get_credit_balance returns `free.balance` (the unchanged balance streamed for a
@@ -100,7 +102,7 @@ function makeAdminClient(
   const rpc: Array<{ fn: string; args: unknown }> = [];
   // deno-lint-ignore no-explicit-any
   const client: any = {
-    from: withEnhancements(),
+    from: noTables,
     rpc: (fn: string, args: unknown) => {
       rpc.push({ fn, args });
       if (fn === 'account_is_active') {
@@ -182,6 +184,7 @@ function makeAdminClient(
       return Promise.resolve({ data: null, error: null });
     },
   };
+  with271(client);
   return { rpc, adminClient: () => client };
 }
 
@@ -254,7 +257,7 @@ scopedEnv.test('a thesis FAILURE refunds via the captured spend_id and does NOT 
 
   // The thesis call failed (no API key) → the stream emitted a refunded error line.
   const lines = body.trim().split('\n').map((l) => JSON.parse(l));
-  const errLine = lines.find((l) => typeof l.error === 'string' && l.error.includes('The settlement was not narrated. Try again.'));
+  const errLine = lines.find((l) => typeof l.error === 'string' && l.error.includes('The enhancement was not finished. Your credits are back.'));
   assertEquals(errLine !== undefined, true);
   assertEquals(errLine.refunded, true);
 
@@ -270,7 +273,7 @@ scopedEnv.test('a thesis FAILURE refunds via the captured spend_id and does NOT 
 
 scopedEnv.test("the total said at the start counts the parts THIS settlement asks for, never the ones with nothing to refine", async () => {
   // No provider key here, so the run ends at its thesis; its first line has already said the total. The same two settlements'
-  // parts arrive one by one in refundPolicy.test.ts (three for the bare one, ten for the fuller one).
+  // parts arrive in refundPolicy.test.ts. The bare one asks for its opening account and two notes; the fuller one for one page of texts and all five notes.
   const FULLER = {
     ...SETTLEMENT,
     config: { terrainType: 'hills', culture: 'frontier', tradeRouteAccess: 'road' },
@@ -281,7 +284,7 @@ scopedEnv.test("the total said at the start counts the parts THIS settlement ask
     npcs: [{ id: 'n1', name: 'Ada', role: 'miller', description: 'She keeps the mill.' }],
     powerStructure: { conflicts: [{ name: 'The water', description: 'Two farms want one stream.', stakes: 'The stream.' }] },
   };
-  for (const [settlement, parts] of [[SETTLEMENT, 3], [FULLER, 10]] as const) {
+  for (const [settlement, parts] of [[SETTLEMENT, 3], [FULLER, 7]] as const) {
     const user = makeUserClient({ id: 'counts1', email: 'c@x.com' }, { ok: true, spend_id: 'row_counts', balance: 8, elevated: false });
     const res = await handleGenerateNarrative(
       req({ type: 'narrative', settlement }, { Authorization: 'Bearer jwt' }),
@@ -335,79 +338,31 @@ scopedEnv.test('an ELEVATED account that fails does NOT refund (it was never cha
   assertEquals(admin.rpc.some((c) => c.fn === 'refund_credits'), false);
 });
 
-// ── FREE FIRST NARRATIVE (migration 118) — money-path boundary ──────────────
+// ── NOTHING IS FREE (271) ───────────────────────────────────────────────────
 //
-// A first base narrative is FREE: instead of spend_credits the handler makes an
-// atomic server-side claim (claim_free_narrative). These tests assert, via injected
-// stubs, that (a) a WON claim spends NOTHING and releases on failure, (b) a LOST
-// claim (already used) falls through to the normal paid spend/refund unchanged.
-// The model call still fails (no API key) so the stream reaches its terminal branch.
-
-scopedEnv.test('a FIRST narrative claims the free run: claim_free_narrative called, spend_credits NOT called, and a mid-stream failure RELEASES (never refunds)', async () => {
-  // Free claim WON. spend_credits must never run; on the thesis failure (no key) the
-  // handler must RELEASE the free claim (giving the taste back), NOT call refund_credits.
-  const user = makeUserClient(
-    { id: 'freeuser1', email: 'f@x.com' },
-    // spend_credits must NOT be reached; if it were, this result would let it "succeed"
-    // and expose the bug (we assert length 0 below).
-    { ok: true, spend_id: 'should_not_spend', balance: 1, elevated: false },
-  );
-  const admin = makeAdminClient(true, { claim: true, balance: 1 });
-  const res = await handleGenerateNarrative(
-    req({ type: 'narrative', choice: 'quick', settlement: SETTLEMENT }, { Authorization: 'Bearer jwt' }),
-    { userClient: user.userClient, adminClient: admin.adminClient },
-  );
-  assertEquals(res.status, 200);          // streaming response opens; failure is in-band
-  const body = await drain(res);
-  const lines = body.trim().split('\n').map((l) => JSON.parse(l));
-  const errLine = lines.find((l) => typeof l.error === 'string' && l.error.includes('The settlement was not narrated. Try again.'));
-  assertEquals(errLine !== undefined, true);
-
-  // The free claim was made exactly once, in place of the spend.
-  assertEquals(admin.rpc.filter((c) => c.fn === 'claim_free_narrative').length, 1);
-  // spend_credits was NEVER called (the free claim replaced it).
-  assertEquals(user.rpc.some((c) => c.fn === 'spend_credits_at'), false);
-  // On the failure the claim was RELEASED (rolled back) exactly once...
-  assertEquals(admin.rpc.filter((c) => c.fn === 'release_free_narrative').length, 1);
-  assertEquals(
-    (admin.rpc.find((c) => c.fn === 'release_free_narrative')!.args as { p_user: string }).p_user,
-    'freeuser1',
-  );
-  // ...and refund_credits was NEVER called (nothing was spent to refund).
-  assertEquals(admin.rpc.some((c) => c.fn === 'refund_credits'), false);
-});
-
-scopedEnv.test('a SECOND narrative (free claim already used) FALLS THROUGH to the normal paid spend + refund — unchanged', async () => {
-  // Free claim LOST (already used). The handler must fall through to spend_credits and,
-  // on the failure, refund via the captured spend_id — the pre-118 paid path, byte-for-byte.
-  const SPEND_ID = 'paid_row_xyz';
-  const user = makeUserClient(
-    { id: 'freeuser2', email: 'g@x.com' },
-    { ok: true, spend_id: SPEND_ID, balance: 5, elevated: false },
-  );
-  const admin = makeAdminClient(true, { claim: false, balance: 5 });
-  const res = await handleGenerateNarrative(
-    req({ type: 'narrative', choice: 'quick', settlement: SETTLEMENT }, { Authorization: 'Bearer jwt' }),
-    { userClient: user.userClient, adminClient: admin.adminClient },
-  );
-  assertEquals(res.status, 200);
-  const body = await drain(res);
-  const lines = body.trim().split('\n').map((l) => JSON.parse(l));
-  const errLine = lines.find((l) => typeof l.error === 'string' && l.error.includes('The settlement was not narrated. Try again.'));
-  assertEquals(errLine !== undefined, true);
-  assertEquals(errLine.refunded, true);
-
-  // The claim was attempted (and lost) exactly once...
-  assertEquals(admin.rpc.filter((c) => c.fn === 'claim_free_narrative').length, 1);
-  // ...so the NORMAL spend ran exactly once (no double-spend)...
-  assertEquals(user.rpc.filter((c) => c.fn === 'spend_credits_at').length, 1);
-  // ...and the refund targeted the EXACT captured spend_id...
-  const refunds = admin.rpc.filter((c) => c.fn === 'refund_credits');
-  assertEquals(refunds.length, 1);
-  assertEquals((refunds[0].args as { spend_ledger_row: string }).spend_ledger_row, SPEND_ID);
-  // ...and release_free_narrative was NEVER called (no free claim was held).
-  assertEquals(admin.rpc.some((c) => c.fn === 'release_free_narrative'), false);
-});
+// Migration 118 gave each account its first narration free. 271 closed its two doors, and the handler asks neither:
+// a first press at the least of the three choices is charged like any other, and given back like any other.
+for (const claim of [true, false]) {
+  scopedEnv.test(`a FIRST press is charged and refunded like any other, where the old free claim ${claim ? 'would still be won' : 'is used'}`, async () => {
+    const SPEND_ID = 'paid_row_xyz';
+    const user = makeUserClient({ id: 'freeuser1', email: 'f@x.com' }, { ok: true, spend_id: SPEND_ID, balance: 5, elevated: false });
+    const admin = makeAdminClient(true, { claim, balance: 60 });
+    const res = await handleGenerateNarrative(
+      req({ type: 'narrative', choice: 'quick', settlement: SETTLEMENT }, { Authorization: 'Bearer jwt' }),
+      { userClient: user.userClient, adminClient: admin.adminClient },
+    );
+    assertEquals(res.status, 200);
+    const lines = (await drain(res)).trim().split('\n').map((l) => JSON.parse(l));
+    const errLine = lines.find((l) => typeof l.error === 'string' && l.error.includes('The enhancement was not finished. Your credits are back.'));
+    assertEquals([errLine !== undefined, errLine.refunded], [true, true]);
+    // Neither of 118's doors is asked, whatever they would answer...
+    for (const fn of ['claim_free_narrative', 'release_free_narrative', 'free_narrative_available']) assertEquals(admin.rpc.some((c) => c.fn === fn), false, fn);
+    // ...the spend ran exactly once, and the refund targeted the EXACT captured spend_id.
+    assertEquals(user.rpc.filter((c) => c.fn === 'spend_credits_at').length, 1);
+    const refunds = admin.rpc.filter((c) => c.fn === 'refund_credits');
+    assertEquals(refunds.map((c) => (c.args as { spend_ledger_row: string }).spend_ledger_row), [SPEND_ID]);
+  });
+}
 
 // ── REQUEST IDEMPOTENCY (migration 119) — the timeout-retry double-charge fix ──
 //
@@ -544,7 +499,7 @@ scopedEnv.test('NO idempotency key behaves exactly as pre-119: claim_ai_request 
   assertEquals(res.status, 200);
   const body = await drain(res);
   const lines = body.trim().split('\n').map((l) => JSON.parse(l));
-  const errLine = lines.find((l) => typeof l.error === 'string' && l.error.includes('The settlement was not narrated. Try again.'));
+  const errLine = lines.find((l) => typeof l.error === 'string' && l.error.includes('The enhancement was not finished. Your credits are back.'));
   assertEquals(errLine !== undefined, true);
   assertEquals(errLine.refunded, true);   // a real charge WAS refunded on the failure
 
@@ -658,7 +613,7 @@ scopedEnv.test('a THROTTLED narrate limiter (consume_ai_generate_rate_limit allo
   );
   // Pre-stream throw → outer catch → 400 with the user-facing limit message.
   assertEquals(res.status, 400);
-  assertEquals(/today’s limit for narrations/i.test((await res.json()).error), true);
+  assertEquals(/today’s limit for enhancements/i.test((await res.json()).error), true);
   // The limiter WAS consulted…
   assertEquals(admin.rpc.some((c) => c.fn === 'consume_ai_generate_rate_limit'), true);
   // …and the throttle cost the user NOTHING: neither spend (user) nor refund (admin) ran.
@@ -685,6 +640,7 @@ scopedEnv.test('a limiter ERROR fails OPEN — consume_ai_generate_rate_limit er
 });
 
 scopedEnv.test('a refund RPC FAILURE surfaces a {refund:"failed", spend_id, supportNote} frame on the stream', async () => {
+  // The two older kinds: an enhancement's refund has the database behind it (below).
   const SPEND_ID = 'row_refund_fail';
   const user = makeUserClient(
     { id: 'payer_rf', email: 'rf@x.com' },
@@ -695,7 +651,7 @@ scopedEnv.test('a refund RPC FAILURE surfaces a {refund:"failed", spend_id, supp
   // failure the edge must surface (contact-support), never swallow.
   const admin = makeAdminClient(true, undefined, undefined, { refundError: { message: 'refund rpc exploded' } });
   const res = await handleGenerateNarrative(
-    req({ type: 'narrative', settlement: SETTLEMENT }, { Authorization: 'Bearer jwt' }),
+    req({ type: 'dailyLife', settlement: SETTLEMENT }, { Authorization: 'Bearer jwt' }),
     { userClient: user.userClient, adminClient: admin.adminClient },
   );
   assertEquals(res.status, 200);
@@ -707,6 +663,21 @@ scopedEnv.test('a refund RPC FAILURE surfaces a {refund:"failed", spend_id, supp
   assertEquals(failLine !== undefined, true);
   assertEquals(failLine.spend_id, SPEND_ID);
   assertEquals(typeof failLine.supportNote === 'string' && failLine.supportNote.length > 0, true);
+});
+
+scopedEnv.test("an ENHANCEMENT whose refund does not land is asked for three times, and its reader is told that it is on its way, never that it is done", async () => {
+  const user = makeUserClient({ id: 'payer_rf', email: 'rf@x.com' }, { ok: true, spend_id: 'row_refund_fail', balance: 8, elevated: false });
+  const admin = makeAdminClient(true, undefined, undefined, { refundError: { message: 'refund rpc exploded' } });
+  const res = await handleGenerateNarrative(
+    req({ type: 'narrative', settlement: SETTLEMENT }, { Authorization: 'Bearer jwt' }),
+    { userClient: user.userClient, adminClient: admin.adminClient, keepWaitMs: 1 },
+  );
+  const lines = (await drain(res)).trim().split('\n').map((l) => JSON.parse(l));
+  // The run has no end yet, so the database's own job gives it back within minutes (271).
+  assertEquals(admin.rpc.filter((c) => c.fn === 'give_back_enhancement').length, 3);
+  assertEquals([lines.filter((l) => l.refund === 'soon').length, lines.some((l) => l.refund === 'failed')], [1, false]);
+  assertEquals(lines.find((l) => typeof l.error === 'string')!.refunded, false);
+  assertEquals(JSON.stringify(lines).includes('exploded'), false);
 });
 
 scopedEnv.test('a CLAIM ERROR fails open, as designed: the run proceeds and is charged once per request, never free', async () => {

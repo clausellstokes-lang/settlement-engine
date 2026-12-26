@@ -34,9 +34,9 @@ describe('271: enhancements', () => {
     q("insert into public.credit_ledger (user_id, kind, amount, source, expires_at) values ($1, 'grant', $2, $3, now() + make_interval(days => $4::int))", [who, amount, source, days]);
   let presses = 0;
   /** A run that works, of no settlement in particular, so that many may stand. @returns {Promise<string>} */
-  const aRun = async (/** @type {string} */ who) => (await q("insert into public.settlement_enhancement_runs (user_id, request_key, choice, asked) values ($1, $2, 'fine', 5) returning id", [who, `r${presses += 1}`]))[0].id;
+  const aRun = async (/** @type {string} */ who, asked = 5) => (await q("insert into public.settlement_enhancement_runs (user_id, request_key, choice, asked) values ($1, $2, 'fine', $3) returning id", [who, `r${presses += 1}`, asked]))[0].id;
   const spendAt = async (/** @type {number | null} */ cost, /** @type {string | null} */ who = MAKER, feature = 'narrative', /** @type {string | null | undefined} */ run = undefined) =>
-    (await as(who, 'select public.spend_credits_at($1, $2, $3) as r', [feature, cost, run === undefined ? await aRun(who ?? MAKER) : run]))[0].r;
+    (await as(who, 'select public.spend_credits_at($1, $2, $3) as r', [feature, cost, run === undefined ? await aRun(who ?? MAKER, cost && cost > 0 && cost <= 60 ? cost : 5) : run]))[0].r;
   const balance = async (who = MAKER) => (await q('select public.get_credit_balance($1) as b', [who]))[0].b;
   /** Every row an account is left with, ids read as places. */
   const left = async (/** @type {string} */ who) => (await q(`with l as (
@@ -130,6 +130,14 @@ describe('271: enhancements', () => {
       await q("update public.settlement_enhancement_runs set state = 'given_back' where id = $1", [over]);
       expect(await refusal(spendAt(5, MAKER, 'narrative', over))).toBe('no such run');
       expect(await balance()).toBe(95);
+    });
+
+    it('THE PRICE IS THE RUN\'S OWN: the right run at any other cost is refused, and nothing is written', async () => {
+      await grant(MAKER, 100);
+      const run = await aRun(MAKER, 12);
+      for (const cost of [1, 11, 13, 60]) expect(await refusal(spendAt(cost, MAKER, 'narrative', run)), String(cost)).toBe('no such run');
+      expect([await balance(), await q("select 1 from public.credit_ledger where kind = 'spend'"), await q('select spend_id, credits from public.settlement_enhancement_runs where id = $1', [run])]).toEqual([100, [], [{ spend_id: null, credits: 0 }]]);
+      expect((await spendAt(12, MAKER, 'narrative', run)).balance).toBe(88);
     });
 
     it('spends the monthly allowance first, then what ends soonest, across grants', async () => {
@@ -404,7 +412,7 @@ describe('271: enhancements', () => {
     });
 
     it('the server alone begins, finishes, gives back and asks', async () => {
-      for (const call of [`begin_enhancement('${MAKER}', '${TOWN}', 'k', 'fine', 5)`, `finish_enhancement('${id(1)}', '{}', '{}', '', '{}', '{}')`, `give_back_enhancement('${id(1)}')`, 'give_back_dead_enhancements()', `enhancement_run_state('${MAKER}', '${TOWN}', null)`]) {
+      for (const call of [`enhancement_stands_on('${MAKER}', '${TOWN}')`, `begin_enhancement('${MAKER}', '${TOWN}', 'k', 'fine', 5)`, `finish_enhancement('${id(1)}', '{}', '{}', '', '{}', '{}')`, `give_back_enhancement('${id(1)}')`, 'give_back_dead_enhancements()', `enhancement_run_state('${MAKER}', '${TOWN}', null)`]) {
         for (const who of [MAKER, null]) expect(await refusal(as(who, `select public.${call}`)), call).toMatch(/permission denied/);
       }
       expect(await refusal(as(null, `select public.mark_enhancement_laid('${id(1)}')`))).toMatch(/permission denied/);
@@ -485,7 +493,21 @@ describe('271: enhancements', () => {
       const [{ h }] = await q('select public._enhancement_held(s) as h from public.settlements s where id = $1', [TOWN]);
       expect(h.cards.map((/** @type {any} */ c) => c.name).sort()).toEqual(['Bo', 'Lantern Cellar', 'Raven Court']);
       expect(h.texts).toEqual(['part:overview.arrival']);
-      expect((await begin()).held).toEqual(h);
+      const on = (/** @type {string | null} */ earlier = null, who = MAKER) => asServer('select public.enhancement_stands_on($1, $2, $3) as r', [who, TOWN, earlier]).then((r) => r[0]?.r ?? null);
+      expect(await on()).toEqual({ dossier_edits: [], held: h, continues: null });
+      expect(await on(null, OTHER)).toBeNull();
+    });
+
+    it('what a run goes on from: the earlier enhancement of this settlement and account, with the changes logged since, the oldest first', async () => {
+      const [{ id: earlier }] = await keep();
+      await q("update public.settlement_enhancements set made_at = now() - interval '2 days' where id = $1", [earlier]);
+      for (const [entry, days] of [['late', 0], ['early', 1], ['before', 3]]) await q("insert into public.settlement_changes (settlement_id, entry_id, user_id, at, head) values ($1, $2, $3, now() - make_interval(days => $4::int), $5::jsonb)",
+        [TOWN, entry, MAKER, days, JSON.stringify({ acts: [{ act: 'add', of: 'person', name: entry }], own: [] })]);
+      const on = async (/** @type {string} */ from, who = MAKER, town = TOWN) => (await asServer('select public.enhancement_stands_on($1, $2, $3) as r', [who, town, from]))[0]?.r?.continues ?? null;
+      const c = await on(earlier);
+      expect([c.data, c.narration]).toEqual([COPY.data, COPY.narration]);
+      expect(c.changes.map((/** @type {any} */ x) => x.acts[0].name)).toEqual(['early', 'late']);
+      expect([await on(id(97)), await on(earlier, OTHER, THEIRS)]).toEqual([null, null]);
     });
   });
 

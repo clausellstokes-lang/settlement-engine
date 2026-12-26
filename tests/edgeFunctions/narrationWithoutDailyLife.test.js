@@ -8,7 +8,7 @@ import { join } from 'node:path';
 import { NARRATIVE_FIELD_LABELS } from '../../src/store/aiRequestLifecycle.js';
 
 const src = readFileSync(join(process.cwd(), 'supabase', 'functions', 'generate-narrative', 'index.ts'), 'utf8');
-const branch = src.slice(src.indexOf('NARRATIVE: thesis + refinement passes'));
+const branch = src.slice(src.indexOf('THE ENHANCEMENT: the opening account; the texts and the notes'));
 
 describe('a narration without the daily-life step', () => {
   it('the run asks for no daily-life paragraph and its closing message carries none', () => {

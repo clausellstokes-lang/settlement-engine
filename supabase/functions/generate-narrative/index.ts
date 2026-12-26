@@ -30,7 +30,7 @@
 
 import { serve } from 'https://deno.land/std@0.177.0/http/server.ts';
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.108.2';
-import { mostPartsMissing, shouldRefundOnFailure } from './refundPolicy.ts';
+import { enhancementIsSpent, mostPartsMissing, shouldRefundOnFailure } from './refundPolicy.ts';
 import { repeatRefusal, requestFingerprint } from './requestFingerprint.ts';
 // Deterministic entity-link post-processor: wraps known entity names found in
 // refined free-form prose with id-bearing tokens the client tokenizer parses.
@@ -57,19 +57,21 @@ import { runDetached } from '../_shared/edgeLifetime.ts';
 
 import { safeJsonParse, deepClone, getByPath, applyMutated, isEmptyPayload } from './jsonUtils.ts';
 import {
-  CHOICE_KEYS, ENHANCE_CHOICES, enhanceChoiceOf, enhanceCredits, FREE_FIRST_CHOICE, maxTokensOf, MOST_CREDITS,
+  CHOICE_KEYS, ENHANCE_CHOICES, enhanceChoiceOf, enhanceCredits, maxTokensOf, MOST_CREDITS,
   mostARunCostsMicros, usdOfUse,
 } from '../_shared/enhancePrice.ts';
 import type { CallKind, EnhanceChoice } from '../_shared/enhancePrice.ts';
 import {
-  gateOf, groupPrompt, groupTextTokens, planEnhancement, READING_TEXT_TOKENS, readingPrompt, takeCorrections, takePart,
-  takeThesis, THESIS_TEXT_TOKENS,
+  finished, gateOf, notesPrompt, notesTokens, planEnhancement, readingPrompt, readingTokens, takeCorrections, takeNotes, takeSentences,
+  takeTexts, takeThesis, textsPrompt, textsTokens, THESIS_TEXT_TOKENS, thesisPrompt,
 } from './enhancePlan.ts';
-import { copyOf, enhancementsStand, keepEnhancement, ownRow } from './keepEnhancement.ts';
-import { scrubRegister } from './register.ts';
+import type { EnhancementInput, EnhancementPlan, Notes, Refused as Refusals, ToContinue, Written } from './enhancePlan.ts';
+import { finishEnhancement, giveBackEnhancement, isUuid, markLaid } from './keepEnhancement.ts';
+import { type Held, makeGate, NOTHING_HELD } from './lineGate.ts';
+import { creditsOpen, PURCHASES_CLOSED_CODE, purchasesOpen } from '../_shared/purchases.ts';
 import { CACHE_BREAKPOINT, buildAnthropicUserContent, stripCacheBreakpoint } from './promptCache.ts';
 import {
-  stripGuidanceFences, buildThesisPrompt, buildRefinementPrompt, buildProgressionThesisPrompt,
+  stripGuidanceFences, buildRefinementPrompt, buildProgressionThesisPrompt,
   partsOfAnswer, buildDailyLifePrompt, summarizeSettlement, augmentSummaryWithGrounding, overlayPriorRefinedProse, sanitizeWarMoraleContext,
   sanitizeChronicleContext, preservationBlockFor,
   DAILY_LIFE_FIELDS, PROGRESSION_AFFECTED_FIELDS, REFINEMENT_PASSES,
@@ -545,7 +547,9 @@ const TOTAL_BUDGET_MS = 55_000;        // whole call across retries (< edge wall
 // is reached the parts left count as failed and the run ends with its closing line.
 const RUN_DEADLINE_MS = 130_000;
 /** What a reader is told of a run that did not narrate (src/lib/narrationWords.js holds the page's copy). */
-const NOT_NARRATED = 'The settlement was not narrated. Try again.';
+const NOT_NARRATED = 'The settlement was not enhanced. Try again.';
+/** The same of an enhancement whose credits went back. */
+const NOT_FINISHED = 'The enhancement was not finished. Your credits are back.';
 /** The credits do not reach (the page says the same of its own, src/store/aiRequestLifecycle.js :: creditsShortWords). */
 const creditsShortWords = (cost: number, balance: unknown) => `You need ${cost} ${cost === 1 ? 'credit' : 'credits'} for this. You have ${balance}.`;
 /** An enhancement's three stages share the run's time: the parts must end this long before the run does, for the last reading. */
@@ -555,6 +559,8 @@ const CLOSING_MS = 5_000;
 const UNAVAILABLE = 'The enhancement is unavailable for now. No credits were charged. Try again later.';
 /** The quote's own light limit: asked when the page opens and when the settlement has changed, never per letter typed. */
 const QUOTES_AN_HOUR = 120;
+/** How often an account may ask how its run stands: a page that waits asks every few seconds. */
+const RUN_QUESTIONS_AN_HOUR = 1_200;
 // A small line while the run works, so that a long model call is not taken for a dead one.
 const STILL_WORKING_MS = 10_000;
 
@@ -587,7 +593,9 @@ export function progressionAffectedKeys(
 
 // The longest prompt a run may send, in characters; and what a reader is told above it.
 export const MAX_PROMPT_CHARS = 120_000;
-const TOO_LONG_TO_NARRATE = 'This settlement is too long to narrate. No credits were charged.';
+/** An enhancement's own longest prompt: its price follows its length, so this only holds a run inside the model's reach and its time. */
+export const MAX_ENHANCEMENT_PROMPT_CHARS = 420_000;
+const TOO_LONG_TO_NARRATE = 'This settlement is too long to enhance. No credits were charged.';
 
 /**
  * The length of the longest prompt this run would send, by building each of them as the run
@@ -1119,34 +1127,61 @@ function defaultAdminClient() {
   );
 }
 
+/** As much of a database client as the next question needs. */
+type Asks = { rpc: (fn: string, args?: Record<string, unknown>) => PromiseLike<{ data: unknown; error: unknown }> };
+
+type StandsOn = { dossier_edits: unknown; held: Held; continues: ToContinue | null };
+/** What a price and a run stand on besides the settlement as it was sent (271): one reading for both. Null: no such settlement of this account. */
+async function standsOn(admin: Asks, userId: string, settlementId: unknown, continuesFrom: unknown): Promise<StandsOn | null> {
+  if (!isUuid(settlementId)) return null;
+  const { data, error } = await admin.rpc('enhancement_stands_on', { p_user: userId, p_settlement: settlementId, p_continues: isUuid(continuesFrom) ? continuesFrom : null });
+  if (error) {
+    logError('generate-narrative', userId, (error as { message?: string }).message, { stage: 'enhancement' });
+    throw new Error(UNAVAILABLE); // 271 does not stand, or cannot be read: no price, no charge and no run
+  }
+  return (data as StandsOn | null) ?? null;
+}
+
 /** The calls of an enhancement on this settlement. Throws the reader's sentence where they are too long, or dearer than a spend may be. */
-function planOf(settlement: unknown, pinnedNpcIds: string[]) {
+function planOf(settlement: unknown, on: StandsOn | null, pinnedNpcIds: string[]): { input: EnhancementInput; plan: EnhancementPlan } {
   const town = settlement as Record<string, unknown>;
-  const plan = planEnhancement({
-    settlement: town, summary: augmentSummaryWithGrounding(town, summarizeSettlement(town)), dynamicPreservation: preservationBlockFor(town), pinnedNpcIds,
-  });
-  if (plan.longestPrompt > MAX_PROMPT_CHARS || CHOICE_KEYS.some((key) => enhanceCredits(key, plan.calls) > MOST_CREDITS)) {
+  const input: EnhancementInput = {
+    settlement: town, edits: on?.dossier_edits, held: on?.held, continues: on?.continues, pinnedNpcIds,
+    summary: augmentSummaryWithGrounding(town, summarizeSettlement(town)), dynamicPreservation: preservationBlockFor(town),
+  };
+  const plan = planEnhancement(input);
+  if (plan.longestPrompt > MAX_ENHANCEMENT_PROMPT_CHARS || CHOICE_KEYS.some((key) => enhanceCredits(key, plan.calls) > MOST_CREDITS)) {
     throw new Error(TOO_LONG_TO_NARRATE);
   }
-  return plan;
+  return { input, plan };
 }
+
+/** A paragraph of the day without the sentences that name what is held back from readers. */
+function withoutHeld(text: string, settlement: unknown, held: Held): string {
+  if (!held.cards.length) return text;
+  const gate = makeGate(settlement, '', '', held);
+  return takeSentences(text, { ...gate, names: [], heldAlone: true }).text;
+}
+
+/** A press that is refused before anything is charged, with a code the page knows it by. */
+class Refused extends Error {
+  constructor(message: string, readonly code: string, readonly status = 409) { super(message); }
+}
+const NOT_SAVED = () => new Refused('Save this settlement first. No credits were charged.', 'not_saved');
+const NOTHING_TO_CONTINUE = () => new Refused('The enhancement to go on from was not found. No credits were charged.', 'continues_unknown');
+const NOT_OPEN = () => new Refused('This is not open yet. No credits were charged.', PURCHASES_CLOSED_CODE, 403);
+/** What begin_enhancement (271) says where it begins nothing. */
+const NOT_BEGUN: Record<string, () => Error> = {
+  not_saved: NOT_SAVED,
+  continues_unknown: NOTHING_TO_CONTINUE,
+  running: () => new Refused('This settlement is being enhanced.', 'running'),
+  repeated: () => new Refused(repeatRefusal(true), 'repeated'),
+  too_big: () => new Error(TOO_LONG_TO_NARRATE),
+};
 
 /** The price is above the one that was shown: nothing is charged, and the answer names the new one. */
 class PriceChanged extends Error {
   constructor(readonly credits: number) { super(`The price is now ${credits} ${credits === 1 ? 'credit' : 'credits'}.`); }
-}
-
-/** As much of a database client as the next question needs. */
-type Asks = { rpc: (fn: string, args?: Record<string, unknown>) => PromiseLike<{ data: unknown; error: unknown }> };
-
-/** Whether this account's first enhancement is still free. The staff pay nothing anyway, so they are told no; any doubt is a no. */
-async function freeFirstStands(userClient: Asks, admin: Asks, userId: string): Promise<boolean> {
-  try {
-    const { data: staff, error: staffErr } = await userClient.rpc('current_user_is_privileged');
-    if (staffErr || staff === true) return false;
-    const { data, error } = await admin.rpc('free_narrative_available', { target_user: userId });
-    return !error && data === true;
-  } catch { return false; }
 }
 
 // Exported (not just inlined into serve) so the money/AI trust boundary can be
@@ -1202,28 +1237,17 @@ export async function handleGenerateNarrative(
   // started, so releasing there cannot double-release.
   let reservationId: string | null = null;
 
-  // ── Free-first-narrative claim state (migration 118) ──
-  // A first base-narrative run is free: instead of spend_credits we make an atomic
-  // server-side claim (claim_free_narrative), tracked on profiles so it is unfarmable
-  // and independent of the credit balance. These are hoisted above the try so the
-  // OUTER catch (which has no `user` in scope) can RELEASE a claim taken below when a
-  // pre-stream throw means the stream never generated. `usedFreeNarrative` gates every
-  // release; `freeReleased` latches so we never double-release; `freeNarrativeUserId`
-  // carries the id into the outer catch. When usedFreeNarrative is false the paid path
-  // is byte-identical.
-  let usedFreeNarrative = false;
-  let freeReleased = false;
-  let freeNarrativeUserId: string | null = null;
+  // The run of an enhancement, once 271 has begun it: a throw before its stream begins gives it back whole.
+  let begunRun: string | null = null;
 
   // ── Request idempotency state (migration 119) ──
   // `chargedThisAttempt` is the money-safety crux: TRUE only when THIS attempt
-  // actually spent (spend_credits) or free-claimed (claim_free_narrative). Every
-  // refund/release path is gated on it, so a DUPLICATE run (which charges/claims
+  // actually spent. Every refund path is gated on it, so a DUPLICATE run (which charges
   // NOTHING this attempt) can never refund the PRIOR attempt's charge by failing
   // mid-stream — that would let a user get a refund by timing out then failing a
   // retry. On a duplicate, spendId points at the prior charge (for reference /
-  // any downstream target), usedFreeNarrative stays false, and chargedThisAttempt
-  // stays false, so refund()/releaseFreeNarrative are no-ops on this attempt.
+  // any downstream target) and chargedThisAttempt stays false, so refund() is a no-op
+  // on this attempt.
   let chargedThisAttempt = false;
 
   try {
@@ -1235,7 +1259,7 @@ export async function handleGenerateNarrative(
     const { data: { user }, error: authError } = await supabaseUser.auth.getUser();
     if (authError || !user) throw new Error('Not authenticated');
     // SINGLE-SESSION GATE (§7.2, M-9 census upgrade): reject a superseded device BEFORE any
-    // spend or free-narrative claim. supabaseAdmin is created later in this fn, so the gate
+    // spend. supabaseAdmin is created later in this fn, so the gate
     // reads through a throwaway admin client; a superseded session gets a clean 401 Response
     // (not the outer throw).
     if (await isSessionSuperseded(makeAdminClient(), user.id, authHeader, deviceLabelFromRequest(req))) {
@@ -1279,11 +1303,34 @@ export async function handleGenerateNarrative(
       // Enhancement-only: the choice, and the price the page showed.
       choice: askedChoice,
       quotedCredits,
+      continuesFrom,
+      sourceFingerprint,
+      requestKey,
     } = parsedBody ?? {};
-    if (!type || !['narrative', 'dailyLife', 'progression', 'quote'].includes(type)) {
+    if (!type || !['narrative', 'dailyLife', 'progression', 'quote', 'run'].includes(type)) {
       throw new Error('Invalid type. Must be "narrative", "dailyLife", or "progression"');
     }
+
+    // ── HOW A RUN STANDS ── for whoever pressed it, on this device or another: nothing is charged, and no model is asked.
+    if (type === 'run') {
+      const admin = makeAdminClient();
+      const under = await checkUserIpRate(admin, {
+        prefix: 'enr', userId: user.id, ip: countedCaller(req), userMax: RUN_QUESTIONS_AN_HOUR, userWindowSeconds: 3600, ipMax: RUN_QUESTIONS_AN_HOUR * 5,
+      });
+      const reply = (body: unknown, status = 200) => new Response(JSON.stringify(body), { status, headers: { ...corsHeaders, 'Content-Type': 'application/json' } });
+      if (!under) return reply({ error: 'Too many requests. Try again later.' }, 429);
+      const key = typeof requestKey === 'string' && requestKey ? requestKey : null;
+      if (!key && !isUuid(settlementId)) return reply({ ok: true, state: 'unknown', enhancement: null });
+      const { data, error } = await admin.rpc('enhancement_run_state', { p_user: user.id, p_settlement: isUuid(settlementId) ? settlementId : null, p_key: key });
+      if (error) {
+        logError('generate-narrative', user.id, error.message, { stage: 'run-state' });
+        return reply({ error: 'The enhancement could not be read. Try again.' }, 503);
+      }
+      return reply({ ok: true, ...(data as Record<string, unknown>) });
+    }
     if (!settlement) throw new Error('Missing settlement data');
+    // The day and a chapter that follows a change were priced for other models: they open with everything else, not with the credits.
+    if ((type === 'dailyLife' || type === 'progression') && !purchasesOpen()) throw NOT_OPEN();
     if (type === 'progression') {
       if (typeof changeType !== 'string' || !changeType) {
         throw new Error('Progression requires changeType');
@@ -1331,31 +1378,32 @@ export async function handleGenerateNarrative(
       new Response(JSON.stringify(body), { status, headers: { ...corsHeaders, 'Content-Type': 'application/json' } });
 
     // ── THE QUOTE ── what each choice costs on this settlement. No charge, no model, no claim, nothing counted but itself;
-    // it asks nothing of the purchases, so it answers while they are closed.
+    // it answers while everything is closed, and says so.
+    const goesOn = continuesFrom !== undefined && continuesFrom !== null;
     if (type === 'quote') {
       const under = await checkUserIpRate(supabaseAdmin, {
         prefix: 'enq', userId: user.id, ip: countedCaller(req), userMax: QUOTES_AN_HOUR, userWindowSeconds: 3600, ipMax: QUOTES_AN_HOUR * 5,
       });
       if (!under) return answer({ error: 'Too many price requests. Try again later.' }, 429);
-      const { calls } = planOf(settlement, []);
-      return answer({
-        ok: true,
-        choices: CHOICE_KEYS.map((key) => ({ key, credits: enhanceCredits(key, calls) })),
-        free: await freeFirstStands(supabaseUser as unknown as Asks, supabaseAdmin as unknown as Asks, user.id) ? FREE_FIRST_CHOICE : null,
-      });
+      const on = await standsOn(supabaseAdmin as unknown as Asks, user.id, settlementId, continuesFrom);
+      if (goesOn && !on?.continues) throw NOTHING_TO_CONTINUE();
+      const { plan: { calls } } = planOf(settlement, on, normalizedPinnedNpcIds);
+      return answer({ ok: true, open: creditsOpen(user.id), choices: CHOICE_KEYS.map((key) => ({ key, credits: enhanceCredits(key, calls) })) });
     }
 
-    // ── THE PRICE AT THE PRESS ── worked out again, on the settlement as it was sent, before anything is reserved, counted,
-    // claimed or charged. Above what the page showed, nothing happens but this answer; the page asks again with the new price.
-    // 0 is a page that showed the first one as free: it holds only while that is true. A press that names no price was shown
-    // none, so it is answered the same way.
-    const enhancement = type === 'narrative' ? { choice: enhanceChoiceOf(askedChoice), plan: planOf(settlement, normalizedPinnedNpcIds) } : null;
-    const enhancePrice = enhancement ? enhanceCredits(enhancement.choice, enhancement.plan.calls) : 0;
-    const shownFree = quotedCredits === 0;
-    if (enhancement) {
-      const freeHolds = shownFree && enhancement.choice === FREE_FIRST_CHOICE && await freeFirstStands(supabaseUser as unknown as Asks, supabaseAdmin as unknown as Asks, user.id);
-      if (!freeHolds && !(Number.isInteger(quotedCredits) && quotedCredits >= enhancePrice)) throw new PriceChanged(enhancePrice);
+    // ── THE PRICE AT THE PRESS ── worked out again, on the settlement as it was sent and the row as it stands, before anything is
+    // reserved, counted, claimed or charged. Above what the page showed, nothing happens but this answer; the page asks again with the
+    // new price. A press that names no price was shown none, so it is answered the same way. Nothing is free (271).
+    let enhancement: { choice: EnhanceChoice; input: EnhancementInput; plan: EnhancementPlan } | null = null;
+    if (type === 'narrative') {
+      if (!creditsOpen(user.id)) throw NOT_OPEN();
+      const on = await standsOn(supabaseAdmin as unknown as Asks, user.id, settlementId, continuesFrom);
+      if (!on) throw NOT_SAVED(); // two PDFs come with every enhancement, and one that cannot be kept has none
+      if (goesOn && !on.continues) throw NOTHING_TO_CONTINUE();
+      enhancement = { choice: enhanceChoiceOf(askedChoice), ...planOf(settlement, on, normalizedPinnedNpcIds) };
     }
+    const enhancePrice = enhancement ? enhanceCredits(enhancement.choice, enhancement.plan.calls) : 0;
+    if (enhancement && !(Number.isInteger(quotedCredits) && quotedCredits >= enhancePrice)) throw new PriceChanged(enhancePrice);
 
     // Wave-D per-IP AI burst gate (item 2): FAIL-CLOSED on the cross-instance token
     // bucket (migration 156) — 429 over-limit, 503 on a limiter-infra error, never a
@@ -1404,27 +1452,6 @@ export async function handleGenerateNarrative(
     });
     if (longest > MAX_PROMPT_CHARS) throw new Error(TOO_LONG_TO_NARRATE);
 
-    // Idempotent rollback of a claimed free narrative (migration 118). Runs ONLY where
-    // the paid path would refund, and only when a free claim is actually held. The
-    // `freeReleased` latch makes a second call a no-op; the DB's release RPC is also
-    // idempotent (guarded on IS NOT NULL), so this can never resurrect an unheld claim.
-    // Best-effort: a release failure is logged for alerting but never fails the stream.
-    // Returns whether the claim was given back.
-    const releaseFreeNarrative = async (): Promise<boolean> => {
-      if (freeReleased || !usedFreeNarrative) return false;
-      freeReleased = true;
-      try {
-        const { error } = await supabaseAdmin.rpc('release_free_narrative', { p_user: user.id });
-        if (error) {
-          logError('generate-narrative', user.id, error.message, { stage: 'free-release' });
-        }
-        return !error;
-      } catch (e) {
-        logError('generate-narrative', user.id, e, { stage: 'free-release' });
-        return false;
-      }
-    };
-
     // ── Server-authoritative model selection ──
     // Resolve the preference from forced-override → profiles.model_preference →
     // global default → built-in default. The client body is never trusted here.
@@ -1456,11 +1483,6 @@ export async function handleGenerateNarrative(
     }
     if (isActive !== true) throw new Error('Account is not active');
 
-    // An enhancement is charged by 271's spend and kept in 271's table. Where they do not stand there is no charge and no run,
-    // never a run at another price.
-    if (enhancement && !(await enhancementsStand(supabaseAdmin))) throw new Error(UNAVAILABLE);
-    const keptRow = enhancement ? await ownRow(supabaseAdmin, user.id, settlementId) : null;
-
     // ── SAFETY 1: hard spend cap — FAIL CLOSED (kill-switch), RACE-SAFE ──
     // Checked BEFORE spend_credits so a capped-out window never debits the user
     // (nothing to refund). reserve_ai_spend holds TWO caps: the site's, the sum of
@@ -1491,21 +1513,15 @@ export async function handleGenerateNarrative(
       // credits were charged (this is before the spend), so nothing to refund.
       // The account's own day says so in its own words (migration 247).
       if ((capResult as { reason?: string } | null)?.reason === 'account_day') {
-        throw new Error('You have reached today’s limit for narration. Try again tomorrow.');
+        throw new Error('You have reached today’s limit for enhancements. Try again tomorrow.');
       }
-      throw new Error('Narration is unavailable for now. No credits were charged. Try again later.');
+      throw new Error(UNAVAILABLE);
     }
     // The reservation id to settle in the `finally` once the real COGS lands, or
     // in the outer catch on a pre-stream throw. Null when the operator kill-switch
     // is off (no reservation held). Assigns the hoisted handler-scope binding.
     reservationId =
       (capResult as { reservation_id?: string | null } | null)?.reservation_id ?? null;
-
-    // The free first enhancement (migration 118) is free at ONE choice, the quick one: the other two are
-    // charged from the first. Never dailyLife/progression, never an elevated/privileged operator (they
-    // already bypass the spend). Known upfront from the choice; the privilege half is resolved by the
-    // precheck below and confirmed by the atomic claim after the rate limit.
-    const freeNarrativeEligible = enhancement?.choice === FREE_FIRST_CHOICE;
 
     // ── SUFFICIENCY PRECHECK: don't burn a rate-limit unit on a doomed spend ──
     // The per-user/day rate limit below INCREMENTS a counter (consume, not peek;
@@ -1522,30 +1538,20 @@ export async function handleGenerateNarrative(
     // FAIL OPEN on any RPC error: a precheck outage must never block a legitimate
     // user — spend_credits remains the real gate, and a missed precheck only costs
     // the pre-existing (unfixed) behaviour, never a wrongful block.
-    let precheckPrivilegedTrue = false;   // used below to gate the free-narrative claim
     {
       const { data: precheckPrivileged, error: privErr } =
         await supabaseUser.rpc('current_user_is_privileged');
       if (privErr) {
         logError('generate-narrative', user.id, `current_user_is_privileged errored: ${privErr.message}`, { stage: 'sufficiency-precheck' });
-      } else if (precheckPrivileged === true) {
-        precheckPrivilegedTrue = true;
-      } else {
-        // A free-eligible first narrative (118) does NOT depend on the balance — the
-        // atomic claim below covers it — so skip the insufficient-funds reject for it.
-        // If the free claim fails (already used) we fall through to the normal spend,
-        // whose own insufficient_funds throw remains the authority. This never spares
-        // a doomed PAID run: the precheck still fires for dailyLife/progression/fast.
-        if (!freeNarrativeEligible) {
-          const { data: precheckBalance, error: balErr } =
-            await supabaseAdmin.rpc('get_credit_balance', { target_user: user.id });
-          if (balErr) {
-            logError('generate-narrative', user.id, `get_credit_balance errored: ${balErr.message}`, { stage: 'sufficiency-precheck' });
-          } else if (typeof precheckBalance === 'number' && precheckBalance < cost) {
-            // Same message shape as the spend_credits insufficient-funds throw below,
-            // so the client UI is unchanged — only the rate-limit unit is spared.
-            throw new Error(creditsShortWords(cost, precheckBalance));
-          }
+      } else if (precheckPrivileged !== true) {
+        const { data: precheckBalance, error: balErr } =
+          await supabaseAdmin.rpc('get_credit_balance', { target_user: user.id });
+        if (balErr) {
+          logError('generate-narrative', user.id, `get_credit_balance errored: ${balErr.message}`, { stage: 'sufficiency-precheck' });
+        } else if (typeof precheckBalance === 'number' && precheckBalance < cost) {
+          // Same message shape as the spend_credits insufficient-funds throw below,
+          // so the client UI is unchanged — only the rate-limit unit is spared.
+          throw new Error(creditsShortWords(cost, precheckBalance));
         }
       }
     }
@@ -1563,18 +1569,17 @@ export async function handleGenerateNarrative(
         // FAIL OPEN: log and proceed. Do not block on a limiter outage.
         logError('generate-narrative', user.id, `consume_ai_generate_rate_limit errored: ${rlErr.message}`, { stage: 'rate-limit' });
       } else if ((rlResult as { allowed?: boolean } | null)?.allowed === false) {
-        throw new Error('You have reached today’s limit for narrations. No credits were charged. Try again tomorrow.');
+        throw new Error('You have reached today’s limit for enhancements. No credits were charged. Try again tomorrow.');
       }
     }
 
     // ── REQUEST IDEMPOTENCY CLAIM (migrations 119, 213) — the OUTERMOST money gate ──
-    // Before the free-narrative claim AND spend_credits, claim the logical request
+    // Before spend_credits, claim the logical request
     // by its key, with the request's fingerprint (type, settlement, guidance: 212).
     // Placed AFTER the reservation + rate limit so those guards still apply, and
     // BEFORE any charge.
     //   • duplicate:false (first attempt): proceed with the existing flow unchanged
-    //     (free-narrative claim, else spend_credits), then attach the resulting
-    //     spend_id to the claim.
+    //     (spend_credits), then attach the resulting spend_id to the claim.
     //   • duplicate:true (a repeat within the TTL): REFUSED before any charge, the
     //     same request (already generating or finished: never a second generation)
     //     and a different request under a used key alike. Nothing is charged,
@@ -1626,56 +1631,38 @@ export async function handleGenerateNarrative(
     // transactions.
     // (A repeat of a claimed key never reaches this point: it is refused above.)
 
-    // ── FREE FIRST NARRATIVE (migration 118): atomic claim in place of the spend ──
-    // For a free-eligible, non-privileged base narrative, try to claim the account's
-    // one free narrative BEFORE spending. The claim is race-safe (an UPDATE ... WHERE
-    // free_narrative_claimed_at IS NULL, returning true only for the caller that flips
-    // it) and is placed AFTER the reservation + rate limit so those abuse guards still
-    // apply. On a WON claim: nothing is spent, spendId stays null, isElevated stays
-    // false, and we skip spend_credits entirely — postSpendBalance is the (unchanged)
-    // current balance. On a LOST claim (already used) we fall through to the normal
-    // spend path, byte-identical to before. Privileged operators skip this and keep
-    // their existing spend bypass.
     let charged = enhancement ? Math.min(enhancePrice, quotedCredits) : cost; // never above what was shown
-    if (freeNarrativeEligible && !precheckPrivilegedTrue) {
-      const { data: claimed, error: claimErr } =
-        await supabaseAdmin.rpc('claim_free_narrative', { p_user: user.id });
-      if (claimErr) {
-        // FAIL SAFE toward the paid path: a claim outage must never grant a free run
-        // it couldn't record (that would be farmable). Log and fall through to spend.
-        logError('generate-narrative', user.id, `claim_free_narrative errored: ${claimErr.message}`, { stage: 'free-claim' });
-      } else if (claimed === true) {
-        usedFreeNarrative = true;
-        freeNarrativeUserId = user.id;
-        charged = 0;
-        // A free claim was made THIS attempt — arm the refund/release gating so a
-        // mid-stream failure releases it (migration 119 money-safety crux).
-        chargedThisAttempt = true;
-        // Balance is unchanged (nothing spent) — read it for the streamed
-        // creditsRemaining. Best-effort: a read miss just surfaces 0, and no money
-        // moved regardless.
-        const { data: freeBalance, error: freeBalErr } =
-          await supabaseAdmin.rpc('get_credit_balance', { target_user: user.id });
-        if (freeBalErr) {
-          logError('generate-narrative', user.id, `get_credit_balance errored: ${freeBalErr.message}`, { stage: 'free-claim' });
-        }
-        postSpendBalance = typeof freeBalance === 'number' ? freeBalance : 0;
+
+    // ── THE RUN BEGINS (271) ── after every check and before the charge: the settlement as it stands is put by, one run at a time for a
+    // settlement. From here on the run ends once: kept, or given back whole, by this function or, should it die, by the database itself.
+    let runKey: string | null = null;
+    if (enhancement) {
+      runKey = confirmedIdempotencyKey ?? crypto.randomUUID();
+      const { data: begun, error: beginErr } = await supabaseAdmin.rpc('begin_enhancement', {
+        p_user: user.id, p_settlement: settlementId, p_key: runKey, p_choice: enhancement.choice, p_asked: charged, p_continues: goesOn ? continuesFrom : null,
+      });
+      const answerOf = begun as { ok?: boolean; run?: string; reason?: string } | null;
+      if (beginErr || !answerOf) {
+        logError('generate-narrative', user.id, beginErr?.message ?? 'begin_enhancement gave no answer', { stage: 'begin' });
+        await releaseClaimedKey();
+        throw new Error(UNAVAILABLE);
       }
+      if (!answerOf.ok || !answerOf.run) {
+        if (answerOf.reason !== 'repeated') await releaseClaimedKey();
+        throw (NOT_BEGUN[String(answerOf.reason)] ?? (() => new Error(UNAVAILABLE)))();
+      }
+      begunRun = answerOf.run;
     }
 
-    // Normal atomic spend — SKIPPED for a claimed free narrative (usedFreeNarrative).
+    // Normal atomic spend.
     // p_profile lets the RPC (migration 114) resolve the per-model calibrated cost
     // from ai_credit_costs (stripping a trailing '_fast' to get the base feature),
     // falling back to its verbatim 057 CASE block on any miss. The refund path
     // targets spend_id, so it always restores whatever was actually charged.
-    if (!usedFreeNarrative) {
-      // Shown as free, and somebody else's press took the free one in between: nothing was charged, and nothing is.
-      if (enhancement && charged < enhancePrice) {
-        await releaseClaimedKey();
-        throw new PriceChanged(enhancePrice);
-      }
+    // An enhancement spends its own price for its own run, both written together (271).
+    {
       const { data: spendResult, error: spendErr } = enhancement
-        ? await supabaseUser.rpc('spend_credits_at', { p_feature: 'narrative', p_cost: charged })
+        ? await supabaseUser.rpc('spend_credits_at', { p_feature: 'narrative', p_cost: charged, p_run: begunRun })
         : await supabaseUser.rpc('spend_credits', {
           feature: spendFeature,
           p_profile: resolvedPreferenceKey,
@@ -1686,8 +1673,6 @@ export async function handleGenerateNarrative(
         // error (the outer catch surfaces it to the client) — the raw spend_credits
         // message can carry Postgres function/constraint names (L8 info-disclosure).
         logError('generate-narrative', user.id, `spend_credits RPC errored: ${spendErr.message}`, { stage: 'spend' });
-        // PGRST202: the database knows no such function, so 271 has not run.
-        if (enhancement && (spendErr as { code?: string }).code === 'PGRST202') throw new Error(UNAVAILABLE);
         throw new Error('Your credits could not be used, and none were charged. Try again.');
       }
       if (!spendResult) {
@@ -1718,7 +1703,7 @@ export async function handleGenerateNarrative(
 
     // Attach the resolved spend to the idempotency claim (migration 119) so a
     // later duplicate can target the real charge. Runs only on the FIRST attempt
-    // (a valid key + NOT a duplicate); spendId may be null for a free/elevated run
+    // (a valid key + NOT a duplicate); spendId may be null for an elevated run
     // (attach null — that's fine). Best-effort: an attach failure only means a
     // future duplicate can't see the spend_id (it still dedups the charge), so it
     // must never fail the user's run — log and continue.
@@ -1751,57 +1736,47 @@ export async function handleGenerateNarrative(
     let bodyCancelled = false;
     const readerGone = () => bodyCancelled || clientAbortSignal?.aborted === true;
     const runStop = new AbortController();
-    // The run outlives its reader by its last steps: what it cost is written and its reservation given back.
+    // The run outlives its reader by its last steps: what it cost is written and its reservation given back. An enhancement is paid for, so
+    // it goes on to its end without its reader: only its own deadline stops it.
     let runEnded!: () => void;
     runDetached(new Promise<void>((resolve) => { runEnded = resolve; }), 'generate-narrative');
     const stream = new ReadableStream({
       cancel() {
         bodyCancelled = true;
-        runStop.abort();
+        if (!enhancement) runStop.abort();
       },
       async start(controller) {
         // How many CONTENT lines (a field's value, or the final result) the stream accepted. Counted
         // only after the write succeeds: a refund needs nothing delivered.
         let contentDelivered = 0;
-        const send = (obj: unknown) => {
+        const send = (obj: unknown): boolean => {
           try {
             controller.enqueue(encoder.encode(JSON.stringify(obj) + '\n'));
             const line = obj as { field?: unknown; value?: unknown; done?: unknown } | null;
             if (line && ((line.field !== undefined && line.value !== undefined) || line.done === true)) contentDelivered += 1;
-          } catch (_) { /* controller already closed */ }
+            return true;
+          } catch (_) { return false; /* controller already closed */ }
         };
         // The stream's close is guarded as `send` is: a body the client has already cancelled
         // must not throw into the failure path below.
         const close = () => {
           try { controller.close(); } catch (_) { /* the client already cancelled the body */ }
         };
-        // The handler refunds (or releases) at most once per run.
+        // The handler refunds at most once per run.
         let refundAttempted = false;
-        // Whether that one refund (or release) landed: the only thing the stream ever says.
+        // Whether that one refund landed: the only thing the stream ever says.
         let refundLanded = false;
 
         const refund = async () => {
-          // MONEY-SAFETY (migration 119): refund/release ONLY for a charge or free
-          // claim made on THIS attempt. On a DUPLICATE run nothing was charged/
-          // claimed here (the prior attempt paid), so this is a hard no-op — a
-          // mid-stream failure of a regenerated duplicate must NEVER refund the
-          // prior attempt's spend_id (which spendId still points at) nor release a
-          // free claim it never held. This single guard is the whole crux.
+          // MONEY-SAFETY (migration 119): refund ONLY for a charge made on THIS attempt. On a
+          // DUPLICATE run nothing was charged here (the prior attempt paid), so this is a hard
+          // no-op — a mid-stream failure of a regenerated duplicate must NEVER refund the
+          // prior attempt's spend_id (which spendId still points at). This single guard is
+          // the whole crux.
           if (!chargedThisAttempt) return;
           if (isElevated) return;
           if (refundAttempted) return;
           refundAttempted = true;
-          // FREE NARRATIVE (migration 118): a claimed free run has no spend to refund —
-          // instead RELEASE the claim so the user keeps their free taste. Handled here,
-          // under the SAME shouldRefundOnFailure gating as a paid refund, so a run most
-          // of which was written does NOT release (refund() isn't
-          // called there) — the user got value. Returns BEFORE the no-spend_id error
-          // path below so a legitimate free run never logs the "spend path bypassed"
-          // line. Idempotent + latched against double-release.
-          if (usedFreeNarrative) {
-            refundLanded = await releaseFreeNarrative();
-            return;
-          }
           // Tier 9.9 audit plan #4 — dropped the legacy fallback. The
           // refund_credits RPC writes a NEW grant row that references
           // the originating spend; it's idempotent and safe under
@@ -1850,11 +1825,25 @@ export async function handleGenerateNarrative(
         };
 
         // WHAT A STOPPED RUN COSTS: refundPolicy.ts alone decides, by what the server saw. Returns
-        // whether the credits (or the free claim) went back on THIS attempt: never true for an elevated
+        // whether the credits went back on THIS attempt: never true for an elevated
         // account, a duplicate run, or a refund that did not land.
         const settle = async (run: { ended: boolean; made: number; failed: number }): Promise<boolean> => {
           if (shouldRefundOnFailure({ delivered: contentDelivered, readerGone: readerGone(), ...run })) await refund();
           return refundLanded;
+        };
+        // AN ENHANCEMENT GIVEN BACK (271): its whole spend, in one transaction with the run's own end. Where the database does not answer, its
+        // own job gives the run back within minutes, since it has no end: the reader is told `refund: 'soon'`.
+        const giveBack = async (how: string, cameTo: Record<string, unknown>): Promise<boolean> => {
+          if (refundAttempted) return refundLanded;
+          refundAttempted = true;
+          refundLanded = await giveBackEnhancement(supabaseAdmin, begunRun!, how, cameTo, user.id, deps.keepWaitMs);
+          if (!refundLanded) send({ refund: 'soon' });
+          return refundLanded && charged > 0;
+        };
+        /** What the run came to, in numbers alone. */
+        const cameToOf = () => {
+          const used = usageTelemetry.reduce((sum, u) => ({ in: sum.in + u.inputTokens, out: sum.out + u.outputTokens, usd: sum.usd + u.estimatedCostUsd }), { in: 0, out: 0, usd: 0 });
+          return { seconds: Math.round((Date.now() - runStartedAt) / 100) / 10, tokens_in: Math.round(used.in), tokens_out: Math.round(used.out), bill_usd: Math.round(used.usd * 10_000) / 10_000 };
         };
         // The text as it stands, carried by the failure line if the run breaks off after some of it was made.
         let textSoFar: unknown = undefined;
@@ -1862,8 +1851,8 @@ export async function handleGenerateNarrative(
         let resultSent = false;
 
         // The run stops for the reader's going or for its own deadline, whichever comes first.
-        const stopForReader = () => runStop.abort();
-        if (clientAbortSignal?.aborted) runStop.abort();
+        const stopForReader = () => { if (!enhancement) runStop.abort(); };
+        if (clientAbortSignal?.aborted) stopForReader();
         else clientAbortSignal?.addEventListener('abort', stopForReader, { once: true });
         const runDeadline = setTimeout(
           () => runStop.abort(new DOMException('The run reached its deadline.', 'TimeoutError')),
@@ -1876,6 +1865,7 @@ export async function handleGenerateNarrative(
           // ── DAILY LIFE: 5 parallel Opus paragraphs ────────────────────────
           if (type === 'dailyLife') {
             const entries = Object.entries(DAILY_LIFE_FIELDS);
+            const dayHeld = (await standsOn(supabaseAdmin as unknown as Asks, user.id, settlementId, null).catch(() => null))?.held ?? NOTHING_HELD;
             send({ status: 'started', type, totalFields: entries.length });
             const results: Record<string, string> = {};
             let firstError: Error | null = null;
@@ -1883,7 +1873,8 @@ export async function handleGenerateNarrative(
             await Promise.all(entries.map(async ([fieldName, cfg]) => {
               try {
                 const prompt = buildDailyLifePrompt(cfg.instruction, summary, confirmedAiGuidance, confirmedRelationshipMemoryContext, confirmedChronicleContext);
-                const value = await callModel(prompt, cfg.max_tokens, 'dailyLife', selectedModelPreference, type, usageTelemetry, pricingConfig, runSignal);
+                // no sentence of the day names what its maker holds back from readers
+                const value = withoutHeld(await callModel(prompt, cfg.max_tokens, 'dailyLife', selectedModelPreference, type, usageTelemetry, pricingConfig, runSignal), settlement, dayHeld);
                 // An empty/whitespace beat is a failure, not blank success, so treat
                 // it like a thrown provider error:
                 // record it and DON'T write blank prose as a completed paragraph.
@@ -1906,7 +1897,7 @@ export async function handleGenerateNarrative(
               const aiUsage = aggregateAiUsage(usageTelemetry);
               console.warn('[generate-narrative] ai_usage_failed', JSON.stringify(aiUsage));
               logError('generate-narrative', user.id, `narration failed: ${(firstError as Error).message}`, { stage: 'stream' });
-              send({ error: 'Narration failed.', refunded, aiUsage, ...(made > 0 ? { result: results } : null) });
+              send({ error: NOT_NARRATED, refunded, aiUsage, ...(made > 0 ? { result: results } : null) });
             } else {
               const aiUsage = aggregateAiUsage(usageTelemetry);
               console.info('[generate-narrative] ai_usage', JSON.stringify(aiUsage));
@@ -2080,85 +2071,75 @@ export async function handleGenerateNarrative(
             return;
           }
 
-          // ── NARRATIVE: thesis + refinement passes ─────────────────────────
-          // The enhancement: the thesis, the parts in a few calls side by side, the last reading, and the row that is kept.
-          const { choice, plan } = enhancement!;
+          // ── THE ENHANCEMENT: the opening account; the texts and the notes side by side; the last reading; the row that is kept ──
+          const { choice, plan, input } = enhancement!;
           const runMs = deps.runDeadlineMs ?? RUN_DEADLINE_MS;
           const runEnds = runStartedAt + runMs;
           const readingEnds = runEnds - Math.min(CLOSING_MS, runMs * 0.05);
           const partsEnd = runEnds - Math.min(LAST_READING_MS, runMs * 0.3);
-          const gate = gateOf({ settlement, summary, dynamicPreservation }, plan, confirmedAiGuidance);
+          const gate = gateOf(input, plan, confirmedAiGuidance);
           const ask = (kind: CallKind, prompt: string, textTokens: number, until: number) =>
             callClaude({ prompt, kind, textTokens, until }, choice, usageTelemetry, runSignal);
-          // The parts THIS settlement asks for: the thesis, and every part with something to refine. A part
-          // with nothing is skipped and never arrives, so the page's count must not wait for it.
-          const askedKeys = plan.groups.flatMap((g) => g.map((p) => p.key));
-          const skippedFields = Object.keys(REFINEMENT_PASSES).filter((key) => !askedKeys.includes(key));
+          const pageKeys = plan.pages.map((_, i) => `texts.${i + 1}`);
+          const askedKeys = [...pageKeys, ...plan.notes.map((p) => p.key)];
 
           send({ status: 'started', type, choice, totalFields: 1 + askedKeys.length, phase: 'thesis' });
 
-          // 1. The thesis. Without it there is no run: refundPolicy.ts gives the credits back.
-          let thesis: string;
-          try {
-            const written = await ask(
-              'thesis', buildThesisPrompt(summary, confirmedAiGuidance, confirmedChronicleContext), THESIS_TEXT_TOKENS, partsEnd);
-            const taken = takeThesis(scrubRegister(written), gate);
-            thesis = taken.thesis;
-            if (taken.refused.length) console.warn('[generate-narrative] thesis sentences refused', JSON.stringify(taken.refused.slice(0, 8)));
-          } catch (e) {
-            const refunded = await settle({ ended: false, made: 0, failed: 0 });
-            const aiUsage = aggregateAiUsage(usageTelemetry);
-            console.warn('[generate-narrative] ai_usage_failed', JSON.stringify(aiUsage));
-            logError('generate-narrative', user.id, `thesis failed: ${(e as Error).message}`, { stage: 'stream' });
-            send({ error: NOT_NARRATED, refunded, aiUsage });
-            close();
-            return;
-          }
-
-          const aiClone = deepClone(settlement);
-          aiClone.thesis = thesis;
-          textSoFar = aiClone;
+          // 1. The opening account. Without it there is no run, and the credits go back.
+          const { thesis, refused: thesisRefused } = takeThesis(
+            await ask('thesis', thesisPrompt(input, plan, confirmedAiGuidance, confirmedChronicleContext), THESIS_TEXT_TOKENS, partsEnd), gate);
+          if (thesisRefused.length) console.warn('[generate-narrative] thesis sentences refused', JSON.stringify(thesisRefused.slice(0, 8)));
+          const written: Written = new Map();
+          const notes: Notes = { thesis };
           send({ field: 'thesis', value: thesis });
 
-          // 2. The parts. A call that is refused, cut at its limit or fails leaves all its parts with their simulated text;
-          // inside an answer each part stands or falls alone, and each line passes the gate alone.
+          // 2. The texts, page by page, and the notes. A call that is refused, cut at its limit or fails leaves all its texts as they stand;
+          // inside an answer each text stands or falls alone, and each passes the gate alone.
           send({ status: 'phase', phase: 'refinements', total: askedKeys.length });
           const failedFields: string[] = [];
           const succeededFields: string[] = [];
+          let textsAnswered = 0;
           const partFailed = (key: string, e: unknown) => {
             failedFields.push(key);
             console.error(`[generate-narrative] part '${key}' failed:`, (e as Error).message);
             send({ field: key, error: 'This section could not be generated.' });
           };
-          await Promise.all(plan.groups.map(async (group) => {
-            let answers: Record<string, string>;
-            try {
-              const prompt = groupPrompt(group, thesis, { settlement, summary, dynamicPreservation }, confirmedAiGuidance);
-              answers = partsOfAnswer(await ask('parts', prompt, groupTextTokens(group), partsEnd));
-            } catch (e) {
-              for (const { key } of group) partFailed(key, e);
-              return;
-            }
-            for (const { key } of group) {
+          const partDone = (key: string, refused: Refusals) => {
+            if (refused.length) console.warn(`[generate-narrative] part '${key}' lines refused`, JSON.stringify(refused.slice(0, 8)));
+            succeededFields.push(key);
+            // The mark alone: the closing line is the whole text.
+            send({ field: key, value: { ok: true } });
+          };
+          await Promise.all([
+            ...plan.pages.map(async (texts, i) => {
               try {
-                const { refused } = takePart(key, answers[key], settlement, aiClone, gate);
-                if (refused.length) console.warn(`[generate-narrative] part '${key}' lines refused`, JSON.stringify(refused.slice(0, 8)));
-                succeededFields.push(key);
-                // A part that writes several places sends its mark alone, by its key: the closing line is the whole text.
-                const path = REFINEMENT_PASSES[key].snapshotPath;
-                if (path.startsWith('__')) send({ field: key, value: { ok: true } });
-                else send({ field: path, value: getByPath(aiClone, path) });
-              } catch (e) { partFailed(key, e); }
-            }
-          }));
+                const answered = takeTexts(await ask('parts', textsPrompt(texts, thesis, input, plan.before, confirmedAiGuidance), textsTokens(texts), partsEnd), texts, gate, written);
+                textsAnswered += answered.taken + answered.kept;
+                partDone(pageKeys[i], answered.refused);
+              } catch (e) { partFailed(pageKeys[i], e); }
+            }),
+            (async () => {
+              if (!plan.notes.length) return;
+              let answers: Record<string, string>;
+              try {
+                answers = partsOfAnswer(await ask('parts', notesPrompt(plan.notes, thesis, input, plan.before, confirmedAiGuidance), notesTokens(plan.notes), partsEnd));
+              } catch (e) {
+                for (const { key } of plan.notes) partFailed(key, e);
+                return;
+              }
+              for (const { key } of plan.notes) {
+                try { partDone(key, takeNotes(key, answers[key], notes, gate).refused); } catch (e) { partFailed(key, e); }
+              }
+            })(),
+          ]);
 
           // 3. The last reading. It can only mend: where it fails, the texts stand as they are.
           let corrected = 0;
           if (succeededFields.length > 0 && !runSignal.aborted) {
             send({ status: 'phase', phase: 'reading' });
             try {
-              const { prompt, addresses } = readingPrompt(settlement, aiClone, plan.facts, confirmedAiGuidance, plan.textTokens);
-              const taken = takeCorrections(await ask('reading', prompt, READING_TEXT_TOKENS, readingEnds), settlement, aiClone, gate, addresses);
+              const { prompt, addresses } = readingPrompt(input, plan, written, notes, confirmedAiGuidance);
+              const taken = takeCorrections(await ask('reading', prompt, readingTokens(plan.texts), readingEnds), plan, written, notes, gate, addresses);
               corrected = taken.taken;
               if (taken.refused.length) console.warn('[generate-narrative] corrections refused', JSON.stringify(taken.refused.slice(0, 8)));
             } catch (e) {
@@ -2166,56 +2147,51 @@ export async function handleGenerateNarrative(
             }
           }
 
-          // Deterministic entity-link layer: wrap known entity names in the
-          // refined free-form prose (thesis, tab notes, NPC bios) with id-bearing
-          // tokens. Pure post-processing over the merged clone — structured
-          // mentions and non-prose fields are untouched, and a re-generation
-          // overwrites rather than accumulates.
-          wrapEntityRefsInProse(aiClone);
-          const result = scrubRegister(aiClone);
-
+          const { result, words, over } = finished(input, plan, written, notes);
           const aiUsage = aggregateAiUsage(usageTelemetry);
           console.info('[generate-narrative] ai_usage', JSON.stringify(aiUsage));
-          // The thesis is a part too, and it was made.
-          const mostMissing = mostPartsMissing(1 + succeededFields.length, failedFields.length);
-          const refunded = await settle({ ended: true, made: 1 + succeededFields.length, failed: failedFields.length });
-          // Kept before the closing line goes out, so that whoever hears of it can open it. A run that ended with most of its
-          // parts missing is no enhancement, and is not kept.
-          const kept = keptRow && !mostMissing
-            ? await keepEnhancement(supabaseAdmin, {
-              settlement_id: keptRow.id, user_id: user.id, choice, credits: charged, spend_id: spendId, copy: copyOf(keptRow, settlement, result),
-            }, deps.keepWaitMs)
-            : null;
-          scheduleAutoReload(supabaseAdmin, user.id);
-          send({
+
+          // 4. The end. Every text is a part, and so are the opening account and each of the notes: half of them made, and the run kept, is an
+          // enhancement, whoever was or was not there to hear of it. Anything else is given back whole.
+          const noteParts = plan.notes.map((p) => p.key as string);
+          const made = 1 + textsAnswered + noteParts.filter((k) => succeededFields.includes(k)).length;
+          const failed = plan.texts.length - textsAnswered + noteParts.filter((k) => failedFields.includes(k)).length;
+          const mostMissing = mostPartsMissing(made, failed);
+          const cameTo = {
+            ...cameToOf(), parts_asked: 1 + askedKeys.length, parts_plain: failedFields.length,
+            texts_asked: plan.texts.length, texts_plain: plan.texts.length - written.size, corrected,
+          };
+          const kept = mostMissing ? null : await finishEnhancement(supabaseAdmin, begunRun!, {
+            p_data: settlement, p_narrated: result, p_fingerprint: typeof sourceFingerprint === 'string' ? sourceFingerprint.slice(0, 200) : null,
+            p_enhancement: { words, over }, p_came_to: cameTo,
+          }, user.id, deps.keepWaitMs);
+          const spent = enhancementIsSpent({ ended: true, kept: kept !== null, made, failed });
+          const refunded = spent ? false : await giveBack(mostMissing ? 'most parts missing' : 'not kept', cameTo);
+          if (spent) scheduleAutoReload(supabaseAdmin, user.id);
+          const delivered = send({
             done: true,
             result,
-            creditsRemaining: postSpendBalance,
+            creditsRemaining: refunded ? postSpendBalance + charged : postSpendBalance,
             // Most of the parts could not be written; and whether the credits went back for it.
             mostMissing,
             refunded,
-            // Additive (migration 118): true when THIS run was the account's free
-            // first one (nothing spent); false for every paid run.
-            free: usedFreeNarrative,
             type,
             choice,
-            // The row of settlement_enhancements this run left; false where none could be written.
-            kept: kept !== null,
-            ...(kept ? { enhancement: { id: kept.id, made_at: kept.made_at, choice, credits: charged } } : null),
+            // What the page keeps beside the text, with the row and its two versions; null where the run was given back.
+            enhancement: kept ? { ...kept, words, over } : null,
             corrected,
             partialFailure: failedFields.length > 0,
             failedFields,
             succeededFields,
-            skippedFields,
             aiUsage,
           });
           resultSent = true;
+          if (kept && delivered && !readerGone()) await markLaid(supabaseAdmin, kept.id, user.id);
           // Advisory AI-invention signal (logging-only; disable with AI_INVENTION_SIGNAL=off).
-          // AFTER send({done}) and wrapped so it can NEVER throw into the stream's catch-all
-          // refund() below — a throw here would spuriously refund a successful paid run.
+          // AFTER send({done}) and wrapped so it can NEVER throw into the stream's catch-all.
           try {
             if ((globalThis as any).Deno?.env?.get?.('AI_INVENTION_SIGNAL') !== 'off') {
-              const sig = scanProseForInvention(proseFieldsOf(aiClone), collectFullCanon(aiClone), confirmedAiGuidance);
+              const sig = scanProseForInvention([...proseFieldsOf(notes), ...words.map((w) => w.text)], collectFullCanon(settlement), confirmedAiGuidance);
               if (sig.count > 0) console.warn('[generate-narrative] ai_invention_signal', JSON.stringify({ where: 'narrative', count: sig.count, samples: sig.samples }));
             }
           } catch { /* advisory only — must never affect generation or the money path */ }
@@ -2223,13 +2199,14 @@ export async function handleGenerateNarrative(
         } catch (err) {
           // The run broke off (unless its result had already gone out): the text as it stands goes
           // with the failure line, and refundPolicy.ts decides the credits.
-          const refunded = resultSent ? refundLanded : await settle({ ended: false, made: 0, failed: 0 });
+          const refunded = resultSent ? refundLanded
+            : enhancement ? await giveBack('broke off', cameToOf()) : await settle({ ended: false, made: 0, failed: 0 });
           const msg = err instanceof Error ? err.message : 'Unknown error';
           console.error('[generate-narrative] stream error:', msg);
           const aiUsage = aggregateAiUsage(usageTelemetry);
           console.warn('[generate-narrative] ai_usage_failed', JSON.stringify(aiUsage));
           // The program's own words are for the log above, never for the reader.
-          if (!resultSent) send({ error: NOT_NARRATED, refunded, aiUsage, ...(textSoFar !== undefined ? { result: textSoFar } : null) });
+          if (!resultSent) send({ error: enhancement && refunded ? NOT_FINISHED : NOT_NARRATED, refunded, aiUsage, ...(textSoFar !== undefined ? { result: textSoFar } : null) });
           close();
         } finally {
           clearTimeout(runDeadline);
@@ -2279,7 +2256,7 @@ export async function handleGenerateNarrative(
   } catch (err) {
     const message = err instanceof Error ? err.message : 'Unknown error';
     const stack = err instanceof Error ? err.stack : undefined;
-    if (!(err instanceof PriceChanged)) logError('generate-narrative', null, message, { stage: 'pre-stream', stack });
+    if (!(err instanceof PriceChanged || err instanceof Refused)) logError('generate-narrative', null, message, { stage: 'pre-stream', stack });
     // Release a reservation taken before this throw (086). Reaching this catch
     // means the streaming Response was never returned, so the in-stream `finally`
     // release will never fire and the headroom would leak for the full TTL.
@@ -2292,29 +2269,17 @@ export async function handleGenerateNarrative(
         logError('generate-narrative', null, `reservation release on pre-stream error failed: ${relErr instanceof Error ? relErr.message : String(relErr)}`, { stage: 'spend-cap' });
       }
     }
-    // RELEASE a claimed free narrative on a pre-stream throw (migration 118). Reaching
-    // this catch means the streaming Response was never returned, so the stream never
-    // generated — a claimed-but-never-generated free narrative must be given back.
-    // `user` is out of scope here, so use the hoisted id + a fresh admin client. The
-    // `!freeReleased` latch + the DB's idempotent release guarantee no double-release.
-    // Best-effort: a release failure must not change the user-facing error.
-    if (usedFreeNarrative && !freeReleased && freeNarrativeUserId) {
-      freeReleased = true;
-      try {
-        await makeAdminClient().rpc('release_free_narrative', { p_user: freeNarrativeUserId });
-      } catch (relErr) {
-        logError('generate-narrative', freeNarrativeUserId, `free-narrative release on pre-stream error failed: ${relErr instanceof Error ? relErr.message : String(relErr)}`, { stage: 'free-release' });
-      }
-    }
+    // A run that was begun and never streamed: whatever was charged for it goes back (271).
+    if (begunRun) await giveBackEnhancement(makeAdminClient(), begunRun, 'never began', {}, null, deps.keepWaitMs);
     // Pass the message through: the intentional pre-stream errors here are
     // user-facing and safe to show ('Account is not active', 'Insufficient
     // credits. Need N…'). The ONE path that embedded a raw RPC message
     // (spend_credits failure) is genericized at its THROW site below and logged
     // server-side, so raw Postgres internals never reach the client.
-    const changed = err instanceof PriceChanged ? { code: 'price_changed', credits: err.credits } : null;
+    const changed = err instanceof PriceChanged ? { code: 'price_changed', credits: err.credits } : err instanceof Refused ? { code: err.code } : null;
     return new Response(
       JSON.stringify({ error: message, ...changed }),
-      { status: changed ? 409 : 400, headers: { ...corsHeaders, 'Content-Type': 'application/json' } },
+      { status: err instanceof Refused ? err.status : changed ? 409 : 400, headers: { ...corsHeaders, 'Content-Type': 'application/json' } },
     );
   }
 }

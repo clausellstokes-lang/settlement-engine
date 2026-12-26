@@ -7,9 +7,10 @@
  * create-checkout, founder-transfer's payment page and the auto-reload charge. What was paid
  * already is not asked: the webhook, refunds, checking a purchase and the billing portal stand.
  *
- * CREDITS HAVE A SWITCH OF THEIR OWN, so that packs of credits can be sold while the monthly plan, seats, transfers and automatic
- * reloading stay closed. A pack is sold, and an enhancement can be paid, where CREDITS_OPEN is exactly `true`, or where
- * PURCHASES_OPEN is, or for an account whose id stands in CREDITS_TESTERS (ids with commas between).
+ * CREDITS HAVE A SWITCH OF THEIR OWN AND ARE OPEN: a pack is sold, and an enhancement can be paid, while the monthly plan, seats,
+ * transfers and automatic reloading stay closed. CREDITS_OPEN set to `false` closes them, for a fault; no other value does, and none
+ * need be set. Closed, they still stand for an account whose id is in CREDITS_TESTERS (ids with commas between), to try the cure.
+ * PURCHASES_OPEN is not asked.
  */
 
 /** The code a closed door answers with (src/lib/launchGate.js :: PURCHASES_CLOSED_CODE). */
@@ -26,12 +27,12 @@ export function purchasesOpen(): boolean {
   return Deno.env.get('PURCHASES_OPEN') === 'true';
 }
 
-/** The accounts that may buy credits and spend them before anybody else. */
+/** The accounts that may buy credits and spend them while these are closed. */
 const testers = () => (Deno.env.get('CREDITS_TESTERS') ?? '').split(',').map((id) => id.trim()).filter(Boolean);
 
 /** Whether a pack of credits may be sold and an enhancement paid: to everybody, or to this account. */
 export function creditsOpen(userId?: string | null): boolean {
-  return Deno.env.get('CREDITS_OPEN') === 'true' || purchasesOpen() || (!!userId && testers().includes(userId));
+  return (Deno.env.get('CREDITS_OPEN') ?? '').trim().toLowerCase() !== 'false' || (!!userId && testers().includes(userId));
 }
 
 /** Whether anybody at all may buy credits. Where only the named may, a caller is asked who they are before the answer. */

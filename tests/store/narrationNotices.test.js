@@ -65,7 +65,7 @@ describe('a narration that does not start (row 1183)', () => {
   });
 
   it('a whole sentence the service wrote for a reader is', async () => {
-    const limit = 'You have reached today\u2019s limit for narrations. No credits were charged. Try again tomorrow.';
+    const limit = 'You have reached today\u2019s limit for enhancements. No credits were charged. Try again tomorrow.';
     answer(400, JSON.stringify({ error: limit }));
     expect(await told()).toBe(limit);
   });
@@ -117,12 +117,13 @@ it('the credits do not reach (row 1191): one sentence, the page\'s own and the s
 
 it('a narration that cannot begin (row 1199): each of the service\'s three sentences reaches the reader whole', async () => {
   const service = readFileSync('supabase/functions/generate-narrative/index.ts', 'utf8');
-  for (const [line, times] of [
-    ['Narration is unavailable for now. No credits were charged. Try again later.', 1],
-    ['You have reached today\u2019s limit for narrations. No credits were charged. Try again tomorrow.', 1],
-    ['Your credits could not be used, and none were charged. Try again.', 2],
+  for (const [line, thrown, times] of [
+    ['The enhancement is unavailable for now. No credits were charged. Try again later.', 'UNAVAILABLE', 4],
+    ['You have reached today\u2019s limit for enhancements. No credits were charged. Try again tomorrow.', null, 1],
+    ['Your credits could not be used, and none were charged. Try again.', null, 2],
   ]) {
-    expect(service.split(`throw new Error('${line}')`).length - 1).toBe(times);
+    if (thrown) expect(service).toContain(`const ${thrown} = '${line}';`);
+    expect(service.split(`new Error(${thrown ?? `'${line}'`})`).length - 1).toBe(times);
     answer(400, JSON.stringify({ error: line }));
     expect(await told()).toBe(line);
   }

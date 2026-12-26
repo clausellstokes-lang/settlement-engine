@@ -64,7 +64,7 @@ function packsOf(rows) {
 const NEW_PACKS = packsOf([
   { credits: 25, cents: 499, tier: 'starter' },
   { credits: 60, cents: 999, tier: 'value' },
-  { credits: 132, cents: 1999, tier: 'best' },
+  { credits: 130, cents: 1999, tier: 'best' },
 ]);
 
 // ── AI feature cost schedules ─────────────────────────────────────────────

@@ -21,7 +21,7 @@
  */
 import { assertEquals } from 'https://deno.land/std@0.224.0/assert/mod.ts';
 import { installScopedTestEnv } from '../_shared/scopedTestEnv.ts';
-import { asPressed, claudeAnswer, withEnhancements } from './testkit.ts';
+import { asPressed, claudeAnswer, promptOf, with271, writer } from './testkit.ts';
 
 // Set BOTH keys BEFORE importing the module — callAnthropic/callOpenAI read them
 // into module-scope constants at load, and these tests need the key check to
@@ -30,6 +30,7 @@ const scopedEnv = installScopedTestEnv({
   SUPABASE_URL: 'https://stub.supabase.co',
   SUPABASE_ANON_KEY: 'anon_dummy',
   SUPABASE_SERVICE_ROLE_KEY: 'service_role_dummy',
+  PURCHASES_OPEN: 'true',
   ANTHROPIC_API_KEY: 'sk-ant-stub',
   OPENAI_API_KEY: 'sk-openai-stub',
 });
@@ -54,6 +55,7 @@ function makeUserClient(spendResult: Record<string, unknown>) {
       return Promise.resolve({ data: null, error: null });
     },
   };
+  with271(client);
   return { rpc, userClient: () => client };
 }
 
@@ -78,7 +80,7 @@ function makeAdminClient(forcedOverride: string, onRpc?: (fn: string) => void) {
   });
   // deno-lint-ignore no-explicit-any
   const client: any = {
-    from: withEnhancements(from),
+    from,
     rpc: (fn: string, args: unknown) => {
       rpc.push({ fn, args });
       onRpc?.(fn);
@@ -93,6 +95,7 @@ function makeAdminClient(forcedOverride: string, onRpc?: (fn: string) => void) {
       return Promise.resolve({ data: null, error: null });
     },
   };
+  with271(client);
   return { rpc, adminClient: () => client };
 }
 
@@ -423,25 +426,31 @@ scopedEnv.test('a paid DAILY-LIFE run cut after all five paragraphs, before its 
   }));
 });
 
-scopedEnv.test('a paid NARRATIVE run cut by the client after its thesis is not refunded', async () => {
-  const g = gate();
-  let calls = 0;
-  await withFetch((url) => {
-    if (!url.includes('api.anthropic.com')) return new Response('{}', { status: 200 });
-    calls += 1;
-    if (calls === 1) return claudeAnswer('A frontier village clinging to the hills.');
-    return g.opened.then(() => claudeAnswer('A frontier village clinging to the hills.')) as unknown as Response;
-  }, () => withConsole(null, async (errors) => {
-    const run = await paidRun('openai_gpt_5_2', { type: 'narrative', settlement: SETTLEMENT });
-    const reader = run.res.body!.getReader();
-    await readUntil(reader, (l) => l.field === 'thesis' && l.value !== undefined, 1);
-    await reader.cancel();
-    g.open();
-    await run.finished;
-    assertEquals(refunds(run.admin), 0);
-    assertEquals(enteredFailurePath(errors), false);
-  }));
-});
+// An enhancement is paid for and kept with its settlement, so it goes on to its end without its reader (271): what it comes to decides
+// its credits, never who was there to hear of it.
+for (const [what, spent] of [['is written whole', true], ['comes to nothing', false]] as const) {
+  scopedEnv.test(`a paid NARRATIVE run cut by the client after its thesis goes on; one that ${what} is ${spent ? 'kept, and spent' : 'given back once'}`, async () => {
+    const g = gate();
+    let calls = 0;
+    const write = writer();
+    await withFetch((url, init) => {
+      if (!url.includes('api.anthropic.com')) return new Response('{}', { status: 200 });
+      calls += 1;
+      if (calls === 1) return claudeAnswer('A frontier village clinging to the hills.');
+      return g.opened.then(() => claudeAnswer(spent ? write(promptOf(init)) : 'A frontier village clinging to the hills.')) as unknown as Response;
+    }, () => withConsole(null, async (errors) => {
+      const run = await paidRun('openai_gpt_5_2', { type: 'narrative', settlement: SETTLEMENT });
+      const reader = run.res.body!.getReader();
+      await readUntil(reader, (l) => l.field === 'thesis' && l.value !== undefined, 1);
+      await reader.cancel();
+      g.open();
+      await run.finished;
+      assertEquals(refunds(run.admin), spent ? 0 : 1);
+      assertEquals(run.admin.rpc.filter((c) => c.fn === 'finish_enhancement').length, spent ? 1 : 0);
+      assertEquals(enteredFailurePath(errors), false);
+    }));
+  });
+}
 
 scopedEnv.test('a DAILY-LIFE run that fails with nothing delivered, then is cut, is refunded exactly once', async () => {
   const g = gate();
@@ -558,7 +567,6 @@ function gatedProvider(g: { opened: Promise<void> }, reply: (url: string) => Res
 }
 
 const KINDS: Array<[string, string, Record<string, unknown>]> = [
-  ['NARRATIVE', 'openai_gpt_5_2', { type: 'narrative', settlement: SETTLEMENT }],
   ['DAILY-LIFE', 'anthropic_claude_opus_4_8', { type: 'dailyLife', settlement: SETTLEMENT }],
   ['PROGRESSION', 'openai_gpt_5_2', { type: 'progression', settlement: SETTLEMENT, changeType: 'population', changeLabel: 'grew', priorNarrative: { thesis: 'Before.' } }],
 ];
@@ -573,7 +581,7 @@ for (const [kind, provider, body] of KINDS) {
       g.open();
       await run.finished;
       assertEquals(refunds(run.admin), 1);
-      assertEquals(run.user.rpc.filter((c) => c.fn.startsWith('spend_credits')).map((c) => c.fn), [kind === 'NARRATIVE' ? 'spend_credits_at' : 'spend_credits']);
+      assertEquals(run.user.rpc.filter((c) => c.fn.startsWith('spend_credits')).map((c) => c.fn), ['spend_credits']);
     }));
   });
 
@@ -591,6 +599,29 @@ for (const [kind, provider, body] of KINDS) {
       await finished;
       g.open();
       assertEquals(refunds(admin), 1);
+    }));
+  });
+}
+
+// The enhancement, whose client goes before any content, whether or not the request's signal aborts: the run is made for it all the same.
+for (const [silent, whole] of [[true, true], [false, true], [true, false], [false, false]] as const) {
+  scopedEnv.test(`a paid NARRATIVE run whose client goes before any content, the request's signal ${silent ? 'silent' : 'aborting'}: ${whole ? 'made whole it is kept, and spent' : 'come to nothing it is given back once'}`, async () => {
+    const g = gate();
+    const ctl = new AbortController();
+    const write = writer();
+    const provider = (url: string, init: RequestInit) => gatedProvider(g, () => claudeAnswer(whole ? write(promptOf(init)) : 'At dawn the bakers light the first ovens.'))(url, init);
+    await withFetch(provider, () => withConsole(null, async () => {
+      let finish!: () => void;
+      const finished = new Promise<void>((r) => { finish = r; });
+      const user = makeUserClient({ ok: true, spend_id: SPEND_ID, balance: 9, elevated: false });
+      const admin = makeAdminClient('openai_gpt_5_2', (fn) => { if (fn === 'release_ai_spend_reservation') finish(); });
+      const res = await handleGenerateNarrative(reqWithSignal({ type: 'narrative', settlement: SETTLEMENT }, ctl.signal), { userClient: user.userClient, adminClient: admin.adminClient });
+      await res.body!.getReader().cancel();
+      if (!silent) ctl.abort();
+      g.open();
+      await finished;
+      assertEquals([refunds(admin), admin.rpc.filter((c) => c.fn === 'finish_enhancement').length], whole ? [0, 1] : [1, 0]);
+      assertEquals(user.rpc.filter((c) => c.fn.startsWith('spend_credits')).map((c) => c.fn), ['spend_credits_at']);
     }));
   });
 }

@@ -39,8 +39,6 @@ export const ENHANCE_CHOICES: Readonly<Record<EnhanceChoice, Readonly<ChoiceProf
 });
 export const CHOICE_KEYS = Object.freeze(['quick', 'fine', 'finest'] as const);
 export const DEFAULT_CHOICE: EnhanceChoice = 'fine';
-/** The choice at which an account's first enhancement is free (migration 118). */
-export const FREE_FIRST_CHOICE: EnhanceChoice = 'quick';
 
 /** The choice a request names; anything else, or nothing, is the default. */
 export function enhanceChoiceOf(value: unknown): EnhanceChoice {
