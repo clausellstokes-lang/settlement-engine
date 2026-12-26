@@ -44,7 +44,32 @@ describe('the line under Settlement origin beside the founding', () => {
   test('a founding of the same kind keeps the row', () => {
     const line = "The road was here first. The settlement grew along its verge, and its news has always come on somebody else's cart.";
     expect(originBeside(line, { reason: 'grew along a major overland trade route' })).toBe(line);
-    expect(originBeside(line, { reason: 'was founded to work the rich mineral deposits here' })).toBe("The road runs past its doors, and its news comes on somebody else's cart.");
+    expect(originBeside(line, { reason: 'was founded to work the rich mineral deposits here' })).toBe('The road runs past its doors.');
+  });
+  /** What a road, a river or a harbour does on an open day; the words are the test's own. */
+  const TRAFFIC = /\bcomes? (?:in|through|on|to its)\b|\bcome and go\b|\btravellers\b|\bpassing through\b|\btrades? (?:goes|by)\b|\bhauling\b|\bcarries what\b|\bcargo\b|\bgoes by the tide\b|\blives by (?:its ships|the sea)\b|\bbusy roads\b/i;
+  test('a row of today names the ground and no traffic, whatever the crisis', () => {
+    for (const [, , today] of ORIGIN_OF_TODAY) expect(today.replace(/^A newcomer .*/, '')).not.toMatch(TRAFFIC);
+  });
+  test('no row tells of traffic under a siege, or of the road in a plague, whenever the crisis was laid', () => {
+    const ROAD = ['road', 'crossroads'];
+    for (const [pool, lines] of Object.entries(ORIGIN_POOLS)) {
+      if (pool.startsWith('isolated')) continue; // what reaches a place cut off is the food's page
+      for (const raw of lines) for (const reason of ['grew along a major overland trade route', 'was founded as a coastal trading port', 'developed around an important river ford', 'grew from a single household that others joined over the decades']) {
+        const line = raw.replace('{ground}', 'on the shore');
+        // the rows that the forge itself says under a siege tell what was always so
+        const always = /has always come on|stopped at long before|has always gone by (?:water|sea)|have traded by water|always traded by water|lived by the sea ever since|has a hand on everything/;
+        const shown = originBeside(line, { reason }, new Set(['under_siege']));
+        if (!always.test(shown)) expect(shown, `${pool}: ${line}`).not.toMatch(TRAFFIC);
+        const sick = originBeside(line, { reason }, new Set(['plague_onset']));
+        if (ROAD.includes(pool) && !always.test(sick)) expect(sick, `${pool}: ${line}`).not.toMatch(TRAFFIC);
+      }
+    }
+  });
+  test('an open road keeps its carts', () => {
+    const line = 'It stands beside the road. Carts come and go all day, and some stop for the night.';
+    expect(originBeside(line, { reason: 'grew along a major overland trade route' })).toBe(line);
+    expect(originBeside(line, { reason: 'grew along a major overland trade route' }, new Set(['under_siege']))).toBe('It stands beside the road.');
   });
   test('the pages read it, nothing stored moves, and a maker\'s own line stands', () => {
     const town = { name: 'Aldern', settlementReason: ['Sited on a route that was already worn deep before anyone built here.', 'A newcomer is noticed by the second day here, and asked what work they mean to do.'],
@@ -57,4 +82,14 @@ describe('the line under Settlement origin beside the founding', () => {
     const mine = { ...town, _userEdits: { settlementReason: true, 'history.founding.foundedBy': true } };
     expect(/** @type {any} */ (withHistoryShown(/** @type {any} */ (mine))).settlementReason).toEqual(town.settlementReason);
   });
+});
+
+test('a line the maker chose is the maker\'s, though it is a line of the tables: no crisis and no founding tells it again', () => {
+  const danger = 'There is news of approaching danger, and people disagree about what to do.';
+  const founders = 'a merchant consortium that needed a stopping place of its own';
+  const town = (/** @type {string[]} */ makersWords) => ({ name: 'Aldern', tier: 'town', stress: [{ type: 'monster_pressure' }], ...(makersWords.length ? { makersWords } : {}),
+    history: { founding: { reason: 'was founded to work the rich mineral deposits here', foundedBy: founders }, historicalEvents: [], currentTensions: [{ type: 'external_threat', description: danger, factions: [], plotHooks: [] }] } });
+  const read = (/** @type {string[]} */ own) => { const { history } = /** @type {any} */ (withHistoryShown(/** @type {any} */ (town(own)))); return [history.founding.foundedBy, history.currentTensions[0].description]; };
+  expect(read([])).toEqual(['a merchant consortium', 'Beasts and raiders are pressing on the place, and the people cannot agree on how to answer them.']);
+  expect(read([danger, founders])).toEqual([founders, danger]);
 });
