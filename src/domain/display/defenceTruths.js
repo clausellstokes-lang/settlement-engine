@@ -15,11 +15,9 @@ import { tradeRouteOf } from '../facts/terrain.js';
 import { atomHolds } from '../facts/factVocabulary.js';
 import { factsOf } from '../facts/factsOf.js';
 import { orderForceOf } from '../facts/orderForce.js';
-import { criminalStructureKeyOf, decidesOnCrime } from '../facts/criminalStructureKey.js';
-import { isCriminalInstitution, rivalRingsOf } from '../corruption.js';
+import { noGangHere, smallDealingKind, smallDealingOnly, smugglersOnly } from '../facts/smallDealing.js';
 import { tollTakenHere } from '../facts/tollTaken.js';
 import { strategicValueNamed } from './strategicValuePrinted.js';
-import { weighedRecord } from '../seat/governmentRecord.js';
 import { standingDefenseForces } from '../institutions/defenseInstitutionBuckets.js';
 import { liveInstitutions } from '../institutions/institutionRoster.js';
 import { institutionDisplayNameShownIn } from './institutionDisplayNameShown.js';
@@ -139,38 +137,7 @@ export function lawFearedHere(r) {
 }
 
 // ── 2: A FEW DEALERS ARE NO GANG ──
-/** A house of a gang or a guild of thieves, by its stored name; and one of smugglers, who work routes and hold no streets. */
-const GANG = /\bgangs?\b|thieves|criminal factions|underground(?! network)|syndicate/i;
-const SMUGGLERS = /smuggl|underground network/i;
-/**
- * Whether the loose crime here is nobody's gang: the structure reads "semi-organized", no gang or guild stands, no two rings are rivals, and no
- * criminal power is strong enough to decide what crime goes on.
- * @param {Rec} r @returns {boolean}
- */
-export function noGangHere(r) {
-  if (criminalStructureKeyOf(r) !== 'semi-organized') return false;
-  const seats = weighedRecord(r)?.powerStructure?.factions || [];
-  return !standing(r).some((n) => GANG.test(n)) && !rivalRingsOf(seats, liveInstitutions(r)) && !seats.some(decidesOnCrime);
-}
-/** No gang, and smugglers. @param {Rec} r @returns {boolean} */
-export const smugglersOnly = (r) => standing(r).some((n) => SMUGGLERS.test(n)) && noGangHere(r);
-/** No gang and no smugglers: a few people's small dealing. @param {Rec} r @returns {boolean} */
-export const smallDealingOnly = (r) => !standing(r).some((n) => SMUGGLERS.test(n)) && noGangHere(r);
-
-/** A house, or a tie, that deals in goods. A smuggling house works routes (`SMUGGLERS`), so it is none of these. */
-const DEALS_IN_GOODS = /\bfence\b|pawnbroker|bandit|black market/i;
-const GAMBLING = /gambl/i;
-/**
- * What the few people of a small dealing (`noGangHere`) do: they smuggle, they deal in goods, they live by gambling, or neither is all of it (houses of
- * several kinds, or of another kind, or none by name). @param {Rec} r @returns {'routes' | 'goods' | 'gambling' | 'other'}
- */
-export function smallDealingKind(r) {
-  if (standing(r).some((n) => SMUGGLERS.test(n))) return 'routes';
-  const houses = liveInstitutions(r).map((i) => ({ name: String(i?.name ?? ''), crime: isCriminalInstitution(i) }))
-    .filter(({ name, crime }) => crime || DEALS_IN_GOODS.test(name) || GAMBLING.test(name));
-  if (!houses.length) return 'other';
-  return houses.every(({ name }) => DEALS_IN_GOODS.test(name)) ? 'goods' : houses.every(({ name }) => GAMBLING.test(name)) ? 'gambling' : 'other';
-}
+export { noGangHere, smugglersOnly, smallDealingOnly, smallDealingKind };
 
 // ── 3: THE WAY IN BY WATER ──
 /** The two houses at the water that the institutions' home does not count among the docks. */

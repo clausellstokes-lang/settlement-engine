@@ -20,7 +20,7 @@ import { defenceOf } from '../facts/defence.js';
 import { powerOfRow } from './majorPowers.js';
 import { isCriminalPower } from '../people/allegiance.js';
 import { nobodyGoverns } from '../people/seatKeeper.js';
-import { noGangHere, smallDealingKind } from '../display/defenceTruths.js';
+import { noGangHere, smallDealingKind } from '../facts/smallDealing.js';
 
 /** @typedef {Record<string, any>} Rec */
 /** @typedef {{ kept: boolean, held: boolean, empty: boolean, broken: string | null, occupied: boolean }} TieGround */

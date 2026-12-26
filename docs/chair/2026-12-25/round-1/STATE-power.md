@@ -10,7 +10,7 @@ and `lane/slips-defence-2026-12-25` at 0b291034 (its houses of crime are asked f
 1. Cured, `ownLineHolds.js :: ownLineShown`: a power near the ruler's strength, one of the three strongest, or one the hall cannot act without (at odds with it, taking no orders, or with
    people in the hall bought) goes without "They have a say on only a few matters ..."; the rest of its line stands. Print only.
 2. Cured: `dossier/seatHead.js :: governmentLineShown` is the one reader for the page, the book, the journal and the exports (`display/governmentHead.js`).
-3. Cured, `tieGround.js :: smallCrime`: a small dealing is one where no gang and no guild of thieves stands (`defenceTruths.js :: noGangHere`) and the two powers are in no open conflict; the
+3. Cured, `tieGround.js :: smallCrime`: a small dealing is one where no gang and no guild of thieves stands (`facts/smallDealing.js :: noGangHere`, moved letter for letter out of `defenceTruths.js`, which hands it on: the ties are read on the first paint) and the two powers are in no open conflict; the
    few are told by what they do (`smallDealingKind`). Where there is more, the forge's own line of the hunt stands.
 4. Cured: `people/seatKeeper.js :: nobodyGoverns` is the one question of a line that says that nobody governs; a regency answers it with no. The ties, the government's line and the account of
    who governs ask it. An empty seat leads no hunt while the Military makes arrests; with no force nobody is sent.
@@ -34,6 +34,7 @@ New rules, 3.1 to 3.8, stand in `tests/helpers/whoRulesPages.js` and are asked o
 set to the new truth, the reason beside each: a hunt of a gang with a small share (1.1), a regency (1.2), soldiers under the occupiers (2.1).
 
 ### Left for after the opening
+- "They are always at the table, but cannot set their own terms." of a power whose share is above the ruler's.
 - "Its influence is advisory" of a magical power above the ruler but not among the two strongest.
 - Merchants who "keep the rules that suit" while the occupiers rule and people no longer follow the seat: a doubt, not a fault shown.
 - A crisis's other government over an empty seat (a council of war laid on a regency) is told as a regent's in the account of who governs: three changes in a row.
