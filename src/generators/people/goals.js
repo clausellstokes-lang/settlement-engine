@@ -52,7 +52,7 @@ import { filterDeclared, lineText, resolveSibling } from '../../domain/facts/dra
 import { factsOf } from '../../domain/facts/factsOf.js';
 import { notePresumption, withPresumptionLedger } from '../../domain/facts/presumptionLedger.js';
 import { magicOf } from '../../domain/facts/magic.js';
-import { goodNeededNotBroughtIn, goodsNeededNotBroughtIn, goodsOfNeedBroughtIn, landNeedsOf, needListOf } from '../../domain/facts/needNotBroughtIn.js'; // FAULTS-NEED item 2 (11e.wantBuy): the page's need list
+import { goodNeededNotBroughtIn, goodsNeededNotBroughtIn, goodsOfNeedBroughtIn, landNeedsRead, needListOf } from '../../domain/facts/needNotBroughtIn.js'; // FAULTS-NEED item 2 (11e.wantBuy): the page's need list
 import { allegianceOf, criminalHousesOf, criminalPowersOf, organizedCrimeOf } from '../../domain/people/allegiance.js';
 import { sharesPower } from '../../domain/facts/sharedPower.js'; // GR1: a wording held twice is never held by two of one power where another is free
 import { NPC_GOAL_SIBLINGS, SIEGE_GOALS, STRESS_GOAL_OVERRIDES, stressBucketOf } from '../npcGenerator.js';
@@ -340,12 +340,12 @@ export function goalContextOf(settlement, cards, relationships) {
   const stresses = stressTypes.length ? stressTypes : (stressType ? [stressType] : []);
   /** @type {ReturnType<typeof factsOf> | null} */
   let facts = null;
-  /** The record's need list, worked out once. @type {string[] | null} */
-  let needs = null;
-  const needList = () => (needs ??= needListOf(settlement));
-  /** The land's part of it alone, which the draw reads (ROUND 2, wealth). @type {string[] | null} */
+  /** The land's part of the need list alone, which the draw reads (ROUND 2, wealth), worked out once. @type {ReturnType<typeof landNeedsRead> | null} */
   let ofTheLand = null;
-  const landNeeds = () => (ofTheLand ??= landNeedsOf(settlement));
+  const landRead = () => (ofTheLand ??= landNeedsRead(settlement)), landNeeds = () => landRead().land;
+  /** The record's need list, built on it once. @type {string[] | null} */
+  let needs = null;
+  const needList = () => (needs ??= needListOf(settlement, landRead()));
   return {
     view, houses, houseByName, famKey, rosterByFamily, chains, chainsByHouse, depsByHouse, crimHouseNames, crimPowers, powers, strengthOf, byId, ties, workOf: (/** @type {Rec} */ card) => officeAsHeld(personShownOf({ powerStructure: settlement.powerStructure, npcs: cards }, card)), // R90: the ruler's work is the title
     isolation: iso.applicable === true && ISOLATION_STATUSES.includes(str(iso.status)),

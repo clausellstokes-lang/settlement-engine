@@ -273,18 +273,17 @@ function ownCommodities(record, eco) {
 /**
  * THE NEED LIST, label by label (`importsAsPrinted(record).needed`).
  * @param {unknown} record the settlement record
+ * @param {ReturnType<typeof landNeedsRead>} [read] the land's part, where the caller has worked it out already
  * @returns {string[]} the raw items, in the record's order
  */
-export function needListOf(record) {
-  const { land, arriving } = landNeedsRead(record);
+export function needListOf(record, read) {
+  const { land, arriving } = read ?? landNeedsRead(record);
   return withHouseWants(houseWantsOf(record, arriving), land);
 }
 
-/** The land's own part of the list: what a place like this lacks, whoever works here. The people's goals are drawn on it (`generators/people/goals.js`). @param {unknown} record @returns {string[]} */
-export const landNeedsOf = (record) => landNeedsRead(record).land;
-
-/** @param {unknown} record @returns {{ land: string[], arriving: string[] }} */
-function landNeedsRead(record) {
+/** The land's own part of the list: what a place like this lacks, whoever works here. The people's goals are drawn on it (`generators/people/goals.js`), and
+ * what is brought in beside it. @param {unknown} record @returns {{ land: string[], arriving: string[] }} */
+export function landNeedsRead(record) {
   if (!record || typeof record !== 'object') return { land: [], arriving: [] };
   const r = /** @type {NeedRecord} */ (record);
   const res = /** @type {{ imports?: unknown, gaps?: unknown } | null | undefined} */ (r.resourceAnalysis);
