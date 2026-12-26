@@ -67,6 +67,31 @@ B. A quarrel's matter is asked of one side only. Cured in the table alone (`conf
 THE FIRST NINETEEN, AFTER A CHANGE. Each was asked again of settlements that were changed once through the one door, in ten kinds of change, under every crisis and under
 none (`round1CrisisAfter.test.js`). They hold as they were built; the sweep is red on the start commit.
 
+## The eight points after that reading
+
+1. Cured. A hired company that the occupiers allow no work, where it is the only force (`guardLineUnderTheLaw.js :: hiredLineShown`): the line on order, the court's
+   sentence and the gates' sentence name it no more, whichever way the guard's paragraph opens. The gates are answered last (`gatesAndTheWater`), after a player's page has answered
+   the clause on the ways in by the houses it shows. The same reader answers for a charter hall alone in a siege that has stopped its bounties: the same fault, found
+   beside it. In a siege a hired company works, and its lines stand. The safety line on a company that behaves like a gang is answered as the one on its pay was.
+2. Cured in the same reader: the merchants' own companies, beside a garrison or a watch and without one.
+3. Cured. `crisisSummaryVantage.js :: localForceServes`: "the local force does it under their eye" is said where a garrison or a watch stands, or a militia that the
+   guard's paragraph names. A levy of the households and an idle company have the earlier line.
+4. Cured. `src/domain/crisis/crisisStory.js` is the one reader of a crisis's own account. The Crisis page, the Overview of a player's page and of a shared copy, the
+   search, the book, the quick guide, the chronicle and the old summary page ask it.
+5. Cured. "A broken betrothal" is a matter of the noble houses and of those who trade; whoever only governs is no side to it. THIS MOVES WHICH QUARRELS ARE DEALT AT
+   A BIRTH: a pair that could be given this matter and now cannot is given another, with its stakes and its hook, by the same one draw. Beside the same births without
+   this work nothing else in the record moved.
+6. Cured. The map's glance asks `churchLineShown`, which leaves a maker's own line as it is written. The one call and its import.
+7. Done. `crisisCastSeatAndAccess.test.js` has the reason beside each seed, and a born place whose rival outweighs a held seat. The three tests of daily life
+   have their own rules again (`tests/helpers/resentmentRules.js`, and a table in `dailyLifeOutsiderUnspokenRecent.test.js`).
+8. The row stands under "For the close".
+
+Each of 1 to 5 has its row in the faults helper and its births in the sweeps, as the button sends them and after a change; two changes are new there: an occupation laid on
+a place, and the garrison, the watch and the militia taken out one by one.
+
+Left: a place whose garrison, watch, militia and companies are all taken out by hand, and whose walls stand, is still told of "the local guard" by the guard's paragraph.
+No birth of this lane had it, no crisis is needed for it, and it is not of these eight.
+
 ## Every new sentence
 
 1. "The hired companies are still in {settlement}, but the occupiers allow them no work." Defence, the forces. (the chair's)
@@ -131,10 +156,19 @@ none (`round1CrisisAfter.test.js`). They hold as they were built; the sweep is r
 53. "Those who would stand here might turn away raiders, but not an army." The same.
 54. "Embattled region. Fortification stands, but the pressure on it never lets up." Defence, the weak points.
 55. "without them, being set on arms buys little safety." The outlook, set on arms without defences.
+56. "There is no standing guard, and the siege has stopped the bounty work of the charter hall." Defence, the guard; a city's guilds stand in it by their own name.
+57. "{The merchant guilds} keep their own mercenary companies beside the {force}, but the occupiers allow them no work." The same.
+58. "{The merchant guilds} maintain their own mercenary companies, but the occupiers allow them no work." The same.
+59. "Offenders are tried at the court and held in the prison." The same.
+60. "Offenders go before the court; there is nowhere to hold them after." The same.
+61. "Everyone who comes by road comes through the gates." The same.
+62. "Smugglers have ways in beneath the walls." The same.
+63. "The walls leave few ways in." The same.
+Two sentences that the safety line had already stand in a new place: "There is no guard worth the name." and "There is no law enforcement to speak of."
 
 ## What is next
 
-Nothing is open on this lane. For the chair: the recorded surfaces and the closed lists below, the figure of class 19, and the engine bundle, which is made anew at the joining.
+Nothing is open on this lane. For the chair: the row under "For the close", the recorded surfaces and the closed lists below, the figure of class 19, and the engine bundle, which is made anew at the joining.
 A settlement that is already saved keeps the people a crisis cast, the wants that were written for them, and its quarrels, until a change deals them again.
 
 ## What is red and why
@@ -163,9 +197,26 @@ Closed lists, with the rows this lane moves. None of them was edited:
   company that "protects those who pay it" (the stored line, read to be replaced); threatAssessment.js, "The defenders are short of arms."; defenceLineDisqualifiers.js, the
   first words of two lines of the war, by which the table names them.
 - tests/lint/presumptionClasses.register.json. New: defenceLineDisqualifiers.js, the first words "Fresh repairs show on".
-- scripts/census/pool-dominance.register.json. FOR THE CHAIR: `record:conflicts.plotHooks`, the five commonest hooks of a quarrel, stands over its ceiling. A matter that asks both
-  sides is offered to fewer pairs, so the hooks that remain come up more often. The ceiling can move, or matters
-  can be added for the pairs that have few. Lower than its row now: the stress lines' sibling set. Gone: the line roles' `target`.
+- the same register, after the eight points: guardLineUnderTheLaw.js again, five literals. "The mercenary company behaves like one more gang." is the stored line, read to be
+  replaced; "There is no law enforcement to speak of.", "but the occupiers allow them no work.", "Smugglers have ways in beneath the walls." and "The walls leave few ways
+  in." are said only in place of a line that named the same thing.
+- scripts/census/pool-dominance.register.json. `record:conflicts.plotHooks`: see "For the close". Lower than its row now: the stress lines' sibling set. Gone: the line
+  roles' `target`.
+
+After the eight points: the tests that name a touched file, the lane's own list, and every test of tests/lint, tests/architecture and tests/build but the closed one were run on
+this tree, and every red one again on a second tree at 50350264, the lane before them. Names and messages were laid side by side: no name is red here that is not red there. Four
+tests in three files ran out of time under the load (`ui/townPagesAddingActions`, `ui/whatChangesFollows`, `generators/defenceClaimWriters`) and are green alone. The size of
+the generation worker's bundle can be read only where there is a build; the joined copy stands far over its ceiling. The spies' fence is green, its number unmoved.
+`docs/content/wiring-census.json` was made anew by its script: it counts one source file more.
+
+## For the close
+
+| Row of scripts/census/pool-dominance.register.json | Ceiling | Found | Found again on the second set |
+|---|---|---|---|
+| `record:conflicts.plotHooks`, the five commonest hooks of a quarrel | 0.1441 | 0.1810 | 0.1683 |
+
+Measured by `tests/lint/poolDominance.walker.test.js` on this lane's last tree. A matter that asks both sides is offered to fewer pairs, so the hooks that remain come up more
+often. The ceiling is left as it is; the chair raises it.
 
 ## A slip of this lane's own
 

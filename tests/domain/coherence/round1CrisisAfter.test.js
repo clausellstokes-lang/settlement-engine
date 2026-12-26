@@ -35,8 +35,7 @@ test('changes of every kind were made', () => {
 });
 test('every sentence of a company or a hall left alone and idle is met', () => {
   const said = pages.filter((p) => p.kind === 'without its force').map((p) => p.guard).join('\n');
-  for (const line of ['the occupiers allow the hired company no work.', 'mercenary companies, but the occupiers allow them no work.', 'the siege has stopped the bounty work of', ' Offenders are tried at the court',
-    ' Offenders go before the court;', ' Everyone who comes by road comes through the gates.', ' Smugglers have ways in beneath the walls.']) expect(said).toContain(line);
+  for (const line of [/occupiers allow the hired company no work/, /mercenary companies, but the occupiers/, /siege has stopped the bounty work/, /Offenders are tried/, /Offenders go before/, /comes through the gates\./, /\. Smugglers have ways in/]) expect(said).toMatch(line);
 });
 test.each(FAULTS)('%s', (_name, crises, fault) => {
   const told = pages.filter((p) => !crises || crises.some((c) => p.crises.has(c)));
