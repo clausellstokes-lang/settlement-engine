@@ -3,6 +3,42 @@
 Lane: lane/r3-crises-2026-12-26, cut from the joined copy at 9211ccf9. No pull request, by the order.
 Field: the five crises no round had read (recently_betrayed, infiltrated, insurgency, slave_revolt, wartime), two crises at once, and a crisis taken away again.
 
+## STOPPED 07:25 UTC, 2026-12-26
+
+All work was stopped by the chair. Whoever goes on needs only this file, crises.md beside it, and docs/chair/2026-12-25/round-2/ORDER.md.
+
+### Finished and proved
+- The reading, the list (crises.md) and crises.mjs, which forges and changes the settlements that were read.
+- The cures of classes 1 to 43, at commits 53b9e60538 and ff4ced4aa5; the joined copy is in at its head 096f81229c.
+- Their sweeps, tests/domain/coherence/round3Crises.test.js and round3CrisesChanged.test.js: written red on 9211ccf9 and green here for the helper's questions 1 to 40. Types, strict types and lint: green at ff4ced4aa5 (the push hook).
+- Compared with the start commit on seven of the settlements that were read, the stored record moved in the words of a tie (class 19) and in nothing else. That is a look at seven, no proof.
+
+### Half done
+1. The questions 41 to 46 in tests/helpers/round3CrisesFaults.js and the births added for them at the end of TOWNS in round3Crises.test.js were run by hand, by a script outside the repository, and not yet as the test files. Run both files again on this head and on 9211ccf9: `npx vitest run --maxWorkers=2 tests/domain/coherence/round3`.
+2. The named tests of the touched files against the start commit: started twice, never finished (the machine ran out of memory with a type check beside three workers). NO RESULT IS KNOWN. Expect reds where a test holds an old sentence letter for letter; "New words" below says each new one.
+3. Not asked at all yet: tests/property/espionageRiderDormancyFence.test.js, the recorded settlements and view models, the build, boot-smoke, the ring check, the lists that only shrink.
+4. The time of each sweep file alone (it must stay under a minute; two at once beside other work took longer).
+
+### What was to come next, in this order
+1. Point 1 and the fence. 2. The named tests in eight parts, two workers, nothing beside them; then the red files over 9211ccf9 in a second worktree. 3. Set the tests whose ground was changed on purpose to the new sentence, with one line of reason. 4. Fetch and merge the newest head of lane/join-7-2026-12-25, run the sweeps again. 5. Build, boot-smoke. 6. The end commit, "R3 CRISES END:".
+
+### Red, and why
+Nothing is known to be red. That is because the named tests have not been read, not because they are green.
+
+### Open questions, each with advice
+- The claimants of an empty seat and the creditor's agent stay when their crisis is taken away (see "For the owner", 2). Advice: let them stay; they are members of a standing power by the rule in src/generators/people/crisisPeople.js.
+- src/data/powerSays has lines that contradict a betrayal without a known culprit and an infiltration nobody knows of (crises.md, "After the join"). The order leaves that folder alone. Advice: ask the owner, for a reader meets them on the Power page.
+- The six questions in THEIRS (the helper) wait for other lanes. Advice: when those lanes are joined, empty THEIRS and run the sweeps; a question that is red then is open again.
+- An occupation laid on a settlement can name the old government wrongly in the pressure line (question 35). Seldom, and its root was not found. Look first at src/generators/narrativeGenerator.js :: townsRulersOf.
+
+### The chair's words for this lane that stand nowhere else on it
+- The second half: merge the joined copy's newest head before the last run, and again before the end; what the other lanes cured falls off the list. A class whose root lies in a file that a lane still at work holds waits under "After the join", unless the cure is one line there.
+- Musts first: a line that is plainly false, a page that breaks, a maker's word that is lost, a contradiction a reader meets on the first pages.
+- Each class ends with its sweep over fresh births and changed settlements, under a minute a file, red on the start commit.
+- src/pdf is being given a new look by three other lanes: a fault that stands only in the book goes into the list and is not cured here.
+- Words are cured, not figures; no draw moves; nothing new is built. What is more than words stands under "For the owner".
+- The last commit begins "R3 CRISES END:". The closing message has at most 30 lines: first what is still wrong, then the classes with their share before and after, which stand there and nowhere on the lane. After it a second chair reads the lane: docs/chair/2026-12-26/reads/BOARD.md on lane/reads-2026-12-26.
+
 ## What stands
 - crises.mjs beside this file forges sixteen settlements of the field and changes twelve of them. Their pages were read, one reader each.
 - crises.md beside this file: the classes, their roots, the cures meant.
@@ -62,7 +98,7 @@ Field: the five crises no round had read (recently_betrayed, infiltrated, insurg
 
 ## For the owner
 1. Who stirs a crisis, who gains by it and who wavers may be another person than before, in a settlement forged from now on: whoever holds the seat gains nothing by the seat's weakness, and neither the ruler nor an occupier's officer wavers. No draw moves.
-2. The hidden person whom an infiltration brings leaves with it, as the inquiry's leader and the newcomers' speaker already do. Two more kinds stay as they were, by the rule that a member of a standing power is that power's own: the claimants whom an empty seat brings stay as lords, and the creditor's agent as a merchant. If they too should leave when the crisis is taken away, say so.
+2. Everybody whom an infiltration brings leaves with it, as the inquiry's leader and the newcomers' speaker already do. Two more kinds stay as they were, by the rule that a member of a standing power is that power's own: the claimants whom an empty seat brings stay as lords, and the creditor's agent as a merchant. If they too should leave when the crisis is taken away, say so.
 
 ## Red, and why
-Being read.
+See STOPPED, at the head.

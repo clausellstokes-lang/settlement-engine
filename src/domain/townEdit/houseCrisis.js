@@ -420,7 +420,7 @@ function applyCrisis(add, settlement, change, saved = settlement) {
   const seatThen = rec(rec(before.powerStructure).seat);
   const occupier = seatThen.kind === 'occupation' ? seatPowerOf(/** @type {any} */ (before)) : null;
   const brought = (/** @type {string} */ name) => name === occupier || isPowerOfACrisis(String(bornNameOf(name))) || (!seatThen.kind && CRISIS_ROWS.stays.includes(String(bornNameOf(name))));
-  // ROUND 3, crises (1): the one an infiltration brings carries no mark of the crisis, which a reader's copy would tell; the forge's own id says who it is (crisisPeople.js)
+  // ROUND 3, crises (1): one whom the crisis brought without its mark (crisisPeople.js) leaves with it as the others do
   const unseen = add ? '' : veiledCardIdFor(String(settlement._seed ?? ''), `crisis_${type}_1`);
   /** @type {Array<[string, string]>} */
   const leaving = [];

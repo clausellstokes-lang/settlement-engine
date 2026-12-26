@@ -6,7 +6,7 @@ Sixteen settlements in states nobody had read (the five crises, eight pairs and 
 
 ## A crisis taken away
 
-1. (must) THE PERSON A CRISIS BROUGHT STAYS WHEN IT GOES. The hidden person of an infiltration carries no mark of the crisis, for the mark would tell a reader who it is, and the removal looks for the mark alone. Shows on People, Ties, Plot hooks. Root: src/domain/townEdit/houseCrisis.js, the loop of who leaves. Cure: the forge's own id of such a person (crisisPeople.js) is asked too.
+1. (must) THE PERSON A CRISIS BROUGHT STAYS WHEN IT GOES. One of the people an infiltration brings carries no mark of the crisis, and the removal looks for the mark alone. Shows on People, Ties, Plot hooks. Root: src/domain/townEdit/houseCrisis.js, the loop of who leaves. Cure: whoever the forge made for the crisis leaves with it (crisisPeople.js).
 2. (must) A SECRET THAT ONLY THE CRISIS TAKEN AWAY CAN BEAR STAYS. A line for the siege stands in the famine's table, and the removal asks the table of the crisis that goes. Shows on People. Root: src/domain/townEdit/goneWords.js :: linesOfCrisis. Cure: every table's line that needs the crisis is its line. Where a secret is dealt again, a line another person holds is not given twice.
 3. (should) "WITH THE SEAT ITSELF IN DISPUTE", WHERE NOBODY CLAIMS THE SEAT. The one who would come to terms is said so whenever the right to rule is doubted; after an empty seat is filled it reads as left over. Shows on Crisis, Plot hooks. Root: src/domain/crisis/crisisCast.js, the two treater reasons. Cure at the print (crisisHooks.js :: castReasonShown): the words the other parts use for that doubt.
 
