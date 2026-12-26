@@ -90,7 +90,8 @@ const ACCEPTANCE = [
   ['r2r-town-16', 'Religion:Hostile', "Religion:Hostile outside the faith’s own houses"],
   ['r2r-town-1', 'Religion:Wary', "Religion:Wary outside the faith’s own houses"],
 ];
-const ACCEPTANCE_KEEP = [['r2r-village-3', 'Religion:Hostile'], ['r2r-city-36', 'Religion:Hostile']]; // no religious supplier
+// round 1, magic: were village-3 and city-36, whose own clergy work magic by prayer
+const ACCEPTANCE_KEEP = [['r2r-city-27', 'Religion:Hostile'], ['r2r-city-29', 'Religion:Hostile']]; // no religious supplier
 // [seed, chain id, the state that must not print, the state that prints instead]
 const SIEGE_CHAINS = [
   ['r2s-under_siege-hamlet-0', 'tavern_social', 'operational', 'impaired'],

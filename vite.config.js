@@ -715,6 +715,12 @@ export const FIRSTPAINT2_LAZY_DOMAIN = [
   // (tests/architecture/engineCoreLazyEdge.test.js reddened on the edge). Its importers: facts/factsOf.js and display/solvencyShown.js
   // (a re-export), neither eager. @guarded-by tests/architecture/engineCoreLazyEdge.test.js.
   '/src/domain/facts/nothingLaidBy.js',
+  // MAGIC TOLD ONE WAY (2026-12-25). THE SAME PREMISE: the one reader of the magic at hand and the crimes said by it are leaves of
+  // facts/factsOf.js and of the forge's safety lines, and both read facts/magic.js (pinned here). By the derivation they rode
+  // `engine-shared-lazy`, which then waited for this chunk while this chunk waits for it, and the built site did not start.
+  // @guarded-by tests/build/bootSmoke.test.js (stage 1).
+  '/src/domain/magicAtHand.js',
+  '/src/domain/crimeOfMagic.js',
   // THE CAST AND THE QUARRELS (2026-12-24). THE SAME PREMISE: a generator imports each of these three, so the derivation seeded them, and
   // walked from them through facts/factsOf.js and display/governanceAccount.js (pinned here) into the first page's own list: the fortune
   // law, its merits and data/crisisServices.js with them. Left to `engine-shared-lazy` they made that chunk wait for this one, which waits

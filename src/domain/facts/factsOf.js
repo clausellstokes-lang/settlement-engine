@@ -147,6 +147,10 @@ export function factsOf(record, options = {}) {
     get heresy() { return heresyStanceOf(record); },
     /** FAITH-CURE AR-15b: someone here works magic, by the Arcane Support row's census (`magicReliance.js :: magicPractitioners`) */
     get magicPractitioner() { return magicPractitioners(/** @type {import('../magicReliance.js').MagicRelianceSource} */ (record)).length > 0; },
+    /** somebody who is no healer works magic here: a house of mages or a person (`magicAtHand.js :: casterHere`) */
+    get caster() { return casterHere(record); },
+    /** how much magic is at hand here: none, little, some or plenty (`magicAtHand.js :: magicAtHandOf`) */
+    get magicAtHand() { return magicAtHandOf(record); },
     /** BAR4-CORPUS-DEF (D2): goods the town lives on arrive by magic, an isolated route's needs met (`magicSupply.js`) */
     get magicSupply() { return magicSupplyOf(record); },
     /** BAR5-MAGIC (rule 1a): the reliance reading the page prints, one of none · present · relied-upon · integral */
@@ -334,4 +338,5 @@ import { foodProductionOf } from './foodProduction.js'; // CLOSE-7 THE MIRROR (R
 import { nothingLaidByShown, deepReservesShown } from './nothingLaidBy.js';
 export { withSurvivalBand } from './nothingLaidBy.js'; // S-D: re-exported for the guard assessment's purse lines (safetyProfile.js) // SURVEY S-B (S-B-1): at the END, no line above moves
 import { foodBroughtInOf } from './foodBroughtIn.js'; // at the END, no line above moves
+import { casterHere, magicAtHandOf } from '../magicAtHand.js'; // who works magic here and how much is at hand: at the END, no line above moves
 import { loweredByCrisisOf } from '../display/prosperityInCrisis.js'; // at the END, no line above moves

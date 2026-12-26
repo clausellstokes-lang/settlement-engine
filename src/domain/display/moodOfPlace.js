@@ -54,7 +54,7 @@ const STANDS = Object.freeze([
   [/\bHooves and wheels fill the road\b|\bPilgrims caught here by the siege crowd the stalls\b/, ['busy']],
   [/\bDownwind of the tanning pits the air turns sharp\b|\bYou smell the tannery long before\b|\bHides are drying on frames, and they stink\b|\bA sour reek drifts over the rooftops\b|\bThe reek of the tanning pits hangs\b|\beverything smells of the pits\b/, ['foul']],
   [/\bThe lane is all hoofprints and dung\b|\band the pens stink\b|\bA fine grey dust from the workings settles on every doorstep\b|\bthe dust of fired clay is on everything\b/, ['foul']],
-  [/\bAn upper [w]indow glows faintly\b|\bA lamp that burns without oil\b|\bdone here that the air prickles\b|\bMagic is a trade in\b|\bMagic is still a trade in\b|\bSigils are scratched into door frames\b|\bwalk round a chalked circle\b|\btalk about spells as plainly\b/, ['strange']],
+  [/\bAn upper [w]indow glows faintly\b|\bA lamp that burns without oil\b|\bdone here that the air prickles\b|\bMagic is a trade in\b|\bMagic is still a trade in\b|\bSigils are scratched into door frames\b|\bwalk round a chalked circle\b|\btalk about spells as plainly\b|\bin a colour no lamp gives\b|\bscrubbed a chalked circle\b|\bA single sign offers enchanting\b|\bwhen somebody mentions a spell\b/, ['strange']],
   [/\bThings still grow wrong on one patch\b|\bolder stones shimmer faintly\b|\ba tree twisted out of all shape\b/, ['strange']],
   // the law and the danger
   [/\band people stop talking near them\b|\bread aloud to a silent crowd\b|\bkeep their eyes down and speak low\b/, ['hushed']],

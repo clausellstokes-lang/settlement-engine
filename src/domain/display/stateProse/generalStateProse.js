@@ -83,7 +83,7 @@ import { generalStateProseCandidates } from './generalStateProseCandidates.js';
 import { legibilityRung } from './legibilityRung.js'; import { craftReasonCorpus } from './craftWorkshopLine.js'; // PDF-CURE AR-14e
 import { powerNameInSentence, powerSentenceName, withBornPowerLine, withPossessiveTurnedLine } from '../powerSentenceName.js'; // d2's pools: a simpler base name's words
 import { wallsAnswered } from '../../defense/defenseFacts.js';
-import { defenceOf } from '../../facts/defence.js';
+import { defenceOf } from '../../facts/defence.js'; import { learnedHouseStands } from '../../magicAtHand.js';
 import { bankByName, marketOf } from '../../facts/market.js';
 import { crisisAnswered } from '../../crisis/crisisFacts.js'; import { printedRuleNameOf, ruleSaidOf } from '../../seat/seatRead.js'; import { withRulerPronouns } from './rulerPronouns.js';
 import { foodGapCounts } from '../../facts/foodGap.js'; import { factsAnswered } from '../../facts/factsAnswered.js'; import { shapeYieldingKey } from '../../facts/shapingEvent.js'; // BAR4-HISTORY T1-SHAPE
@@ -1298,7 +1298,7 @@ export function institutionsPoolKey(inst, record = undefined) {
     : inst.hasMilitaryInst === true || inst.hasNavy === true || inst.hasWatch === true;
   const key = (inst.hasCourtSystem === true && inst.hasPrison === true) ? 'ADMINISTERED'
     : paidHands ? 'GARRISONED'
-      : inst.hasMagicInst === true ? 'LETTERED'
+      : inst.hasMagicInst === true && (!defence || learnedHouseStands(record)) ? 'LETTERED'
         : (inst.hasGranary === true || hasHospital) ? 'PROVISIONED'
           : 'BARE';
   return CORPUS['DS-GEN-17'].pools[key] ? key : null;

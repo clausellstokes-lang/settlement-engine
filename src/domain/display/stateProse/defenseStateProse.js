@@ -2170,7 +2170,8 @@ export function defenseMagicDependencyProse(settlement, options = {}) {
   // relied-upon or integral reads "depends on magic", anything else does not, so this sentence
   // and the Magic tab's reading cannot disagree.
   const poolKey = settlement
-    ? magicDependencyPoolKey(reliesOnMagic(settlement), hasNamedMagicChain(chains), noMagicHere(settlement))
+    // where the whole place leans on magic ("Integral") the line speaks of the whole, never of one trade that would yield less
+    ? magicDependencyPoolKey(reliesOnMagic(settlement), hasNamedMagicChain(chains) && relianceShownOf(settlement) !== 'integral', noMagicHere(settlement))
     : null;
 
   const reliance = poolKey

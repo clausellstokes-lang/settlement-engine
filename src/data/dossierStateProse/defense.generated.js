@@ -6209,7 +6209,7 @@ export const DOSSIER_STATE_PROSE_DEFENSE = /* #__PURE__ */ Object.freeze({
         },
         {
           "angle": "ledger",
-          "text": "{settlement} relies on the wizard's tower against magic, and would lose that defence if the wizard left.",
+          "text": "{settlement} relies on the wizard's tower for most of its defence against magic.",
           "slots": [
             "settlement"
           ],
@@ -6331,7 +6331,7 @@ export const DOSSIER_STATE_PROSE_DEFENSE = /* #__PURE__ */ Object.freeze({
       "ARCANE: practitioners": [
         {
           "angle": "street",
-          "text": "Practitioners of the arcane at {settlement} are called on when the town is threatened.",
+          "text": "When {settlement} is threatened, it calls on whoever works magic there.",
           "slots": [
             "settlement"
           ],
@@ -6339,7 +6339,7 @@ export const DOSSIER_STATE_PROSE_DEFENSE = /* #__PURE__ */ Object.freeze({
         },
         {
           "angle": "ledger",
-          "text": "{settlement} counts a few practitioners of the arcane among its defenders, though none of them is bound to stay.",
+          "text": "Whoever works magic at {settlement} counts among its defenders, though nobody is bound to stay.",
           "slots": [
             "settlement"
           ],

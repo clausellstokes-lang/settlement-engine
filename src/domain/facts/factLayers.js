@@ -118,6 +118,8 @@ export const LEAVES = Object.freeze({
     note: 'it reads the live roster\'s drawn services and the defence home\'s `hospital` and `healer` (which bundle the economy as every defence atom does), and, since FAITH-CURE AR-15, `sickCare.js :: clergyCareOf` over the faith reading and the ruler\'s kind: the cast, so layer 4',
   }),
   magicPractitioner: home('magicPractitioner', 4, ['institutions', 'npcs']), // FAITH-CURE AR-15b: the Arcane Support row's census (`magicReliance.js :: magicPractitioners`)
+  caster: home('caster', 4, ['config', 'institutions', 'npcs']), // somebody who is no healer works magic here (`magicAtHand.js :: casterHere`)
+  magicAtHand: home('magicAtHand', 4, ['availableServices', 'config', 'defenseProfile', 'economicState', 'institutions', 'npcs']), // how much magic is at hand (`magicAtHand.js :: magicAtHandOf`)
   heresy: home('heresy', 4, ['economicState.safetyProfile']), // FAITH-CURE AR-10: the faith's stance on magic as the heresy flag gives it (`heresyStance.js`); the safety profile is a layer-3 stratum (its crime lines settle at assembly), so 4
   foodProduction: home('foodProduction', 5, [], { // CLOSE-7 THE MIRROR (R24d): the food capacity's band, read off the capacity profile a caller hands (`foodProduction.js`)
     note: 'the getter is the reading function itself and touches no stratum: the capacity model (which reads the finished record, up to the cast and the conditions) is handed as the atom\'s context, because a fact home cannot import it without a cycle; placed at 5, above the record\'s highest stratum, so no pool may declare it below that',

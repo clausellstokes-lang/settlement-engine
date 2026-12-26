@@ -467,7 +467,7 @@ export const generateSafetyProfile = (config = {}, tier = 'town', institutions =
             : 'Magical practitioners';
     crimeTypes.push({
       type: 'Arcane black market',
-      desc: `${providers} working outside the law sell forbidden components, illegal rituals and forgeries that nobody can tell from the real thing.`,
+      desc: crimeOfMagicLine(`${providers} working outside the law sell forbidden components, illegal rituals and forgeries that nobody can tell from the real thing.`, { institutions, config }),
     });
   }
   if (stress.religiousFraud) {
@@ -516,7 +516,7 @@ export const generateSafetyProfile = (config = {}, tier = 'town', institutions =
     const magRef = inst.hasWizardTower ? 'tower resources' : inst.hasAlchemist ? 'alchemical knowledge' : 'magical ability';
     crimeTypes.push({
       type: 'Magical crime',
-      desc: `Practitioners misuse ${magRef} for money. They sell false faces, scrying and curses, or commit ${inst.hasAlchemist ? 'alchemical fraud' : 'fraud'}.`,
+      desc: crimeOfMagicLine(`Practitioners misuse ${magRef} for money. They sell false faces, scrying and curses, or commit ${inst.hasAlchemist ? 'alchemical fraud' : 'fraud'}.`, { institutions, config }),
     });
   }
   if (inst.hasSmuggling) {
@@ -1147,3 +1147,4 @@ function safetyDescSlot(id, pool, institutions, tier, config) { const seed = get
 // ─── BAR3-DEFECON (2026-11-15): the safety lines against the page's own state (at the end, so no line above moves) ───
 import { hasInstitution } from '../domain/facts/institutions.js';
 import { criminalGovernanceLead, GATES_SEEN_BY_THE_GUARD, verySafeGatesClause, MONSTER_THREAT_NO_DRILL, oneRingRules, quarrelUnderViolence, RELIGIOUS_FRAUD_NO_CHURCH, settleCrimeWaveLines, settleTheocraticFlag } from './safetyLineTruth.js';
+import { crimeOfMagicLine } from '../domain/crimeOfMagic.js'; // at the END, no line above moves

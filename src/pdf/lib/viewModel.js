@@ -24,7 +24,7 @@
 import { flag } from '../../lib/flags.js';
 import { defenceAsManned } from '../../domain/facts/worksManned.js'; // ROUND 2 (6): the defence as the people there are could man it
 import { UNTITLED_SETTLEMENT } from '../../domain/display/untitledSettlement.js';
-import { churchLineShown } from '../../domain/display/churchLinesElsewhere.js';
+import { arrivalSceneShown } from '../../domain/display/arrivalSceneShown.js';
 import { terrainPrinted } from '../../domain/display/terrainPrinted.js';
 import { plotHookText } from '../../lib/proseSeams.js';
 import { collectPlotHooks } from '../../domain/dossier/plotHooks.js';
@@ -403,7 +403,7 @@ function overviewSlice(active, ai, useAi) {
     safetyBand:         safetyShownOf(s).band, // row 1476: the one word a tile holds; the crisis stands by name below it
     thesis:             useAi ? (ai?.thesis || null) : null,
     // The scene the settlement's page opens on, in the page's own words (row 1488); a narrated copy opens on the narrated one.
-    arrivalScene:       (useAi && (ai?.arrivalScene || ai?.aiNarrative?.arrivalScene)) || (typeof s?.arrivalScene === 'string' && s.arrivalScene ? churchLineShown(s.arrivalScene, s) : null),
+    arrivalScene:       (useAi && (ai?.arrivalScene || ai?.aiNarrative?.arrivalScene)) || (typeof s?.arrivalScene === 'string' && s.arrivalScene ? arrivalSceneShown(s.arrivalScene, s) : null),
     pressureSentence:   useAi ? (ai?.pressureSentence || ai?.aiNarrative?.pressureSentence || null) : null,
     character:          s?.history?.historicalCharacter || null,
     prosperity,         prosperityInCrisis: deriveProsperityPosture(s).inCrisis, // ruling 1(a): the label's ordinary-years sentence, or null (one line: the line-keyed FPZ rows below stay put)

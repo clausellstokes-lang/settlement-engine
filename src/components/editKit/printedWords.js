@@ -1,11 +1,10 @@
 import { partAt, partFields } from '../../domain/editKit/partFields.js';
 import { hookPlace } from '../../domain/editKit/hookSlots.js';
-import { churchLineShown, constraintShown } from '../../domain/display/churchLinesElsewhere.js';
+import { churchLineShown, constraintShown } from '../../domain/display/churchLinesElsewhere.js'; import { arrivalSceneShown } from '../../domain/display/arrivalSceneShown.js'; import { crimeLineShown } from '../../domain/display/crimeKindsShown.js';
 import { tensionDescriptionShown } from '../../domain/display/tensionDescriptionShown.js';
 import { tieLineShown } from '../../domain/display/tieLineShown.js';
 import { deriveGuardAssessment, deriveSafetyLine } from '../../domain/display/defenseDisplay.js';
 import { safetyLineSaidOnce } from '../../domain/display/guardLineUnderTheLaw.js';
-import { crimeDescShown } from '../../domain/display/crimeKindsShown.js';
 import { incomeDescShown } from '../../domain/display/economicsCrisisMarks.js';
 import { powerDescShownOf } from '../../domain/dossier/powerStrata.js';
 import { npcOnImportsOf } from '../../domain/display/npcInteriorityRead.js';
@@ -25,7 +24,7 @@ import { withHistoryShown } from '../../domain/display/historyShown.js';
 
 /** How each kind's page prints a field; a field not named here is printed as the record keeps it. @type {Readonly<Record<string, (words: string, part: any, record: any) => unknown>>} */
 const SAID = Object.freeze({
-  'arrival.arrivalScene': (words, _part, s) => churchLineShown(words, s), 'pressure.pressureSentence': (words, _part, s) => churchLineShown(words, s),
+  'arrival.arrivalScene': (words, _part, s) => arrivalSceneShown(words, s), 'pressure.pressureSentence': (words, _part, s) => churchLineShown(words, s),
   'tension.description': (_words, part, s) => tensionDescriptionShown(s, part),
   'tie.description': (words, _part, s) => churchLineShown(words, s),
   'tie.tension': (words, _part, s) => churchLineShown(words, s),
@@ -34,7 +33,7 @@ const SAID = Object.freeze({
   'powerTie.narrative': (words, part, s) => churchLineShown(tieLineShown(words, part, s), s),
   'guard.guardEffectivenessDesc': (_words, _part, s) => deriveGuardAssessment(s, { audience: 'owner' }),
   'order.safetyDesc': (_words, _part, s) => safetyLineSaidOnce(deriveSafetyLine(s, { audience: 'owner' }), s, { audience: 'owner' }),
-  'crimePattern.desc': (words, _part, s) => churchLineShown(crimeDescShown(words, s), s),
+  'crimePattern.desc': (words, _part, s) => crimeLineShown(words, s),
   'person.activeConstraint': (words, part, s) => constraintShown(npcOnImportsOf(s, { ...part, activeConstraint: words }).activeConstraint || words, s),
   'income.desc': (_words, part, s) => incomeDescShown(s, part, ordinaryIncomeLineOf),
 });

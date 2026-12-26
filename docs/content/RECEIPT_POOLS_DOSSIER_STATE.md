@@ -1165,7 +1165,7 @@ register and stand as canonical-at-zero for the two lower tiers (R-DST-C).
 **FLAG: arcaneBlackMarket**
 1. `[ledger · dm-only · colour]` Spell components, charms and stolen scrolls change hands at {settlement} under the counter, sold by the same people who run the town's other quiet trade.
 2. `[street · dm-only · colour]` The right person at {settlement} can get a charm or a rare reagent by nightfall, with no licence and no word of where it came from.
-3. `[visitor · dm-only · colour]` A visitor after arcane goods finds them here more easily than they should: the town's thieves and its mages do business with each other.
+3. `[visitor · dm-only · colour]` A visitor after arcane goods finds them here more easily than they should: the town's thieves do business with whoever works magic.
 
 **FLAG: theocraticEconomy**
 1. `[ledger · dm-only · colour]` Much of {settlement}'s business is done on the terms of its religious houses, which carry more weight in it than the merchants do.
@@ -3607,7 +3607,7 @@ print nowhere). Description position: plain lines.
 
 **ARCANE: wizard's tower** {colour}
 1. `[street]` The wizard's tower at {settlement} is where the town turns when a threat is beyond its ordinary defences.
-2. `[ledger]` {settlement} relies on the wizard's tower against magic, and would lose that defence if the wizard left.
+2. `[ledger]` {settlement} relies on the wizard's tower for most of its defence against magic.
 
 **ARCANE: mages' guild** {colour}
 1. `[street]` The mages at {settlement} keep the town's wards and answer hostile spells.
@@ -3631,8 +3631,8 @@ print nowhere). Description position: plain lines.
 2. `[ledger]` {settlement}'s druids keep watch over the country around it and help to defend it, but they take no orders from the town.
 
 **ARCANE: practitioners** {colour}
-1. `[street]` Practitioners of the arcane at {settlement} are called on when the town is threatened.
-2. `[ledger]` {settlement} counts a few practitioners of the arcane among its defenders, though none of them is bound to stay.
+1. `[street]` When {settlement} is threatened, it calls on whoever works magic there.
+2. `[ledger]` Whoever works magic at {settlement} counts among its defenders, though nobody is bound to stay.
 
 ---
 
@@ -7542,7 +7542,7 @@ no compass word, no real-world place, no named analogy.*
 2. `[ledger · walls · no crisis: occupied]` {settlement} pays wages for its defence as well as keeping its walls.
 
 **`LETTERED`** {colour}
-1. `[visitor]` {settlement} supports trained practitioners of the Art, which few towns its size can afford.
+1. `[visitor]` Spellwork is a trained trade at {settlement}, which few towns its size can afford.
 2. `[street]` There are people in {settlement} whose whole trade is knowing things, and the town has decided it can afford them.
 
 **`PROVISIONED`**
